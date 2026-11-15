@@ -1,0 +1,2727 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Baccarat Atlas AI — ระบบเรียนรู้จากประวัติบาคาร่า 13 ชู พร้อมความจำข้ามชูและการประเมินแบบ walk-forward">
+  <title>Baccarat Atlas AI — Adaptive Learning Lab</title>
+  <style>
+:root{
+  color-scheme:dark;
+  --bg:#0b111c;--surface:#121c2b;--surface-2:#172438;--surface-3:#1c2b42;--line:#2a3b52;
+  --text:#eef4fb;--muted:#91a2b8;--faint:#667a94;--player:#60a9ff;--player-soft:#1d4268;--banker:#ff7884;--banker-soft:#552b39;
+  --tie:#6bd8ad;--red-road:#ff7884;--blue-road:#61aaff;--gold:#e9c77b;--radius:20px;--shadow:0 14px 36px rgba(0,0,0,.2)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 12% -180px,#223c5d 0%,transparent 70%),var(--bg);color:var(--text);font-family:"Tahoma","Noto Sans Thai",system-ui,sans-serif;line-height:1.5}
+button{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid rgba(96,169,255,.6);outline-offset:3px}
+.app-shell{width:min(1240px,calc(100% - 36px));margin:30px auto 44px}
+.app-header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.brand-lockup{display:flex;align-items:center;gap:15px}
+.brand-mark{width:56px;height:56px;border:1px solid #4b6685;border-radius:17px;background:linear-gradient(145deg,#294a70,#172b44);display:grid;place-items:center;position:relative;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.brand-mark span{font:800 1.7rem "Arial",sans-serif;color:#e8f3ff;letter-spacing:-.1em;margin-right:3px}
+.brand-mark i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--tie);right:9px;top:9px;box-shadow:0 0 14px rgba(107,216,173,.55)}
+.eyebrow{margin:0 0 4px;color:#78b6f4;font:700 .67rem "Consolas","Courier New",monospace;letter-spacing:.12em}
+h1{font:800 clamp(1.8rem,4vw,2.35rem) "Arial",sans-serif;letter-spacing:-.055em;line-height:1.1;margin:0}
+h1 span{color:#8fc4ff}
+.subtitle,.section-subtitle{margin:6px 0 0;color:var(--muted);font-size:.86rem}
+.header-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.privacy-pill,.version-pill,.state-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:7px 10px;border-radius:999px;background:rgba(9,17,28,.5);font:600 .68rem "Consolas","Courier New",monospace;color:#c1d0e0;white-space:nowrap}
+.privacy-pill{font-family:"Tahoma","Noto Sans Thai",sans-serif;font-size:.75rem}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--tie);box-shadow:0 0 10px rgba(107,216,173,.55);display:inline-block}
+main{display:grid;gap:15px}
+.panel{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,rgba(22,35,54,.97),rgba(16,26,41,.98));padding:19px;box-shadow:var(--shadow)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:15px}
+.forecast-panel{background:radial-gradient(400px 240px at 100% 0%,rgba(84,144,208,.16),transparent 75%),linear-gradient(155deg,#17283e,#121c2b)}
+.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.panel-heading h2{font-size:1.08rem;line-height:1.25;margin:0;font-weight:700}
+.state-chip{font-size:.62rem;padding:6px 9px;color:#afc1d6}
+.state-neutral{color:#b4c4d8}
+.state-player{border-color:rgba(96,169,255,.4);color:#a9d2ff;background:rgba(36,85,133,.18)}
+.state-banker{border-color:rgba(255,120,132,.4);color:#ffc0c6;background:rgba(133,48,64,.18)}
+.forecast-body{display:flex;align-items:center;gap:17px;min-height:105px}
+.forecast-token{flex:none;width:76px;height:76px;border-radius:23px;display:grid;place-items:center;font:800 2.45rem "Arial",sans-serif;border:1px solid var(--line);background:#26364b;color:#aebed0;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.forecast-token.player{background:linear-gradient(145deg,#28649d,#1d4268);border-color:#4383bd;color:#e3f3ff}
+.forecast-token.banker{background:linear-gradient(145deg,#984554,#552b39);border-color:#b65c6a;color:#ffe6e9}
+.forecast-token.provisional{border-style:dashed;box-shadow:inset 0 1px rgba(255,255,255,.06),0 0 0 2px rgba(255,255,255,.04);opacity:.88}
+.forecast-copy{min-width:0}
+.forecast-title{font-size:1.2rem;font-weight:800;margin:0 0 3px}
+.muted{color:var(--muted)}
+.forecast-copy .muted{font-size:.82rem;margin:0;max-width:470px}
+.forecast-meta{display:inline-block;margin-top:9px;background:rgba(9,17,28,.55);border:1px solid #31445d;padding:4px 8px;border-radius:7px;color:#a8bdd4;font-size:.7rem}
+.forecast-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(55,75,100,.65);margin-top:13px;padding-top:10px;color:var(--muted);font-size:.72rem}
+.mono{font-family:"Consolas","Courier New",monospace;font-size:.66rem}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat-tile{background:rgba(7,15,25,.38);border:1px solid #263a52;border-radius:12px;padding:11px;min-width:0}
+.stat-label{display:block;color:var(--muted);font-size:.68rem;white-space:nowrap}
+.stat-tile strong{display:block;font:800 1.55rem "Arial",sans-serif;line-height:1.35;margin-top:1px;font-variant-numeric:tabular-nums}
+.stat-tile small{display:block;font-size:.68rem;color:#8da1b9}
+.stat-player strong{color:var(--player)}.stat-banker strong{color:var(--banker)}.stat-tie strong{color:var(--tie)}
+.stat-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(55,75,100,.65);margin-top:12px;padding-top:9px;font-size:.75rem;color:var(--muted)}
+.stat-bottom strong{color:var(--text);margin-left:4px}
+.entry-panel{padding-bottom:14px}
+.entry-heading{align-items:center}
+.entry-count{font:700 .7rem "Consolas","Courier New",monospace;color:#a9bfd8;background:rgba(7,15,25,.38);border:1px solid var(--line);border-radius:9px;padding:7px 10px;white-space:nowrap}
+.entry-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.result-button{display:flex;align-items:center;gap:11px;border:1px solid transparent;border-radius:14px;padding:9px 16px 9px 10px;min-width:148px;color:white;text-align:left;cursor:pointer;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+.result-button:hover{transform:translateY(-2px);filter:brightness(1.1)}.result-button:active{transform:translateY(0)}
+.result-button b{display:block;font:800 .75rem "Arial",sans-serif;letter-spacing:.05em}.result-button small{display:block;font-size:.68rem;opacity:.75}
+.button-letter{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:rgba(0,0,0,.16);font:800 1.4rem "Arial",sans-serif}
+.player-button{background:linear-gradient(145deg,#286da9,#1d496f);border-color:#397cb5}.banker-button{background:linear-gradient(145deg,#9c4858,#652c3b);border-color:#b35868}.tie-button{background:linear-gradient(145deg,#23745e,#184b41);border-color:#398c73}
+.entry-divider{height:37px;width:1px;background:var(--line);margin:0 4px}
+.utility-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:11px;background:#1a2a40;color:#d5e2f1;padding:10px 13px;font-size:.78rem;font-weight:650;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.utility-button:hover:not(:disabled){background:#243954;border-color:#4a6381;transform:translateY(-1px)}
+.utility-button:disabled{opacity:.35;cursor:not-allowed}
+.utility-button span{font:700 1.05rem "Arial",sans-serif}
+.danger-button{background:#2c202b;color:#ffb9c0;border-color:#583540}.danger-button:hover:not(:disabled){background:#432631;border-color:#8e4858}
+.primary-utility{background:#204b73;border-color:#3978ae;color:#e5f3ff}
+.entry-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid rgba(55,75,100,.55);color:var(--muted);font-size:.7rem}
+kbd{display:inline-block;border:1px solid #465b74;border-bottom-width:2px;border-radius:5px;padding:0 4px;margin:0 1px;color:#dbe7f5;font:600 .65rem "Consolas","Courier New",monospace;background:#1a293d}
+.save-status{display:flex;align-items:center;gap:6px}
+.board-panel{padding-bottom:16px}
+.title-note{font-size:.76rem;color:var(--muted);font-weight:500;margin-left:5px}
+.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.legend-item{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.7rem;white-space:nowrap}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-dot.player{background:var(--player)}.legend-dot.banker{background:var(--banker)}.legend-dot.tie{background:var(--tie)}
+.legend-ring{width:13px;height:13px;border:2px solid;border-radius:50%;display:inline-block}.legend-ring.player{border-color:var(--player)}.legend-ring.banker{border-color:var(--banker)}
+.board-help{margin:-5px 0 12px;font-size:.76rem;color:var(--muted)}
+.board-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding:3px 0 8px;scrollbar-color:#3c536e #152237;scrollbar-width:thin}
+.bead-board{display:grid;grid-template-rows:repeat(6,35px);grid-auto-columns:46px;grid-auto-flow:column;gap:6px;width:max-content;min-width:100%;align-content:start}
+.bead-cell{display:grid;place-items:center;border:1px dashed #334760;border-radius:10px;color:#536b87;background:rgba(5,12,22,.16);font:700 .75rem "Consolas","Courier New",monospace;position:relative}
+.bead-cell.filled{border-style:solid;color:white}
+.bead-cell.filled.P{background:var(--player-soft);border-color:#3d7eb6}.bead-cell.filled.B{background:var(--banker-soft);border-color:#a64f5e}.bead-cell.filled.T{background:#174c42;border-color:#39866f;color:#c8f8e6}
+.big-road{display:grid;grid-template-rows:repeat(6,34px);grid-auto-columns:34px;grid-auto-flow:column;gap:6px;width:max-content;min-width:100%;align-content:start}
+.big-cell{width:34px;height:34px;display:grid;place-items:center;border:1px dashed #334760;border-radius:50%;background:rgba(5,12,22,.13);color:#516781;position:relative;font:800 .7rem "Consolas","Courier New",monospace}
+.big-cell.filled{border:2px solid;background:rgba(255,255,255,.02)}.big-cell.filled.B{border-color:var(--banker);color:#ff9ca5}.big-cell.filled.P{border-color:var(--player);color:#a5d3ff}
+.tie-mark{position:absolute;right:-5px;top:-5px;min-width:13px;height:13px;padding:0 2px;border-radius:7px;background:var(--tie);color:#09271f;border:1px solid #a7f1d6;font:800 .52rem "Consolas","Courier New",monospace;display:grid;place-items:center}
+.tie-slash{position:absolute;width:23px;height:2px;background:var(--tie);transform:rotate(-48deg);box-shadow:0 0 4px rgba(107,216,173,.5)}
+.board-footnote{margin:5px 0 0;color:var(--muted);font-size:.7rem}
+.empty-board{min-height:74px;display:flex;align-items:center;justify-content:flex-start;color:#73869f;font-size:.77rem}
+.empty-board p{margin:0;padding:8px 0}
+.derived-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.derived-card{min-width:0;border:1px solid #2b3c53;background:rgba(7,15,25,.3);border-radius:14px;padding:13px}
+.derived-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.derived-head strong{font-size:.82rem}.derived-sub{font-size:.66rem;color:var(--muted);margin-top:3px}
+.road-count{font:700 .67rem "Consolas","Courier New",monospace;color:#c1d2e5;border:1px solid var(--line);padding:3px 6px;border-radius:7px}
+.road-grid{display:grid;grid-template-rows:repeat(6,25px);grid-auto-columns:25px;grid-auto-flow:column;gap:4px;width:max-content;min-width:100%;min-height:169px;align-content:start;margin-top:11px}
+.road-cell{width:25px;height:25px;border:1px dashed #334760;border-radius:50%;display:grid;place-items:center;color:#506681;font-size:.5rem;position:relative}
+.road-cell.filled{border:2px solid;background:rgba(255,255,255,.02)}.road-cell.filled.R{border-color:var(--red-road);background:rgba(255,120,132,.09)}.road-cell.filled.B{border-color:var(--blue-road);background:rgba(97,170,255,.09)}
+.road-cell .slash-symbol{font:800 .8rem "Consolas","Courier New",monospace;color:inherit}.road-cell .solid-symbol{width:7px;height:7px;border-radius:50%;background:currentColor}.road-cell .hollow-symbol{width:9px;height:9px;border:2px solid currentColor;border-radius:50%}
+.road-cell.filled.R{color:var(--red-road)}.road-cell.filled.B{color:var(--blue-road)}
+.scenario-box{border-top:1px solid rgba(55,75,100,.65);margin-top:15px;padding-top:13px}
+.scenario-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.scenario-heading b{display:block;font-size:.8rem}.scenario-heading small{display:block;color:var(--muted);font-size:.68rem}
+.scenario-table{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.scenario-col{border:1px solid var(--line);background:rgba(8,16,26,.28);border-radius:11px;padding:10px}.scenario-title{font:800 .76rem "Consolas","Courier New",monospace;margin-bottom:7px}.scenario-marks{display:flex;gap:8px;flex-wrap:wrap}.scenario-mark{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.67rem}.scenario-mark i{display:block;width:12px;height:12px;border:2px solid;border-radius:50%}.scenario-mark i.R{border-color:var(--red-road)}.scenario-mark i.B{border-color:var(--blue-road)}.scenario-mark i.none{border-color:#50637a;border-style:dashed}
+.analysis-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;min-width:0}
+.pattern-list{display:grid;gap:7px}
+.pattern-item{display:grid;grid-template-columns:22px minmax(110px,.75fr) 1.5fr auto;align-items:center;gap:8px;border:1px solid #2a3d55;background:rgba(7,15,25,.24);border-radius:10px;padding:8px 10px}
+.pattern-index{font:700 .65rem "Consolas","Courier New",monospace;color:#8298b3}.pattern-name{font-weight:700;font-size:.75rem}.pattern-desc{font-size:.68rem;color:var(--muted)}.pattern-status{font-size:.62rem;color:#8193aa;border:1px solid #32475f;border-radius:6px;padding:3px 6px;white-space:nowrap}.pattern-item.active{border-color:#47739c;background:rgba(46,91,133,.18)}.pattern-item.active .pattern-status{color:#b6d9ff;border-color:#5283b2}
+.recent-block{border-top:1px solid rgba(55,75,100,.6);margin-top:14px;padding-top:11px}.recent-heading{display:flex;justify-content:space-between;gap:8px;font-size:.73rem;margin-bottom:8px}.sequence-view{display:flex;flex-wrap:wrap;gap:5px;min-height:30px}.sequence-token{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;font:800 .68rem "Consolas","Courier New",monospace}.sequence-token.P{background:var(--player-soft);color:#cce6ff}.sequence-token.B{background:var(--banker-soft);color:#ffe0e4}
+.backtest-main{display:flex;align-items:baseline;gap:11px;padding:5px 0 10px}.backtest-main strong{font:800 2rem "Arial",sans-serif;color:#dceaff}.backtest-main span{color:var(--muted);font-size:.7rem}
+.backtest-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.backtest-stats div{border:1px solid #2b3d53;border-radius:10px;padding:9px;background:rgba(7,15,25,.26)}.backtest-stats small{display:block;color:var(--muted);font-size:.65rem}.backtest-stats b{display:block;font:800 1.15rem "Arial",sans-serif;margin-top:2px}
+.help-note{color:var(--muted);font-size:.7rem;line-height:1.6;margin:11px 0}.divider-line{height:1px;background:rgba(55,75,100,.6);margin:12px 0}
+.signal-details{display:grid;gap:8px}.signal-details div{display:flex;justify-content:space-between;gap:12px;font-size:.72rem}.signal-details span{color:var(--muted)}.signal-details b{text-align:right}
+.tools-panel{padding-bottom:15px}.data-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.data-status{font-size:.7rem;margin-left:auto}
+.notice-panel{display:flex;gap:12px;border:1px solid #6a5834;background:rgba(92,70,28,.16);border-radius:15px;padding:14px 16px;color:#f1dfb7}.notice-icon{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;border:1px solid #9c7c3b;color:#f1d48b;font:700 .8rem Georgia,serif}.notice-panel b{font-size:.8rem}.notice-panel p{margin:4px 0 0;font-size:.73rem;line-height:1.65;color:#d9c79d}
+.app-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:#677d98;font:600 .62rem "Consolas","Courier New",monospace;letter-spacing:.04em}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eaf3fc;color:#152338;border-radius:11px;padding:10px 15px;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:.78rem;font-weight:700;transition:opacity .2s ease,transform .2s ease;z-index:10;max-width:min(90vw,520px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.hero-grid,.analysis-layout{grid-template-columns:1fr}.derived-grid{grid-template-columns:1fr}.road-grid{min-height:unset;max-height:176px;overflow:hidden}.pattern-item{grid-template-columns:22px minmax(100px,.65fr) 1.5fr auto}}
+@media(max-width:640px){.app-shell{width:calc(100% - 18px);margin:16px auto 28px}.app-header{align-items:flex-start}.brand-mark{width:46px;height:46px;border-radius:14px}.brand-lockup{gap:10px}.header-meta{max-width:140px}.version-pill{display:none}.privacy-pill{font-size:.64rem;padding:6px 8px}.panel{padding:14px;border-radius:16px}.panel-heading h2{font-size:1rem}.entry-controls{gap:7px}.result-button{flex:1;min-width:calc(33.333% - 6px);padding:8px;gap:7px;justify-content:center}.button-letter{width:35px;height:35px;font-size:1.15rem}.result-button b{font-size:.66rem}.result-button small{font-size:.58rem}.entry-divider{display:none}.utility-button{flex:1;padding:9px 8px;font-size:.72rem}.entry-footer{font-size:.64rem}.keyboard-hint{width:100%}.forecast-token{width:64px;height:64px;border-radius:18px;font-size:2rem}.forecast-title{font-size:1.05rem}.forecast-foot{font-size:.63rem;flex-wrap:wrap}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.stat-tile{padding:8px 6px}.stat-label,.stat-tile small{font-size:.59rem}.stat-tile strong{font-size:1.25rem}.stat-bottom{font-size:.68rem}.title-note{display:block;margin:3px 0 0;font-size:.7rem}.legend{gap:8px}.legend-item{font-size:.62rem}.board-help{font-size:.7rem}.bead-board{grid-template-rows:repeat(6,32px);grid-auto-columns:39px;gap:5px}.big-road{grid-template-rows:repeat(6,31px);grid-auto-columns:31px;gap:5px}.big-cell{width:31px;height:31px}.scenario-table{grid-template-columns:1fr}.pattern-item{grid-template-columns:18px 1fr auto;gap:7px}.pattern-desc{grid-column:2 / 4;grid-row:2}.pattern-status{grid-column:3;grid-row:1}.pattern-index{grid-row:1 / span 2}.data-status{width:100%;margin:3px 0 0}.notice-panel{padding:12px}.app-footer{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Baccarat Atlas AI — adaptive learning workspace */
+.workspace-panel{background:linear-gradient(150deg,rgba(26,43,65,.98),rgba(16,26,41,.98))}
+.workspace-main{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.workspace-main h2{margin:0;font-size:1.12rem}
+.workspace-actions{display:flex;gap:8px;flex-wrap:wrap}
+.memory-strip{display:grid;grid-template-columns:repeat(4,minmax(80px,auto)) minmax(180px,1fr);gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(70,94,124,.45)}
+.memory-strip>div:not(.memory-note){border:1px solid #30445f;border-radius:10px;padding:8px 10px;background:rgba(5,13,24,.28)}
+.memory-strip small{display:block;color:var(--muted);font-size:.64rem}.memory-strip b{display:block;font:800 1.2rem Arial,sans-serif;margin-top:2px}
+.memory-note{align-self:center;color:#9db1ca;font-size:.7rem;line-height:1.5;padding:0 8px}
+.ai-forecast-panel{background:radial-gradient(420px 250px at 100% 0%,rgba(79,151,190,.2),transparent 72%),linear-gradient(155deg,#192e44,#121c2b)}
+.model-score-block{display:grid;gap:5px;margin-top:4px;padding:11px 12px;border:1px solid rgba(67,93,123,.55);background:rgba(5,14,24,.3);border-radius:12px}
+.model-score-head{display:flex;justify-content:space-between;align-items:center;font-size:.68rem;color:var(--muted)}.model-score-head b{color:var(--text);font:700 .75rem Consolas,monospace}
+.score-track{height:7px;border-radius:99px;background:#26384e;overflow:hidden}.score-track i{display:block;height:100%;width:50%;border-radius:99px;transition:width .2s ease}.score-b{background:var(--banker)}.score-p{background:var(--player)}
+.micro-note{margin:3px 0 0;color:#8296b0;font-size:.64rem;line-height:1.55}
+.validation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.validation-tile{border:1px solid #2c4059;border-radius:11px;padding:10px 11px;background:rgba(6,15,26,.27)}.validation-tile span{display:block;font-size:.67rem;color:var(--muted)}.validation-tile strong{display:block;font:800 1.42rem Arial,sans-serif;margin-top:2px}.validation-tile small{font-size:.62rem;color:#8095af}
+.learning-panel{background:linear-gradient(150deg,rgba(22,37,56,.98),rgba(15,25,39,.98))}
+.learning-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.learning-context{border:1px solid #2b405a;border-radius:12px;padding:10px 12px;background:rgba(5,14,24,.32);min-width:0}
+.learning-context small{display:block;color:var(--muted);font-size:.64rem}.learning-context b{display:block;font-size:.83rem;margin-top:4px;overflow-wrap:anywhere}.learning-context span{display:block;color:#8fa4bd;font-size:.64rem;margin-top:3px;overflow-wrap:anywhere}
+.expert-table-wrap{overflow-x:auto;border:1px solid #2a3d54;border-radius:11px}
+.expert-table{border-collapse:collapse;width:100%;min-width:610px;font-size:.7rem}.expert-table th,.expert-table td{padding:9px 11px;text-align:left;border-bottom:1px solid rgba(50,71,96,.6);white-space:nowrap}.expert-table th{color:#9fb3ca;background:rgba(8,17,29,.55);font-size:.64rem;font-weight:700}.expert-table td{color:#d8e4f2}.expert-table tr:last-child td{border-bottom:0}.expert-table td:first-child{font-weight:700}.expert-table .empty-table{text-align:center;color:var(--muted);padding:18px}
+.weight-cell{display:flex;align-items:center;gap:7px;min-width:116px}.weight-track{width:65px;height:5px;background:#28394e;border-radius:20px;overflow:hidden}.weight-track i{display:block;height:100%;background:#7eb8ec;border-radius:20px}
+.history-panel{padding-bottom:14px}.shoe-history{display:grid;gap:7px}.shoe-row{display:grid;grid-template-columns:minmax(100px,1.1fr) repeat(4,minmax(65px,.55fr));align-items:center;gap:8px;border:1px solid #2b3e56;border-radius:10px;background:rgba(5,14,24,.25);padding:9px 11px}.shoe-row.current{border-color:#477ba7;background:rgba(48,91,129,.17)}.shoe-row b{font-size:.73rem}.shoe-row span{font-size:.65rem;color:var(--muted)}.shoe-row .shoe-status{color:#b7d8f5;font-weight:700}.diagnostic-list{display:grid;gap:0}.diagnostic-list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(50,70,94,.6);font-size:.73rem}.diagnostic-list>div:last-child{border-bottom:0}.diagnostic-list span{color:var(--muted)}.diagnostic-list b{text-align:right}.state-learning{border-color:rgba(233,199,123,.35);color:#e9d29c;background:rgba(120,87,30,.13)}.state-good{border-color:rgba(107,216,173,.35);color:#a6e8cb;background:rgba(29,105,77,.14)}.state-caution{border-color:rgba(255,161,123,.35);color:#ffc2a5;background:rgba(130,64,38,.14)}
+@media(max-width:900px){.memory-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.memory-note{grid-column:1/-1;padding:3px 2px}.learning-summary{grid-template-columns:1fr}.shoe-row{grid-template-columns:1.2fr repeat(4,.6fr)}}
+@media(max-width:640px){.workspace-main{align-items:flex-start;flex-direction:column}.workspace-actions{width:100%}.workspace-actions button{flex:1}.memory-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-note{grid-column:1/-1}.validation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoe-row{grid-template-columns:1fr 1fr;gap:5px 10px}.shoe-row b{grid-column:1/-1}.shoe-row span{font-size:.62rem}.model-score-block{padding:9px}.learning-context{padding:9px}.diagnostic-list>div{font-size:.67rem}}
+
+/* Multi-angle pattern scan and validation confidence diagnostics */
+.pattern-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.pattern-metric{padding:9px 10px;border:1px solid #2b405a;border-radius:10px;background:rgba(5,14,24,.28);min-width:0}
+.pattern-metric span{display:block;color:var(--muted);font-size:.63rem}
+.pattern-metric b{display:block;color:var(--text);font-size:.77rem;margin-top:4px;overflow-wrap:anywhere}
+.pattern-interpretation{margin:9px 0 0;color:#91a8c2;font-size:.66rem;line-height:1.5}
+@media(min-width:700px){.pattern-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span>A</span><i></i></div>
+        <div>
+          <p class="eyebrow">ADAPTIVE LEARNING · OFFLINE FIRST</p>
+          <h1>Baccarat <span>Atlas AI</span></h1>
+          <p class="subtitle">เรียนรู้จากประวัติทุกชู · จดจำรูปแบบข้ามชู · ประเมินก่อนเห็นผลจริง</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="privacy-pill"><span class="status-dot"></span>ข้อมูลอยู่ในอุปกรณ์นี้</span>
+        <span class="version-pill" id="historyMeta">ประวัติรวม · 13 ชู / 667 มือ</span>
+      </div>
+    </header>
+
+      <section class="hero-grid" aria-label="ผลวิเคราะห์จากโมเดลเรียนรู้">
+        <article class="panel forecast-panel ai-forecast-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INSTANT MODEL LEAN · NEXT HAND</p>
+              <h2>ดัชนีเอนฝั่งจากโมเดลแบบทันที</h2>
+            </div>
+            <span id="signalState" class="state-chip state-neutral">กำลังเรียนรู้</span>
+          </div>
+          <div class="forecast-body">
+            <div id="forecastToken" class="forecast-token neutral" aria-live="polite">—</div>
+            <div class="forecast-copy">
+              <p id="forecastTitle" class="forecast-title">รอข้อมูลสำหรับเรียนรู้</p>
+              <p id="forecastDescription" class="muted">แสดงค่าเอนเบื้องต้นทันที พร้อมแยกสัญญาณที่ผ่านการทดสอบย้อนหลัง</p>
+              <div id="forecastMeta" class="forecast-meta">~B / ~P คือดัชนีเอนเบื้องต้น ไม่ใช่สัญญาณที่ยืนยันแล้ว</div>
+            </div>
+          </div>
+          <div class="model-score-block">
+            <div class="model-score-head"><span>คะแนนโมเดล B</span><b id="scoreB">50.0%</b></div>
+            <div class="score-track"><i id="scoreBBar" class="score-b"></i></div>
+            <div class="model-score-head"><span>คะแนนโมเดล P</span><b id="scoreP">50.0%</b></div>
+            <div class="score-track"><i id="scorePBar" class="score-p"></i></div>
+            <p class="micro-note">คะแนนเป็นการกระจายน้ำหนักของโมเดลจากข้อมูล ไม่ใช่ความน่าจะเป็นจริงของตาถัดไป</p>
+          </div>
+          <div class="forecast-foot">
+            <span id="forecastPattern">PATTERN: NONE</span>
+            <span id="forecastEvidence">ข้อมูลตัวอย่างยังไม่เพียงพอ</span><span id="forecastDisagreement">ผู้เชี่ยวชาญเห็นต่าง —</span>
+          </div>
+        </article>
+
+      <section class="panel entry-panel">
+        <div class="panel-heading entry-heading">
+          <div>
+            <p class="eyebrow">HAND ENTRY</p>
+            <h2>บันทึกผลของชูปัจจุบัน</h2>
+            <p class="section-subtitle">เมื่อเริ่มชูใหม่ ประวัติเดิมจะยังคงเป็นความจำให้โมเดลเรียนรู้</p>
+          </div>
+          <div id="entryCount" class="entry-count">0 HANDS</div>
+        </div>
+        <div class="entry-controls">
+          <button id="addP" class="result-button player-button" type="button" aria-label="เพิ่มผล Player P"><span class="button-letter">P</span><span><b>PLAYER</b><small>กดเพื่อบันทึก</small></span></button>
+          <button id="addB" class="result-button banker-button" type="button" aria-label="เพิ่มผล Banker B"><span class="button-letter">B</span><span><b>BANKER</b><small>กดเพื่อบันทึก</small></span></button>
+          <button id="addT" class="result-button tie-button" type="button" aria-label="เพิ่มผล Tie T"><span class="button-letter">T</span><span><b>TIE</b><small>กดเพื่อบันทึก</small></span></button>
+          <div class="entry-divider" aria-hidden="true"></div>
+          <button id="undo" class="utility-button" type="button" disabled>↶ ย้อนกลับ</button>
+          <button id="redo" class="utility-button" type="button" disabled>↷ ทำซ้ำ</button>
+          <button id="editShoe" class="utility-button" type="button" disabled>✎ แก้ไขผล</button>
+          <button id="resetShoe" class="utility-button danger-button" type="button" disabled>ล้างชูนี้</button>
+        </div>
+        <div class="entry-footer">
+          <span class="keyboard-hint">คีย์ลัด: <kbd>P</kbd> Player · <kbd>B</kbd> Banker · <kbd>T</kbd> Tie · <kbd>Ctrl</kbd>+<kbd>Z</kbd> ย้อนกลับ</span>
+          <span id="saveStatus" class="save-status"><span class="status-dot"></span> พร้อมบันทึกอัตโนมัติ</span>
+        </div>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ROAD 01 · EVERY HAND</p><h2>Bead Plate <span class="title-note">ประวัติทุกผลของชูปัจจุบัน</span></h2></div><div class="legend"><span class="legend-item"><i class="legend-dot player"></i>P</span><span class="legend-item"><i class="legend-dot banker"></i>B</span><span class="legend-item"><i class="legend-dot tie"></i>T</span></div></div>
+        <p class="board-help">เรียงจากบนลงล่าง 6 ผลต่อคอลัมน์ รวม Tie ด้วย · หากยาวเกิน 120 คอลัมน์จะแสดงส่วนล่าสุดเพื่อให้ตอบสนองเร็ว โดยข้อมูลเต็มยังเก็บและส่งออกได้</p>
+        <div class="board-scroll"><div id="beadBoard" class="bead-board empty-board"><p>ยังไม่มีผลบันทึก</p></div></div>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ROAD 02 · STREAK STRUCTURE</p><h2>Big Road <span class="title-note">โครงสร้างทางยาว</span></h2></div><div class="legend"><span class="legend-item"><i class="legend-ring banker"></i>Banker</span><span class="legend-item"><i class="legend-ring player"></i>Player</span><span class="legend-item"><i class="legend-dot tie"></i>Tie</span></div></div>
+        <p class="board-help">ผลเดิมต่อกันลงด้านล่าง · เปลี่ยนฝั่งเริ่มคอลัมน์ใหม่ · เกิน 6 แถวหรือชนช่องจะเลี้ยวขวาตาม Dragon Tail</p>
+        <div class="board-scroll"><div id="bigRoad" class="big-road empty-board"><p>ยังไม่มีผล P/B สำหรับสร้าง Big Road</p></div></div>
+        <p id="bigRoadFootnote" class="board-footnote">Tie ไม่เปลี่ยนทางของผลตัดสิน</p>
+      </section>
+
+
+        <article class="panel stats-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">WALK-FORWARD VALIDATION</p>
+              <h2>ตรวจสอบโมเดลกับผลจริง</h2>
+            </div>
+            <span id="validationState" class="state-chip">รอตัวอย่าง</span>
+          </div>
+          <div class="validation-grid">
+            <div class="validation-tile"><span>Accuracy</span><strong id="walkAccuracy">—</strong><small id="walkSamples">0 ตัวอย่าง</small></div>
+            <div class="validation-tile"><span>Brier Score</span><strong id="walkBrier">—</strong><small>ยิ่งต่ำยิ่งดี</small></div>
+            <div class="validation-tile"><span>Baseline · สถิติรวม</span><strong id="baseBrier">—</strong><small>คะแนนอ้างอิงแบบไม่ใช้แพตเทิร์น</small></div>
+            <div class="validation-tile"><span>Brier Skill</span><strong id="brierSkill">—</strong><small>เทียบโมเดลฐานสถิติรวม</small></div>
+            <div class="validation-tile"><span>Improvement · Brier lower 95%</span><strong id="brierLower95">—</strong><small>ต้องมากกว่า 0</small></div>
+            <div class="validation-tile"><span>Improvement · Log-loss lower 95%</span><strong id="logLower95">—</strong><small>ต้องมากกว่า 0</small></div>
+            <div class="validation-tile"><span>Calibration · ECE</span><strong id="calibrationEce">—</strong><small id="calibrationSamples">รอผล walk-forward · ต้อง ≤ 0.080</small></div>
+          </div>
+          <p id="validationNote" class="help-note">การทดสอบเดินหน้า: สร้างคำประเมินก่อนเห็นผลจริง และคำนวณช่วงความเชื่อมั่นจากค่าเฉลี่ยรายชู เพื่อลดการนับผลในชูเดียวเป็นหลักฐานอิสระ</p>
+        </article>
+      </section>
+
+
+ <main>
+      <section class="panel workspace-panel" aria-label="จัดการชูและความจำ">
+        <div class="workspace-main">
+          <div>
+            <p class="eyebrow">SESSION MEMORY</p>
+            <h2 id="activeShoeTitle">ชูปัจจุบัน · ชู 1</h2>
+            <p id="workspaceSummary" class="section-subtitle">เริ่มบันทึกผลเพื่อสร้างความจำข้ามชู</p>
+          </div>
+          <div class="workspace-actions">
+            <button id="newShoe" class="utility-button primary-utility" type="button">＋ เริ่มชูใหม่</button>
+            <button id="renameShoe" class="utility-button" type="button">เปลี่ยนชื่อชู</button>
+          </div>
+        </div>
+        <div class="memory-strip">
+          <div><small>ชูที่มีประวัติ</small><b id="shoeCount">13</b></div>
+          <div><small>ผลทั้งหมด</small><b id="memoryHands">667</b></div>
+          <div><small>ตัวอย่าง P/B ที่เรียนรู้</small><b id="memorySamples">650</b></div>
+          <div><small>ผล Tie</small><b id="memoryTies">0</b></div>
+          <div class="memory-note" id="memoryNote">ระบบสร้างโมเดลใหม่จากประวัติทุกชูตามลำดับเวลา</div>
+        </div>
+      </section>
+
+      <section class="panel learning-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ONLINE LEARNING MEMORY</p><h2>ความจำและการเรียนรู้ของโมเดล</h2><p class="section-subtitle">แต่ละโมเดลสร้างคำประเมินก่อนเห็นผลจริง แล้วระบบจึงอัปเดตสถิติและน้ำหนัก</p></div>
+          <span class="state-chip">SELF-CORRECTING</span>
+        </div>
+        <div class="learning-summary">
+          <div class="learning-context"><small>บริบทปัจจุบัน</small><b id="contextPattern">ยังไม่พบรูปแบบ</b><span id="contextMemory">ยังไม่มีตัวอย่างที่ตรงบริบท</span></div>
+          <div class="learning-context"><small>ความจำรูปแบบนี้</small><b id="patternMemoryCount">0 ตัวอย่าง</b><span id="patternMemorySplit">ยังไม่มีสถิติ B/P</span></div>
+          <div class="learning-context"><small>โมเดลน้ำหนักสูงสุด</small><b id="topExpert">—</b><span id="topExpertWeight">ยังไม่ปรับน้ำหนัก</span></div>
+        </div>
+        <div class="expert-table-wrap">
+          <table class="expert-table">
+            <thead><tr><th>โมเดลย่อย</th><th>น้ำหนักปัจจุบัน</th><th>ตัวอย่าง</th><th>Accuracy</th><th>คะแนน B</th></tr></thead>
+            <tbody id="expertRows"><tr><td colspan="5" class="empty-table">เริ่มบันทึกผลเพื่อให้โมเดลย่อยเรียนรู้</td></tr></tbody>
+          </table>
+        </div>
+        <p class="micro-note">ระบบปรับน้ำหนักจาก log-loss แบบ online ensemble และลดอิทธิพลผลงานเก่าตามเวลา (half-life ราว 277 ผลตัดสิน) ใช้ Sequence 1–8 จากทุกชู และหน้าต่างประวัติรวม 32/128 ผลล่าสุดร่วมด้วย โดยไม่สร้างลำดับข้ามขอบเขตชู แต่ไม่ลบประวัติจริง น้ำหนักสูงไม่ได้แปลว่าแม่นยำในอนาคต</p>
+      </section>
+
+      <section class="panel workspace-panel history-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CROSS-SHOE MEMORY</p><h2>ประวัติชูที่ใช้ฝึกระบบ</h2><p class="section-subtitle">เริ่มชูใหม่เพื่อแยกทางเดินแต่ยังเก็บความจำรวม</p></div><span class="state-chip">CHRONOLOGICAL</span></div>
+        <div id="shoeHistory" class="shoe-history"><p class="muted">ยังไม่มีประวัติชู</p></div>
+      </section>
+
+
+      <section class="panel derived-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ROAD 03–05 · SHAPE COMPARISON</p><h2>ถนนอนุพันธ์ <span class="title-note">วัดความซ้ำของโครงสร้าง</span></h2></div><span class="state-chip">RED = REPEAT · BLUE = BREAK</span></div>
+        <p class="board-help">Big Eye Boy, Small Road และ Cockroach Pig ใช้ตรวจโครงสร้างย้อนหลัง ไม่ใช่สีแทน P/B</p>
+        <div id="derivedRoads" class="derived-grid"></div>
+      </section>
+
+      <section class="analysis-layout">
+        <article class="panel pattern-panel"><div class="panel-heading"><div><p class="eyebrow">PATTERN RECOGNITION</p><h2>รูปแบบที่พบในชูปัจจุบัน</h2></div></div><div id="patternCards" class="pattern-list"></div><div id="patternMetrics" class="pattern-metrics"></div><p id="patternInterpretation" class="pattern-interpretation">การอ่านรูปแบบจะเริ่มเมื่อมีผล</p><div class="recent-block"><div class="recent-heading"><b>ผลย้อนหลัง 12 ตาที่ตัดสินแล้ว</b><span id="recentCount" class="muted">0 ผล</span></div><div id="recentSequence" class="sequence-view"><span class="muted">ยังไม่มีข้อมูล</span></div></div></article>
+        <article class="panel validation-panel"><div class="panel-heading"><div><p class="eyebrow">MODEL DIAGNOSTICS</p><h2>สัญญาณและการแก้ไขตัวเอง</h2></div></div><div class="diagnostic-list"><div><span>รูปแบบล่าสุด</span><b id="currentPattern">—</b></div><div><span>ตัวอย่างที่ระบบเคยเห็นในบริบทนี้</span><b id="currentPatternSamples">0</b></div><div><span>สถานะเกมที่อ่านได้</span><b id="currentGameState">—</b></div><div><span>ความจำของสถานะนี้</span><b id="stateEvidence">—</b></div><div><span>การกระจายหลักฐานข้ามชู</span><b id="stateSourceSpread">—</b></div><div><span>บริบทล่าสุดเทียบประวัติ</span><b id="contextShift">—</b></div><div><span>คำประเมินล่าสุดจากโมเดล</span><b id="currentProjection">—</b></div><div><span>ความถูกต้องแบบ walk-forward</span><b id="currentEvaluation">—</b></div></div><p class="help-note">การย้อนแก้ผลหรือเริ่มชูใหม่จะทำให้ระบบ replay ประวัติทั้งหมดตามลำดับเดิม เพื่อคำนวณความจำและน้ำหนักใหม่อย่างสอดคล้องกัน</p></article>
+      </section>
+
+      <section class="panel tools-panel"><div class="panel-heading"><div><p class="eyebrow">DATA MANAGEMENT</p><h2>สำรอง · ย้าย · รีเซ็ตความจำ</h2><p class="section-subtitle">ส่งออกทุกชูเพื่อเก็บความจำระยะยาว หรือนำเข้าเพื่อเรียนรู้ต่อจากชุดข้อมูลเดิม</p></div></div><div class="data-controls"><button id="exportJson" class="utility-button primary-utility" type="button">↓ ส่งออก JSON ทั้งหมด</button><button id="exportCsv" class="utility-button" type="button">↓ ส่งออก CSV</button><button id="importButton" class="utility-button" type="button">↑ นำเข้าข้อมูล</button><button id="restoreBootstrap" class="utility-button" type="button">ใช้ฐานฝึกที่ติดมากับระบบ</button><button id="clearMemory" class="utility-button danger-button" type="button">ล้างความจำทุกชู</button><input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden><span id="dataStatus" class="muted data-status">ไฟล์ JSON เก็บทุกชูและใช้ฝึกโมเดลซ้ำได้</span></div></section>
+
+      <section class="notice-panel" aria-label="ข้อจำกัดของโมเดลเรียนรู้"><div class="notice-icon">i</div><div><b>การเรียนรู้ไม่ได้แปลว่าทำนายบาคาร่าได้แน่นอน</b><p>โมเดลนี้เรียนรู้สถิติจากผลที่คุณป้อนจริงและทดสอบแบบ walk-forward โดยไม่ใช้ข้อมูลอนาคต บาคาร่าแต่ละตาได้รับอิทธิพลจากการสุ่มและกลไกเกม เค้าไพ่ในอดีตอาจไม่มีอำนาจทำนายผลถัดไป ระบบจึงแสดงหลายมิติ ตรวจสอบผู้เชี่ยวชาญที่เห็นต่าง และงดชี้ฝั่งเมื่อหลักฐานไม่พอ ~B / ~P คือดัชนีเอนเบื้องต้น ไม่ใช่สัญญาณที่ยืนยันแล้ว และผลทดสอบย้อนหลังไม่รับประกันกำไร</p></div></section>
+    </main>
+    <footer class="app-footer"><span>BACCARAT ATLAS AI · ADAPTIVE LEARNING LAB</span><span>ข้อมูลอยู่ในอุปกรณ์ · ไม่ส่งขึ้นเซิร์ฟเวอร์</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+/**
+ * Baccarat Atlas — deterministic roadmap engine.
+ *
+ * Important model boundary:
+ * - P/B/T are historical outcomes, not predictive features with causal power.
+ * - Ties are recorded on the Bead Plate and attached to the latest Big Road bead.
+ * - A Tie does not change the Big Road streak or feed the derived roads.
+ * - Derived-road colors describe Big Road geometry; they are not Banker/Player.
+ */
+
+const APP_NAME = 'Baccarat Atlas';
+const DATA_VERSION = 1;
+const SIDES = Object.freeze(['P', 'B', 'T']);
+const ROAD_DEFINITIONS = Object.freeze([
+  { key: 'bigEye', name: 'Big Eye Boy', offset: 1, symbol: '○', description: 'เปรียบเทียบกับคอลัมน์ก่อนหน้า 1 คอลัมน์' },
+  { key: 'small', name: 'Small Road', offset: 2, symbol: '●', description: 'เปรียบเทียบโดยข้ามไป 1 คอลัมน์' },
+  { key: 'cockroach', name: 'Cockroach Pig', offset: 3, symbol: '／', description: 'เปรียบเทียบโดยข้ามไป 2 คอลัมน์' }
+]);
+
+function validateResults(value) {
+  if (!Array.isArray(value)) throw new TypeError('ข้อมูลผลต้องเป็น array');
+  return value.map((item, index) => {
+    try {
+      return normalizeResult(typeof item === 'string' ? item : item?.result);
+    } catch {
+      throw new TypeError(`ผลลำดับที่ ${index + 1} ไม่ถูกต้อง (รองรับ P, B, T)`);
+    }
+  });
+}
+
+function normalizeResult(value) {
+  const raw = String(value ?? '').trim().toUpperCase();
+  const aliases = new Map([
+    ['P', 'P'], ['PLAYER', 'P'], ['PLAYER WIN', 'P'], ['ผู้เล่น', 'P'],
+    ['B', 'B'], ['BANKER', 'B'], ['BANKER WIN', 'B'], ['เจ้ามือ', 'B'],
+    ['T', 'T'], ['TIE', 'T'], ['DRAW', 'T'], ['เสมอ', 'T']
+  ]);
+  const normalized = aliases.get(raw);
+  if (!normalized) throw new TypeError(`ไม่รู้จักผล "${raw}" (รองรับ P, B, T)`);
+  return normalized;
+}
+
+function buildBeadPlateNormalized(normalized) {
+  const columns = [];
+  for (let i = 0; i < normalized.length; i += 6) columns.push(normalized.slice(i, i + 6));
+  return { columns, count: normalized.length, rows: 6, lastIndex: normalized.length - 1 };
+}
+
+function buildBeadPlate(results) {
+  return buildBeadPlateNormalized(validateResults(results));
+}
+
+function cellKey(row, col) { return `${row}:${col}`; }
+
+/**
+ * Build a six-row visual Big Road while retaining logical streak columns.
+ * Logical run lengths (not the visual dragon-tail cells) feed derived roads.
+ */
+function buildBigRoadNormalized(normalized) {
+  const grid = new Map();
+  const columns = [];
+  const cells = [];
+  let lastCell = null;
+  let currentRun = null;
+  let pendingTies = 0;
+  let totalTies = 0;
+
+  const isOccupied = (row, col) => grid.has(cellKey(row, col));
+  const place = (cell) => {
+    grid.set(cellKey(cell.row, cell.col), cell);
+    cells.push(cell);
+  };
+
+  for (let handIndex = 0; handIndex < normalized.length; handIndex += 1) {
+    const result = normalized[handIndex];
+    if (result === 'T') {
+      totalTies += 1;
+      if (lastCell) {
+        lastCell.tieCount += 1;
+      } else {
+        pendingTies += 1;
+      }
+      continue;
+    }
+
+    let row;
+    let col;
+    const startsNewRun = !currentRun || currentRun.side !== result;
+
+    if (startsNewRun) {
+      // Every logical streak begins in the next available top-row cell.
+      const startFrom = currentRun ? currentRun.visualStartCol + 1 : 0;
+      col = startFrom;
+      while (isOccupied(0, col)) col += 1;
+      row = 0;
+      currentRun = {
+        index: columns.length,
+        side: result,
+        startCol: columns.length,
+        visualStartCol: col,
+        logicalLength: 0,
+        cells: []
+      };
+      columns.push(currentRun);
+    } else {
+      const previous = lastCell;
+      if (previous.row < 5 && !isOccupied(previous.row + 1, previous.col)) {
+        row = previous.row + 1;
+        col = previous.col;
+      } else {
+        // Dragon tail / blocked-cell turn: extend right on the current row.
+        row = previous.row;
+        col = previous.col + 1;
+        while (isOccupied(row, col)) col += 1;
+      }
+    }
+
+    const cell = {
+      side: result,
+      row,
+      col,
+      runIndex: currentRun.index,
+      logicalRow: currentRun.logicalLength,
+      handIndex,
+      tieCount: pendingTies
+    };
+    pendingTies = 0;
+    currentRun.logicalLength += 1;
+    currentRun.cells.push(cell);
+    place(cell);
+    lastCell = cell;
+  }
+
+  const maxCol = cells.reduce((max, cell) => Math.max(max, cell.col), -1);
+  const occupied = Array.from({ length: 6 }, (_, row) =>
+    Array.from({ length: maxCol + 1 }, (_, col) => grid.get(cellKey(row, col)) ?? null)
+  );
+
+  return {
+    rows: 6,
+    columns,
+    cells,
+    occupied,
+    totalTies,
+    pendingTies,
+    maxCol,
+    lastCell
+  };
+}
+
+function buildBigRoad(results) {
+  return buildBigRoadNormalized(validateResults(results));
+}
+
+function buildDerivedGrid(marks) {
+  const grid = new Map();
+  const cells = [];
+  let last = null;
+  let currentVisualStartCol = -1;
+  const occupied = (row, col) => grid.has(cellKey(row, col));
+
+  for (const mark of marks) {
+    let row;
+    let col;
+    if (!last) {
+      row = 0; col = 0; currentVisualStartCol = 0;
+    } else if (last.color === mark.color) {
+      if (last.row < 5 && !occupied(last.row + 1, last.col)) {
+        row = last.row + 1; col = last.col;
+      } else {
+        row = last.row; col = last.col + 1;
+        while (occupied(row, col)) col += 1;
+      }
+    } else {
+      row = 0; col = currentVisualStartCol + 1;
+      while (occupied(row, col)) col += 1;
+      currentVisualStartCol = col;
+    }
+    const cell = { ...mark, row, col };
+    grid.set(cellKey(row, col), cell);
+    cells.push(cell);
+    last = cell;
+  }
+
+  const maxCol = cells.reduce((max, cell) => Math.max(max, cell.col), -1);
+  return {
+    cells,
+    occupied: Array.from({ length: 6 }, (_, row) =>
+      Array.from({ length: maxCol + 1 }, (_, col) => grid.get(cellKey(row, col)) ?? null)
+    ),
+    maxCol
+  };
+}
+
+/**
+ * The standard derived-road comparison:
+ * offset 1 = Big Eye Boy, 2 = Small Road, 3 = Cockroach Pig.
+ * New logical column: compare lengths of (current-1) and (current-1-offset).
+ * Continuation: compare occupied status at rows r and r-1 in (current-offset).
+ */
+function buildDerivedRoad(bigRoad, offset) {
+  if (![1, 2, 3].includes(offset)) throw new RangeError('offset ต้องเป็น 1, 2 หรือ 3');
+  const columns = bigRoad.columns;
+  const marks = [];
+
+  for (let c = 0; c < columns.length; c += 1) {
+    const run = columns[c];
+    for (let r = 0; r < run.logicalLength; r += 1) {
+      let shouldStart = false;
+      let isRed = null;
+
+      if (r === 0) {
+        if (c >= offset + 1) {
+          shouldStart = true;
+          const leftLength = columns[c - 1].logicalLength;
+          const compareLength = columns[c - 1 - offset].logicalLength;
+          isRed = leftLength === compareLength;
+        }
+      } else if (c >= offset) {
+        shouldStart = true;
+        const comparisonRun = columns[c - offset];
+        const atCurrentRow = r < comparisonRun.logicalLength;
+        const oneAbove = (r - 1) < comparisonRun.logicalLength;
+        isRed = atCurrentRow === oneAbove;
+      }
+
+      if (shouldStart) {
+        const sourceCell = run.cells[r];
+        marks.push({
+          color: isRed ? 'R' : 'B',
+          sourceColumn: c,
+          sourceRow: r,
+          handIndex: sourceCell?.handIndex ?? null
+        });
+      }
+    }
+  }
+
+  return { offset, marks, ...buildDerivedGrid(marks) };
+}
+
+function buildAllRoads(results) {
+  // Normalize once; both road builders consume the same validated sequence.
+  const normalized = validateResults(results);
+  const beadPlate = buildBeadPlateNormalized(normalized);
+  const bigRoad = buildBigRoadNormalized(normalized);
+  const derivedRoads = ROAD_DEFINITIONS.map((definition) => ({
+    ...definition,
+    ...buildDerivedRoad(bigRoad, definition.offset)
+  }));
+  return { beadPlate, bigRoad, derivedRoads };
+}
+
+function classifyPattern(results) {
+  const sequence = validateResults(results).filter((result) => result !== 'T');
+  const last = sequence.slice(-8);
+  if (!sequence.length) return { key: 'empty', name: 'รอข้อมูล', description: 'ยังไม่มีผลที่ตัดสินเป็น P หรือ B', prediction: null, sample: '' };
+
+  const isAlternating = (items) => items.length >= 6 && items.every((value, index) => index === 0 || value !== items[index - 1]);
+  const repeatsPeriod = (items, period) => items.length >= period * 2 && items.slice(-period).every((value, index) => value === items[items.length - period * 2 + index]);
+  const recent6 = sequence.slice(-6);
+  const recent8 = sequence.slice(-8);
+
+  if (isAlternating(recent6)) {
+    const prediction = sequence.at(-1) === 'B' ? 'P' : 'B';
+    return { key: 'pingpong', name: 'ปิงปอง / สลับฝั่ง', description: '6 ผลล่าสุดสลับ P/B ทุกตา', prediction, sample: recent6.join(' ') };
+  }
+
+  if (recent6.length === 6 && repeatsPeriod(recent6, 3)) {
+    const [a, b, c] = recent6.slice(0, 3);
+    if (a === b && b !== c) {
+      return { key: 'two-one', name: 'สองตัวหนึ่ง (2–1)', description: 'รูปแบบ 2 ฝั่งเดียว แล้วเปลี่ยน 1 ฝั่ง วนซ้ำครบ 2 รอบ', prediction: a, sample: recent6.join(' ') };
+    }
+    if (a !== b && b === c) {
+      return { key: 'one-two', name: 'หนึ่งตัวสอง (1–2)', description: 'รูปแบบ 1 ฝั่ง แล้วเปลี่ยนไปอีกฝั่ง 2 ครั้ง วนซ้ำครบ 2 รอบ', prediction: a, sample: recent6.join(' ') };
+    }
+  }
+
+  if (recent8.length === 8 && repeatsPeriod(recent8, 4)) {
+    const [a, b, c, d] = recent8.slice(0, 4);
+    if (a === b && c === d && a !== c) {
+      return { key: 'two-two', name: 'สองต่อสอง (2–2)', description: 'รูปแบบสองฝั่งแรก / สองฝั่งตรงข้าม วนซ้ำครบ 2 รอบ', prediction: a, sample: recent8.join(' ') };
+    }
+  }
+
+  let streak = 1;
+  for (let i = sequence.length - 1; i > 0 && sequence[i] === sequence[i - 1]; i -= 1) streak += 1;
+  if (streak >= 3) {
+    const prediction = sequence.at(-1);
+    return { key: 'dragon', name: 'มังกร / ทางยาว', description: `ฝั่ง ${prediction} ต่อเนื่อง ${streak} ตา`, prediction, sample: sequence.slice(-Math.min(streak, 8)).join(' ') };
+  }
+
+  return { key: 'random', name: 'กระจัดกระจาย / ยังไม่พบรูปแบบ', description: 'ข้อมูลล่าสุดไม่เข้าเกณฑ์รูปแบบที่กำหนด', prediction: null, sample: last.join(' ') };
+}
+
+function forecastFromPattern(results) {
+  const pattern = classifyPattern(results);
+  return {
+    ...pattern,
+    type: pattern.prediction ? 'pattern-projection' : 'no-signal',
+    label: pattern.prediction === 'B' ? 'BANKER · B' : pattern.prediction === 'P' ? 'PLAYER · P' : 'ยังไม่มีสัญญาณ P/B'
+  };
+}
+
+function backtestPatternForecast(results) {
+  const sequence = validateResults(results).filter((result) => result !== 'T');
+  let signals = 0;
+  let correct = 0;
+  let bankerSignals = 0;
+  let playerSignals = 0;
+  const records = [];
+
+  for (let nextIndex = 1; nextIndex < sequence.length; nextIndex += 1) {
+    const history = sequence.slice(0, nextIndex);
+    const forecast = forecastFromPattern(history);
+    if (!forecast.prediction) continue;
+    const actual = sequence[nextIndex];
+    const isCorrect = forecast.prediction === actual;
+    signals += 1;
+    if (isCorrect) correct += 1;
+    if (forecast.prediction === 'B') bankerSignals += 1;
+    else playerSignals += 1;
+    records.push({ handNumber: nextIndex + 1, prediction: forecast.prediction, actual, correct: isCorrect, pattern: forecast.key });
+  }
+
+  return {
+    signals,
+    correct,
+    incorrect: signals - correct,
+    accuracy: signals ? (correct / signals) * 100 : null,
+    bankerSignals,
+    playerSignals,
+    records
+  };
+}
+
+/** Calculate the next derived-road marker under a hypothetical P or B outcome. */
+function previewNextDerived(results, candidateSide) {
+  if (!['P', 'B'].includes(candidateSide)) throw new TypeError('candidateSide ต้องเป็น P หรือ B');
+  const before = buildAllRoads(results).derivedRoads;
+  const after = buildAllRoads([...validateResults(results), candidateSide]).derivedRoads;
+  return after.map((road, index) => {
+    const previousCount = before[index].marks.length;
+    const nextMark = road.marks.length > previousCount ? road.marks.at(-1) : null;
+    return { key: road.key, name: road.name, color: nextMark?.color ?? null };
+  });
+}
+
+function summarizeResults(results) {
+  const normalized = validateResults(results);
+  const counts = { P: 0, B: 0, T: 0 };
+  for (const result of normalized) counts[result] += 1;
+  const decisive = normalized.filter((result) => result !== 'T');
+  let streak = 0;
+  let streakSide = null;
+  for (let i = decisive.length - 1; i >= 0; i -= 1) {
+    if (streakSide === null) streakSide = decisive[i];
+    if (decisive[i] !== streakSide) break;
+    streak += 1;
+  }
+  const recent = decisive.slice(-12);
+  const recentCounts = { P: recent.filter((x) => x === 'P').length, B: recent.filter((x) => x === 'B').length };
+  return {
+    total: normalized.length,
+    decisive: decisive.length,
+    counts,
+    rates: Object.fromEntries(['P', 'B', 'T'].map((side) => [side, normalized.length ? (counts[side] / normalized.length) * 100 : 0])),
+    lastResult: normalized.at(-1) ?? null,
+    currentStreak: streak ? { side: streakSide, length: streak } : null,
+    recentCounts,
+    recentTotal: recent.length
+  };
+}
+
+function exportSession(results) {
+  return {
+    app: APP_NAME,
+    version: DATA_VERSION,
+    exportedAt: new Date().toISOString(),
+    results: validateResults(results)
+  };
+}
+
+function importSession(data) {
+  let parsed = data;
+  if (typeof data === 'string') parsed = JSON.parse(data);
+  const results = Array.isArray(parsed) ? parsed : parsed?.results;
+  return validateResults(results);
+}
+
+function parseCsvResults(csvText) {
+  if (typeof csvText !== 'string') throw new TypeError('ไฟล์ CSV ต้องเป็นข้อความ');
+  const results = [];
+  const lines = csvText.replace(/^\uFEFF/, '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+    const line = lines[lineIndex];
+    const fields = line.split(/[,;\t]/).map((field) => field.trim().replace(/^"|"$/g, '')).filter(Boolean);
+    if (!fields.length) continue;
+    if (fields.some((field) => /^(result|ผล|hand|ลำดับ)$/i.test(field))) continue;
+
+    // Supports both one-column files (P/B/T per row) and this app's hand,result format.
+    const candidates = fields.length > 1 && /^\d+$/.test(fields[0]) ? fields.slice(1) : fields;
+    for (const token of candidates) {
+      try {
+        results.push(normalizeResult(token));
+      } catch {
+        throw new TypeError(`CSV: อ่านค่า "${token}" ไม่ได้ (บรรทัด ${lineIndex + 1})`);
+      }
+    }
+  }
+  return results;
+}
+
+function exportCsv(results) {
+  const normalized = validateResults(results);
+  return ['hand,result', ...normalized.map((result, index) => `${index + 1},${result}`)].join('\n');
+}
+
+
+
+
+
+
+
+/**
+ * Baccarat Atlas AI — online, prequential learning engine.
+ *
+ * This is an adaptive statistical ensemble, not a claim that baccarat
+ * sequences are predictable. Every historical forecast is generated using
+ * only outcomes that precede it; the realized outcome is then used to update
+ * context counts and expert weights. Shoe boundaries reset within-shoe
+ * sequence/road state while learned context memory carries across shoes.
+ */
+const LEARNING_VERSION = 9;
+const BOOTSTRAP_MEMORY_VERSION = 2;
+
+// Full 2026-11-10 history supplied by the user: 13 shoes / 667 hands.
+// The 13 shoes are replayed in source-file order; P/B/T results are retained exactly.
+// Every historical forecast is generated before its actual result is exposed to the learner.
+const BOOTSTRAP_TRAINING_SHOES = Object.freeze([
+  { sourceId: "import-1794327404990-0", name: "ชู 1", sequence: "PBBBPBPBPBBBPBPPBBBPBBBBBPBPPBBBPBPBBBP" },
+  { sourceId: "import-1794327404990-1", name: "ชู 2", sequence: "BPPBPPPPBBPPBPPBPPBPBBPPBPPBBPBBBPPBPBPPPPBPPPPBPPB" },
+  { sourceId: "import-1794327404990-2", name: "ชู 3", sequence: "BBPBBPBPBPPPPBPBPPBBPBPPBBPPPBBPPPPBBBPBBBBPBPBPB" },
+  { sourceId: "import-1794327404990-3", name: "ชู 4", sequence: "BPBBBBPBPPPPPBBBPBPPBPBBPBBBPPBBBBPBPPPPPPP" },
+  { sourceId: "import-1794327404990-4", name: "ชู 5", sequence: "BPPPPBBBPBPBPPPBPBPPPPBPBPPPPBBBBBPPBPBBBPBBPBPBPBBPPPB" },
+  { sourceId: "import-1794327404990-5", name: "ชู 6", sequence: "PBBPPPPPPPPBBBBPBBBBBPPBPPPBBPBBBPBBPBPBBPPPB" },
+  { sourceId: "import-1794327404990-6", name: "ชู 7", sequence: "PBPBPPPPPBBBBBBBBBPPBPBBBPPPPBBBBBBPBBPPPPBBBBBPBPPPPPP" },
+  { sourceId: "import-1794327404990-7", name: "ชู 8", sequence: "PPBPBBPPBPPBPBBPBPPPBPBBBPPPPBPBBBBBBBPBPBBBBBPPPBPPBPPPP" },
+  { sourceId: "import-1794327404990-8", name: "ชู 9", sequence: "BPPPBPPPBPBPPBPPPBBPPPBBPPBBBBBPBBPPBBPBPPPPBPBPBPB" },
+  { sourceId: "import-1794327404990-9", name: "ชู 10", sequence: "BBPTPPPBPBBPBBTBPBBPBBBBBTPBBTPBBPBPPPPBBBBPPBBBBPBBPTPBPPBPBT" },
+  { sourceId: "import-1794327404990-10", name: "ชู 11", sequence: "PPPBBBPBPBBBPPBPPPBPBPBPBBBPBTBBPPPBBPBPBBPPBPBPTPBBP" },
+  { sourceId: "import-1794327404990-11", name: "ชู 12", sequence: "BBPPBPPBBPBBBPBBPTBTBPBBPTPPPPTTBBTBBBPBPBPB" },
+  { sourceId: "import-1794327404990-12", name: "ชู 13", sequence: "BPPPBBPBBPBBBPBPPBBPPBTPTBBBPBBBPBBBBBBPPPPBPPBPBPPBPPBPBBBBBBT" }
+]);
+
+/**
+ * Create a fresh, local training workspace from the supplied history.
+ * The empty live shoe deliberately follows the training shoes so new input
+ * never changes their chronology or is mistaken for a historical example.
+ */
+function createBootstrapWorkspace() {
+  return [
+    ...BOOTSTRAP_TRAINING_SHOES.map((shoe, index) => ({
+      id: `bootstrap-${BOOTSTRAP_MEMORY_VERSION}-${index + 1}-${shoe.sourceId}`,
+      name: `ฐานฝึก · ${shoe.name}`,
+      results: shoe.sequence.split('')
+    })),
+    { id: `live-${BOOTSTRAP_MEMORY_VERSION}`, name: 'ชูปัจจุบัน', results: [] }
+  ];
+}
+
+const EXPERTS = Object.freeze([
+  { id: 'baseline', label: 'Baseline 50/50', family: 'baseline' },
+  { id: 'global', label: 'สถิติรวมหลายชู', family: 'global' },
+  { id: 'recent8', label: 'Recent 8', family: 'window' },
+  { id: 'recent16', label: 'Recent 16', family: 'window' },
+  { id: 'recent32', label: 'Recent 32', family: 'window' },
+  { id: 'archive32', label: 'ประวัติรวมล่าสุด 32', family: 'archive' },
+  { id: 'archive128', label: 'ประวัติรวมล่าสุด 128', family: 'archive' },
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `markov${n}`, label: `Sequence ${n}`, family: 'sequence' })),
+  { id: 'streak', label: 'Streak Context', family: 'pattern' },
+  { id: 'pattern', label: 'Pattern Memory', family: 'pattern' },
+  { id: 'situation', label: 'Game State Memory', family: 'state' },
+  { id: 'bigEye', label: 'Big Eye Boy', family: 'road' },
+  { id: 'smallRoad', label: 'Small Road', family: 'road' },
+  { id: 'cockroach', label: 'Cockroach Pig', family: 'road' }
+]);
+
+const ROAD_OFFSETS = Object.freeze([
+  { id: 'bigEye', offset: 1 },
+  { id: 'smallRoad', offset: 2 },
+  { id: 'cockroach', offset: 3 }
+]);
+const ETA = 0.14;
+// Discount old relative expert performance so the ensemble can adapt to new regimes.
+// A 0.9975 factor gives a half-life of about 277 decisive hands. Raw outcomes are never forgotten.
+const WEIGHT_FORGETTING = 0.9975;
+const WEIGHT_HALF_LIFE = Math.round(Math.log(0.5) / Math.log(WEIGHT_FORGETTING));
+const EPSILON = 1e-6;
+const CALIBRATION_BIN_COUNT = 10;
+const MAX_CALIBRATION_ECE = 0.08;
+// Prefer the most specific historical state with enough examples; otherwise
+// back off one level at a time instead of pretending a rare state is known.
+const STATE_RETRIEVAL_MIN_SAMPLES = Object.freeze([12, 18, 24, 32]);
+const STATE_RETRIEVAL_LEVELS = Object.freeze(['exact', 'shape', 'rhythm', 'mode']);
+// A state match repeated inside one shoe is useful for describing the record,
+// but it is weaker evidence than the same descriptive state recurring across
+// independently recorded shoes. Keep the provenance visible and gate a
+// validated direction when comparable evidence is too concentrated.
+const MIN_STATE_SOURCE_SHOES = 3;
+const MAX_ARCHIVE_WINDOW = 128;
+const MAX_ARCHIVE_MEMORY = 256;
+
+function emptyCounts() { return { B: 0, P: 0 }; }
+function countTotal(counts) { return counts ? counts.B + counts.P : 0; }
+function addCount(map, key, actual) {
+  if (!key) return;
+  const counts = map.get(key) ?? emptyCounts();
+  counts[actual] += 1;
+  map.set(key, counts);
+}
+function addStateSource(model, key, shoeId) {
+  if (!key || !shoeId) return;
+  const sources = model.situationSources.get(key) ?? new Map();
+  sources.set(shoeId, (sources.get(shoeId) ?? 0) + 1);
+  model.situationSources.set(key, sources);
+}
+function probability(counts, prior = 0.5, strength = 8) {
+  if (!counts) return prior;
+  const n = countTotal(counts);
+  return (counts.B + (strength * prior)) / (n + strength);
+}
+function clampProbability(value) {
+  return Math.max(0.02, Math.min(0.98, value));
+}
+function newCalibrationBins() {
+  return Array.from({ length: CALIBRATION_BIN_COUNT }, () => ({ count: 0, probabilityTotal: 0, bankerTotal: 0 }));
+}
+function recordCalibration(bins, probabilityB, actualB) {
+  const index = Math.min(CALIBRATION_BIN_COUNT - 1, Math.floor(probabilityB * CALIBRATION_BIN_COUNT));
+  const bin = bins[index];
+  bin.count += 1;
+  bin.probabilityTotal += probabilityB;
+  bin.bankerTotal += actualB;
+}
+function normalizeLogWeights(logWeights) {
+  const values = Object.values(logWeights);
+  const max = Math.max(...values);
+  const expValues = Object.fromEntries(Object.entries(logWeights).map(([key, value]) => [key, Math.exp(value - max)]));
+  const total = Object.values(expValues).reduce((sum, value) => sum + value, 0) || 1;
+  return Object.fromEntries(Object.entries(expValues).map(([key, value]) => [key, value / total]));
+}
+
+function newModel() {
+  return {
+    observations: 0,
+    global: emptyCounts(),
+    ngram: Array.from({ length: 8 }, () => new Map()),
+    // Rolling chronological history across shoe boundaries for pooled trend experts.
+    // Exact sequence/road contexts still reset at each shoe boundary.
+    history: [],
+    streak: new Map(),
+    pattern: new Map(),
+    situation: new Map(),
+    situationSources: new Map(),
+    road: { 1: new Map(), 2: new Map(), 3: new Map() },
+    logWeights: Object.fromEntries(EXPERTS.map((expert) => [expert.id, 0])),
+    expertStats: Object.fromEntries(EXPERTS.map((expert) => [expert.id, {
+      samples: 0, correct: 0, brier: 0, logLoss: 0, active: 0
+    }]))
+  };
+}
+
+function newLocalState() {
+  return { sequence: [], runs: [], roads: { 1: [], 2: [], 3: [] }, ties: 0, currentStreak: null };
+}
+
+function sideStreak(sequence) {
+  if (!sequence.length) return null;
+  const side = sequence.at(-1);
+  let length = 0;
+  for (let i = sequence.length - 1; i >= 0 && sequence[i] === side; i -= 1) length += 1;
+  return { side, length };
+}
+
+/** Returns the strongest currently visible descriptive pattern, not a forecast. */
+function detectLearningPattern(sequence, knownStreak = undefined) {
+  if (!sequence.length) return { type: 'random', key: 'random:empty', name: 'รอข้อมูล', sample: '' };
+  const recent6 = sequence.slice(-6);
+  const recent8 = sequence.slice(-8);
+  const repeatsPeriod = (items, period) => items.length >= period * 2 &&
+    items.slice(-period).every((value, index) => value === items[items.length - period * 2 + index]);
+  const alternating = recent6.length === 6 && recent6.every((value, index) => index === 0 || value !== recent6[index - 1]);
+  if (alternating) {
+    return { type: 'pingpong', key: `pingpong:${recent6.at(-1)}`, name: 'ปิงปอง', sample: recent6.join('') };
+  }
+  if (recent6.length === 6 && repeatsPeriod(recent6, 3)) {
+    const [a, b, c] = recent6.slice(0, 3);
+    if (a === b && b !== c) return { type: 'two-one', key: `two-one:${recent6.at(-1)}:${sideStreak(sequence).length}`, name: 'สองตัวหนึ่ง', sample: recent6.join('') };
+    if (a !== b && b === c) return { type: 'one-two', key: `one-two:${recent6.at(-1)}:${sideStreak(sequence).length}`, name: 'หนึ่งตัวสอง', sample: recent6.join('') };
+  }
+  if (recent8.length === 8 && repeatsPeriod(recent8, 4)) {
+    const [a, b, c, d] = recent8.slice(0, 4);
+    if (a === b && c === d && a !== c) return { type: 'two-two', key: `two-two:${recent8.at(-1)}:${sideStreak(sequence).length}`, name: 'สองต่อสอง', sample: recent8.join('') };
+  }
+  // Appends pass the maintained streak state so long runs stay O(1) per hand.
+  const streak = knownStreak === undefined ? sideStreak(sequence) : knownStreak;
+  if (streak?.length >= 3) {
+    const bucket = Math.min(streak.length, 5);
+    return { type: 'dragon', key: `dragon:${streak.side}:${bucket}`, name: 'มังกร', sample: sequence.slice(-Math.min(streak.length, 8)).join('') };
+  }
+  const tail = sequence.slice(-2).join('');
+  return { type: 'random', key: `random:${tail || 'start'}`, name: 'ยังไม่ชัดเจน', sample: sequence.slice(-8).join('') };
+}
+
+
+/** Describe several independent sequence dimensions; none is treated as a causal signal. */
+function scanLearningPatterns(inputSequence) {
+  const sequence = validateResults(inputSequence).filter((result) => result !== 'T');
+  const window = sequence.slice(-12);
+  const runs = [];
+  for (const side of window) {
+    const last = runs.at(-1);
+    if (last?.side === side) last.length += 1;
+    else runs.push({ side, length: 1 });
+  }
+  const current = sideStreak(sequence);
+  const recent6 = sequence.slice(-6);
+  const recent8 = sequence.slice(-8);
+  const detections = [];
+  const add = (key, name, description, sample) => detections.push({ key, name, description, sample });
+
+  if (recent6.length === 6 && recent6.every((value, index) => index === 0 || value !== recent6[index - 1])) {
+    add('pingpong', 'ปิงปอง', '6 ตาล่าสุดสลับฝั่งทุกตา', recent6.join(' '));
+  }
+  const repeats = (items, period) => items.length >= period * 2 &&
+    items.slice(-period).every((value, index) => value === items[items.length - period * 2 + index]);
+  if (recent6.length === 6 && repeats(recent6, 3)) {
+    const [a, b, c] = recent6.slice(0, 3);
+    if (a === b && b !== c) add('two-one', 'สองตัวหนึ่ง (2–1)', 'รูปแบบ 2 ผลฝั่งเดียว ตามด้วย 1 ผลอีกฝั่ง วนซ้ำ', recent6.join(' '));
+    if (a !== b && b === c) add('one-two', 'หนึ่งตัวสอง (1–2)', 'รูปแบบ 1 ผลฝั่งหนึ่ง ตามด้วย 2 ผลอีกฝั่ง วนซ้ำ', recent6.join(' '));
+  }
+  if (recent8.length === 8 && repeats(recent8, 4)) {
+    const [a, b, c, d] = recent8.slice(0, 4);
+    if (a === b && c === d && a !== c) add('two-two', 'สองต่อสอง (2–2)', 'รูปแบบสองผลต่อฝั่งสลับกันและวนซ้ำ', recent8.join(' '));
+  }
+  if (current && current.length >= 3) {
+    add('dragon', 'มังกร / ทางยาว', `ฝั่ง ${current.side} ต่อเนื่อง ${current.length} ตา`, sequence.slice(-Math.min(current.length, 12)).join(' '));
+  }
+  const total = window.length;
+  const bankerInWindow = window.filter((value) => value === 'B').length;
+  const playerInWindow = total - bankerInWindow;
+  const switchesInWindow = window.reduce((sum, value, index) =>
+    sum + (index > 0 && value !== window[index - 1] ? 1 : 0), 0);
+  const switchRateInWindow = total > 1 ? switchesInWindow / (total - 1) : null;
+  if (switchRateInWindow !== null && switchRateInWindow >= 0.65) {
+    add('switch-heavy', 'สลับฝั่งถี่', 'ช่วงล่าสุดมีอัตราเปลี่ยนฝั่งอย่างน้อย 65%', window.join(' '));
+  } else if (switchRateInWindow !== null && switchRateInWindow <= 0.35) {
+    add('stick-heavy', 'เกาะฝั่งบ่อย', 'ช่วงล่าสุดมีอัตราเปลี่ยนฝั่งไม่เกิน 35%', window.join(' '));
+  }
+  if (total >= 8 && Math.abs(bankerInWindow - playerInWindow) <= 2) {
+    add('balanced', 'สัดส่วน B/P ใกล้กัน', 'จำนวน Banker และ Player ในหน้าต่างล่าสุดต่างกันไม่เกิน 2 ผล', window.join(' '));
+  } else if (total >= 8 && Math.abs(bankerInWindow - playerInWindow) >= 6) {
+    add('dominant', 'ฝั่งหนึ่งเด่นในหน้าต่าง', 'ผล B/P ในหน้าต่างล่าสุดเอนข้างหนึ่งอย่างน้อย 6 ผล', window.join(' '));
+  }
+  // Detect an arbitrary repeated motif over three complete cycles, not only named 2-1/2-2 forms.
+  if (sequence.length >= 6) {
+    for (let period = 2; period <= 8; period += 1) {
+      const motif = sequence.slice(-period);
+      const triple = sequence.slice(-(period * 3));
+      const repeatsThreeTimes = triple.length === period * 3 &&
+        triple.every((value, index) => value === motif[index % period]);
+      if (repeatsThreeTimes && new Set(motif).size > 1) {
+        if (!detections.some((item) => ['two-one', 'one-two', 'two-two', 'pingpong'].includes(item.key))) {
+          add('cycle', `วงรอบซ้ำ ${period} จังหวะ`, `รูปแบบ ${motif.join('')} ซ้ำครบ 3 รอบในข้อมูลล่าสุด`, triple.join(' '));
+        }
+        break;
+      }
+    }
+  }
+  if (!detections.length) {
+    add('random', 'ยังไม่พบแพตเทิร์นเด่น', 'ข้อมูลล่าสุดไม่เข้าเกณฑ์รูปแบบที่กำหนด ไม่ได้แปลว่าผลสุ่มผิดปกติ', window.join(' '));
+  }
+  const banker = bankerInWindow;
+  const player = playerInWindow;
+  const switchRate = switchRateInWindow;
+  const longestRun = runs.reduce((max, run) => Math.max(max, run.length), 0);
+  const averageRun = runs.length ? total / runs.length : null;
+  const rhythm = switchRate === null ? 'รอข้อมูล' : switchRate >= 0.65 ? 'สลับฝั่งถี่' : switchRate <= 0.35 ? 'เกาะฝั่งบ่อย' : 'จังหวะผสม';
+  return {
+    detections,
+    stats: {
+      window: total,
+      banker,
+      player,
+      switchCount: switchesInWindow,
+      switchRate,
+      currentStreak: current ? { side: current.side, length: current.length } : null,
+      longestRun,
+      runCount: runs.length,
+      averageRun,
+      rhythm
+    }
+  };
+}
+
+function summarizeStateWindow(sequence, requestedSize) {
+  const values = sequence.slice(-requestedSize);
+  const total = values.length;
+  if (!total) return { size: 0, banker: 0, player: 0, bankerRate: null, switchRate: null, longestRun: 0, entropy: null };
+  const banker = values.filter((result) => result === 'B').length;
+  let switches = 0;
+  let longestRun = 1;
+  let runLength = 1;
+  for (let index = 1; index < total; index += 1) {
+    if (values[index] !== values[index - 1]) {
+      switches += 1;
+      runLength = 1;
+    } else {
+      runLength += 1;
+      longestRun = Math.max(longestRun, runLength);
+    }
+  }
+  const bankerRate = banker / total;
+  const playerRate = 1 - bankerRate;
+  const entropy = [bankerRate, playerRate].reduce((sum, rate) => rate ? sum - (rate * Math.log2(rate)) : sum, 0);
+  return {
+    size: total,
+    banker,
+    player: total - banker,
+    bankerRate,
+    switchRate: total > 1 ? switches / (total - 1) : null,
+    longestRun,
+    entropy
+  };
+}
+
+/**
+ * Describe the current game state from recorded outcomes only. The state is
+ * used as a retrieval key for historical examples; it is not assumed to cause
+ * or predict a future baccarat result.
+ */
+function analyzeNormalizedGameState(sequence, knownStreak = undefined) {
+  const windows = Object.fromEntries([8, 16, 32].map((size) => [size, summarizeStateWindow(sequence, size)]));
+  const current = windows[32];
+  const streak = knownStreak === undefined ? sideStreak(sequence) : knownStreak;
+  if (current.size < 8) {
+    return {
+      mode: 'insufficient',
+      label: 'รอข้อมูลอ่านสถานะ',
+      key: 'state:insufficient',
+      retrievalKeys: [],
+      windows,
+      currentStreak: streak ? { ...streak } : null,
+      trendDelta: null
+    };
+  }
+  const rhythm = current.switchRate >= 0.70 ? 'switching'
+    : current.switchRate <= 0.35 ? 'sticky'
+      : 'mixed';
+  const balance = current.bankerRate >= 0.65 ? 'banker-heavy'
+    : current.bankerRate <= 0.35 ? 'player-heavy'
+      : 'balanced';
+  const streakBucket = streak ? `${streak.side}${Math.min(streak.length, 5)}` : 'none';
+  let mode = 'mixed';
+  let label = 'จังหวะผสม';
+  if (streak?.length >= 4) {
+    mode = 'streaking';
+    label = `ทางยาว ${streak.side} ${streak.length} ตา`;
+  } else if (rhythm === 'switching') {
+    mode = 'switching';
+    label = 'สลับฝั่งถี่';
+  } else if (rhythm === 'sticky') {
+    mode = 'sticky';
+    label = 'เกาะฝั่งบ่อย';
+  } else if (balance !== 'balanced') {
+    mode = 'skewed';
+    label = balance === 'banker-heavy' ? 'Banker เด่นในหน้าต่าง' : 'Player เด่นในหน้าต่าง';
+  }
+  const trendDelta = windows[8].size >= 8 && current.size >= 24
+    ? windows[8].bankerRate - current.bankerRate
+    : null;
+  // The same state is indexed at four granularities. This makes memory useful
+  // when an exact shape is rare, while keeping the source of every fallback
+  // explicit for auditing.
+  const retrievalKeys = [
+    `state:${mode}:${rhythm}:${balance}:${streakBucket}`,
+    `state:${mode}:${rhythm}:${balance}`,
+    `state:${mode}:${rhythm}`,
+    `state:${mode}`
+  ];
+  return {
+    mode,
+    label,
+    key: retrievalKeys[0],
+    retrievalKeys,
+    windows,
+    currentStreak: streak ? { ...streak } : null,
+    trendDelta
+  };
+}
+
+function analyzeGameState(inputSequence) {
+  const sequence = validateResults(inputSequence).filter((result) => result !== 'T');
+  return analyzeNormalizedGameState(sequence);
+}
+
+function featureSnapshot(local) {
+  const sequence = local.sequence;
+  const streak = local.currentStreak;
+  const pattern = detectLearningPattern(sequence, streak);
+  const gameState = analyzeNormalizedGameState(sequence, streak);
+  const ngrams = {};
+  for (let n = 1; n <= 8; n += 1) {
+    ngrams[n] = sequence.length >= n ? sequence.slice(-n).join('') : null;
+  }
+  const roadKeys = {};
+  for (const road of ROAD_OFFSETS) {
+    const marks = local.roads[road.offset];
+    roadKeys[road.offset] = marks.length ? marks.slice(-3).join('') : null;
+  }
+  return {
+    ngrams,
+    streakKey: streak ? `${streak.side}:${Math.min(streak.length, 5)}` : null,
+    patternKey: pattern.key,
+    pattern,
+    stateKey: gameState.key,
+    stateKeys: gameState.retrievalKeys,
+    gameState,
+    roadKeys,
+    recent8: sequence.slice(-8),
+    recent16: sequence.slice(-16),
+    recent32: sequence.slice(-32)
+  };
+}
+
+/**
+ * Retrieve the closest sufficiently supported state. Exact matches are
+ * preferred, but sparse history transparently falls back to broader state
+ * descriptions. This is historical retrieval, not a claim of causality.
+ */
+function retrieveStateEvidence(model, features, globalP, activeShoeId = null) {
+  const candidates = (features.stateKeys ?? []).map((key, index) => {
+    const counts = model.situation.get(key) ?? null;
+    const sources = model.situationSources.get(key) ?? new Map();
+    return {
+      key,
+      index,
+      counts,
+      samples: countTotal(counts),
+      minimum: STATE_RETRIEVAL_MIN_SAMPLES[index],
+      sourceShoes: sources.size,
+      activeShoeSamples: activeShoeId ? (sources.get(activeShoeId) ?? 0) : 0
+    };
+  });
+  const sufficient = candidates.find((candidate) => candidate.samples >= candidate.minimum);
+  const bestAvailable = candidates.reduce((best, candidate) =>
+    candidate.samples > best.samples ? candidate : best,
+  {
+    key: null,
+    index: -1,
+    counts: null,
+    samples: 0,
+    minimum: Infinity,
+    sourceShoes: 0,
+    activeShoeSamples: 0
+  });
+  const selected = sufficient ?? bestAvailable;
+  const level = selected.index >= 0 ? STATE_RETRIEVAL_LEVELS[selected.index] : 'global';
+  return {
+    probabilityB: probability(selected.counts, globalP, 12 + Math.max(0, selected.index) * 4),
+    support: selected.samples,
+    key: selected.key,
+    level,
+    sufficient: Boolean(sufficient),
+    sourceShoes: selected.sourceShoes,
+    activeShoeSamples: selected.activeShoeSamples,
+    otherShoeSamples: Math.max(0, selected.samples - selected.activeShoeSamples)
+  };
+}
+
+function predictExperts(model, features, activeShoeId = null) {
+  const globalN = countTotal(model.global);
+  const globalP = probability(model.global, 0.5, 12);
+  const predictions = {};
+  const support = {};
+  predictions.baseline = 0.5;
+  support.baseline = 0;
+  predictions.global = globalP;
+  support.global = globalN;
+
+  for (const [id, size] of [['recent8', 8], ['recent16', 16], ['recent32', 32]]) {
+    const recent = features[`recent${size}`];
+    const counts = { B: recent.filter((x) => x === 'B').length, P: recent.filter((x) => x === 'P').length };
+    predictions[id] = probability(counts, globalP, 4);
+    support[id] = recent.length;
+  }
+
+  // Pooled long-term windows use all prior decisive results across all recorded shoes.
+  // They describe broad chronological balance; they do not create cross-shoe Markov transitions.
+  for (const [id, size, strength] of [['archive32', 32, 10], ['archive128', 128, 20]]) {
+    const recentHistory = model.history.slice(-size);
+    const counts = {
+      B: recentHistory.filter((x) => x === 'B').length,
+      P: recentHistory.filter((x) => x === 'P').length
+    };
+    predictions[id] = probability(counts, globalP, strength);
+    support[id] = recentHistory.length;
+  }
+
+  let parentP = globalP;
+  for (let n = 1; n <= 8; n += 1) {
+    const key = features.ngrams[n];
+    const counts = key ? model.ngram[n - 1].get(key) : null;
+    const p = probability(counts, parentP, 7);
+    predictions[`markov${n}`] = p;
+    support[`markov${n}`] = countTotal(counts);
+    parentP = p;
+  }
+
+  const streakCounts = features.streakKey ? model.streak.get(features.streakKey) : null;
+  predictions.streak = probability(streakCounts, globalP, 9);
+  support.streak = countTotal(streakCounts);
+
+  const patternCounts = model.pattern.get(features.patternKey);
+  predictions.pattern = probability(patternCounts, globalP, 9);
+  support.pattern = countTotal(patternCounts);
+
+  const stateEvidence = retrieveStateEvidence(model, features, globalP, activeShoeId);
+  predictions.situation = stateEvidence.probabilityB;
+  support.situation = stateEvidence.support;
+
+  for (const road of ROAD_OFFSETS) {
+    const key = features.roadKeys[road.offset];
+    const counts = key ? model.road[road.offset].get(key) : null;
+    predictions[road.id] = probability(counts, globalP, 12);
+    support[road.id] = countTotal(counts);
+  }
+
+  const weights = normalizeLogWeights(model.logWeights);
+  let ensembleP = 0;
+  for (const expert of EXPERTS) ensembleP += weights[expert.id] * predictions[expert.id];
+  const pB = clampProbability(ensembleP);
+  // Weighted disagreement measures how far specialists are spread around the ensemble.
+  // It is a conflict diagnostic, not a probability or confidence interval.
+  const disagreement = Math.sqrt(EXPERTS.reduce((sum, expert) => {
+    const delta = predictions[expert.id] - pB;
+    return sum + (weights[expert.id] * delta * delta);
+  }, 0));
+  return { pB, predictions, support, weights, disagreement, stateEvidence };
+}
+
+function updateOnlineModel(model, features, forecast, actual, metrics, includeEvaluation, shoeId) {
+  const y = actual === 'B' ? 1 : 0;
+  const p = forecast.pB;
+  const brier = (p - y) ** 2;
+  const logLoss = -(y * Math.log(Math.max(EPSILON, p)) + (1 - y) * Math.log(Math.max(EPSILON, 1 - p)));
+  metrics.totalPredictions += 1;
+  if (forecast.side === actual) metrics.totalCorrect += 1;
+  metrics.totalBrier += brier;
+  metrics.totalLogLoss += logLoss;
+
+  if (includeEvaluation) {
+    const baselineP = clampProbability(forecast.experts.global);
+    const baselineBrier = (baselineP - y) ** 2;
+    const baselineLogLoss = -(y * Math.log(baselineP) + (1 - y) * Math.log(1 - baselineP));
+    metrics.evaluated += 1;
+    metrics.correct += forecast.side === actual ? 1 : 0;
+    metrics.brier += brier;
+    metrics.logLoss += logLoss;
+    metrics.baselineBrier += baselineBrier;
+    metrics.baselineLogLoss += baselineLogLoss;
+    recordCalibration(metrics.calibrationBins, p, y);
+    metrics.recent.push({ brier, logLoss, baselineBrier, baselineLogLoss, correct: forecast.side === actual ? 1 : 0 });
+    if (metrics.recent.length > 100) metrics.recent.shift();
+  }
+
+  for (const expert of EXPERTS) {
+    const id = expert.id;
+    const expertP = clampProbability(forecast.experts[id]);
+    const expertLoss = -(y * Math.log(expertP) + (1 - y) * Math.log(1 - expertP));
+    const expertBrier = (expertP - y) ** 2;
+    const stats = model.expertStats[id];
+    stats.samples += 1;
+    stats.active += forecast.support[id] > 0 ? 1 : 0;
+    stats.correct += (expertP >= 0.5 ? 'B' : 'P') === actual ? 1 : 0;
+    stats.brier += expertBrier;
+    stats.logLoss += expertLoss;
+    // Exponential-weights update: experts that incur more log loss gradually lose influence.
+    model.logWeights[id] = Math.max(-60, (model.logWeights[id] * WEIGHT_FORGETTING) - (ETA * expertLoss));
+  }
+
+  model.global[actual] += 1;
+  for (let n = 1; n <= 8; n += 1) addCount(model.ngram[n - 1], features.ngrams[n], actual);
+  model.history.push(actual);
+  if (model.history.length > MAX_ARCHIVE_MEMORY) model.history.shift();
+  addCount(model.streak, features.streakKey, actual);
+  addCount(model.pattern, features.patternKey, actual);
+  for (const key of features.stateKeys) {
+    addCount(model.situation, key, actual);
+    addStateSource(model, key, shoeId);
+  }
+  for (const road of ROAD_OFFSETS) addCount(model.road[road.offset], features.roadKeys[road.offset], actual);
+  model.observations += 1;
+}
+
+/** Incrementally maintain logical Big Road runs and the three derived-road colors. */
+function updateLocalState(local, actual) {
+  const previous = local.runs.at(-1);
+  if (!previous || previous.side !== actual) {
+    const column = local.runs.length;
+    for (const road of ROAD_OFFSETS) {
+      if (column >= road.offset + 1) {
+        const same = local.runs[column - 1].length === local.runs[column - 1 - road.offset].length;
+        local.roads[road.offset].push(same ? 'R' : 'B');
+      }
+    }
+    local.runs.push({ side: actual, length: 1 });
+  } else {
+    const column = local.runs.length - 1;
+    const row = previous.length;
+    for (const road of ROAD_OFFSETS) {
+      if (row > 0 && column >= road.offset) {
+        const comparison = local.runs[column - road.offset].length;
+        const same = (row < comparison) === ((row - 1) < comparison);
+        local.roads[road.offset].push(same ? 'R' : 'B');
+      }
+    }
+    previous.length += 1;
+  }
+  local.sequence.push(actual);
+  if (local.currentStreak?.side === actual) {
+    local.currentStreak.length += 1;
+  } else {
+    local.currentStreak = { side: actual, length: 1 };
+  }
+}
+
+function newMetrics() {
+  return {
+    totalPredictions: 0, totalCorrect: 0, totalBrier: 0, totalLogLoss: 0,
+    evaluated: 0, correct: 0, brier: 0, logLoss: 0,
+    baselineBrier: 0, baselineLogLoss: 0,
+    evaluatedShoes: 0,
+    calibrationBins: newCalibrationBins(),
+    recent: []
+  };
+}
+
+function clusterImprovementInterval(perShoe, modelKey, baselineKey) {
+  const shoeImprovements = perShoe
+    .filter((shoe) => shoe.evaluated > 0 && Number.isFinite(shoe[modelKey]) && Number.isFinite(shoe[baselineKey]))
+    .map((shoe) => (shoe[baselineKey] - shoe[modelKey]) / shoe.evaluated);
+  const samples = shoeImprovements.length;
+  if (!samples) return null;
+  const mean = shoeImprovements.reduce((sum, value) => sum + value, 0) / samples;
+  if (samples < 3) return { mean, standardError: null, lower95: null, upper95: null, clusters: samples };
+  const squared = shoeImprovements.reduce((sum, value) => sum + ((value - mean) ** 2), 0);
+  const variance = squared / (samples - 1);
+  const standardError = Math.sqrt(variance / samples);
+  // Two-sided 95% Student-t critical values for a small number of shoe-level clusters.
+  const tCritical = [
+    null, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306,
+    2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110,
+    2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056,
+    2.052, 2.048, 2.045
+  ];
+  // Include df=30 explicitly; use the normal critical value only for larger samples.
+  tCritical.push(2.042);
+  const degreesOfFreedom = samples - 1;
+  const critical = degreesOfFreedom < tCritical.length
+    ? tCritical[degreesOfFreedom]
+    : 1.96;
+  return {
+    mean,
+    standardError,
+    lower95: mean - (critical * standardError),
+    upper95: mean + (critical * standardError),
+    clusters: samples
+  };
+}
+function summarizeRecentEvaluation(recent) {
+  const samples = recent.length;
+  if (!samples) {
+    return {
+      samples: 0, accuracy: null, brier: null, baselineBrier: null,
+      logLoss: null, baselineLogLoss: null
+    };
+  }
+  return {
+    samples,
+    accuracy: recent.reduce((sum, item) => sum + item.correct, 0) / samples,
+    brier: recent.reduce((sum, item) => sum + item.brier, 0) / samples,
+    baselineBrier: recent.reduce((sum, item) => sum + item.baselineBrier, 0) / samples,
+    logLoss: recent.reduce((sum, item) => sum + item.logLoss, 0) / samples,
+    baselineLogLoss: recent.reduce((sum, item) => sum + item.baselineLogLoss, 0) / samples
+  };
+}
+
+/**
+ * Calibration is reported only from walk-forward estimates. It answers whether
+ * the model's displayed score has historically matched the observed frequency;
+ * it does not turn that score into a true probability of the next hand.
+ */
+function summarizeCalibration(bins) {
+  const samples = bins.reduce((sum, bin) => sum + bin.count, 0);
+  if (!samples) return { samples: 0, ece: null, maxError: null, bins: [] };
+  let ece = 0;
+  let maxError = 0;
+  const populatedBins = bins.flatMap((bin, index) => {
+    if (!bin.count) return [];
+    const meanProbabilityB = bin.probabilityTotal / bin.count;
+    const observedBankerRate = bin.bankerTotal / bin.count;
+    const error = Math.abs(meanProbabilityB - observedBankerRate);
+    ece += (bin.count / samples) * error;
+    maxError = Math.max(maxError, error);
+    return [{
+      from: index / CALIBRATION_BIN_COUNT,
+      to: (index + 1) / CALIBRATION_BIN_COUNT,
+      samples: bin.count,
+      meanProbabilityB,
+      observedBankerRate,
+      error
+    }];
+  });
+  return { samples, ece, maxError, bins: populatedBins };
+}
+
+/**
+ * Compare the active shoe's recent mix with recorded history. This is a
+ * descriptive drift guard, not evidence that the game process has changed.
+ */
+function summarizeContextShift(model, local) {
+  const recent = local.sequence.slice(-32);
+  const historySamples = countTotal(model.global);
+  if (recent.length < 24 || historySamples < 80) {
+    return {
+      level: 'insufficient', samples: recent.length, historySamples,
+      recentBankerRate: null, historyBankerRate: null, delta: null
+    };
+  }
+  const recentBankerRate = recent.filter((result) => result === 'B').length / recent.length;
+  const historyBankerRate = model.global.B / historySamples;
+  const delta = recentBankerRate - historyBankerRate;
+  const absoluteDelta = Math.abs(delta);
+  return {
+    level: absoluteDelta >= 0.20 ? 'high' : absoluteDelta >= 0.10 ? 'moderate' : 'stable',
+    samples: recent.length,
+    historySamples,
+    recentBankerRate,
+    historyBankerRate,
+    delta
+  };
+}
+
+function buildForecast(model, local, shoesCount, totalHands, evaluation, perShoe, activeShoeId) {
+  const features = featureSnapshot(local);
+  const expertForecast = predictExperts(model, features, activeShoeId);
+  const pB = expertForecast.pB;
+  const pP = 1 - pB;
+  const learnedSampleCount = model.observations;
+  const edge = Math.abs(pB - 0.5);
+  const patternCounts = model.pattern.get(features.patternKey) ?? emptyCounts();
+  const patternSamples = countTotal(patternCounts);
+  const stateEvidence = expertForecast.stateEvidence;
+  const stateCounts = stateEvidence.key ? model.situation.get(stateEvidence.key) ?? emptyCounts() : emptyCounts();
+  const stateSamples = stateEvidence.support;
+  const samples = evaluation.evaluated;
+  // Use shoe-level cluster means because hands within one shoe are not fully independent.
+  const brierImprovement = clusterImprovementInterval(perShoe, 'brierTotal', 'baselineBrierTotal');
+  const logLossImprovement = clusterImprovementInterval(perShoe, 'logLossTotal', 'baselineLogLossTotal');
+  const recent = summarizeRecentEvaluation(evaluation.recent.slice(-30));
+  const calibration = summarizeCalibration(evaluation.calibrationBins);
+  const contextShift = summarizeContextShift(model, local);
+
+  // A directional call is intentionally difficult to earn: adequate walk-forward
+  // volume, evidence across multiple shoes, positive lower 95% bounds on both proper
+  // scoring-rule improvements, stable recent performance, and limited expert conflict.
+  const hasEnoughEvaluation = samples >= 100 && evaluation.evaluatedShoes >= 5;
+  const beatsBaseline = hasEnoughEvaluation &&
+    brierImprovement?.lower95 > 0 && logLossImprovement?.lower95 > 0;
+  const recentStable = recent.samples >= 30 && recent.brier < recent.baselineBrier && recent.logLoss < recent.baselineLogLoss;
+  const calibrationStable = calibration.samples >= 100 && calibration.ece <= MAX_CALIBRATION_ECE;
+  const contextAssessable = contextShift.level !== 'insufficient';
+  const contextStable = contextShift.level !== 'high';
+  const stateMemorySufficient = stateEvidence.sufficient;
+  const stateMemoryDiverse = stateEvidence.sourceShoes >= MIN_STATE_SOURCE_SHOES;
+  const lowConflict = expertForecast.disagreement <= 0.05;
+  const hasEdge = edge >= 0.015;
+  const leanSide = hasEdge ? (pB >= 0.5 ? 'B' : 'P') : null;
+  const side = beatsBaseline && recentStable && calibrationStable && contextAssessable && contextStable && stateMemorySufficient && stateMemoryDiverse && lowConflict && hasEdge
+    ? leanSide
+    : null;
+
+  let status = 'กำลังเรียนรู้';
+  let statusDetail = 'ระบบกำลังรวบรวมข้อมูลและทดสอบแบบเดินหน้า โดยยังไม่ชี้นำฝั่ง';
+  if (samples < 100 || evaluation.evaluatedShoes < 5) {
+    status = 'หลักฐานยังไม่พอ';
+    statusDetail = `ผลทดสอบ ${samples}/100 ตัวอย่าง · ${evaluation.evaluatedShoes}/5 ชูที่มีผลประเมิน · ยังงดฟันธง`;
+  } else if (!beatsBaseline) {
+    status = 'ยังไม่ผ่านฐาน';
+    statusDetail = 'ช่วงความเชื่อมั่นของ Brier และ Log-loss ยังไม่ยืนยันว่าเหนือโมเดลฐานอัตราสถิติรวม · งดชี้ฝั่ง';
+  } else if (!recentStable) {
+    status = 'ผลงานช่วงล่าสุดอ่อน';
+    statusDetail = 'ผลทดสอบสะสมดูดี แต่ช่วงล่าสุดยังไม่ชนะโมเดลฐานทั้งสองคะแนน · งดชี้ฝั่ง';
+  } else if (!calibrationStable) {
+    status = 'ยังไม่สอบเทียบ';
+    statusDetail = `คะแนนโมเดลยังสอบเทียบกับผลจริงไม่พอ (ECE ${calibration.ece === null ? '—' : calibration.ece.toFixed(3)}; ต้องไม่เกิน ${MAX_CALIBRATION_ECE.toFixed(2)}) · งดชี้ฝั่ง`;
+  } else if (!contextAssessable) {
+    status = 'บริบทชูใหม่ยังน้อย';
+    statusDetail = 'ต้องมีผลตัดสินอย่างน้อย 24 ผลในชูปัจจุบัน และประวัติรวม 80 ผล เพื่อเปรียบเทียบบริบทล่าสุดกับความจำเดิม · งดชี้ฝั่ง';
+  } else if (!contextStable) {
+    status = 'บริบทเปลี่ยนเร็ว';
+    statusDetail = 'สัดส่วน B/P 32 ผลล่าสุดต่างจากประวัติรวมมาก จึงพักสัญญาณไว้จนมีข้อมูลบริบทเพิ่ม · ความต่างนี้เป็นเพียงตัวเตือน ไม่ใช่ข้อพิสูจน์ว่าเกมเปลี่ยน';
+  } else if (!stateMemorySufficient) {
+    status = 'ความจำสถานะยังน้อย';
+    statusDetail = 'สถานะปัจจุบันมีตัวอย่างย้อนหลังไม่พอ ระบบใช้ค่าถอยกลับอย่างระมัดระวังและงดชี้ฝั่งจนกว่าจะมีหลักฐานในสถานะใกล้เคียงมากพอ';
+  } else if (!stateMemoryDiverse) {
+    status = 'หลักฐานสถานะกระจุกตัว';
+    statusDetail = `สถานะปัจจุบันเคยพบจากเพียง ${stateEvidence.sourceShoes}/${MIN_STATE_SOURCE_SHOES} ชู จึงยังไม่นับเป็นหลักฐานข้ามชูและงดชี้ฝั่ง`;
+  } else if (!lowConflict) {
+    status = 'โมเดลเห็นต่างกัน';
+    statusDetail = 'ผู้เชี่ยวชาญย่อยให้มุมมองกระจายกันมากเกินไป · งดชี้ฝั่ง';
+  } else if (!hasEdge) {
+    status = 'สัญญาณอ่อน';
+    statusDetail = 'คะแนนรวมใกล้ 50/50 เกินกว่าจะชี้ทิศทางอย่างมีนัยใช้งาน';
+  } else {
+    status = 'ผ่านเกณฑ์ย้อนหลัง';
+    statusDetail = 'ผ่านเกณฑ์ตรวจสอบย้อนหลังแบบเข้มงวด แต่ยังไม่ใช่หลักฐานว่ามีความได้เปรียบในการเดิมพันจริง';
+  }
+
+  const patternScan = scanLearningPatterns(features.recent32);
+  const expertDetails = EXPERTS.map((expert) => {
+    const stats = model.expertStats[expert.id];
+    return {
+      id: expert.id,
+      label: expert.label,
+      weight: expertForecast.weights[expert.id],
+      samples: stats.samples,
+      active: stats.active,
+      accuracy: stats.samples ? stats.correct / stats.samples : null,
+      brier: stats.samples ? stats.brier / stats.samples : null,
+      logLoss: stats.samples ? stats.logLoss / stats.samples : null,
+      currentProbabilityB: expertForecast.predictions[expert.id],
+      support: expertForecast.support[expert.id]
+    };
+  }).sort((a, b) => b.weight - a.weight);
+
+  return {
+    side,
+    // Immediate model lean is always available when the score clears the tiny-neutral zone.
+    // It is explicitly provisional unless the separate validation gates pass.
+    leanSide,
+    directionClass: side ? 'validated' : leanSide ? 'provisional' : 'neutral',
+    pB,
+    pP,
+    edge,
+    disagreement: expertForecast.disagreement,
+    status,
+    statusDetail,
+    contextShift,
+    pattern: features.pattern,
+    patternScan,
+    observationsLearned: learnedSampleCount,
+    shoesLearned: shoesCount,
+    adaptation: { weightForgetting: WEIGHT_FORGETTING, weightHalfLife: WEIGHT_HALF_LIFE },
+    totalHands,
+    evaluation: {
+      samples,
+      evaluatedShoes: evaluation.evaluatedShoes,
+      accuracy: samples ? evaluation.correct / samples : null,
+      brier: samples ? evaluation.brier / samples : null,
+      baselineBrier: samples ? evaluation.baselineBrier / samples : null,
+      logLoss: samples ? evaluation.logLoss / samples : null,
+      baselineLogLoss: samples ? evaluation.baselineLogLoss / samples : null,
+      brierImprovement,
+      logLossImprovement,
+      recent,
+      beatsBaseline,
+      recentStable,
+      calibration,
+      calibrationStable,
+      brierSkillScore: samples ? 1 - ((evaluation.brier / samples) / (evaluation.baselineBrier / samples)) : null
+    },
+    patternMemory: {
+      key: features.patternKey,
+      type: features.pattern.type,
+      samples: patternSamples,
+      bankerRate: patternSamples ? patternCounts.B / patternSamples : null,
+      playerRate: patternSamples ? patternCounts.P / patternSamples : null
+    },
+    gameState: features.gameState,
+    gameStateMemory: {
+      key: features.stateKey,
+      matchedKey: stateEvidence.key,
+      level: stateEvidence.level,
+      sufficient: stateMemorySufficient,
+      diverse: stateMemoryDiverse,
+      samples: stateSamples,
+      sourceShoes: stateEvidence.sourceShoes,
+      activeShoeSamples: stateEvidence.activeShoeSamples,
+      otherShoeSamples: stateEvidence.otherShoeSamples,
+      bankerRate: stateSamples ? stateCounts.B / stateSamples : null,
+      playerRate: stateSamples ? stateCounts.P / stateSamples : null
+    },
+    experts: expertDetails,
+    roadState: Object.fromEntries(ROAD_OFFSETS.map((road) => [road.id, local.roads[road.offset].slice(-6)]))
+  };
+}
+/**
+ * Replay all recorded shoes chronologically. Historical prediction at hand t
+ * is produced before observing hand t, then the model learns from that result.
+ */
+function createEmptyLearningSession() {
+  return {
+    model: newModel(),
+    metrics: newMetrics(),
+    shoesCount: 0,
+    totalHands: 0,
+    totalDecisive: 0,
+    totalTies: 0,
+    perShoe: [],
+    activeLocal: newLocalState(),
+    activeResults: [],
+    activeStats: null
+  };
+}
+
+/** Start a new shoe without discarding learned cross-shoe model memory. */
+function startLearningShoe(session, shoe) {
+  if (!session || !session.model) throw new TypeError('ไม่พบ learning session');
+  const id = String(shoe?.id ?? `shoe-${session.shoesCount + 1}`);
+  const name = String(shoe?.name ?? `ชู ${session.shoesCount + 1}`);
+  session.shoesCount += 1;
+  session.activeLocal = newLocalState();
+  session.activeResults = [];
+  session.activeStats = {
+    id, name, hands: 0, decisive: 0, ties: 0,
+    evaluated: 0, correct: 0, brierTotal: 0, logLossTotal: 0,
+    baselineBrierTotal: 0, baselineLogLossTotal: 0
+  };
+  session.perShoe.push(session.activeStats);
+  return session;
+}
+
+/**
+ * Append one observed result. A non-Tie result is forecast from prior state,
+ * evaluated, then used to update the model. This is the fast normal input path.
+ */
+function appendLearningResult(session, inputResult) {
+  if (!session?.model || !session.activeStats) throw new TypeError('ต้องเริ่มชูก่อนเพิ่มผล');
+  const result = validateResults([inputResult])[0];
+  session.activeResults.push(result);
+  session.activeStats.hands += 1;
+  session.totalHands += 1;
+
+  if (result === 'T') {
+    session.activeStats.ties += 1;
+    session.totalTies += 1;
+    session.activeLocal.ties += 1;
+    return result;
+  }
+
+  const features = featureSnapshot(session.activeLocal);
+  const predicted = predictExperts(session.model, features, session.activeStats.id);
+  const forecast = {
+    pB: predicted.pB,
+    side: predicted.pB >= 0.5 ? 'B' : 'P',
+    experts: predicted.predictions,
+    support: predicted.support
+  };
+  const evaluate = session.model.observations >= 12;
+  if (evaluate) {
+    if (session.activeStats.evaluated === 0) session.metrics.evaluatedShoes += 1;
+    const y = result === 'B' ? 1 : 0;
+    session.activeStats.evaluated += 1;
+    session.activeStats.correct += forecast.side === result ? 1 : 0;
+    session.activeStats.brierTotal += (forecast.pB - y) ** 2;
+    session.activeStats.logLossTotal += -(y * Math.log(Math.max(EPSILON, forecast.pB)) + (1 - y) * Math.log(Math.max(EPSILON, 1 - forecast.pB)));
+    const baselineP = clampProbability(predicted.predictions.global);
+    session.activeStats.baselineBrierTotal += (baselineP - y) ** 2;
+    session.activeStats.baselineLogLossTotal += -(y * Math.log(baselineP) + (1 - y) * Math.log(1 - baselineP));
+  }
+
+  updateOnlineModel(session.model, features, forecast, result, session.metrics, evaluate, session.activeStats.id);
+  updateLocalState(session.activeLocal, result);
+  session.activeStats.decisive += 1;
+  session.totalDecisive += 1;
+  return result;
+}
+
+/** Build an online learner once by replaying all historical shoes chronologically. */
+function createLearningSession(inputShoes) {
+  if (!Array.isArray(inputShoes)) throw new TypeError('shoes ต้องเป็น array');
+  const shoes = inputShoes.map((shoe, index) => ({
+    id: String(shoe?.id ?? `shoe-${index + 1}`),
+    name: String(shoe?.name ?? `ชู ${index + 1}`),
+    results: validateResults(shoe?.results ?? [])
+  }));
+  if (!shoes.length) shoes.push({ id: 'shoe-1', name: 'ชู 1', results: [] });
+  const session = createEmptyLearningSession();
+  for (const shoe of shoes) {
+    startLearningShoe(session, shoe);
+    for (const result of shoe.results) appendLearningResult(session, result);
+  }
+  return session;
+}
+
+/** Read-only presentation snapshot. Does not replay or mutate the learner. */
+function snapshotLearningSession(session) {
+  if (!session?.model || !session.activeStats) throw new TypeError('ไม่พบ learning session');
+  const forecast = buildForecast(
+    session.model,
+    session.activeLocal,
+    session.perShoe.filter((shoe) => shoe.hands > 0).length,
+    session.totalHands,
+    session.metrics,
+    session.perShoe,
+    session.activeStats.id
+  );
+  const metrics = session.metrics;
+  return {
+    forecast,
+    metrics: {
+      totalHands: session.totalHands,
+      totalDecisive: session.totalDecisive,
+      totalTies: session.totalTies,
+      shoes: session.perShoe.filter((shoe) => shoe.hands > 0).length,
+      evaluated: metrics.evaluated,
+      evaluatedShoes: metrics.evaluatedShoes,
+      accuracy: metrics.evaluated ? metrics.correct / metrics.evaluated : null,
+      brier: metrics.evaluated ? metrics.brier / metrics.evaluated : null,
+      baselineBrier: metrics.evaluated ? metrics.baselineBrier / metrics.evaluated : null,
+      logLoss: metrics.evaluated ? metrics.logLoss / metrics.evaluated : null,
+      baselineLogLoss: metrics.evaluated ? metrics.baselineLogLoss / metrics.evaluated : null
+    },
+    perShoe: session.perShoe.map((shoe) => ({
+      id: shoe.id,
+      name: shoe.name,
+      hands: shoe.hands,
+      decisive: shoe.decisive,
+      ties: shoe.ties,
+      evaluated: shoe.evaluated,
+      accuracy: shoe.evaluated ? shoe.correct / shoe.evaluated : null,
+      brier: shoe.evaluated ? shoe.brierTotal / shoe.evaluated : null
+    })),
+    active: {
+      results: [...session.activeResults],
+      sequence: [...session.activeLocal.sequence],
+      currentStreak: session.activeLocal.currentStreak ? { ...session.activeLocal.currentStreak } : null,
+      runs: session.activeLocal.runs.map((run) => ({ ...run })),
+      roadMarks: Object.fromEntries(Object.entries(session.activeLocal.roads).map(([key, value]) => [key, [...value]]))
+    }
+  };
+}
+
+/** Convenience deterministic replay API used by tests and imported datasets. */
+function learnFromShoes(inputShoes, activeShoeIndex = inputShoes.length - 1) {
+  if (!Array.isArray(inputShoes)) throw new TypeError('shoes ต้องเป็น array');
+  const normalizedShoes = inputShoes.map((shoe, index) => ({
+    id: String(shoe?.id ?? `shoe-${index + 1}`),
+    name: String(shoe?.name ?? `ชู ${index + 1}`),
+    results: validateResults(shoe?.results ?? [])
+  }));
+  const requestedIndex = Number.isInteger(activeShoeIndex) ? activeShoeIndex : normalizedShoes.length - 1;
+  const lastIncludedIndex = Math.max(-1, Math.min(requestedIndex, normalizedShoes.length - 1));
+  const session = createLearningSession(normalizedShoes.slice(0, lastIncludedIndex + 1));
+  return snapshotLearningSession(session);
+}
+
+function normalizeWorkspace(value) {
+  let parsed = value;
+  if (typeof parsed === 'string') parsed = JSON.parse(parsed);
+  if (Array.isArray(parsed)) return [{ id: 'shoe-1', name: 'ชู 1', results: validateResults(parsed) }];
+  if (Array.isArray(parsed?.shoes)) {
+    const shoes = parsed.shoes.map((shoe, index) => ({
+      id: String(shoe?.id ?? `shoe-${index + 1}`),
+      name: String(shoe?.name ?? `ชู ${index + 1}`),
+      results: validateResults(shoe?.results ?? [])
+    }));
+    return shoes.length ? shoes : [{ id: 'shoe-1', name: 'ชู 1', results: [] }];
+  }
+  // Backward compatibility with Baccarat Atlas v1 exports.
+  if (Array.isArray(parsed?.results)) return [{ id: 'shoe-1', name: 'ชู 1 (นำเข้าจาก v1)', results: validateResults(parsed.results) }];
+  throw new TypeError('ไม่พบข้อมูล shoes หรือ results ในไฟล์');
+}
+
+function exportWorkspace(shoes) {
+  return {
+    app: 'Baccarat Atlas AI',
+    version: 2,
+    learningVersion: LEARNING_VERSION,
+    exportedAt: new Date().toISOString(),
+    shoes: shoes.map((shoe, index) => ({
+      id: String(shoe.id ?? `shoe-${index + 1}`),
+      name: String(shoe.name ?? `ชู ${index + 1}`),
+      results: validateResults(shoe.results ?? [])
+    }))
+  };
+}
+
+function exportWorkspaceCsv(shoes) {
+  const rows = ['shoe,hand,result'];
+  shoes.forEach((shoe, shoeIndex) => {
+    validateResults(shoe.results ?? []).forEach((result, handIndex) => {
+      rows.push(`${shoeIndex + 1},${handIndex + 1},${result}`);
+    });
+  });
+  return rows.join('\n');
+}
+
+function parseWorkspaceCsv(csvText) {
+  if (typeof csvText !== 'string') throw new TypeError('ไฟล์ CSV ต้องเป็นข้อความ');
+  const source = csvText.replace(/^\uFEFF/, '');
+  const firstLine = source.split(/\r?\n/, 1)[0] ?? '';
+  const delimiter = [',', '\t', ';'].map((candidate) => ({
+    candidate,
+    count: [...firstLine].filter((character) => character === candidate).length
+  })).sort((a, b) => b.count - a.count)[0].candidate;
+
+  // Parse quoted fields (including escaped double quotes) rather than splitting raw lines.
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (quoted) {
+      if (character === '"' && source[index + 1] === '"') {
+        field += '"';
+        index += 1;
+      } else if (character === '"') {
+        quoted = false;
+      } else {
+        field += character;
+      }
+    } else if (character === '"' && field.length === 0) {
+      quoted = true;
+    } else if (character === delimiter) {
+      row.push(field.trim());
+      field = '';
+    } else if (character === '\n' || character === '\r') {
+      if (character === '\r' && source[index + 1] === '\n') index += 1;
+      row.push(field.trim());
+      if (row.some((value) => value !== '')) rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += character;
+    }
+  }
+  if (quoted) throw new TypeError('CSV มีเครื่องหมายอัญประกาศไม่ครบ');
+  row.push(field.trim());
+  if (row.some((value) => value !== '')) rows.push(row);
+  if (!rows.length) return [{ id: 'shoe-1', name: 'ชู 1', results: [] }];
+
+  const normalizeHeader = (value) => String(value ?? '').trim().toLowerCase().replace(/[ _-]+/g, '');
+  const headers = rows[0].map(normalizeHeader);
+  const resultNames = new Set(['result', 'outcome', 'winner', 'ผล']);
+  const shoeNames = new Set(['shoe', 'shoeno', 'shoenumber', 'ชู']);
+  const handNames = new Set(['hand', 'handno', 'handnumber', 'round', 'ตา', 'มือ']);
+  const resultColumn = headers.findIndex((value) => resultNames.has(value));
+  const shoeColumn = headers.findIndex((value) => shoeNames.has(value));
+  const handColumn = headers.findIndex((value) => handNames.has(value));
+  const hasHeader = resultColumn >= 0;
+
+  const groups = new Map();
+  const dataRows = rows.slice(hasHeader ? 1 : 0);
+  for (let rowIndex = 0; rowIndex < dataRows.length; rowIndex += 1) {
+    const fields = dataRows[rowIndex];
+    if (!fields.length || fields.every((value) => value === '')) continue;
+    let shoeKey = '1';
+    let handNumber = null;
+    let resultToken;
+
+    if (hasHeader) {
+      shoeKey = shoeColumn >= 0 ? (fields[shoeColumn] || '1') : '1';
+      resultToken = fields[resultColumn];
+      if (handColumn >= 0) {
+        const rawHand = fields[handColumn];
+        if (!/^\d+$/.test(String(rawHand ?? ''))) {
+          throw new TypeError(`CSV: เลขมือต้องเป็นจำนวนเต็มบวกที่บรรทัด ${rowIndex + 2}`);
+        }
+        handNumber = Number(rawHand);
+      }
+    } else if (fields.length >= 3 && /^\d+$/.test(fields[0]) && /^\d+$/.test(fields[1])) {
+      shoeKey = fields[0];
+      handNumber = Number(fields[1]);
+      resultToken = fields[2];
+    } else if (fields.length === 2 && /^\d+$/.test(fields[0])) {
+      handNumber = Number(fields[0]);
+      resultToken = fields[1];
+    } else {
+      resultToken = fields.at(-1);
+    }
+
+    if (handNumber !== null && (!Number.isSafeInteger(handNumber) || handNumber < 1)) {
+      throw new TypeError(`CSV: เลขมือต้องเริ่มจาก 1 ที่บรรทัด ${rowIndex + (hasHeader ? 2 : 1)}`);
+    }
+    let result;
+    try {
+      result = normalizeResult(resultToken);
+    } catch {
+      throw new TypeError(`CSV: ผลที่บรรทัด ${rowIndex + (hasHeader ? 2 : 1)} ไม่ถูกต้อง (รองรับ P, B, T)`);
+    }
+
+    const key = String(shoeKey).trim() || '1';
+    const group = groups.get(key) ?? new Map();
+    const nextHand = handNumber ?? (group.size + 1);
+    if (group.has(nextHand)) throw new TypeError(`CSV: พบเลขมือ ${nextHand} ซ้ำในชู ${key}`);
+    group.set(nextHand, result);
+    groups.set(key, group);
+  }
+
+  if (!groups.size) return [{ id: 'shoe-1', name: 'ชู 1', results: [] }];
+  const orderedGroups = [...groups.entries()].sort(([a], [b]) => {
+    const an = Number(a); const bn = Number(b);
+    if (Number.isFinite(an) && Number.isFinite(bn)) return an - bn;
+    return a.localeCompare(b, 'th');
+  });
+  return orderedGroups.map(([key, handMap], index) => {
+    const orderedHands = [...handMap.keys()].sort((a, b) => a - b);
+    for (let position = 0; position < orderedHands.length; position += 1) {
+      if (orderedHands[position] !== position + 1) {
+        throw new TypeError(`CSV: ชู ${key} ขาดข้อมูลมือที่ ${position + 1} จึงไม่สามารถเรียงประวัติได้อย่างปลอดภัย`);
+      }
+    }
+    const number = Number(key);
+    const name = Number.isFinite(number) ? `ชู ${number}` : key;
+    return {
+      id: `shoe-${Number.isFinite(number) ? number : index + 1}`,
+      name,
+      results: validateResults(orderedHands.map((hand) => handMap.get(hand)))
+    };
+  });
+}
+
+
+
+
+
+
+
+const STORAGE_KEY = 'baccaratAtlas.ai.workspace.v2';
+const LEGACY_STORAGE_KEY = 'baccaratAtlas.session.v1';
+const MAX_ROAD_DISPLAY_COLUMNS = 120;
+const initialWorkspace = createBootstrapWorkspace();
+const state = {
+  // A fresh browser starts with the supplied history as replayable memory.
+  // Existing local workspaces always take precedence in loadState().
+  shoes: initialWorkspace,
+  activeShoeId: initialWorkspace.at(-1).id,
+  redoStack: [],
+  storageAvailable: true,
+  revision: 0,
+  analysisCache: null,
+  learningSession: null,
+  activeSummary: null,
+  recentDecisive: []
+};
+const $ = (id) => document.getElementById(id);
+let toastTimer = null;
+let saveTimer = null;
+let roadRenderTimer = null;
+const DEFER_ROAD_RENDER_AFTER_HANDS = 1000;
+
+const PATTERNS = [
+  { key: 'dragon', name: 'มังกร / ทางยาว', description: 'ฝั่งเดิมต่อเนื่องอย่างน้อย 3 ตา' },
+  { key: 'pingpong', name: 'ปิงปอง', description: '6 ตาล่าสุดสลับ P/B ทุกตา' },
+  { key: 'two-one', name: 'สองตัวหนึ่ง (2–1)', description: 'สองซ้ำหนึ่งเปลี่ยน วนซ้ำ 2 รอบ' },
+  { key: 'one-two', name: 'หนึ่งตัวสอง (1–2)', description: 'หนึ่งตัวแล้วอีกฝั่งซ้ำ 2 ครั้ง วนซ้ำ 2 รอบ' },
+  { key: 'two-two', name: 'สองต่อสอง (2–2)', description: 'สองผลต่อฝั่ง วนซ้ำ 2 รอบ' },
+  { key: 'random', name: 'กระจัดกระจาย', description: 'ยังไม่เข้ารูปแบบข้างต้น' },
+  { key: 'cycle', name: 'วงรอบซ้ำทั่วไป', description: 'โมทีฟเดิมซ้ำครบ 3 รอบ' },
+  { key: 'switch-heavy', name: 'สลับฝั่งถี่', description: 'อัตราเปลี่ยนฝั่งในหน้าต่างล่าสุด ≥ 65%' },
+  { key: 'stick-heavy', name: 'เกาะฝั่งบ่อย', description: 'อัตราเปลี่ยนฝั่งในหน้าต่างล่าสุด ≤ 35%' },
+  { key: 'balanced', name: 'สัดส่วน B/P ใกล้กัน', description: 'จำนวน B/P ต่างกันไม่เกิน 2 ผล' },
+  { key: 'dominant', name: 'ฝั่งหนึ่งเด่น', description: 'จำนวน B/P ต่างกันอย่างน้อย 6 ผล' }
+];
+
+function currentShoe() {
+  return state.shoes.at(-1) ?? { id: 'shoe-1', name: 'ชู 1', results: [] };
+}
+
+function invalidateAnalysis() {
+  state.revision += 1;
+  state.analysisCache = null;
+}
+
+function rebuildLearningSession() {
+  state.learningSession = createLearningSession(state.shoes);
+  refreshActiveSummary();
+  invalidateAnalysis();
+}
+
+function refreshActiveSummary() {
+  const results = currentShoe().results;
+  state.activeSummary = summarizeResults(results);
+  state.recentDecisive = results.filter((result) => result !== 'T').slice(-12);
+}
+
+function updateActiveSummary(result) {
+  const previous = state.activeSummary ?? summarizeResults(currentShoe().results.slice(0, -1));
+  const counts = { ...previous.counts, [result]: previous.counts[result] + 1 };
+  const decisive = previous.decisive + (result === 'T' ? 0 : 1);
+  let currentStreak = previous.currentStreak ? { ...previous.currentStreak } : null;
+  const recent = [...state.recentDecisive];
+  if (result !== 'T') {
+    currentStreak = currentStreak?.side === result
+      ? { side: result, length: currentStreak.length + 1 }
+      : { side: result, length: 1 };
+    recent.push(result);
+    if (recent.length > 12) recent.shift();
+  }
+  state.recentDecisive = recent;
+  const total = previous.total + 1;
+  state.activeSummary = {
+    total,
+    decisive,
+    counts,
+    rates: Object.fromEntries(['P', 'B', 'T'].map((side) => [side, total ? (counts[side] / total) * 100 : 0])),
+    lastResult: result,
+    currentStreak,
+    recentCounts: { P: recent.filter((side) => side === 'P').length, B: recent.filter((side) => side === 'B').length },
+    recentTotal: recent.length
+  };
+}
+
+function getAnalysis() {
+  if (state.analysisCache?.revision === state.revision) return state.analysisCache.value;
+  if (!state.learningSession) rebuildLearningSession();
+  const value = snapshotLearningSession(state.learningSession);
+  state.analysisCache = { revision: state.revision, value };
+  return value;
+}
+
+function showToast(message) {
+  const node = $('toast');
+  node.textContent = message;
+  node.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => node.classList.remove('show'), 2400);
+}
+
+function setText(id, value) {
+  $(id).textContent = value;
+}
+
+function percent(value, digits = 1) {
+  return `${(value * 100).toFixed(digits)}%`;
+}
+
+function sideLabel(side) {
+  return side === 'B' ? 'Banker · B' : side === 'P' ? 'Player · P' : side === 'T' ? 'Tie · T' : '—';
+}
+
+function flushPendingSave() {
+  if (saveTimer !== null) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      version: 2,
+      shoes: state.shoes,
+      activeShoeId: state.activeShoeId
+    }));
+    try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch { /* legacy cleanup is best-effort */ }
+    state.storageAvailable = true;
+    $('saveStatus').innerHTML = '<span class="status-dot"></span> บันทึกความจำอัตโนมัติแล้ว';
+  } catch {
+    state.storageAvailable = false;
+    $('saveStatus').textContent = 'บันทึกอัตโนมัติไม่ได้ · กรุณาส่งออก JSON สำรอง';
+  }
+}
+
+function saveState() {
+  // Coalesce rapid inputs so large histories are serialized once after a short idle gap.
+  if (saveTimer !== null) clearTimeout(saveTimer);
+  $('saveStatus').textContent = 'กำลังบันทึกอัตโนมัติ…';
+  saveTimer = setTimeout(flushPendingSave, 180);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.version !== 2 || !Array.isArray(parsed.shoes)) throw new Error('unsupported workspace version');
+      const savedShoes = parsed.shoes.map((shoe, index) => ({
+        id: String(shoe?.id ?? `shoe-${index + 1}`),
+        name: String(shoe?.name ?? `ชู ${index + 1}`),
+        results: validateResults(shoe?.results ?? [])
+      }));
+      // Upgrade the previous bundled 6-shoe starter history to the complete 13-shoe dataset.
+      // Any results entered after the old starter shoes are retained as additional historical shoes.
+      const legacySeedMatches = savedShoes.length >= 7 && BOOTSTRAP_TRAINING_SHOES.slice(0, 6).every((seed, index) => {
+        const saved = savedShoes[index];
+        return saved.id.startsWith('bootstrap-1-') && saved.results.join('') === seed.sequence;
+      });
+      if (legacySeedMatches) {
+        const userShoes = savedShoes.slice(6).filter((shoe) => shoe.results.length > 0);
+        const archive = createBootstrapWorkspace().slice(0, -1);
+        const retained = userShoes.map((shoe, index) => ({
+          id: `migrated-${Date.now()}-${index + 1}`,
+          name: shoe.name === 'ชูปัจจุบัน' ? `ชู ${archive.length + index + 1}` : shoe.name,
+          results: shoe.results
+        }));
+        state.shoes = [...archive, ...retained, { id: `live-${BOOTSTRAP_MEMORY_VERSION}-migrated`, name: 'ชูปัจจุบัน', results: [] }];
+      } else {
+        state.shoes = savedShoes;
+      }
+      if (!state.shoes.length) state.shoes = createBootstrapWorkspace();
+      const lastId = state.shoes.at(-1).id;
+      state.activeShoeId = lastId;
+      return;
+    }
+    // One-time migration from Baccarat Atlas v1's single-shoe storage.
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      const results = validateResults(legacy.results ?? []);
+      const archive = createBootstrapWorkspace().slice(0, -1);
+      const retained = results.length ? [{ id: `migrated-v1-${Date.now()}`, name: 'ประวัติเดิมจากเวอร์ชันก่อน', results }] : [];
+      state.shoes = [...archive, ...retained, { id: `live-${BOOTSTRAP_MEMORY_VERSION}-migrated`, name: 'ชูปัจจุบัน', results: [] }];
+      state.activeShoeId = state.shoes.at(-1).id;
+      invalidateAnalysis();
+      return;
+    }
+  } catch {
+    // A storage failure must not discard the bundled historical training archive.
+    state.shoes = createBootstrapWorkspace();
+    state.activeShoeId = state.shoes.at(-1).id;
+    state.storageAvailable = false;
+    $('saveStatus').textContent = 'อ่านข้อมูลเดิมไม่ได้ · ใช้ฐานประวัติที่ติดมากับระบบ';
+  }
+}
+
+function renderStats() {
+  const shoe = currentShoe();
+  const summary = state.activeSummary ?? summarizeResults(shoe.results);
+  setText('entryCount', `${summary.total} HAND${summary.total === 1 ? '' : 'S'}`);
+  $('undo').disabled = shoe.results.length === 0;
+  $('redo').disabled = state.redoStack.length === 0;
+  $('editShoe').disabled = shoe.results.length === 0;
+  $('resetShoe').disabled = shoe.results.length === 0;
+  setText('activeShoeTitle', shoe.name === 'ชูปัจจุบัน' ? 'ชูปัจจุบัน · พร้อมบันทึก' : `ชูปัจจุบัน · ${shoe.name}`);
+}
+
+function renderWorkspace(analysis) {
+  const totals = analysis.metrics;
+  const recordedShoes = state.shoes.filter((shoe) => shoe.results.length > 0).length;
+  const archiveCounts = state.shoes.reduce((total, shoe) => {
+    for (const result of shoe.results) total[result] += 1;
+    return total;
+  }, { P: 0, B: 0, T: 0 });
+  setText('shoeCount', recordedShoes);
+  setText('memoryHands', totals.totalHands);
+  setText('memorySamples', totals.totalDecisive);
+  setText('memoryTies', totals.totalTies);
+  setText('historyMeta', `ประวัติรวม · ${recordedShoes} ชู / ${totals.totalHands} มือ`);
+  setText('workspaceSummary', `กำลังวิเคราะห์ประวัติทั้งหมด ${recordedShoes} ชู / ${totals.totalHands} มือ · ชูปัจจุบัน ${currentShoe().results.length} ผล`);
+  setText('memoryNote', `ฐานข้อมูลรวม B ${archiveCounts.B} · P ${archiveCounts.P} · Tie ${archiveCounts.T} | สถิติรวมและรูปแบบข้ามชูถูกใช้ทุกครั้งที่ประเมิน`);
+
+  const list = $('shoeHistory');
+  const rows = analysis.perShoe.slice().reverse();
+  list.innerHTML = rows.map((shoe, index) => {
+    const isCurrent = shoe.id === currentShoe().id;
+    const accuracy = shoe.accuracy === null ? '—' : percent(shoe.accuracy);
+    return `<div class="shoe-row ${isCurrent ? 'current' : ''}"><b>${escapeHtml(shoe.name)} ${isCurrent ? '<span class="shoe-status">· ปัจจุบัน</span>' : ''}</b><span>${shoe.hands} มือ</span><span>${shoe.decisive} ตัดสิน</span><span>${shoe.ties} Tie</span><span>WF ${accuracy}${shoe.evaluated ? ` (${shoe.evaluated})` : ''}</span></div>`;
+  }).join('') || '<p class="muted">ยังไม่มีประวัติชู</p>';
+}
+
+function renderBeadPlate(beadPlate) {
+  const board = $('beadBoard');
+  if (!beadPlate.count) {
+    board.className = 'bead-board empty-board';
+    board.innerHTML = '<p>ยังไม่มีผลบันทึก</p>';
+    return;
+  }
+  board.className = 'bead-board';
+  const html = [];
+  const startCol = Math.max(0, beadPlate.columns.length - MAX_ROAD_DISPLAY_COLUMNS);
+  for (let col = startCol; col < beadPlate.columns.length; col += 1) {
+    for (let row = 0; row < 6; row += 1) {
+      const result = beadPlate.columns[col][row];
+      html.push(result
+        ? `<div class="bead-cell filled ${result}" title="มือที่ ${col * 6 + row + 1}: ${sideLabel(result)}">${result}</div>`
+        : '<div class="bead-cell" aria-hidden="true"></div>');
+    }
+  }
+  board.innerHTML = html.join('');
+}
+
+function renderBigRoad(bigRoad) {
+  const board = $('bigRoad');
+  if (!bigRoad.cells.length && !bigRoad.pendingTies) {
+    board.className = 'big-road empty-board';
+    board.innerHTML = '<p>ยังไม่มีผล P/B สำหรับสร้าง Big Road</p>';
+    setText('bigRoadFootnote', 'Tie จะไม่สร้างคอลัมน์ใน Big Road และไม่เปลี่ยนทางของผลก่อนหน้า');
+    return;
+  }
+  const maxCol = Math.max(bigRoad.maxCol, bigRoad.pendingTies > 0 ? 0 : -1);
+  board.className = 'big-road';
+  const html = [];
+  const startCol = Math.max(0, maxCol - MAX_ROAD_DISPLAY_COLUMNS + 1);
+  for (let col = startCol; col <= maxCol; col += 1) {
+    for (let row = 0; row < 6; row += 1) {
+      const cell = bigRoad.occupied[row]?.[col] ?? null;
+      if (!cell && bigRoad.pendingTies && !bigRoad.cells.length && row === 0 && col === 0) {
+        html.push(`<div class="big-cell"><span style="color:var(--tie);font-size:.55rem">T×${bigRoad.pendingTies}</span></div>`);
+      } else if (!cell) html.push('<div class="big-cell" aria-hidden="true"></div>');
+      else {
+        const tieMark = cell.tieCount > 0 ? `<span class="tie-mark">${cell.tieCount > 1 ? cell.tieCount : 'T'}</span><span class="tie-slash"></span>` : '';
+        html.push(`<div class="big-cell filled ${cell.side}" title="มือที่ ${cell.handIndex + 1}: ${sideLabel(cell.side)}${cell.tieCount ? ` · Tie ${cell.tieCount} ครั้ง` : ''}">${cell.side}${tieMark}</div>`);
+      }
+    }
+  }
+  board.innerHTML = html.join('');
+  const pendingNote = bigRoad.pendingTies ? ` · Tie ก่อนผลแรกที่รอผูก: ${bigRoad.pendingTies}` : '';
+  setText('bigRoadFootnote', `จำนวน streak ${bigRoad.columns.length} คอลัมน์ · Tie ทั้งหมด ${bigRoad.totalTies}${pendingNote}`);
+}
+
+function renderDerivedRoads(derivedRoads) {
+  $('derivedRoads').innerHTML = derivedRoads.map((road) => {
+    const html = [];
+    if (!road.marks.length) html.push('<div class="empty-board"><p>ยังไม่ถึงจุดเริ่มของถนนนี้</p></div>');
+    else {
+      const startCol = Math.max(0, road.maxCol - MAX_ROAD_DISPLAY_COLUMNS + 1);
+      for (let col = startCol; col <= road.maxCol; col += 1) {
+        for (let row = 0; row < 6; row += 1) {
+          const cell = road.occupied[row]?.[col] ?? null;
+          if (!cell) html.push('<div class="road-cell" aria-hidden="true"></div>');
+          else {
+            const symbol = road.key === 'cockroach' ? '<span class="slash-symbol">／</span>' : road.key === 'small' ? '<span class="solid-symbol"></span>' : '<span class="hollow-symbol"></span>';
+            html.push(`<div class="road-cell filled ${cell.color}" title="${cell.color === 'R' ? 'แดง · รูปแบบซ้ำ' : 'น้ำเงิน · รูปแบบต่าง'}">${symbol}</div>`);
+          }
+        }
+      }
+    }
+    const red = road.marks.filter((mark) => mark.color === 'R').length;
+    const blue = road.marks.length - red;
+    return `<article class="derived-card"><div class="derived-head"><div><strong>${road.name}</strong><div class="derived-sub">${road.description}</div></div><span class="road-count">${road.marks.length} MARKS</span></div><div class="road-grid">${html.join('')}</div><div class="derived-sub">แดง ${red} · น้ำเงิน ${blue}</div></article>`;
+  }).join('');
+}
+
+function renderRecentSequence(decisive) {
+  setText('recentCount', `${decisive.length} ผล`);
+  $('recentSequence').innerHTML = decisive.length
+    ? decisive.map((result) => `<span class="sequence-token ${result}" title="${sideLabel(result)}">${result}</span>`).join('')
+    : '<span class="muted">ยังไม่มีข้อมูล</span>';
+}
+
+function renderPatternCards(pattern, patternScan) {
+  const activeKeys = new Set((patternScan?.detections ?? []).map((item) => item.key));
+  $('patternCards').innerHTML = PATTERNS.map((item, index) => {
+    const active = activeKeys.has(item.key);
+    return `<div class="pattern-item ${active ? 'active' : ''}"><span class="pattern-index">${String(index + 1).padStart(2, '0')}</span><span class="pattern-name">${item.name}</span><span class="pattern-desc">${item.description}</span><span class="pattern-status">${active ? 'ตรวจพบ' : 'ไม่ตรงเกณฑ์'}</span></div>`;
+  }).join('');
+}
+
+function renderForecast(forecast) {
+  const token = $('forecastToken');
+  const validatedSide = forecast.side;
+  const displaySide = validatedSide ?? forecast.leanSide;
+  const provisional = !validatedSide && Boolean(displaySide);
+  token.className = `forecast-token ${displaySide === 'B' ? 'banker' : displaySide === 'P' ? 'player' : 'neutral'}${provisional ? ' provisional' : ''}`;
+  token.textContent = displaySide ? `${provisional ? '~' : ''}${displaySide}` : '—';
+
+  if (validatedSide) {
+    setText('forecastTitle', `ผ่านเกณฑ์ย้อนหลัง: ${sideLabel(validatedSide)}`);
+    setText('forecastDescription', forecast.statusDetail);
+    setText('forecastMeta', 'ผ่านตัวกรอง walk-forward แล้ว แต่ยังไม่ใช่หลักฐานว่ามีความได้เปรียบหรือกำไรจริง');
+  } else if (displaySide) {
+    setText('forecastTitle', `ดัชนีโมเดลเอนทาง ${sideLabel(displaySide)} · เบื้องต้น`);
+    setText('forecastDescription', `${forecast.statusDetail} ค่าที่เห็นเป็นเพียงน้ำหนักเอนของโมเดล ณ ตอนนี้ ยังไม่ใช่สัญญาณที่ผ่านการยืนยัน`);
+    setText('forecastMeta', 'แสดงแนวเอนทันทีหลังบันทึกผล · ไม่ใช่โอกาสชนะจริงหรือคำแนะนำให้ลงเดิมพัน');
+  } else {
+    setText('forecastTitle', `ยังไม่มีทิศทางเด่น · ${forecast.status}`);
+    setText('forecastDescription', forecast.statusDetail);
+    setText('forecastMeta', 'คะแนนโมเดลเป็นค่าประเมินจากประวัติ ไม่ใช่โอกาสชนะจริงหรือคำแนะนำให้ลงเดิมพัน');
+  }
+
+  setText('forecastPattern', `PATTERN: ${forecast.pattern.type.toUpperCase()}`);
+  setText('forecastEvidence', `${forecast.observationsLearned} ผลเรียนรู้ · ทดสอบ ${forecast.evaluation.samples} ตา · ${forecast.evaluation.evaluatedShoes} ชู`);
+  setText('forecastDisagreement', `ความเห็นผู้เชี่ยวชาญต่างกัน ${(forecast.disagreement * 100).toFixed(1)} จุด %`);
+  const stateChip = $('signalState');
+  const cautionStatuses = ['หลักฐานยังไม่พอ', 'ยังไม่ผ่านฐาน', 'โมเดลเห็นต่างกัน', 'ผลงานช่วงล่าสุดอ่อน', 'ยังไม่สอบเทียบ', 'บริบทชูใหม่ยังน้อย', 'บริบทเปลี่ยนเร็ว', 'ความจำสถานะยังน้อย', 'หลักฐานสถานะกระจุกตัว', 'สัญญาณอ่อน'];
+  stateChip.className = `state-chip ${validatedSide ? 'state-good' : cautionStatuses.includes(forecast.status) ? 'state-caution' : 'state-learning'}`;
+  stateChip.textContent = validatedSide ? 'ผ่านเกณฑ์ย้อนหลัง' : provisional ? `${forecast.status} · เอนเบื้องต้น` : forecast.status;
+  setText('scoreB', percent(forecast.pB));
+  setText('scoreP', percent(forecast.pP));
+  $('scoreBBar').style.width = `${forecast.pB * 100}%`;
+  $('scorePBar').style.width = `${forecast.pP * 100}%`;
+}
+
+function renderPatternMetrics(scan) {
+  const stats = scan?.stats ?? {};
+  const current = stats.currentStreak
+    ? `${sideLabel(stats.currentStreak.side)} ${stats.currentStreak.length} ตา`
+    : 'ยังไม่มี';
+  const switchText = stats.switchRate === null || stats.switchRate === undefined
+    ? '—'
+    : `${(stats.switchRate * 100).toFixed(0)}% (${stats.switchCount}/${Math.max(0, stats.window - 1)})`;
+  const html = [
+    [`B / P · ${stats.window ?? 0} ตา`, `${stats.banker ?? 0} / ${stats.player ?? 0}`],
+    ['อัตราสลับฝั่ง', switchText],
+    ['สตรีกล่าสุด', current],
+    ['ทางยาวสุดในหน้าต่าง', `${stats.longestRun ?? 0} ตา`]
+  ].map(([label, value]) => `<div class="pattern-metric"><span>${label}</span><b>${escapeHtml(value)}</b></div>`).join('');
+  $('patternMetrics').innerHTML = html;
+  setText('patternInterpretation', `${stats.rhythm ?? 'รอข้อมูล'} · วิเคราะห์จาก ${stats.window ?? 0} ผลตัดสินล่าสุด; เป็นคำอธิบายรูปแบบย้อนหลัง ไม่ใช่ตัวบอกผลถัดไป`);
+}
+
+function renderValidation(forecast, metrics) {
+  const evaluation = forecast.evaluation;
+  setText('walkAccuracy', evaluation.accuracy === null ? '—' : percent(evaluation.accuracy));
+  setText('walkSamples', `${evaluation.samples} ตัวอย่าง · ${evaluation.evaluatedShoes} ชู`);
+  setText('walkBrier', evaluation.brier === null ? '—' : evaluation.brier.toFixed(3));
+  setText('baseBrier', evaluation.baselineBrier === null ? '—' : evaluation.baselineBrier.toFixed(3));
+  setText('brierSkill', evaluation.brierSkillScore === null ? '—' : `${(evaluation.brierSkillScore * 100).toFixed(1)}%`);
+  const calibration = evaluation.calibration;
+  setText('calibrationEce', calibration.ece === null ? '—' : calibration.ece.toFixed(3));
+  setText('calibrationSamples', calibration.samples
+    ? `${calibration.samples} ตัวอย่าง · ${evaluation.calibrationStable ? 'ผ่านเกณฑ์ ECE' : 'กำลังสอบเทียบ'}`
+    : 'ยังไม่มีผล walk-forward');
+  const chip = $('validationState');
+  chip.className = `state-chip ${evaluation.beatsBaseline && evaluation.recentStable && evaluation.calibrationStable ? 'state-good' : evaluation.samples >= 100 && evaluation.evaluatedShoes >= 5 ? 'state-caution' : 'state-learning'}`;
+  chip.textContent = evaluation.beatsBaseline
+    ? evaluation.recentStable
+      ? evaluation.calibrationStable ? 'ผ่านฐาน + ล่าสุด + สอบเทียบ' : 'ผ่านฐาน · รอสอบเทียบ'
+      : 'สะสมผ่าน · ล่าสุดอ่อน'
+    : evaluation.samples >= 100 && evaluation.evaluatedShoes >= 5 ? 'ยังไม่ผ่านฐาน' : 'รอตัวอย่าง / หลายชู';
+  const brierLower = evaluation.brierImprovement?.lower95;
+  const logLower = evaluation.logLossImprovement?.lower95;
+  setText('brierLower95', brierLower === null || brierLower === undefined ? '—' : brierLower.toFixed(4));
+  setText('logLower95', logLower === null || logLower === undefined ? '—' : logLower.toFixed(4));
+  const note = evaluation.samples < 100 || evaluation.evaluatedShoes < 5
+    ? `มี ${evaluation.samples}/100 ตัวอย่าง และ ${evaluation.evaluatedShoes}/5 ชูที่ผ่านการประเมิน · ระบบจึงงดชี้ฝั่ง`
+    : evaluation.beatsBaseline && evaluation.recentStable && !evaluation.calibrationStable
+      ? `ผลสะสมและช่วงล่าสุดผ่านโมเดลฐาน แต่คะแนนยังสอบเทียบกับผลจริงไม่พอ (ECE ${calibration.ece?.toFixed(3) ?? '—'}; เกณฑ์ ≤ 0.080) · ระบบจึงงดชี้ฝั่ง`
+      : evaluation.beatsBaseline && evaluation.recentStable
+      ? `ค่าเฉลี่ยรายชูมีขอบล่าง 95% เป็นบวกทั้ง Brier และ Log-loss และ 30 ตาล่าสุดยังดีกว่าฐาน · ไม่ยืนยันกำไรจริง`
+      : evaluation.beatsBaseline
+        ? `ผลสะสมผ่านเกณฑ์ แต่ 30 ตาล่าสุดไม่ผ่านทั้ง Brier และ Log-loss · ระบบจึงงดชี้ฝั่ง`
+        : `จาก ${evaluation.samples} ตัวอย่าง ช่วงความเชื่อมั่นรายชูยังไม่ยืนยันว่าเหนือโมเดลฐานสถิติรวมที่ไม่ใช้แพตเทิร์น · งดใช้เป็นสัญญาณเดิมพัน`;
+  setText('validationNote', note);
+  const recentText = evaluation.recent?.brier === null || evaluation.recent?.brier === undefined
+    ? 'ยังไม่มี'
+    : `ล่าสุด Brier ${evaluation.recent.brier.toFixed(3)}`;
+  setText('currentEvaluation', evaluation.accuracy === null ? 'ยังไม่มี' : `${percent(evaluation.accuracy)} · n=${evaluation.samples} · ${recentText}`);
+}
+
+function renderExperts(forecast) {
+  const pattern = forecast.patternMemory;
+  const gameState = forecast.gameState;
+  const gameStateMemory = forecast.gameStateMemory;
+  setText('contextPattern', forecast.pattern.name);
+  setText('contextMemory', `บริบท: ${pattern.key} · สถานะ: ${gameState.key}`);
+  setText('patternMemoryCount', `${pattern.samples} ตัวอย่าง`);
+  setText('patternMemorySplit', pattern.samples
+    ? `B ${percent(pattern.bankerRate)} · P ${percent(pattern.playerRate)}`
+    : 'ยังไม่มีสถิติจากบริบทนี้');
+  const experts = forecast.experts;
+  const top = experts[0];
+  setText('topExpert', top?.label ?? '—');
+  setText('topExpertWeight', top ? `น้ำหนัก ${(top.weight * 100).toFixed(1)}% · ${top.samples} ตัวอย่าง` : 'ยังไม่ปรับน้ำหนัก');
+  $('expertRows').innerHTML = experts.map((expert) => {
+    const weight = expert.weight * 100;
+    const accuracy = expert.accuracy === null ? '—' : percent(expert.accuracy);
+    return `<tr><td>${escapeHtml(expert.label)}</td><td><div class="weight-cell"><span>${weight.toFixed(1)}%</span><span class="weight-track"><i style="width:${Math.max(0, Math.min(100, weight))}%"></i></span></div></td><td>${expert.samples}</td><td>${accuracy}</td><td>${percent(expert.currentProbabilityB)}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty-table">เริ่มบันทึกผลเพื่อให้โมเดลย่อยเรียนรู้</td></tr>';
+  setText('currentPattern', forecast.pattern.name);
+  setText('currentPatternSamples', pattern.samples);
+  setText('currentGameState', gameState.label);
+  const retrievalLabel = {
+    exact: 'ตรงสถานะ',
+    shape: 'ถอยกลับรูปทรง',
+    rhythm: 'ถอยกลับจังหวะ',
+    mode: 'ถอยกลับโหมด',
+    global: 'สถิติรวม'
+  }[gameStateMemory.level] ?? 'สถิติรวม';
+  setText('stateEvidence', gameStateMemory.samples
+    ? `${retrievalLabel} · ${gameStateMemory.samples} ตัวอย่าง · ${gameStateMemory.sourceShoes} ชู · B ${percent(gameStateMemory.bankerRate)} · P ${percent(gameStateMemory.playerRate)}${gameStateMemory.sufficient ? '' : ' · หลักฐานยังน้อย'}`
+    : 'ยังไม่มีความจำสถานะที่ใช้ได้ · ใช้สถิติรวมเป็นฐาน');
+  setText('stateSourceSpread', gameStateMemory.samples
+    ? gameStateMemory.diverse
+      ? `กระจาย ${gameStateMemory.sourceShoes} ชู · นอกชูนี้ ${gameStateMemory.otherShoeSamples} ตัวอย่าง`
+      : `กระจุก ${gameStateMemory.sourceShoes}/3 ชู · งดใช้ยืนยันสัญญาณ`
+    : 'ยังไม่มีตัวอย่างสถานะให้ตรวจการกระจาย');
+  setText('currentProjection', forecast.side ? `${sideLabel(forecast.side)} · ผ่านเกณฑ์` : forecast.leanSide ? `${sideLabel(forecast.leanSide)} · เอนเบื้องต้น` : 'ยังไม่เอนชัดเจน');
+  const shift = forecast.contextShift;
+  const contextText = shift.level === 'insufficient'
+    ? `รอข้อมูลบริบท (${shift.samples}/24 ผลในชูปัจจุบัน)`
+    : `${shift.level === 'high' ? 'ต่างมาก' : shift.level === 'moderate' ? 'ต่างปานกลาง' : 'ใกล้เคียง'} · ΔB ${(shift.delta * 100).toFixed(1)} จุด%`;
+  setText('contextShift', contextText);
+}
+
+function renderRoadsForRevision(revision, results) {
+  // Large road maps are presentation work, not part of the live forecast.
+  // Defer them so the browser can paint the newly calculated analysis first.
+  const roads = buildAllRoads(results);
+  if (revision !== state.revision) return; // Never paint stale roads after rapid entries.
+  renderBeadPlate(roads.beadPlate);
+  renderBigRoad(roads.bigRoad);
+  renderDerivedRoads(roads.derivedRoads);
+}
+
+function render() {
+  const shoe = currentShoe();
+  const analysis = getAnalysis();
+  const revision = state.revision;
+  const results = shoe.results;
+  renderStats();
+  renderWorkspace(analysis);
+  renderRecentSequence(state.recentDecisive);
+  renderPatternCards(analysis.forecast.pattern, analysis.forecast.patternScan);
+  renderPatternMetrics(analysis.forecast.patternScan);
+  renderForecast(analysis.forecast);
+  renderValidation(analysis.forecast, analysis.metrics);
+  renderExperts(analysis.forecast);
+
+  if (roadRenderTimer !== null) {
+    clearTimeout(roadRenderTimer);
+    roadRenderTimer = null;
+  }
+  if (results.length >= DEFER_ROAD_RENDER_AFTER_HANDS) {
+    // Give the forecast a frame to paint before rebuilding potentially large road maps.
+    roadRenderTimer = setTimeout(() => {
+      roadRenderTimer = null;
+      renderRoadsForRevision(revision, results);
+    }, 24);
+  } else {
+    renderRoadsForRevision(revision, results);
+  }
+  saveState();
+}
+
+function addResult(side) {
+  const normalized = normalizeResult(side);
+  currentShoe().results.push(normalized);
+  updateActiveSummary(normalized);
+  appendLearningResult(state.learningSession, normalized);
+  state.redoStack = [];
+  invalidateAnalysis();
+  render();
+  showToast(`บันทึก ${sideLabel(side)} แล้ว · อัปเดตความจำแล้ว`);
+}
+
+function undo() {
+  const results = currentShoe().results;
+  if (!results.length) return;
+  state.redoStack.push(results.pop());
+  rebuildLearningSession();
+  render();
+  showToast('ย้อนผลแล้ว · คำนวณความจำใหม่เรียบร้อย');
+}
+
+function redo() {
+  if (!state.redoStack.length) return;
+  const result = state.redoStack.pop();
+  currentShoe().results.push(result);
+  updateActiveSummary(result);
+  appendLearningResult(state.learningSession, result);
+  invalidateAnalysis();
+  render();
+  showToast('ทำผลซ้ำแล้ว · อัปเดตการเรียนรู้ใหม่');
+}
+
+function newShoe() {
+  if (currentShoe().results.length === 0) {
+    showToast('ชูปัจจุบันว่างอยู่แล้ว สามารถเริ่มบันทึกได้เลย');
+    return;
+  }
+  const number = state.shoes.filter((item) => item.results.length > 0).length + 1;
+  const id = `shoe-${Date.now()}-${number}`;
+  const shoe = { id, name: `ชู ${number}`, results: [] };
+  state.shoes.push(shoe);
+  state.activeShoeId = id;
+  state.activeSummary = summarizeResults([]);
+  state.recentDecisive = [];
+  startLearningShoe(state.learningSession, shoe);
+  state.redoStack = [];
+  invalidateAnalysis();
+  render();
+  showToast(`เริ่ม ${shoe.name} แล้ว · ความจำจาก ${number - 1} ชูก่อนหน้ายังคงอยู่`);
+}
+
+function renameShoe() {
+  const shoe = currentShoe();
+  const nextName = window.prompt('ตั้งชื่อชูปัจจุบัน', shoe.name);
+  if (nextName === null) return;
+  const name = String(nextName).trim().slice(0, 48);
+  if (!name) { showToast('ชื่อชูต้องไม่เป็นค่าว่าง'); return; }
+  shoe.name = name;
+  if (state.learningSession?.activeStats) state.learningSession.activeStats.name = name;
+  invalidateAnalysis();
+  render();
+  showToast('เปลี่ยนชื่อชูแล้ว');
+}
+
+function editShoe() {
+  const shoe = currentShoe();
+  if (!shoe.results.length) return;
+  const input = window.prompt('แก้ไขประวัติทั้งชู โดยคั่นผลด้วยช่องว่างหรือจุลภาค (รองรับ P, B, T)', shoe.results.join(' '));
+  if (input === null) return;
+  try {
+    const tokens = String(input).trim() ? String(input).trim().split(/[\s,;]+/) : [];
+    shoe.results = validateResults(tokens);
+    state.redoStack = [];
+    rebuildLearningSession();
+    render();
+    showToast('แก้ไขประวัติแล้ว · สร้างความจำและน้ำหนักโมเดลใหม่');
+  } catch (error) {
+    showToast(`แก้ไขไม่สำเร็จ: ${error.message}`);
+  }
+}
+
+function resetShoe() {
+  const shoe = currentShoe();
+  if (!shoe.results.length) return;
+  if (!window.confirm(`ต้องการล้างผล ${shoe.name} จำนวน ${shoe.results.length} มือหรือไม่? ชูอื่นจะยังอยู่และใช้เรียนรู้ต่อ`)) return;
+  shoe.results = [];
+  state.redoStack = [];
+  rebuildLearningSession();
+  render();
+  showToast('ล้างเฉพาะชูปัจจุบันแล้ว');
+}
+
+function clearMemory() {
+  if (!window.confirm('ต้องการล้างประวัติทุกชูและเริ่มความจำโมเดลใหม่ทั้งหมดหรือไม่? ควรส่งออก JSON สำรองก่อน')) return;
+  state.shoes = [{ id: `shoe-${Date.now()}`, name: 'ชู 1', results: [] }];
+  state.activeShoeId = state.shoes[0].id;
+  state.redoStack = [];
+  rebuildLearningSession();
+  render();
+  setText('dataStatus', 'ล้างประวัติทุกชูแล้ว · โมเดลเริ่มเรียนรู้ใหม่');
+  showToast('ล้างความจำทั้งหมดแล้ว');
+}
+
+function restoreBootstrapMemory() {
+  const currentTotal = state.shoes.reduce((total, shoe) => total + shoe.results.length, 0);
+  const seedHands = BOOTSTRAP_TRAINING_SHOES.reduce((sum, shoe) => sum + shoe.sequence.length, 0);
+  if (currentTotal && !window.confirm(`ต้องการแทนที่ประวัติปัจจุบัน ${state.shoes.length} ชู / ${currentTotal} มือ ด้วยฐานประวัติ ${BOOTSTRAP_TRAINING_SHOES.length} ชู / ${seedHands} มือหรือไม่? ควรส่งออก JSON สำรองก่อน`)) return;
+  const bootstrap = createBootstrapWorkspace();
+  state.shoes = bootstrap;
+  state.activeShoeId = bootstrap.at(-1).id;
+  state.redoStack = [];
+  rebuildLearningSession();
+  render();
+  setText('dataStatus', `โหลดฐานประวัติ ${BOOTSTRAP_TRAINING_SHOES.length} ชู / ${seedHands} มือแล้ว · วิเคราะห์ข้ามชูครบทุกประวัติ · พร้อมบันทึกชูใหม่`);
+  saveState();
+  showToast('โหลดฐานฝึกและสร้างความจำโมเดลใหม่แล้ว');
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+}
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function timestampName(extension) {
+  const now = new Date();
+  const pad = (number) => String(number).padStart(2, '0');
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  return `baccarat-atlas-ai-${stamp}.${extension}`;
+}
+
+function exportJson() {
+  downloadFile(timestampName('json'), JSON.stringify(exportWorkspace(state.shoes), null, 2), 'application/json');
+  setText('dataStatus', `ส่งออกแล้ว ${state.shoes.length} ชู · ใช้ไฟล์นี้เพื่อฝึกโมเดลต่อบนอุปกรณ์อื่น`);
+  showToast('ส่งออกความจำทุกชูเป็น JSON แล้ว');
+}
+
+function exportCsvFile() {
+  downloadFile(timestampName('csv'), exportWorkspaceCsv(state.shoes), 'text/csv');
+  setText('dataStatus', 'ส่งออก CSV แล้ว · มีคอลัมน์ชู ลำดับมือ และผล P/B/T');
+  showToast('ส่งออก CSV ทุกชูแล้ว');
+}
+
+async function importFile(file) {
+  if (!file) return;
+  try {
+    const content = await file.text();
+    const isCsv = file.name.toLowerCase().endsWith('.csv') || file.type.includes('csv');
+    const imported = isCsv ? parseWorkspaceCsv(content) : normalizeWorkspace(content);
+    const oldTotal = state.shoes.reduce((total, shoe) => total + shoe.results.length, 0);
+    const newTotal = imported.reduce((total, shoe) => total + shoe.results.length, 0);
+    if (oldTotal && !window.confirm(`นำเข้า ${imported.length} ชู / ${newTotal} มือ และแทนที่ประวัติเดิม ${state.shoes.length} ชู / ${oldTotal} มือ ใช่หรือไม่?`)) return;
+    state.shoes = imported.map((shoe, index) => ({
+      id: `import-${Date.now()}-${index}`,
+      name: shoe.name || `ชู ${index + 1}`,
+      results: validateResults(shoe.results)
+    }));
+    if (!state.shoes.length) state.shoes = [{ id: `shoe-${Date.now()}`, name: 'ชู 1', results: [] }];
+    state.activeShoeId = state.shoes.at(-1).id;
+    state.redoStack = [];
+    rebuildLearningSession();
+    render();
+    setText('dataStatus', `นำเข้าสำเร็จ ${state.shoes.length} ชู / ${newTotal} มือจาก ${file.name}`);
+    showToast('นำเข้าประวัติแล้ว · สร้างความจำโมเดลใหม่จากข้อมูลทั้งหมด');
+  } catch (error) {
+    setText('dataStatus', `นำเข้าไม่สำเร็จ: ${error.message}`);
+    showToast(`ไฟล์ไม่ถูกต้อง: ${error.message}`);
+  } finally {
+    $('importFile').value = '';
+  }
+}
+
+function handleKeyboard(event) {
+  const active = document.activeElement;
+  const editing = active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
+  if (editing || event.altKey || event.repeat) return;
+  const key = event.key.toLowerCase();
+  if ((event.ctrlKey || event.metaKey) && key === 'z') {
+    event.preventDefault();
+    if (event.shiftKey) redo(); else undo();
+  } else if ((event.ctrlKey || event.metaKey) && key === 'y') {
+    event.preventDefault(); redo();
+  } else if (!event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    if (key === 'p') addResult('P');
+    else if (key === 'b') addResult('B');
+    else if (key === 't') addResult('T');
+  }
+}
+
+function bindEvents() {
+  $('addP').addEventListener('click', () => addResult('P'));
+  $('addB').addEventListener('click', () => addResult('B'));
+  $('addT').addEventListener('click', () => addResult('T'));
+  $('undo').addEventListener('click', undo);
+  $('redo').addEventListener('click', redo);
+  $('editShoe').addEventListener('click', editShoe);
+  $('resetShoe').addEventListener('click', resetShoe);
+  $('newShoe').addEventListener('click', newShoe);
+  $('renameShoe').addEventListener('click', renameShoe);
+  $('clearMemory').addEventListener('click', clearMemory);
+  $('restoreBootstrap').addEventListener('click', restoreBootstrapMemory);
+  $('exportJson').addEventListener('click', exportJson);
+  $('exportCsv').addEventListener('click', exportCsvFile);
+  $('importButton').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', (event) => importFile(event.target.files?.[0]));
+  document.addEventListener('keydown', handleKeyboard);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushPendingSave();
+  });
+  window.addEventListener?.('pagehide', flushPendingSave);
+}
+
+loadState();
+bindEvents();
+rebuildLearningSession();
+render();
+
+
+
+
+
+
+  </script>
+</body>
+</html>
+
+
+
+
+

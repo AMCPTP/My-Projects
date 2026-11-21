@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b1020" />
+<title>Baccarat Analyzer V7.0 — Contextual Historical Intelligence</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#17233b;--line:#2a3855;--text:#edf3ff;--muted:#9aabc7;--blue:#4e9bff;--red:#ff6579;--green:#36d6ad;--amber:#ffc66d;--shadow:0 16px 46px #0003;--r:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 440px at 12% -10%,#1b2e53 0%,transparent 72%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}.wrap{max-width:1360px;margin:auto;padding:26px 20px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.brand{display:flex;gap:13px;align-items:center}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#328bff,#7457ef);font-weight:900;font-size:19px;box-shadow:0 10px 28px #286bcb44}h1{font-size:clamp(22px,3vw,34px);line-height:1.12;margin:0;letter-spacing:-.6px}.subtitle{font-size:12px;color:var(--muted);margin-top:5px}.save-pill,.tag{font-size:11px;border:1px solid #286b5a;background:#11372f;color:#a9f1d9;padding:6px 10px;border-radius:99px;white-space:nowrap}.save-pill.warn{border-color:#704052;background:#321d2b;color:#ffc0ca}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(180deg,#17233bf5,#121a2df7);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.kpi{padding:16px 18px;min-height:102px}.k-label,.muted{color:var(--muted);font-size:12px}.k-value{font-size:28px;font-weight:850;margin-top:7px;letter-spacing:-.6px}.k-note{font-size:11px;color:var(--muted)}.main{grid-template-columns:1fr;align-items:stretch}.section{padding:20px}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}h2{font-size:17px;margin:0;font-weight:800}h3{font-size:13px;margin:0 0 8px}.desc{color:var(--muted);font-size:12px;margin-top:4px}.prediction{padding:20px}.pred-top{display:flex;align-items:center;gap:14px}.pred-ball{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;background:#26334b;color:#b9c8e2;border:1px solid #43516d;flex:0 0 auto}.pred-ball.P{background:#15569e;color:#fff;border-color:#3989dc}.pred-ball.B{background:#9b2945;color:#fff;border-color:#df536d}.pred-ball.T{background:#16775f;color:#fff;border-color:#3bd1a2}.pred-label{font-weight:850;font-size:20px}.pred-reason{font-size:12px;color:var(--muted);margin-top:4px}.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.prob-card{background:#0d172a;border:1px solid #263650;border-radius:13px;padding:12px}.prob-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.prob-value{font-size:24px;font-weight:850;margin-top:3px}.track{height:7px;border-radius:99px;background:#263650;overflow:hidden;margin-top:8px}.fill{height:100%;border-radius:99px}.fill.P{background:var(--blue)}.fill.B{background:var(--red)}.fill.T{background:var(--green)}.note{font-size:11px;color:#afbdd5;background:#101d32;border:1px solid #293d5e;border-radius:11px;padding:11px 12px;margin-top:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick{min-height:82px;border:1px solid transparent;border-radius:14px;color:#fff;font-size:26px;font-weight:900;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}.pick small{font-size:11px;font-weight:650;margin-top:5px}.pick.P{background:linear-gradient(135deg,#2586f7,#174aaf)}.pick.B{background:linear-gradient(135deg,#da405e,#8e1e43)}.pick.T{background:linear-gradient(135deg,#1aa783,#12624f);grid-column:1/-1;min-height:56px;font-size:20px}.pick:hover,.tool:hover{filter:brightness(1.1);transform:translateY(-1px)}.tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tool{background:#202e49;border:1px solid #364967;color:#deebff;border-radius:10px;padding:9px 12px;font-size:12px}.tool.danger{background:#321d2b;border-color:#704052;color:#ffc0ca}.road{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;margin-top:12px}.road-chip{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:850}.road-chip.P{background:#1765bc}.road-chip.B{background:#ac2b48}.road-chip.T{background:#14785f}.history-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}.history-row{display:grid;grid-template-columns:52px 28px 1fr auto;gap:9px;align-items:center;background:#101a2d;border:1px solid #263650;border-radius:9px;padding:7px 9px;font-size:11px}.round,.time{color:var(--muted)}.mini{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-weight:850}.mini.P{background:#1765bc}.mini.B{background:#ac2b48}.mini.T{background:#14785f}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{background:#0e192b;border:1px solid #293956;border-radius:12px;padding:12px}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:20px;font-weight:850;margin-top:4px;word-break:break-word}.metric .sub{font-size:10px;color:var(--muted);margin-top:3px}.channel{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #263650}.channel:last-child{border-bottom:0}.channel-name{font-size:12px;font-weight:750}.channel-desc{font-size:10px;color:var(--muted)}.channel-track{height:9px;background:#263650;border-radius:99px;overflow:hidden}.channel-fill{height:100%;background:linear-gradient(90deg,#3189f7,#3bd2ac);border-radius:99px}.channel-weight{text-align:right;font-weight:850;font-size:12px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px;min-width:620px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #283751;white-space:nowrap}th{color:#aebfda;font-weight:750;background:#111d31;position:sticky;top:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.status{padding:7px 10px;border-radius:9px;background:#102c29;border:1px solid #246456;color:#aaf1d8;font-size:11px;display:inline-block}.status.warn{background:#30271b;border-color:#6c5834;color:#ffdda4}.status.off{background:#2e1c2b;border-color:#6d3a51;color:#ffc1ce}.empty{font-size:12px;color:#7e91b2;padding:14px 0}.error{color:#ff9eaa}.good{color:var(--green)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.divider{height:1px;background:#293954;margin:14px 0}.footer-note{color:#8d9db8;font-size:11px;margin-top:14px}.hide{display:none!important}.file-label{display:inline-flex;align-items:center}.file-label input{display:none}.badge{font-size:10px;border-radius:99px;padding:4px 8px;background:#1c2a43;color:#b8cae6;border:1px solid #364a6a}.small-title{font-size:13px;font-weight:800;margin:0 0 9px}.auto{display:flex;gap:8px;align-items:center;color:#b2c3df;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #38d9af}
+@media(max-width:900px){.main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:18px 12px 36px}.topbar{align-items:flex-start}.save-pill{max-width:115px;white-space:normal;text-align:center}.prob-grid{gap:6px}.prob-card{padding:9px}.prob-value{font-size:20px}.two,.three,.four,.two-col{grid-template-columns:1fr}.channel{grid-template-columns:112px 1fr 44px}.history-row{grid-template-columns:44px 26px 1fr}.time{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="logo">H7</div><div><h1>Baccarat Analyzer V7.0</h1><div class="subtitle">Contextual Historical Intelligence · เรียนรู้ความเก่งของผู้วิเคราะห์ตามชนิดสถานการณ์และทบทวนข้อผิดพลาด</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="badge" id="integrityStatus">กำลังตรวจสอบระบบ</span><div class="save-pill" id="saveStatus">● บันทึกในเบราว์เซอร์อัตโนมัติ</div></div>
+  </header>
+
+  <section class="grid kpis">
+    <div class="card kpi"><div class="k-label">ประวัติทั้งหมด</div><div class="k-value" id="kpiTotal">0</div><div class="k-note">ผลจริง P / B / Tie ทุก Shoe</div></div>
+    <div class="card kpi"><div class="k-label">จำนวน Shoe</div><div class="k-value" id="kpiShoes">0</div><div class="k-note">แยกลำดับภายในแต่ละ Shoe</div></div>
+    <div class="card kpi"><div class="k-label">คำคาดการณ์ที่บันทึกจริง</div><div class="k-value" id="kpiForecasts">0</div><div class="k-note">คำคาดการณ์ที่บันทึกก่อนทราบผลจริง</div></div>
+    <div class="card kpi"><div class="k-label">หลักฐานล่าสุด</div><div class="k-value" id="kpiEvidence">—</div><div class="k-note" id="kpiEvidenceNote">รอข้อมูล</div></div>
+  </section>
+
+  <section class="grid main">
+    <div class="card prediction section">
+      <div class="head"><div><h2>การประเมินจากประวัติ</h2><div class="desc">วิเคราะห์จากเหตุการณ์ย้อนหลังหลายระดับ ปรับเทียบด้วยผลจริง และแยกคำทายที่บันทึกจริงออกจากการจำลองย้อนหลัง</div></div><span class="status" id="engineStatus">AUTO · LEARNING</span></div>
+      <div class="pred-top"><div class="pred-ball" id="predBall">—</div><div><div class="pred-label" id="predLabel">กำลังรอข้อมูล</div><div class="pred-reason" id="predReason">ระบบจะประเมินหลังมีประวัติจริงเพียงพอ</div></div></div>
+      <div class="prob-grid">
+        <div class="prob-card"><div class="prob-head"><span>P · PLAYER</span><span id="pctP">—</span></div><div class="prob-value" id="probP">—</div><div class="track"><div class="fill P" id="barP" style="width:0"></div></div></div>
+        <div class="prob-card"><div class="prob-head"><span>B · BANKER</span><span id="pctB">—</span></div><div class="prob-value" id="probB">—</div><div class="track"><div class="fill B" id="barB" style="width:0"></div></div></div>
+        <div class="prob-card"><div class="prob-head"><span>T · TIE</span><span id="pctT">—</span></div><div class="prob-value" id="probT">—</div><div class="track"><div class="fill T" id="barT" style="width:0"></div></div></div>
+      </div>
+      <div class="note" id="evidenceNote">ระบบใช้หลักฐานจากประวัติจริงเท่านั้น จะงดคาดการณ์เมื่อข้อมูลหรือความแตกต่างของความน่าจะเป็นยังไม่เพียงพอ</div>
+      <div class="divider"></div>
+      <div class="grid three">
+        <div class="metric"><div class="label">ข้อมูลใน Shoe นี้</div><div class="value" id="mShoeN">0</div><div class="sub">จำนวนผลจริง</div></div>
+        <div class="metric"><div class="label">บริบทที่ตรงที่สุด</div><div class="value" id="mContextN">0</div><div class="sub" id="mContextOrder">รอข้อมูล</div></div>
+        <div class="metric"><div class="label">ส่วนต่างอันดับ 1–2</div><div class="value" id="mMargin">—</div><div class="sub">ความต่างของคะแนน</div></div>
+        <div class="metric"><div class="label">ฉันทามติของผู้วิเคราะห์</div><div class="value" id="mConsensus">—</div><div class="sub">น้ำหนักที่เห็นตรงกับผลอันดับหนึ่ง</div></div>
+        <div class="metric"><div class="label">ความเห็นที่แตกต่าง</div><div class="value" id="mDisagreement">—</div><div class="sub">ยิ่งสูงยิ่งควรระวัง</div></div>
+        <div class="metric"><div class="label">ความน่าเชื่อถือของหลักฐาน</div><div class="value" id="mReliability">—</div><div class="sub">ดัชนีภายใน ไม่ใช่โอกาสชนะ</div></div>
+        <div class="metric"><div class="label">ความแปลกใหม่ของเหตุการณ์</div><div class="value" id="mNovelty">—</div><div class="sub">สูงหมายถึงพบกรณีใกล้เคียงน้อย</div></div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="head"><div><h2>บันทึกผลจริง</h2><div class="desc">กดเฉพาะผลที่เกิดขึ้นจริง ระบบคำนวณ เรียนรู้ และปรับตัวเองทันที</div></div><span class="badge" id="activeShoeLabel">Shoe 1</span></div>
+      <div class="actions">
+        <button class="pick P" id="addP">P<small>PLAYER</small></button>
+        <button class="pick B" id="addB">B<small>BANKER</small></button>
+        <button class="pick T" id="addT">TIE · เสมอ</button>
+      </div>
+      <div class="tool-row">
+        <button class="tool" id="newShoeBtn">＋ เริ่ม Shoe ใหม่</button>
+        <button class="tool" id="undoBtn">↶ ย้อนกลับ 1 ตา</button>
+      </div>
+      <div class="tool-row">
+        <button class="tool" id="exportBtn">↓ ส่งออก CSV</button>
+        <button class="tool" id="exportJsonBtn">สำรอง JSON</button>
+        <label class="tool file-label" for="importFile" id="importBtn">นำเข้า CSV / JSON<input type="file" id="importFile" accept=".csv,.json,text/csv,application/json"></label>
+        <button class="tool danger" id="resetBtn">ล้างประวัติทั้งหมด</button>
+      </div>
+      <div class="divider"></div>
+      <div class="head"><div><h3>ลำดับผลใน Shoe ปัจจุบัน</h3><div class="desc" id="roadMeta">0 ตา</div></div><span class="muted" id="latestRound">ยังไม่มีข้อมูล</span></div>
+      <div class="road" id="road"><div class="empty">ยังไม่มีผลใน Shoe นี้</div></div>
+    </div>
+  </section>
+
+  <section class="grid two" style="margin-top:16px">
+    <div class="card section">
+      <div class="head"><div><h2>ความทรงจำจากประวัติทั้งหมด</h2><div class="desc">นับผล P/B/T จริงทุก Shoe · ไม่เชื่อมลำดับข้ามขอบ Shoe</div></div><span class="badge">RAW HISTORY</span></div>
+      <div class="grid three">
+        <div class="metric"><div class="label">P · PLAYER</div><div class="value" id="countP">0</div><div class="sub" id="shareP">0%</div></div>
+        <div class="metric"><div class="label">B · BANKER</div><div class="value" id="countB">0</div><div class="sub" id="shareB">0%</div></div>
+        <div class="metric"><div class="label">T · TIE</div><div class="value" id="countT">0</div><div class="sub" id="shareT">0%</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid two">
+        <div class="metric"><div class="label">ข้อมูลที่มีน้ำหนักตามระยะเวลา</div><div class="value" id="recentDist">—</div><div class="sub">ปรับลดน้ำหนักของข้อมูลเก่าตามอายุ ไม่ลบทิ้งจากฐานประวัติ</div></div>
+        <div class="metric"><div class="label">จำนวนข้อมูลที่นำมาประเมิน</div><div class="value" id="historyN">0</div><div class="sub">ประวัติทั้งหมดที่อ่านได้</div></div>
+      </div>
+      <div class="note">ผล Tie ถูกเก็บและนำไปคำนวณเป็นผลลัพธ์หนึ่งในสามเสมอ ไม่ถูกตัดทิ้งจากการเรียนรู้ ส่วนบริบทลำดับจะถูกแยกในแต่ละ Shoe เพื่อไม่สร้างการเชื่อมต่อที่ไม่เคยเกิดขึ้นจริง</div>
+    </div>
+    <div class="card section">
+      <div class="head"><div><h2>Risk Guard และการตรวจจับความเปลี่ยนแปลง</h2><div class="desc">เฝ้าระวังคำคาดการณ์จริง พร้อมเปรียบเทียบการกระจายผลช่วงใหม่กับอดีต</div></div><span class="status" id="guardStatus">เฝ้าระวังอัตโนมัติ</span></div>
+      <div class="grid four">
+        <div class="metric"><div class="label">พลาดติดต่อกัน</div><div class="value" id="guardMiss">0</div><div class="sub">จากคำคาดการณ์ที่ไม่ใช่ HOLD</div></div>
+        <div class="metric"><div class="label">ผลที่สังเกตระหว่างพัก</div><div class="value" id="guardRecovery">0 / 3</div><div class="sub">นับเฉพาะผล P/B</div></div>
+        <div class="metric"><div class="label">สถานะการชี้นำ</div><div class="value" id="guardAction">พร้อม</div><div class="sub">ระบบปรับเอง</div></div>
+        <div class="metric"><div class="label">สัญญาณการเปลี่ยนแปลง</div><div class="value" id="regimeStatus">รอข้อมูล</div><div class="sub" id="regimeValue">เปรียบเทียบผลล่าสุดกับอดีต</div></div>
+      </div>
+      <div class="note" id="guardNote">Risk Guard สร้างจากการทดสอบ V7 ตามเวลา และแยกจากคำคาดการณ์ที่บันทึกไว้จริง</div>
+      <div class="note" id="regimeNote">ระบบตรวจจับความเปลี่ยนแปลงจากการกระจายผลช่วงล่าสุด โดยไม่ลบประวัติเก่า</div>
+    </div>
+  </section>
+
+  <section class="card section" style="margin-top:16px">
+    <div class="head"><div><h2>ผู้วิเคราะห์หลายแนวทางและน้ำหนักที่เรียนรู้ได้</h2><div class="desc">ทดสอบแต่ละแนวทางกับผลที่เกิดจริงทีละตา ปรับน้ำหนักจาก Brier Score ระยะสั้นและระยะยาว พร้อมคงน้ำหนักขั้นต่ำให้ทุกแนวทาง</div></div><span class="badge">ADAPTIVE ENSEMBLE</span></div>
+    <div id="channelList"><div class="empty">รอข้อมูล</div></div>
+    <div class="note">น้ำหนักที่แสดงคือสัดส่วนการรวมข้อมูล ไม่ใช่โอกาสชนะ ระบบผสมคะแนนช่วงสั้นและยาว ไม่ปล่อยให้ผู้วิเคราะห์ตัวเดียวครอบงำ และลดการปรับน้ำหนักเมื่อข้อมูลยังน้อย ผู้วิเคราะห์จากความทรงจำข้อผิดพลาดจะอาศัยเฉพาะเหตุการณ์ก่อนหน้าเท่านั้น</div>
+  </section>
+
+  <section class="card section" style="margin-top:16px">
+    <div class="head"><div><h2>ค้นคืนเหตุการณ์ใกล้เคียงจากประวัติทั้งหมด</h2><div class="desc">เปรียบเทียบลำดับผล ความต่อเนื่อง การสลับฝั่ง ระยะห่าง Tie และช่วงของ Shoe กับกรณีที่เคยเกิดขึ้น แล้วดูผลจริงที่ตามมา</div></div><span class="badge">CASE RETRIEVAL</span></div>
+    <div class="grid four">
+      <div class="metric"><div class="label">กรณีใกล้เคียงที่เลือก</div><div class="value" id="analogCount">0</div></div>
+      <div class="metric"><div class="label">กรณีตัวแทนที่นำมาจัดอันดับ</div><div class="value" id="analogRaw">0</div></div>
+      <div class="metric"><div class="label">ความคล้ายเฉลี่ย</div><div class="value" id="analogQuality">—</div></div>
+      <div class="metric"><div class="label">จำนวนตัวอย่างเชิงประสิทธิผล</div><div class="value" id="analogEffective">0.0</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="grid two">
+      <div><h3>เหตุการณ์ในอดีตที่ใกล้เคียงที่สุด</h3><div id="analogList" class="history-list"><div class="empty">รอข้อมูล</div></div></div>
+      <div><h3>กรณีผิดที่ใกล้เคียงและใช้แก้ไข</h3><div class="grid two" style="margin-bottom:10px"><div class="metric"><div class="label">กรณีผิดที่พบ</div><div class="value" id="errorAnalogCount">0</div></div><div class="metric"><div class="label">แรงปรับแก้จากข้อผิดพลาด</div><div class="value" id="errorAlpha">0%</div></div></div><div id="errorAnalogList" class="history-list"><div class="empty">ยังไม่มีข้อมูล</div></div></div>
+    </div>
+    <div class="note">ระบบทำดัชนีจากประวัติทั้งหมด และจัดอันดับกรณีตัวแทนที่กระจายจากหลายช่วงเวลาเพื่อให้ค้นหาได้รวดเร็ว โดยเทียบเฉพาะสถานการณ์ที่เกิดก่อนผลจริงและแยกกรณีทายผิดออกจากกรณีทั่วไป ผลที่เห็นในอดีตไม่ใช่กฎตายตัวว่าครั้งต่อไปต้องเกิดเหมือนกัน</div>
+  </section>
+
+  <section class="grid two" style="margin-top:16px">
+    <div class="card section">
+      <div class="head"><div><h2>การตรวจสอบย้อนหลังแบบ Walk-forward</h2><div class="desc">จำลองการค้นคืนกรณีตามลำดับเวลา: แต่ละตาใช้เฉพาะเหตุการณ์ที่เกิดก่อนหน้า แล้วค่อยเปิดเผยผลจริงเพื่อเรียนรู้</div></div><span class="badge">NO FUTURE LEAKAGE</span></div>
+      <div class="grid two">
+        <div class="metric"><div class="label">จุดทดสอบย้อนหลัง</div><div class="value" id="wfN">0</div></div>
+        <div class="metric"><div class="label">Accuracy ของจุดที่เลือก</div><div class="value" id="wfAcc">—</div></div>
+        <div class="metric"><div class="label">Brier Score · ระบบ</div><div class="value" id="wfBrier">—</div></div>
+        <div class="metric"><div class="label">Brier Score · ฐานข้อมูล</div><div class="value" id="wfBaseBrier">—</div></div>
+        <div class="metric"><div class="label">Log Loss · ระบบ</div><div class="value" id="wfLogLoss">—</div></div>
+        <div class="metric"><div class="label">Coverage · เลือกคาดการณ์</div><div class="value" id="wfCoverage">—</div></div>
+      </div>
+      <div class="note" id="wfNote">ผลทดสอบจำลองและคำทำนายที่บันทึกจริงจะแสดงแยกกัน ทุกจุดใช้เฉพาะข้อมูลก่อนผลจริง</div>
+      <div class="divider"></div>
+      <h3>ตรวจสอบคำคาดการณ์ที่เคยบันทึกจริง</h3>
+      <div class="grid four">
+        <div class="metric"><div class="label">คำทายจริงทั้งหมด</div><div class="value" id="savedForecastN">0</div></div>
+        <div class="metric"><div class="label">Accuracy ที่บันทึกจริง</div><div class="value" id="savedForecastAcc">—</div></div>
+        <div class="metric"><div class="label">Brier ที่บันทึกจริง</div><div class="value" id="savedForecastBrier">—</div></div>
+        <div class="metric"><div class="label">แหล่งคำทำนาย</div><div class="value" id="savedForecastVersions">—</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid three">
+        <div class="metric"><div class="label">จำนวนจุดที่ปรับเทียบ</div><div class="value" id="calibrationStatus">0</div></div>
+        <div class="metric"><div class="label">Brier ล่าสุดหลังปรับเทียบ</div><div class="value" id="calibrationBrier">—</div></div>
+        <div class="metric"><div class="label">ตรวจสอบโครงสร้างประวัติ</div><div class="value" id="dataAudit">ยังไม่ตรวจสอบ</div></div>
+      </div>
+    </div>
+    <div class="card section">
+      <div class="head"><div><h2>หน่วยความจำข้อผิดพลาดและการแก้ไข</h2><div class="desc">เก็บกรณีที่โมเดลเคยทายผิด แล้วค้นหากรณีคล้ายกันเพื่อปรับค่าประเมินด้วยความคลาดเคลื่อนที่เกิดขึ้นจริง</div></div><span class="badge">ERROR MEMORY</span></div>
+      <div class="grid two">
+        <div class="metric"><div class="label">จุดที่ระบบเลือกคาดการณ์ในการทดสอบ</div><div class="value" id="v3SavedN">0</div></div>
+        <div class="metric"><div class="label">คาดการณ์ผิดจากจุดที่เลือก</div><div class="value" id="v3MissN">0</div></div>
+        <div class="metric"><div class="label">กรณีที่จดจำเพื่อเปรียบเทียบ</div><div class="value" id="memoryCases">0</div></div>
+        <div class="metric"><div class="label">จำนวนสถานการณ์ที่คำทายหลักเคยพลาด</div><div class="value" id="memoryMisses">0</div></div>
+      </div>
+      <div class="divider"></div>
+      <h3>ความคลาดเคลื่อนล่าสุด</h3>
+      <div id="errorList" class="history-list"><div class="empty">ยังไม่มีข้อผิดพลาดจากจุดทดสอบย้อนหลัง</div></div>
+      <div class="footer-note" id="legacyNote">ประวัติ V3/V4/V5 จะถูกเก็บไว้ และคำทำนายเดิมที่มีความน่าจะเป็นจะถูกตรวจสอบแยกจากการจำลอง V7</div>
+    </div>
+  </section>
+
+  <section class="card section" style="margin-top:16px">
+    <div class="head"><div><h2>ประวัติผลที่บันทึก</h2><div class="desc">เรียงจากใหม่ไปเก่า · ข้อมูลต้นฉบับยังคงเดิมจนกว่าคุณจะย้อนกลับหรือล้างข้อมูล</div></div><span class="badge" id="historyCountLabel">0 รายการ</span></div>
+    <div class="history-list" id="historyList"><div class="empty">ประวัติจะปรากฏที่นี่</div></div>
+  </section>
+
+  <div class="footer-note">V7.0 ทำงานภายในเบราว์เซอร์ บันทึกข้อมูลลงเครื่องนี้ และสร้างดัชนีเหตุการณ์ใหม่จากประวัติทุกครั้งที่มีการเปลี่ยนแปลง · รายงานคำทำนายที่บันทึกจริงแยกจากการจำลองย้อนหลัง · ฐานประวัติไม่เกิน 600 กรณีจะเทียบทุกกรณี; ฐานที่ใหญ่กว่านั้นใช้ตัวแทนกระจายทั่วประวัติร่วมกับดัชนีบริบทเพื่อควบคุมเวลา ประวัติที่มากขึ้นไม่ได้รับประกันว่าจะทำนายแม่นขึ้นหรือสร้างกำไร</div>
+</div>
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#192941;border:1px solid #415879;color:#f1f6ff;padding:11px 16px;border-radius:12px;box-shadow:0 12px 35px #0007;transition:.2s;z-index:100;font-size:12px"></div>
+<script>
+(() => {
+'use strict';
+
+const MODEL_VERSION = '7.0-contextual-historical-intelligence';
+const STORAGE_KEY = 'baccarat_autonomous_v7_state';
+const LEGACY_STORAGE_KEYS = [
+  'baccarat_autonomous_v6_state',
+  'baccarat_case_based_v5_state',
+  'baccarat_adaptive_v4_state',
+  'baccarat_history_first_v3_state',
+  'baccarat_analyzer_pro_state_v2'
+];
+const LEGACY_OLD_KEY = 'baccarat_analyzer_pro_history_v1';
+const CLASSES = ['P','B','T'];
+const CLASS_LABEL = {P:'PLAYER',B:'BANKER',T:'TIE'};
+const MAX_CONTEXT = 8;
+const MAX_CASE_CANDIDATES = 420;
+const MAX_EXHAUSTIVE_CASES = 600;
+const MAX_GLOBAL_SAMPLE = 100;
+const MAX_NEIGHBORS = 24;
+const UNIFORM = {P:1/3,B:1/3,T:1/3};
+const CHANNELS = [
+  {id:'anchor',name:'ฐานสถิติอ้างอิงน้ำหนักต่ำ',desc:'ใช้ภาพรวมเป็นจุดตรวจสอบเท่านั้น จำกัดอิทธิพลไม่ให้ครอบงำ'},
+  {id:'recent',name:'บริบทระยะสั้น',desc:'เรียนรู้จากช่วงล่าสุดโดยไม่กำหนดว่าฝั่งที่ออกมากกว่าจะต้องออกต่อ'},
+  {id:'shoe',name:'บริบทภายใน Shoe',desc:'เปรียบเทียบเฉพาะประวัติใน Shoe ปัจจุบันโดยไม่เชื่อมข้าม Shoe'},
+  {id:'suffix',name:'ลำดับย้อนหลังหลายระดับ',desc:'ทดสอบบริบทก่อนหน้า 1–8 ผลแบบลำดับเวลา'},
+  {id:'transition',name:'ความสัมพันธ์การเปลี่ยนผล',desc:'เรียนรู้ผลถัดไปจากความสัมพันธ์ 1–3 ขั้นก่อนหน้า'},
+  {id:'rhythm',name:'จังหวะและระยะห่าง',desc:'เปรียบเทียบ run length, switch rate และระยะห่าง Tie'},
+  {id:'episode',name:'เหตุการณ์ย่อยที่เกิดซ้ำ',desc:'เปรียบเทียบเหตุการณ์สั้นใน Shoe อื่นโดยไม่กำหนดผลล่วงหน้า'},
+  {id:'eventMemory',name:'ค้นคืนกรณีใกล้เคียง',desc:'ค้นเหตุการณ์เก่าจากดัชนีหลายคุณลักษณะและจัดอันดับความคล้าย'},
+  {id:'drift',name:'ตรวจจับการเปลี่ยนแปลง',desc:'ลดการยึดติดอดีตเมื่อข้อมูลช่วงใหม่เปลี่ยนไป'}
+];
+const DEFAULT_WEIGHTS = {anchor:.02,recent:.11,shoe:.07,suffix:.16,transition:.15,rhythm:.10,episode:.10,eventMemory:.22,drift:.07};
+const WEIGHT_CAPS = {anchor:.03,recent:.18,shoe:.15,suffix:.24,transition:.23,rhythm:.19,episode:.18,eventMemory:.32,drift:.16};
+const $ = id => document.getElementById(id);
+let records = [];
+let activeShoeId = 1;
+let engine = null;
+let toastTimer = null;
+let cacheSignature = '';
+let cacheResult = null;
+
+function safeJson(value,fallback=null){try{return JSON.parse(value);}catch(e){return fallback;}}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function emptyCounts(){return {P:0,B:0,T:0};}
+function addOutcome(c,side,amount=1){if(c&&CLASSES.includes(side))c[side]=(c[side]||0)+amount;}
+function countTotal(c){return CLASSES.reduce((n,k)=>n+(Number(c?.[k])||0),0);}
+function normalizeDist(d){const v=CLASSES.map(k=>Math.max(0,Number(d?.[k])||0));const z=v.reduce((a,b)=>a+b,0);if(!Number.isFinite(z)||z<=0)return {...UNIFORM};return {P:v[0]/z,B:v[1]/z,T:v[2]/z};}
+function distFromCounts(counts,prior=UNIFORM,priorN=1){return normalizeDist({P:(counts?.P||0)+(prior?.P||0)*priorN,B:(counts?.B||0)+(prior?.B||0)*priorN,T:(counts?.T||0)+(prior?.T||0)*priorN});}
+function cloneDist(d){return {P:d.P,B:d.B,T:d.T};}
+function topClass(dist){return CLASSES.slice().sort((a,b)=>dist[b]-dist[a])[0];}
+function sortedProb(dist){return CLASSES.map(side=>({side,p:dist[side]})).sort((a,b)=>b.p-a.p);}
+function forecastPick(dist){const s=sortedProb(dist),top=s[0],margin=top.p-s[1].p;return {pick:(top.p>=.455&&margin>=.055)?top.side:'HOLD',top:top.side,topP:top.p,margin};}
+function normalizeAnyForecast(f){
+  if(!f||typeof f!=='object')return null;
+  const pick=String(f.pick||f.forecast_pick||'').toUpperCase();
+  const raw=f.probabilities||f.probability||null;
+  if(!pick&&!raw&&!f.modelVersion&&!f.model_version)return null;
+  const validPick=['P','B','T','HOLD'].includes(pick)?pick:'HOLD';
+  const rawValues=raw?CLASSES.map(k=>Number(raw[k])):[];
+  const hasProbability=rawValues.some(v=>Number.isFinite(v)&&v>0);
+  const probabilities=hasProbability?normalizeDist(raw):null;
+  return {modelVersion:String(f.modelVersion||f.model_version||'legacy'),pick:validPick,probabilities,at:Number(f.at)||null,
+    guardLocked:!!f.guardLocked,reason:String(f.reason||''),historyN:Math.max(0,Number(f.historyN)||0)};
+}
+function normalizeV7Forecast(f){
+  const x=normalizeAnyForecast(f);
+  if(!x||x.modelVersion!==MODEL_VERSION||!x.probabilities)return null;
+  return x;
+}
+function normalizeRecords(list){
+  if(!Array.isArray(list))return [];
+  const out=[],rounds=new Map();
+  for(const raw of list){
+    if(!raw||!CLASSES.includes(String(raw.side||'').toUpperCase()))continue;
+    const side=String(raw.side).toUpperCase();
+    const shoe=Number(raw.shoeId??raw.shoe_id),shoeId=Number.isFinite(shoe)&&shoe>0?Math.floor(shoe):1;
+    const round=(rounds.get(shoeId)||0)+1;rounds.set(shoeId,round);
+    const incoming=raw.forecastBefore??raw.forecast_before??null;
+    const v7=normalizeV7Forecast(incoming);
+    const archived=[];
+    const addArchived=f=>{
+      const x=normalizeAnyForecast(f);if(!x)return;
+      const key=JSON.stringify([x.modelVersion,x.pick,x.at,x.probabilities]);
+      if(!archived.some(y=>JSON.stringify([y.modelVersion,y.pick,y.at,y.probabilities])===key))archived.push(x);
+    };
+    if(incoming&&!v7)addArchived(incoming);
+    if(Array.isArray(raw.historicalForecasts))for(const f of raw.historicalForecasts)addArchived(f);
+    addArchived(raw.legacyForecast??raw.legacy_forecast??null);
+    if(!archived.length&&raw.forecast_pick)addArchived({modelVersion:raw.forecast_model_version||'legacy-csv',pick:raw.forecast_pick,probabilities:{P:raw.forecast_probability_p,B:raw.forecast_probability_b,T:raw.forecast_probability_t}});
+    const at=Number(raw.at??raw.timestamp);
+    out.push({side,at:Number.isFinite(at)&&at>0?at:Date.now(),shoeId,
+      shoeRound:Math.max(1,Math.floor(Number(raw.shoeRound??raw.shoe_round)||round)),forecastBefore:v7,legacyForecast:null,historicalForecasts:archived});
+  }
+  return out;
+}
+function nextShoeId(){return records.reduce((m,r)=>Math.max(m,r.shoeId||0),0)+1;}
+function saveState(){
+  try{
+    const payload=JSON.stringify({format:'BaccaratAutonomousHistoricalIntelligence',version:7,modelVersion:MODEL_VERSION,activeShoeId,records});
+    localStorage.setItem(STORAGE_KEY,payload);
+    $('saveStatus').textContent=`● บันทึกแล้ว · ${(payload.length/1024).toFixed(0)} KB`;
+    $('saveStatus').className='save-pill';return true;
+  }catch(e){
+    $('saveStatus').textContent='⚠ พื้นที่บันทึกเต็ม · กรุณาสำรอง JSON';
+    $('saveStatus').className='save-pill warn';return false;
+  }
+}
+function loadState(){
+  for(const key of [STORAGE_KEY,...LEGACY_STORAGE_KEYS]){
+    try{const x=safeJson(localStorage.getItem(key));if(x&&Array.isArray(x.records)){
+      records=normalizeRecords(x.records);activeShoeId=Number(x.activeShoeId)||nextShoeId();
+      if(key!==STORAGE_KEY)saveState();return;
+    }}catch(e){}
+  }
+  try{const old=safeJson(localStorage.getItem(LEGACY_OLD_KEY));if(Array.isArray(old)){records=normalizeRecords(old);activeShoeId=nextShoeId();saveState();}}catch(e){}
+}
+function hashRecords(){let h=2166136261;for(const r of records){const s=`${r.shoeId}:${r.shoeRound}:${r.side}:${r.at}:${r.forecastBefore?.pick||''}:${r.forecastBefore?.probabilities?.P||''}:${r.legacyForecast?.pick||''};`;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}}return `${records.length}:${h>>>0}`;}
+function makePerformance(){return Object.fromEntries(CHANNELS.map(c=>[c.id,{n:0,shortBrier:null,longBrier:null,shortLogLoss:null,longLogLoss:null,contexts:new Map()}]));}
+function updatePerformance(perf,p,actual,keys=[]){
+  const bs=brier(p,actual),ll=logLoss(p,actual);
+  perf.shortBrier=updateEma(perf.shortBrier,bs,.10);perf.longBrier=updateEma(perf.longBrier,bs,.018);
+  perf.shortLogLoss=updateEma(perf.shortLogLoss,ll,.10);perf.longLogLoss=updateEma(perf.longLogLoss,ll,.018);perf.n++;
+  for(const key of keys){let cell=perf.contexts.get(key);if(!cell){cell={n:0,shortBrier:null,longBrier:null,shortLogLoss:null,longLogLoss:null};perf.contexts.set(key,cell);}
+    cell.shortBrier=updateEma(cell.shortBrier,bs,.14);cell.longBrier=updateEma(cell.longBrier,bs,.035);
+    cell.shortLogLoss=updateEma(cell.shortLogLoss,ll,.14);cell.longLogLoss=updateEma(cell.longLogLoss,ll,.035);cell.n++;
+  }
+}
+function makeIndex(){return {by1:new Map(),by2:new Map(),by3:new Map(),byRun:new Map(),byRhythm:new Map(),start:[],all:[]};}
+function makeState(){return {counts:emptyCounts(),shoes:new Map(),sequences:new Map(),contexts:Array.from({length:MAX_CONTEXT+1},()=>new Map()),rhythmContexts:new Map(),episodeContexts:new Map(),cases:[],caseIndex:makeIndex(),errorCases:[],errorIndex:makeIndex(),performance:makePerformance(),calibration:{bias:emptyCounts(),n:0,shortBrier:null,longBrier:null},globalN:0,outcomeTrail:[],lastRound:new Map(),errorMeta:{total:0,savedForecastErrors:0,simulatedErrors:0},dataAudit:{duplicateRounds:0,roundGaps:0}};}
+function contextKey(seq,k){return seq.slice(-k).join('');}
+function updateEma(old,value,alpha){return old==null?value:(1-alpha)*old+alpha*value;}
+function brier(p,actual){return CLASSES.reduce((z,k)=>z+(p[k]-(k===actual?1:0))**2,0);}
+function logLoss(p,actual){return -Math.log(Math.max(1e-9,p[actual]));}
+
+function updateCalibration(cal,p,actual){
+  const alpha=cal.n<30?.06:.025;
+  for(const k of CLASSES)cal.bias[k]=clamp(updateEma(cal.bias[k],(k===actual?1:0)-p[k],alpha),-.12,.12);
+  const sum=CLASSES.reduce((z,k)=>z+cal.bias[k],0)/3;for(const k of CLASSES)cal.bias[k]-=sum;
+  const bs=brier(p,actual);cal.shortBrier=updateEma(cal.shortBrier,bs,.10);cal.longBrier=updateEma(cal.longBrier,bs,.02);cal.n++;
+}
+function applyCalibration(p,cal){
+  if(!cal||cal.n<18)return cloneDist(p);
+  const strength=Math.min(.62,cal.n/(cal.n+70));
+  const out={};for(const k of CLASSES)out[k]=Math.max(.015,p[k]+cal.bias[k]*strength);
+  return normalizeDist(out);
+}
+function detectRegime(st){
+  const trail=st.outcomeTrail||[];
+  if(trail.length<60)return {shift:false,score:0,recent:cloneDist(UNIFORM),reference:cloneDist(UNIFORM),recentN:Math.min(30,trail.length),referenceN:0};
+  const recent=trail.slice(-30),reference=trail.slice(-120,-30);
+  const smooth=a=>normalizeDist({P:a.filter(x=>x==='P').length+1,B:a.filter(x=>x==='B').length+1,T:a.filter(x=>x==='T').length+1});
+  const r=smooth(recent),b=smooth(reference);let tv=0;for(const k of CLASSES)tv+=Math.abs(r[k]-b[k]);tv*=.5;
+  return {shift:reference.length>=30&&tv>=.18,score:tv,recent:r,reference:b,recentN:recent.length,referenceN:reference.length};
+}
+function boundedWeights(raw,ids){
+  const out={},free=ids.slice();let remaining=1;
+  ids.forEach(id=>out[id]=0);
+  for(let pass=0;pass<ids.length+2&&free.length;pass++){
+    let total=free.reduce((z,id)=>z+Math.max(.0001,raw[id]||0),0);
+    const over=free.filter(id=>remaining*Math.max(.0001,raw[id]||0)/total>WEIGHT_CAPS[id]+1e-12);
+    if(!over.length){for(const id of free)out[id]=remaining*Math.max(.0001,raw[id]||0)/total;remaining=0;break;}
+    for(const id of over){out[id]=WEIGHT_CAPS[id];remaining-=out[id];free.splice(free.indexOf(id),1);}
+  }
+  if(free.length&&remaining>1e-10){const each=remaining/free.length;for(const id of free)out[id]=Math.min(WEIGHT_CAPS[id],each);}
+  const sum=ids.reduce((z,id)=>z+out[id],0)||1;for(const id of ids)out[id]/=sum;
+  return out;
+}
+function computeWeights(st,ids,regime,ctx=null){
+  const prior={};ids.forEach(id=>prior[id]=DEFAULT_WEIGHTS[id]||1/ids.length);
+  if(st.globalN<45)return boundedWeights(prior,ids);
+  const keys=contextPerformanceKeys(ctx||makeContext([])),losses={},localStrengthById={};let best=Infinity;
+  for(const id of ids){
+    const perf=st.performance[id];
+    let globalLoss=.5;
+    if(perf.n>=24&&perf.shortBrier!=null&&perf.longBrier!=null){const shortShare=regime?.shift?.62:.42;globalLoss=shortShare*perf.shortBrier+(1-shortShare)*perf.longBrier;}
+    let localSum=0,localWeight=0,localEvidence=0;
+    keys.forEach((key,idx)=>{const cell=perf.contexts?.get(key);if(!cell||cell.n<8||cell.shortBrier==null||cell.longBrier==null)return;
+      const w=(cell.n/(cell.n+16))/(1+idx*.35),shortShare=regime?.shift?.68:.48;
+      localSum+=(shortShare*cell.shortBrier+(1-shortShare)*cell.longBrier)*w;localWeight+=w;localEvidence+=cell.n/(1+idx*.35);
+    });
+    const localLoss=localWeight?localSum/localWeight:globalLoss;
+    const localStrength=localWeight?Math.min(.68,Math.max(0,(localEvidence-7)/(localEvidence+30))):0;
+    losses[id]=globalLoss*(1-localStrength)+localLoss*localStrength;
+    localStrengthById[id]=localStrength;best=Math.min(best,losses[id]);
+  }
+  if(!Number.isFinite(best))return boundedWeights(prior,ids);
+  const learned={};let total=0;for(const id of ids){learned[id]=Math.exp(-4.5*Math.max(0,(losses[id]??.5)-best));total+=learned[id];}
+  for(const id of ids)learned[id]/=total||1;
+  const adapt=Math.min(.66,Math.max(0,(st.globalN-35)/(st.globalN+125))*.90),mixed={};
+  ids.forEach(id=>mixed[id]=(1-adapt)*prior[id]+adapt*learned[id]);return boundedWeights(mixed,ids);
+}
+function blendChannels(channels,weights,ids){const out={P:0,B:0,T:0};for(const id of ids)for(const k of CLASSES)out[k]+=(channels[id]?.[k]||0)*(weights[id]||0);return normalizeDist(out);}
+function runBucket(seq){if(!seq.length)return 'S';const last=seq[seq.length-1];let n=0;for(let i=seq.length-1;i>=0&&seq[i]===last;i--)n++;return n>=5?'5+':String(n);}
+function makeContext(seq){
+  const tail=seq.slice(-12),n=seq.length,last=tail.length?tail[tail.length-1]:'S';
+  let run=0,switches=0,ties=0,tieGap=12;
+  if(tail.length){for(let i=tail.length-1;i>=0&&tail[i]===last;i--)run++;for(let i=0;i<tail.length;i++){if(tail[i]==='T'){ties++;tieGap=tail.length-1-i;}}for(let i=1;i<tail.length;i++)if(tail[i]!==tail[i-1])switches++;}
+  const transitions=[];for(let i=Math.max(1,tail.length-7);i<tail.length;i++)transitions.push(tail[i-1]+tail[i]);
+  const pairSet=new Set();for(let i=1;i<tail.length;i++)pairSet.add(tail[i-1]+tail[i]);
+  const counts=emptyCounts();tail.forEach(x=>addOutcome(counts,x));
+  const distribution=tail.length?normalizeDist(counts):cloneDist(UNIFORM);
+  const switchRate=tail.length>1?switches/(tail.length-1):0,tieDensity=tail.length?ties/tail.length:0;
+  const switchBucket=switchRate<.25?'LOW':switchRate<.60?'MID':'HIGH';
+  const tieBucket=tieGap>=8?'8+':String(Math.floor(tieGap/2)*2);
+  return {tail,n,last,run,switchRate,switchBucket,ties,tieDensity,tieGap,tieBucket,transitions,pairSet,distribution,phase:Math.min(1,n/24),runBucket:runBucket(seq)};
+}
+function contextPerformanceKeys(ctx){
+  if(!ctx)return [];
+  const phase=ctx.n<8?'EARLY':ctx.n<16?'MID':'LATE';
+  return [
+    `last-run:${ctx.last}|${ctx.runBucket}`,
+    `rhythm:${ctx.last}|${ctx.switchBucket}|${ctx.tieBucket}`,
+    `run-switch:${ctx.runBucket}|${ctx.switchBucket}`,
+    `phase:${phase}|${ctx.last}`
+  ];
+}
+function contextSimilarity(a,b){
+  if(!a||!b)return 0;if(!a.tail.length||!b.tail.length)return (!a.tail.length&&!b.tail.length)?1:.05;
+  let suffix=0,suffixW=0;for(let lag=1;lag<=Math.min(8,a.tail.length,b.tail.length);lag++){const w=1/(1+.22*(lag-1));suffixW+=w;if(a.tail[a.tail.length-lag]===b.tail[b.tail.length-lag])suffix+=w;}suffix=suffixW?suffix/suffixW:0;
+  const setA=a.pairSet||new Set(),setB=b.pairSet||new Set();let common=0;for(const x of setA)if(setB.has(x))common++;const pairSet=(setA.size||setB.size)?common/(setA.size+setB.size-common):1;
+  let tr=0,trW=0;for(let lag=1;lag<=Math.min(6,a.transitions.length,b.transitions.length);lag++){const w=1/(1+.2*(lag-1));trW+=w;if(a.transitions[a.transitions.length-lag]===b.transitions[b.transitions.length-lag])tr+=w;}tr=trW?tr/trW:0;
+  const run=Math.exp(-Math.abs(Math.log1p(a.run)-Math.log1p(b.run))/.95);
+  const sw=1-Math.min(1,Math.abs(a.switchRate-b.switchRate));
+  const tie=Math.exp(-Math.abs(a.tieGap-b.tieGap)/4.0)*(1-Math.min(.65,Math.abs(a.tieDensity-b.tieDensity)));
+  let tv=0;for(const k of CLASSES)tv+=Math.abs(a.distribution[k]-b.distribution[k]);const composition=1-tv/2;
+  const stage=Math.exp(-Math.abs(Math.log1p(a.n)-Math.log1p(b.n))/2.0);
+  const tailLength=Math.min(a.tail.length,b.tail.length)/Math.max(a.tail.length,b.tail.length);
+  return clamp(.34*suffix+.18*pairSet+.16*tr+.10*run+.08*sw+.07*tie+.04*composition+.02*stage+.01*tailLength,0,1);
+}
+function indexCase(index,ctx,id){
+  index.all.push(id);
+  if(!ctx.tail.length){index.start.push(id);return;}
+  for(let k=1;k<=Math.min(3,ctx.tail.length);k++){const map=index[`by${k}`],key=ctx.tail.slice(-k).join('');if(!map.has(key))map.set(key,[]);map.get(key).push(id);}
+  const runKey=`${ctx.last}|${ctx.runBucket}`,rhythmKey=`${ctx.last}|${ctx.switchBucket}|${ctx.tieBucket}`;
+  if(!index.byRun.has(runKey))index.byRun.set(runKey,[]);index.byRun.get(runKey).push(id);
+  if(!index.byRhythm.has(rhythmKey))index.byRhythm.set(rhythmKey,[]);index.byRhythm.get(rhythmKey).push(id);
+}
+function variantKeys(base){const keys=new Set([base]);for(let i=0;i<base.length;i++)for(const c of CLASSES)if(c!==base[i])keys.add(base.slice(0,i)+c+base.slice(i+1));return [...keys];}
+function sampleBucket(arr,limit,seed=0){
+  if(!arr||!arr.length)return [];
+  if(arr.length<=limit)return arr.slice();
+  const out=[],seen=new Set();
+  // เก็บทั้งตัวอย่างเก่าและใหม่ ไม่ให้ประวัติช่วงใดช่วงหนึ่งครอบงำการค้นหา
+  for(let i=0;i<limit;i++){const pos=Math.floor((i+.5)*arr.length/limit);const id=arr[(pos+seed)%arr.length];if(!seen.has(id)){seen.add(id);out.push(id);}}
+  const recent=arr.slice(-Math.min(12,arr.length));for(const id of recent)if(!seen.has(id)&&out.length<limit+12){seen.add(id);out.push(id);}
+  return out;
+}
+function candidateIds(index,ctx){
+  const total=index.all.length;
+  // เมื่อฐานไม่ใหญ่มาก จะเทียบทุกเหตุการณ์จริง ไม่ใช้ตัวกรองตัดประวัติทิ้ง
+  if(total<=MAX_EXHAUSTIVE_CASES)return index.all.slice();
+  const found=new Set(),tail=ctx.tail;
+  // เมื่อฐานใหญ่มาก ใช้ตัวแทนกระจายทั่วทั้งประวัติร่วมกับชุดที่ดัชนีบริบทพบ
+  for(const id of sampleBucket(index.all,Math.min(MAX_GLOBAL_SAMPLE,total),11))found.add(id);
+  const addMap=(map,key,cap)=>{for(const variant of variantKeys(key)){const arr=map.get(variant);if(arr){for(const id of sampleBucket(arr,cap,variant.length))found.add(id);}}};
+  if(tail.length>=3)addMap(index.by3,tail.slice(-3).join(''),24);
+  if(found.size<350&&tail.length>=2)addMap(index.by2,tail.slice(-2).join(''),18);
+  if(found.size<480)addMap(index.by1,tail.slice(-1).join(''),14);
+  const runKey=`${ctx.last}|${ctx.runBucket}`,rhythmKey=`${ctx.last}|${ctx.switchBucket}|${ctx.tieBucket}`;
+  for(const id of sampleBucket(index.byRun.get(runKey),20,1))found.add(id);
+  for(const id of sampleBucket(index.byRhythm.get(rhythmKey),20,2))found.add(id);
+  let ids=[...found].sort((a,b)=>a-b);
+  if(ids.length>MAX_CASE_CANDIDATES){const sampled=[];const step=(ids.length-1)/(MAX_CASE_CANDIDATES-1);for(let i=0;i<MAX_CASE_CANDIDATES;i++)sampled.push(ids[Math.round(i*step)]);ids=sampled;}
+  return ids;
+}
+function retrieveSimilar(cases,index,ctx,limit=MAX_NEIGHBORS){
+  const ids=candidateIds(index,ctx),ranked=[];
+  for(const id of ids){const item=cases[id];if(!item)continue;const sim=contextSimilarity(ctx,item.ctx);if(sim<.38)continue;const age=Math.max(0,cases.length-1-id),recency=.88+.12*Math.exp(-age/7000),weight=Math.pow(sim,4.2)*recency;ranked.push({item,id,similarity:sim,weight});}
+  ranked.sort((a,b)=>b.weight-a.weight);
+  const selected=[],perShoe=new Map();for(const x of ranked){const n=perShoe.get(x.item.shoeId)||0;if(n>=5)continue;selected.push(x);perShoe.set(x.item.shoeId,n+1);if(selected.length>=limit)break;}
+  let sumW=0,sumW2=0,weighted={P:0,B:0,T:0},simSum=0;
+  for(const x of selected){sumW+=x.weight;sumW2+=x.weight*x.weight;weighted[x.item.actual]+=x.weight;simSum+=x.similarity;}
+  const effectiveN=sumW2>0?sumW*sumW/sumW2:0,avgSimilarity=selected.length?simSum/selected.length:0;
+  return {neighbors:selected,sumW,effectiveN,avgSimilarity,weighted,rawCount:ranked.length,maxSimilarity:ranked[0]?.similarity||0,evaluated:ids.length,totalCases:cases.length,exhaustive:cases.length<=MAX_EXHAUSTIVE_CASES};
+}
+function eventDistribution(retrieval,prior){if(!retrieval||!retrieval.sumW)return cloneDist(prior);return distFromCounts(retrieval.weighted,prior,6.5);}
+function addErrorCase(st,seq,actual,predicted,probabilities,shoeId,shoeRound,source){
+  if(!['P','B','T'].includes(predicted)||predicted===actual||!probabilities)return;
+  const item={ctx:makeContext(seq),actual,predicted,probabilities:normalizeDist(probabilities),shoeId,shoeRound,source,id:st.errorCases.length};
+  st.errorCases.push(item);indexCase(st.errorIndex,item.ctx,item.id);st.errorMeta.total++;
+  if(String(source).startsWith('saved:'))st.errorMeta.savedForecastErrors++;else st.errorMeta.simulatedErrors++;
+}
+function errorCorrectionFromMemory(st,ctx,base){
+  const retrieved=retrieveSimilar(st.errorCases,st.errorIndex,ctx,24);
+  if(!retrieved.neighbors.length)return {dist:cloneDist(base),retrieved,alpha:0,residual:{P:0,B:0,T:0}};
+  const residual={P:0,B:0,T:0};let sumW=0;
+  for(const x of retrieved.neighbors){const w=x.weight,p=x.item.probabilities;for(const k of CLASSES)residual[k]+=w*((k===x.item.actual?1:0)-p[k]);sumW+=w;}
+  if(sumW)for(const k of CLASSES)residual[k]/=sumW;
+  const support=retrieved.effectiveN,alpha=Math.min(.18,(support/(support+12))*retrieved.avgSimilarity*.30);
+  const adjusted={};for(const k of CLASSES)adjusted[k]=Math.max(.015,base[k]+alpha*residual[k]);
+  return {dist:normalizeDist(adjusted),retrieved,alpha,residual};
+}
+function getRhythmKey(seq){
+  if(!seq.length)return 'START';const c=makeContext(seq),run=c.runBucket;
+  const tieCount=c.ties===0?'0':c.ties===1?'1':'2+';
+  return `${c.last}|${run}|${c.switchBucket}|${c.tieBucket}|${tieCount}`;
+}
+function estimateFromState(st,shoeId){
+  const seq=st.sequences.get(shoeId)||[],ctx=makeContext(seq),regime=detectRegime(st);
+  const anchor=distFromCounts(st.counts,UNIFORM,40);
+  const recentRaw=emptyCounts();(st.outcomeTrail||[]).slice(-30).forEach(x=>addOutcome(recentRaw,x));
+  const recent=distFromCounts(recentRaw,UNIFORM,12);
+  const shoeCounts=st.shoes.get(shoeId)||emptyCounts(),shoe=distFromCounts(shoeCounts,UNIFORM,26);
+  let lower=cloneDist(UNIFORM),suffixBlend={P:0,B:0,T:0},suffixW=0,bestN=0,bestOrder=0;
+  for(let k=1;k<=Math.min(MAX_CONTEXT,seq.length);k++){
+    const counts=st.contexts[k].get(contextKey(seq,k))||emptyCounts(),n=countTotal(counts),priorN=8+1.8*k;
+    const posterior=distFromCounts(counts,lower,priorN),support=n/(n+priorN),decay=Math.exp(-.17*(k-1)),w=support*decay;
+    for(const side of CLASSES)suffixBlend[side]+=posterior[side]*w;
+    suffixW+=w;if(n>bestN){bestN=n;bestOrder=k;}lower=posterior;
+  }
+  const suffix=suffixW?normalizeDist({P:suffixBlend.P/suffixW,B:suffixBlend.B/suffixW,T:suffixBlend.T/suffixW}):cloneDist(UNIFORM);
+  const c1=seq.length?(st.contexts[1].get(contextKey(seq,1))||emptyCounts()):emptyCounts();
+  const trans1=distFromCounts(c1,UNIFORM,12);
+  const c2=seq.length>=2?(st.contexts[2].get(contextKey(seq,2))||emptyCounts()):emptyCounts();
+  const trans2=seq.length>=2?distFromCounts(c2,trans1,14):cloneDist(trans1);
+  const c3=seq.length>=3?(st.contexts[3].get(contextKey(seq,3))||emptyCounts()):emptyCounts();
+  const trans3=seq.length>=3?distFromCounts(c3,trans2,18):cloneDist(trans2);
+  const transition=normalizeDist({P:trans1.P*.18+trans2.P*.34+trans3.P*.48,B:trans1.B*.18+trans2.B*.34+trans3.B*.48,T:trans1.T*.18+trans2.T*.34+trans3.T*.48});
+  const rhythmCounts=st.rhythmContexts.get(getRhythmKey(seq))||emptyCounts(),rhythm=distFromCounts(rhythmCounts,transition,20);
+  const episodeKey=seq.length?`${seq[seq.length-1]}|${seq.slice(-4).join('')}`:'START';
+  const episodeCounts=st.episodeContexts.get(episodeKey)||emptyCounts(),episode=distFromCounts(episodeCounts,suffix,17);
+  const drift=regime.shift?normalizeDist({P:recent.P*.78+BUMP(anchor.P),B:recent.B*.78+BUMP(anchor.B),T:recent.T*.78+BUMP(anchor.T)}):normalizeDist({P:recent.P*.48+UNIFORM.P*.52,B:recent.B*.48+UNIFORM.B*.52,T:recent.T*.48+UNIFORM.T*.52});
+  const eventRetrieval=retrieveSimilar(st.cases,st.caseIndex,ctx,MAX_NEIGHBORS),eventMemory=eventDistribution(eventRetrieval,suffix);
+  const channels={anchor,recent,shoe,suffix,transition,rhythm,episode,eventMemory,drift};
+  const ids=CHANNELS.map(c=>c.id),weights=computeWeights(st,ids,regime,ctx);
+  const base=blendChannels(channels,weights,ids),correction=errorCorrectionFromMemory(st,ctx,base);
+  const calibrated=applyCalibration(correction.dist,st.calibration),probabilities=normalizeDist(calibrated),decision=forecastPick(probabilities);
+  let disagreement=0,agreement=0;
+  for(const c of CHANNELS){const w=weights[c.id]||0,d=channels[c.id];let tv=0;for(const k of CLASSES)tv+=Math.abs(d[k]-probabilities[k]);disagreement+=w*tv/2;if(topClass(d)===decision.top)agreement+=w;}
+  const novelty=1-Math.max(eventRetrieval.maxSimilarity,0),reliability=clamp(.35+Math.min(.25,Math.log1p(st.globalN)/30)+Math.min(.25,eventRetrieval.effectiveN/24)+Math.max(0,(agreement-.30)*.30)-disagreement*.35,0,1);
+  return {probabilities,uncalibrated:correction.dist,channels,weights,decision,globalN:st.globalN,localN:countTotal(shoeCounts),sequenceLength:seq.length,contextSupport:bestN,contextOrder:bestOrder,
+    similarCases:eventRetrieval.neighbors.length,similarRawCount:eventRetrieval.rawCount,similarEvaluated:eventRetrieval.evaluated,similarHistory:eventRetrieval.totalCases,similarExhaustive:eventRetrieval.exhaustive,similarEffectiveN:eventRetrieval.effectiveN,similarAverage:eventRetrieval.avgSimilarity,similarMax:eventRetrieval.maxSimilarity,similarNeighbors:eventRetrieval.neighbors.slice(0,6),
+    errorCases:correction.retrieved.neighbors.length,errorEffectiveN:correction.retrieved.effectiveN,errorAlpha:correction.alpha,errorNeighbors:correction.retrieved.neighbors.slice(0,6),
+    agreement,disagreement,regime,ctx,novelty,reliability,calibrationN:st.calibration.n,calibrationBrier:st.calibration.shortBrier,basePick:topClass(base),baseConfidence:Math.max(...Object.values(base)),entropy:-CLASSES.reduce((z,k)=>z+(probabilities[k]>0?probabilities[k]*Math.log(probabilities[k]):0),0)/Math.log(3)};
+}
+function BUMP(x){return x*.22;}
+function selectPick(estimate,risk){
+  const d=estimate.decision;let pick=d.pick,reason='';
+  if(estimate.globalN<30){pick='HOLD';reason=`มีประวัติก่อนหน้ ${estimate.globalN} ผล ยังไม่ถึงเกณฑ์ขั้นต่ำสำหรับประเมินอย่างระมัดระวัง`;}
+  else if(d.pick==='HOLD'){reason=`งดคาดการณ์: ความต่างอันดับหนึ่ง–สอง ${pct(d.margin)} ยังไม่ชัดพอ`;}
+  else if(estimate.disagreement>.34){pick='HOLD';reason=`งดคาดการณ์: ผู้วิเคราะห์ต่างความเห็นกัน ${pct(estimate.disagreement)}`;}
+  else if(estimate.agreement<.38){pick='HOLD';reason=`งดคาดการณ์: น้ำหนักผู้วิเคราะห์ที่เห็นตรงกันมีเพียง ${pct(estimate.agreement)}`;}
+  else if(estimate.novelty>.78&&estimate.similarEffectiveN<1.6&&estimate.globalN<120){pick='HOLD';reason='งดคาดการณ์: เหตุการณ์นี้ยังใหม่และมีกรณีใกล้เคียงไม่เพียงพอ';}
+  else if(estimate.reliability<.42){pick='HOLD';reason=`งดคาดการณ์: หลักฐานความน่าเชื่อถือยังต่ำ (${pct(estimate.reliability)})`;}
+  else{reason=`ประเมิน ${pick} จากบริบทหลายแนวทาง · กรณีคล้าย ${estimate.similarCases} · ความน่าเชื่อถือเชิงหลักฐาน ${pct(estimate.reliability)}`;}
+  if(risk?.locked){pick='HOLD';reason=`Risk Guard พักการชี้นำหลังพลาด ${risk.missStreak} ครั้งติดกัน · สังเกตผล P/B อีก ${Math.max(0,3-risk.recovery)} ครั้ง`;}
+  else if(risk?.missStreak===1&&pick!=='HOLD'&&d.margin<.10){pick='HOLD';reason+=' · เพิ่มความระมัดระวังหลังคำคาดการณ์ก่อนหน้าผิด';}
+  if(estimate.regime.shift)reason+=' · พบความเปลี่ยนแปลงในข้อมูลช่วงล่าสุด';
+  return {...estimate,pick,reason,guard:risk||{locked:false,missStreak:0,recovery:0}};
+}
+function addIndexedCase(st,item,isError=false){const list=isError?st.errorCases:st.cases,index=isError?st.errorIndex:st.caseIndex;const id=list.length;item.id=id;list.push(item);indexCase(index,item.ctx,id);}
+function addObservedCase(st,seq,actual,prediction,probabilities,shoeId,shoeRound,source){
+  const ctx=makeContext(seq),pick=['P','B','T','HOLD'].includes(prediction)?prediction:'HOLD';
+  addIndexedCase(st,{ctx,actual,pick,probabilities:probabilities?normalizeDist(probabilities):null,shoeId,shoeRound,source,wasWrong:pick!=='HOLD'&&pick!==actual});
+  if(pick!=='HOLD'&&pick!==actual&&probabilities)addErrorCase(st,seq,actual,pick,probabilities,shoeId,shoeRound,source);
+}
+function updateState(st,shoeId,actual){
+  const seq=st.sequences.get(shoeId)||[];
+  for(let k=1;k<=Math.min(MAX_CONTEXT,seq.length);k++){const key=contextKey(seq,k);let c=st.contexts[k].get(key);if(!c){c=emptyCounts();st.contexts[k].set(key,c);}addOutcome(c,actual);}
+  const rhythmKey=getRhythmKey(seq);let rc=st.rhythmContexts.get(rhythmKey);if(!rc){rc=emptyCounts();st.rhythmContexts.set(rhythmKey,rc);}addOutcome(rc,actual);
+  const epKey=seq.length?`${seq[seq.length-1]}|${seq.slice(-4).join('')}`:'START';let ec=st.episodeContexts.get(epKey);if(!ec){ec=emptyCounts();st.episodeContexts.set(epKey,ec);}addOutcome(ec,actual);
+  addOutcome(st.counts,actual);st.globalN++;
+  const local=st.shoes.get(shoeId)||emptyCounts();addOutcome(local,actual);st.shoes.set(shoeId,local);
+  seq.push(actual);st.sequences.set(shoeId,seq);st.outcomeTrail.push(actual);if(st.outcomeTrail.length>480)st.outcomeTrail.shift();
+}
+function getSavedForecasts(r){
+  const out=[],seen=new Set();
+  const add=f=>{const x=normalizeAnyForecast(f);if(!x)return;const key=JSON.stringify([x.modelVersion,x.pick,x.at,x.probabilities]);if(!seen.has(key)){seen.add(key);out.push(x);}};
+  if(r.forecastBefore)add(r.forecastBefore);
+  if(Array.isArray(r.historicalForecasts))for(const f of r.historicalForecasts)add(f);
+  if(r.legacyForecast)add(r.legacyForecast);
+  return out;
+}
+function getSavedForecast(r){return getSavedForecasts(r)[0]||null;}
+function runReplay(rows){
+  const st=makeState(),totals={n:0,predicted:0,correct:0,brier:0,logLoss:0,baselineBrier:0,baselineLogLoss:0};
+  const errors=[];let recorded={total:0,predicted:0,correct:0,brier:0,probN:0,logLoss:0,v7:0,older:0};
+  let locked=false,missStreak=0,recovery=0,guardCorrect=0,guardMisses=0;
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i],shoeId=r.shoeId,seq=st.sequences.get(shoeId)||[];
+    const est=estimateFromState(st,shoeId),riskBefore={locked,missStreak,recovery};
+    const rawDecision=selectPick(est,riskBefore),appliedPick=rawDecision.pick;
+    const baseline=distFromCounts(st.counts,UNIFORM,1.5);
+    totals.n++;totals.brier+=brier(est.probabilities,r.side);totals.logLoss+=logLoss(est.probabilities,r.side);totals.baselineBrier+=brier(baseline,r.side);totals.baselineLogLoss+=logLoss(baseline,r.side);
+    if(appliedPick!=='HOLD'){
+      totals.predicted++;if(appliedPick===r.side){totals.correct++;guardCorrect++;missStreak=0;}
+      else{guardMisses++;missStreak++;errors.push({prediction:appliedPick,actual:r.side,probability:est.probabilities[appliedPick],at:r.at,shoeId:r.shoeId,shoeRound:r.shoeRound,source:'V7 simulation',similarity:est.similarAverage});if(missStreak>=2){locked=true;recovery=0;}}
+    }else if(locked&&['P','B'].includes(r.side)){recovery++;if(recovery>=3){locked=false;recovery=0;missStreak=0;}}
+    const savedForecasts=getSavedForecasts(r);
+    for(const item of savedForecasts){
+      recorded.total++;if(item.modelVersion===MODEL_VERSION)recorded.v7++;else recorded.older++;
+      if(item.pick!=='HOLD'){recorded.predicted++;if(item.pick===r.side)recorded.correct++;}
+      if(item.probabilities){recorded.probN++;recorded.brier+=brier(item.probabilities,r.side);recorded.logLoss+=logLoss(item.probabilities,r.side);}
+    }
+    for(const c of CHANNELS)updatePerformance(st.performance[c.id],est.channels[c.id],r.side,contextPerformanceKeys(est.ctx));
+    updateCalibration(st.calibration,est.probabilities,r.side);
+    // ใช้คำทำนาย V7 ที่เกิดก่อนผลจริงเป็นกรณีหลัก; เก็บข้อผิดพลาดจากรุ่นเก่าเพิ่มแยกต่างหาก
+    const savedV7=savedForecasts.find(x=>x.modelVersion===MODEL_VERSION)||null;
+    const primaryPick=savedV7?savedV7.pick:appliedPick;
+    const primaryProb=savedV7?savedV7.probabilities:est.probabilities;
+    addObservedCase(st,seq,r.side,primaryPick,primaryProb,shoeId,r.shoeRound,savedV7?`saved:${MODEL_VERSION}`:'simulated:V7');
+    for(const historical of savedForecasts){
+      if(historical.modelVersion===MODEL_VERSION)continue;
+      if(historical.pick!=='HOLD'&&historical.pick!==r.side&&historical.probabilities)
+        addErrorCase(st,seq,r.side,historical.pick,historical.probabilities,shoeId,r.shoeRound,`saved:${historical.modelVersion}`);
+    }
+    updateState(st,shoeId,r.side);
+    const prev=st.lastRound.get(shoeId);if(prev==null)st.lastRound.set(shoeId,r.shoeRound);else{if(r.shoeRound<=prev)st.dataAudit.duplicateRounds++;if(r.shoeRound>prev+1)st.dataAudit.roundGaps++;st.lastRound.set(shoeId,Math.max(prev,r.shoeRound));}
+  }
+  const currentEstimate=estimateFromState(st,activeShoeId),risk={locked,missStreak,recovery,correct:guardCorrect,misses:guardMisses,scored:totals.predicted};
+  const current=selectPick(currentEstimate,risk),n=totals.n;
+  const report={n,predicted:totals.predicted,correct:totals.correct,misses:totals.predicted-totals.correct,accuracy:totals.predicted?totals.correct/totals.predicted:null,coverage:n?totals.predicted/n:0,brier:n?totals.brier/n:null,logLoss:n?totals.logLoss/n:null,baselineBrier:n?totals.baselineBrier/n:null,baselineLogLoss:n?totals.baselineLogLoss/n:null,skill:n&&totals.baselineBrier>0?1-totals.brier/totals.baselineBrier:null};
+  const recordedReport={total:recorded.total,predicted:recorded.predicted,correct:recorded.correct,accuracy:recorded.predicted?recorded.correct/recorded.predicted:null,brier:recorded.probN?recorded.brier/recorded.probN:null,logLoss:recorded.probN?recorded.logLoss/recorded.probN:null,probN:recorded.probN,v7:recorded.v7,older:recorded.older};
+  return {state:st,current,rawCurrent:currentEstimate,guard:risk,report,recordedReport,errors:errors.slice(-14).reverse(),v7Saved:recorded.v7,recordedN:recorded.total};
+}
+function runEngine(force=false){const sig=hashRecords()+`|${activeShoeId}`;if(!force&&sig===cacheSignature&&cacheResult)return cacheResult;cacheResult=runReplay(records);cacheSignature=sig;return cacheResult;}
+function appendReplayResult(record,snapshot){
+  if(!engine)return false;
+  const st=engine.state,shoeId=record.shoeId,seq=st.sequences.get(shoeId)||[],before=engine.rawCurrent;
+  const priorRisk=engine.guard||{locked:false,missStreak:0,recovery:0,correct:0,misses:0,scored:0};
+  const picked=engine.current.pick,baseline=distFromCounts(st.counts,UNIFORM,1.5),actual=record.side;
+  const rep=engine.report,oldN=rep.n;
+  rep.brier=((rep.brier||0)*oldN+brier(before.probabilities,actual))/(oldN+1);
+  rep.logLoss=((rep.logLoss||0)*oldN+logLoss(before.probabilities,actual))/(oldN+1);
+  rep.baselineBrier=((rep.baselineBrier||0)*oldN+brier(baseline,actual))/(oldN+1);
+  rep.baselineLogLoss=((rep.baselineLogLoss||0)*oldN+logLoss(baseline,actual))/(oldN+1);
+  rep.n=oldN+1;
+  if(picked!=='HOLD'){rep.predicted++;if(picked===actual)rep.correct++;}
+  rep.misses=rep.predicted-rep.correct;rep.accuracy=rep.predicted?rep.correct/rep.predicted:null;rep.coverage=rep.n?rep.predicted/rep.n:0;rep.skill=rep.baselineBrier>0?1-rep.brier/rep.baselineBrier:null;
+  const saved=normalizeAnyForecast(snapshot);
+  if(saved){
+    const sr=engine.recordedReport;sr.total++;if(saved.modelVersion===MODEL_VERSION){sr.v7++;engine.v7Saved++;}else{sr.older++;}
+    if(saved.pick!=='HOLD'){sr.predicted++;if(saved.pick===actual)sr.correct++;}
+    if(saved.probabilities){sr.probN++;sr.brier=((sr.brier||0)*(sr.probN-1)+brier(saved.probabilities,actual))/sr.probN;sr.logLoss=((sr.logLoss||0)*(sr.probN-1)+logLoss(saved.probabilities,actual))/sr.probN;}
+    sr.accuracy=sr.predicted?sr.correct/sr.predicted:null;engine.recordedN=sr.total;
+  }
+  for(const c of CHANNELS)updatePerformance(st.performance[c.id],before.channels[c.id],actual,contextPerformanceKeys(before.ctx));
+  updateCalibration(st.calibration,before.probabilities,actual);
+  const mem=saved||{pick:picked,probabilities:before.probabilities,modelVersion:'simulated:V7'};
+  addObservedCase(st,seq,actual,mem.pick,mem.probabilities,shoeId,record.shoeRound,saved?`saved:${saved.modelVersion}`:'simulated:V7');
+  updateState(st,shoeId,actual);
+  const prevRound=st.lastRound.get(shoeId);if(prevRound==null)st.lastRound.set(shoeId,record.shoeRound);else{if(record.shoeRound<=prevRound)st.dataAudit.duplicateRounds++;if(record.shoeRound>prevRound+1)st.dataAudit.roundGaps++;st.lastRound.set(shoeId,Math.max(prevRound,record.shoeRound));}
+  const nextGuard={...priorRisk};
+  if(picked!=='HOLD'){
+    nextGuard.scored=(nextGuard.scored||0)+1;
+    if(picked===actual){nextGuard.correct=(nextGuard.correct||0)+1;nextGuard.missStreak=0;}
+    else{nextGuard.misses=(nextGuard.misses||0)+1;nextGuard.missStreak=(nextGuard.missStreak||0)+1;if(nextGuard.missStreak>=2){nextGuard.locked=true;nextGuard.recovery=0;}engine.errors.unshift({prediction:picked,actual,probability:before.probabilities[picked],at:record.at,shoeId,shoeRound:record.shoeRound,source:'V7 live',similarity:before.similarAverage});engine.errors=engine.errors.slice(0,14);}
+  }else if(nextGuard.locked&&['P','B'].includes(actual)){
+    nextGuard.recovery=(nextGuard.recovery||0)+1;if(nextGuard.recovery>=3){nextGuard.locked=false;nextGuard.recovery=0;nextGuard.missStreak=0;}
+  }
+  engine.guard=nextGuard;
+  const currentEstimate=estimateFromState(st,activeShoeId);engine.rawCurrent=currentEstimate;engine.current=selectPick(currentEstimate,nextGuard);
+  cacheResult=engine;cacheSignature=hashRecords()+`|${activeShoeId}`;
+  return true;
+}
+
+function makeSnapshot(a){return {modelVersion:MODEL_VERSION,pick:a.pick,probabilities:cloneDist(a.probabilities),guardLocked:!!a.guard?.locked,margin:a.decision.margin,historyN:a.globalN,reason:a.reason,at:Date.now(),similarCases:a.similarCases,errorCases:a.errorCases,agreement:a.agreement,disagreement:a.disagreement,reliability:a.reliability};}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.opacity='1';el.style.transform='translate(-50%,0)';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.opacity='0';el.style.transform='translate(-50%,18px)';},2300);}
+function fmtTime(ts){try{return new Intl.DateTimeFormat('th-TH',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));}catch(e){return '';}}
+function pct(x){return Number.isFinite(x)?`${(x*100).toFixed(1)}%`:'—';}
+function currentRows(){return records.filter(r=>r.shoeId===activeShoeId);}
+function renderHistory(){
+  const rows=currentRows();$('activeShoeLabel').textContent=`Shoe ${activeShoeId} · ${rows.length} ตา`;$('roadMeta').textContent=`${rows.length} ตา · P ${rows.filter(r=>r.side==='P').length} / B ${rows.filter(r=>r.side==='B').length} / T ${rows.filter(r=>r.side==='T').length}`;$('latestRound').textContent=rows.length?`ล่าสุด #${rows[rows.length-1].shoeRound} · ${rows[rows.length-1].side}`:'ยังไม่มีผล';
+  const road=$('road');road.innerHTML='';if(!rows.length)road.innerHTML='<div class="empty">ยังไม่มีผลใน Shoe นี้</div>';else rows.slice(-90).forEach(r=>{const d=document.createElement('div');d.className=`road-chip ${r.side}`;d.title=`Shoe ${r.shoeId} #${r.shoeRound}: ${r.side}`;d.textContent=r.side;road.appendChild(d);});
+  const hist=$('historyList');hist.innerHTML='';if(!records.length)hist.innerHTML='<div class="empty">ยังไม่มีประวัติ</div>';else records.slice(-100).reverse().forEach((r,idx)=>{const n=records.length-idx,row=document.createElement('div');row.className='history-row';const f=r.forecastBefore||r.legacyForecast||r.historicalForecasts?.[0];row.innerHTML=`<span class="round">#${n} · S${r.shoeId} #${r.shoeRound}</span><span class="mini ${r.side}">${r.side}</span><span>${r.side==='P'?'Player':r.side==='B'?'Banker':'Tie'}${f?` · ก่อนหน้า ${f.pick||'—'}`:''}</span><span class="time">${fmtTime(r.at)}</span>`;hist.appendChild(row);});$('historyCountLabel').textContent=`${records.length.toLocaleString('th-TH')} รายการ`;
+}
+function renderPrediction(a){
+  const p=a.probabilities,pick=a.pick;$('predBall').textContent=pick==='HOLD'?'—':pick;$('predBall').className=`pred-ball ${pick==='HOLD'?'':pick}`;$('predLabel').textContent=pick==='HOLD'?'คาดการณ์: งดคาดการณ์':`ประเมินสูงสุด: ${pick} · ${CLASS_LABEL[pick]}`;$('predReason').textContent=a.reason;
+  for(const k of CLASSES){$(`prob${k}`).textContent=pct(p[k]);$(`pct${k}`).textContent=pct(p[k]);$(`bar${k}`).style.width=`${p[k]*100}%`;}
+  $('mShoeN').textContent=a.sequenceLength.toLocaleString('th-TH');$('mContextN').textContent=a.contextSupport.toLocaleString('th-TH');$('mContextOrder').textContent=a.contextOrder?`บริบทตรงกัน ${a.contextOrder} ผล`:'ยังไม่พบตัวอย่างตรง';$('mMargin').textContent=pct(a.decision.margin);$('mConsensus').textContent=pct(a.agreement);$('mDisagreement').textContent=pct(a.disagreement);
+  $('mReliability').textContent=pct(a.reliability);$('mNovelty').textContent=pct(a.novelty);
+  $('evidenceNote').textContent=`ประวัติก่อนหน้า ${a.globalN.toLocaleString('th-TH')} ผล · ตรวจกรณี ${a.similarEvaluated.toLocaleString('th-TH')} / ${a.similarHistory.toLocaleString('th-TH')} (${a.similarExhaustive?'เทียบครบทุกกรณี':'สุ่มตัวแทนกระจายทั่วประวัติ + ดัชนีบริบท'}) · ใกล้เคียงที่เลือก ${a.similarCases} กรณี (effective ${a.similarEffectiveN.toFixed(1)}) · กรณีผิดคล้ายกัน ${a.errorCases} · ปรับเทียบ ${a.calibrationN} จุด`;
+}
+function renderCounts(a){
+  const c=a.state.counts,n=countTotal(c);$('countP').textContent=c.P.toLocaleString('th-TH');$('countB').textContent=c.B.toLocaleString('th-TH');$('countT').textContent=c.T.toLocaleString('th-TH');for(const k of CLASSES)$(`share${k}`).textContent=pct(n?c[k]/n:0);
+  $('historyN').textContent=n.toLocaleString('th-TH');const recent=a.state.outcomeTrail.slice(-30),rc=emptyCounts();recent.forEach(x=>addOutcome(rc,x));const rd=normalizeDist(rc);$('recentDist').textContent=`P ${pct(rd.P)} · B ${pct(rd.B)} · T ${pct(rd.T)}`;
+  $('kpiTotal').textContent=records.length.toLocaleString('th-TH');$('kpiShoes').textContent=new Set(records.map(r=>r.shoeId)).size.toLocaleString('th-TH');$('kpiForecasts').textContent=a.recordedN.toLocaleString('th-TH');$('kpiEvidence').textContent=a.current.similarCases.toLocaleString('th-TH');$('kpiEvidenceNote').textContent='กรณีใกล้เคียงที่พบ';
+}
+function renderChannels(a){const host=$('channelList');host.innerHTML=CHANNELS.map(c=>{const w=a.current.weights[c.id]||0,p=a.state.performance[c.id],short=p.shortBrier==null?'—':p.shortBrier.toFixed(4),long=p.longBrier==null?'—':p.longBrier.toFixed(4);return `<div class="channel"><div><div class="channel-name">${c.name}</div><div class="channel-desc">${c.desc}</div></div><div><div class="channel-track"><div class="channel-fill" style="width:${w*100}%"></div></div><div class="channel-desc">Brier สั้น ${short} · ยาว ${long} · ${p.n.toLocaleString('th-TH')} จุด · เรียนรู้ตามบริบท ${p.contexts?.size||0} กลุ่ม</div></div><div class="channel-weight">${(w*100).toFixed(1)}%</div></div>`;}).join('');}
+function renderAnalog(a){
+  $('analogCount').textContent=a.current.similarCases.toLocaleString('th-TH');$('analogRaw').textContent=a.current.similarRawCount.toLocaleString('th-TH');$('analogQuality').textContent=pct(a.current.similarAverage);$('analogEffective').textContent=a.current.similarEffectiveN.toFixed(1);
+  $('errorAnalogCount').textContent=a.current.errorCases.toLocaleString('th-TH');$('errorAlpha').textContent=pct(a.current.errorAlpha);
+  const host=$('analogList');if(!a.current.similarNeighbors.length)host.innerHTML='<div class="empty">ยังไม่พบเหตุการณ์ที่คล้ายกันเพียงพอ ระบบจะเก็บข้อมูลใหม่เมื่อมีผลจริงเพิ่ม</div>';
+  else host.innerHTML=a.current.similarNeighbors.map(x=>{const it=x.item,status=it.pick==='HOLD'?'เดิมงดคาดการณ์':it.pick===it.actual?'เดิมทายถูก':`เดิมทาย ${it.pick} แต่จริง ${it.actual}`;return `<div class="history-row"><span class="round">S${it.shoeId} #${it.shoeRound}</span><span class="mini ${it.actual}">${it.actual}</span><span>คล้าย ${pct(x.similarity)} · ${status}</span><span class="time">${String(it.source||'history').replace('simulated:','')}</span></div>`;}).join('');
+  const err=$('errorAnalogList');if(!a.current.errorNeighbors.length)err.innerHTML='<div class="empty">ยังไม่มีกรณีผิดที่คล้ายกัน ระบบยังไม่ปรับแก้จากข้อผิดพลาด</div>';
+  else err.innerHTML=a.current.errorNeighbors.slice(0,6).map(x=>{const it=x.item;return `<div class="history-row"><span class="round">S${it.shoeId} #${it.shoeRound}</span><span class="mini ${it.predicted}">${it.predicted}</span><span>เคยทายผิด · จริง ${it.actual} · คล้าย ${pct(x.similarity)}</span><span class="time">${String(it.source||'').replace('saved:','')}</span></div>`;}).join('');
+}
+function renderWalkForward(a){
+  const r=a.report,s=a.recordedReport;$('wfN').textContent=r.n.toLocaleString('th-TH');$('wfAcc').textContent=pct(r.accuracy);$('wfBrier').textContent=r.brier==null?'—':r.brier.toFixed(4);$('wfBaseBrier').textContent=r.baselineBrier==null?'—':r.baselineBrier.toFixed(4);$('wfLogLoss').textContent=r.logLoss==null?'—':r.logLoss.toFixed(4);$('wfCoverage').textContent=pct(r.coverage);
+  $('wfNote').textContent=`V7 จำลองตามเวลา: Skill เทียบฐาน ${r.skill==null?'—':(r.skill*100).toFixed(2)+'%'} · เลือก ${r.predicted}/${r.n} จุด · บันทึกคำทายจริงในไฟล์ ${s.total} จุด (แม่น ${pct(s.accuracy)}; Brier ${s.brier==null?'—':s.brier.toFixed(4)}) · สองรายงานนี้แยกจากกัน`;
+  $('savedForecastN').textContent=s.total.toLocaleString('th-TH');$('savedForecastAcc').textContent=pct(s.accuracy);$('savedForecastBrier').textContent=s.brier==null?'—':s.brier.toFixed(4);$('savedForecastVersions').textContent=`V7 ${s.v7} · รุ่นก่อน ${s.older}`;
+}
+function renderGuard(a){
+  const g=a.guard,reg=a.current.regime;$('guardMiss').textContent=g.missStreak;$('guardRecovery').textContent=`${g.recovery} / 3`;$('guardAction').textContent=g.locked?'พักการชี้นำ':g.missStreak===1?'เพิ่มความระมัดระวัง':'พร้อม';$('guardStatus').textContent=g.locked?'พักอัตโนมัติ':g.missStreak===1?'ระมัดระวัง':'เฝ้าระวังอัตโนมัติ';$('guardStatus').className=`status ${g.locked?'off':g.missStreak===1?'warn':''}`;
+  $('guardNote').textContent=g.locked?`พักการชี้นำหลังพลาดติดต่อกัน ${g.missStreak} ครั้ง · สังเกตผล P/B ใหม่ ${g.recovery}/3 ครั้ง · Tie ไม่นับเป็นการฟื้นตัว`:g.missStreak===1?'คำคาดการณ์จำลองล่าสุดผิด 1 ครั้ง ระบบเพิ่มความระมัดระวัง':'Risk Guard ประเมินจากการจำลอง V7 ตามเวลา และแยกจากคำทำนายที่บันทึกจริง';
+  $('regimeStatus').textContent=reg.shift?'พบความเปลี่ยนแปลง':'ยังไม่พบสัญญาณชัด';$('regimeStatus').className=`value ${reg.shift?'error':'good'}`;$('regimeValue').textContent=`ดัชนีต่าง ${(reg.score*100).toFixed(1)}% · ล่าสุด ${reg.recentN} ผล`;$('regimeNote').textContent=reg.shift?'ข้อมูลช่วงล่าสุดต่างจากอดีต ระบบเพิ่มน้ำหนักระยะสั้น แต่ไม่ถือว่าเป็นสัญญาณว่าผลใดจะเกิดแน่นอน':'เปรียบเทียบ 30 ผลล่าสุดกับช่วงก่อนหน้าเพื่อเฝ้าระวังความเปลี่ยนแปลง';
+}
+function renderErrors(a){
+  $('v3SavedN').textContent=a.report.predicted.toLocaleString('th-TH');$('v3MissN').textContent=a.report.misses.toLocaleString('th-TH');$('memoryCases').textContent=a.state.cases.length.toLocaleString('th-TH');$('memoryMisses').textContent=a.state.errorMeta.total.toLocaleString('th-TH');
+  const host=$('errorList');if(!a.errors.length)host.innerHTML='<div class="empty">ยังไม่มีข้อผิดพลาดจากจุดที่ V7 เลือกคาดการณ์ในการจำลอง</div>';else host.innerHTML=a.errors.map(e=>`<div class="history-row"><span class="round">S${e.shoeId} #${e.shoeRound}</span><span class="mini ${e.prediction}">${e.prediction}</span><span>จริง ${e.actual} · ${pct(e.probability)} · คล้าย ${pct(e.similarity||0)}</span><span class="time">${fmtTime(e.at)}</span></div>`).join('');
+  $('legacyNote').textContent=`V7 สร้างกรณีประวัติ ${a.state.cases.length.toLocaleString('th-TH')} กรณี · จำกรณีผิด ${a.state.errorMeta.total} กรณี (คำทายที่บันทึกจริง ${a.state.errorMeta.savedForecastErrors} · จำลอง V7 ${a.state.errorMeta.simulatedErrors}) · คำทำนายจริงและการจำลองรายงานแยกกัน`;
+}
+function renderDataAudit(a){
+  const msg=[];if(a.state.dataAudit.duplicateRounds)msg.push(`พบ Shoe/ตาซ้ำหรือลำดับไม่ต่อเนื่อง ${a.state.dataAudit.duplicateRounds} จุด`);if(a.state.dataAudit.roundGaps)msg.push(`พบช่องว่างเลขตา ${a.state.dataAudit.roundGaps} จุด`);
+  $('dataAudit').textContent=msg.length?msg.join(' · '):'ไม่พบเลขตาซ้ำหรือลำดับย้อนกลับจากข้อมูลที่อ่านได้';
+  $('calibrationStatus').textContent=a.current.calibrationN.toLocaleString('th-TH');$('calibrationBrier').textContent=a.current.calibrationBrier==null?'—':a.current.calibrationBrier.toFixed(4);
+}
+function render(){const a=runEngine();engine=a;renderHistory();renderPrediction(a.current);renderCounts(a);renderChannels(a);renderAnalog(a);renderWalkForward(a);renderGuard(a);renderErrors(a);renderDataAudit(a);$('undoBtn').disabled=!records.length;$('resetBtn').disabled=!records.length;$('engineStatus').textContent='AUTO · V7 CONTEXT LEARNING';}
+function addResult(side){
+  if(!CLASSES.includes(side))return;
+  const a=engine||runEngine(true),rows=currentRows(),snapshot=makeSnapshot(a.current);
+  const record={side,at:Date.now(),shoeId:activeShoeId,shoeRound:rows.length?Math.max(...rows.map(r=>r.shoeRound))+1:1,forecastBefore:snapshot,legacyForecast:null,historicalForecasts:[]};
+  records.push(record);
+  const incremented=appendReplayResult(record,snapshot);
+  if(!incremented){cacheSignature='';}
+  saveState();render();toast(`บันทึกผล ${side} แล้ว · ตรวจสอบคำทายจริงและเรียนรู้ใหม่`);
+}
+function undo(){if(!records.length){toast('ไม่มีประวัติให้ย้อนกลับ');return;}const r=records.pop();activeShoeId=r.shoeId;cacheSignature='';saveState();render();toast(`ย้อนกลับผล ${r.side} แล้ว · สร้างหน่วยความจำทั้งหมดใหม่`);}
+function newShoe(){if(!currentRows().length){toast('Shoe ปัจจุบันว่างอยู่แล้ว');return;}activeShoeId=Math.max(nextShoeId(),activeShoeId+1);if(engine){const cur=estimateFromState(engine.state,activeShoeId);engine.rawCurrent=cur;engine.current=selectPick(cur,engine.guard);cacheResult=engine;cacheSignature=hashRecords()+`|${activeShoeId}`;}else cacheSignature='';saveState();render();toast(`เริ่ม Shoe ${activeShoeId} แล้ว · ความจำเดิมยังอยู่`);}
+function reset(){if(!records.length){toast('ประวัติว่างอยู่แล้ว');return;}if(!window.confirm(`ล้างประวัติทั้งหมด ${records.length} รายการใช่หรือไม่? ควรสำรอง JSON ก่อน`))return;records=[];activeShoeId=1;cacheSignature='';saveState();render();toast('ล้างประวัติทั้งหมดแล้ว');}
+function csvCell(v){const s=String(v??'');return /[",\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;}
+function exportCsv(){
+  if(!records.length){toast('ยังไม่มีประวัติให้ส่งออก');return;}
+  const headers=['round','result','timestamp_iso','shoe_id','shoe_round','forecast_model_version','forecast_pick','forecast_probability_p','forecast_probability_b','forecast_probability_t','forecast_guard_locked','forecast_history_n','forecast_reason','legacy_model_version','legacy_pick','legacy_probability_p','legacy_probability_b','legacy_probability_t','archived_forecasts_json'];
+  const lines=[headers.join(',')];records.forEach((r,i)=>{const f=r.forecastBefore||{},p=f.probabilities||{},l=r.legacyForecast||r.historicalForecasts?.[0]||{},lp=l.probabilities||{};const archived=JSON.stringify(r.historicalForecasts||[]);const row=[i+1,r.side,new Date(r.at).toISOString(),r.shoeId,r.shoeRound,f.modelVersion||'',f.pick||'',p.P??'',p.B??'',p.T??'',f.guardLocked??'',f.historyN??'',f.reason||'',l.modelVersion||'',l.pick||'',lp.P??'',lp.B??'',lp.T??'',archived];lines.push(row.map(csvCell).join(','));});
+  downloadFile(`baccarat-v7-history-${new Date().toISOString().slice(0,10)}.csv`,lines.join('\r\n'),'text/csv;charset=utf-8;');toast('ส่งออก CSV แล้ว');
+}
+function exportJson(){if(!records.length){toast('ยังไม่มีประวัติให้สำรอง');return;}const pack={format:'BaccaratAutonomousHistoricalIntelligence',version:7,modelVersion:MODEL_VERSION,exportedAt:new Date().toISOString(),activeShoeId,records};downloadFile(`baccarat-v7-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(pack,null,2),'application/json;charset=utf-8;');toast('สำรอง JSON แล้ว');}
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),800);}
+function parseCSV(text){
+  text=String(text||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));if(row.some(x=>x!==''))rows.push(row);row=[];cell='';}else cell+=c;}
+  if(cell!==''||row.length){row.push(cell.replace(/\r$/,''));if(row.some(x=>x!==''))rows.push(row);}if(!rows.length)return [];
+  const heads=rows[0].map(x=>x.trim().toLowerCase()),hasHeader=heads.some(x=>['result','side','winner'].includes(x)),data=hasHeader?rows.slice(1):rows;
+  const idx=(...names)=>{for(const n of names){const i=hasHeader?heads.indexOf(n):-1;if(i>=0)return i;}return -1;};
+  const get=(r,...names)=>{const i=idx(...names);if(i>=0)return r[i]??'';if(!hasHeader)return r.length>1?r[1]:r[0]||'';return '';};
+  return data.map((r,i)=>{
+    const side=String(get(r,'result','side','winner')).trim().toUpperCase();if(!CLASSES.includes(side))return null;
+    const rawTime=get(r,'timestamp_iso','timestamp','at'),parsed=Date.parse(rawTime),shoeId=Number(get(r,'shoe_id','shoeid'))||1,shoeRound=Number(get(r,'shoe_round','shoeround'))||i+1;
+    const fv=get(r,'forecast_model_version'),fpick=String(get(r,'forecast_pick')).trim().toUpperCase();
+    const fp={P:Number(get(r,'forecast_probability_p')),B:Number(get(r,'forecast_probability_b')),T:Number(get(r,'forecast_probability_t'))};
+    const fprob=CLASSES.some(k=>Number.isFinite(fp[k])&&fp[k]>0)?fp:null;
+    const forecast=fpick?normalizeAnyForecast({modelVersion:fv||'legacy-csv',pick:fpick,probabilities:fprob}):null;
+    const lv=get(r,'legacy_model_version'),lpick=String(get(r,'legacy_pick')).trim().toUpperCase();
+    const lp={P:Number(get(r,'legacy_probability_p')),B:Number(get(r,'legacy_probability_b')),T:Number(get(r,'legacy_probability_t'))};
+    const lprob=CLASSES.some(k=>Number.isFinite(lp[k])&&lp[k]>0)?lp:null;
+    const legacy=lpick?normalizeAnyForecast({modelVersion:lv||'legacy-csv',pick:lpick,probabilities:lprob}):null;
+    let historicalForecasts=[];const archivedRaw=get(r,'archived_forecasts_json');if(archivedRaw){const parsedArchived=safeJson(archivedRaw,[]);if(Array.isArray(parsedArchived))historicalForecasts=parsedArchived;}
+    let forecastBefore=null,legacyForecast=null;
+    if(forecast?.modelVersion===MODEL_VERSION)forecastBefore=forecast;else if(forecast)historicalForecasts.unshift(forecast);
+    if(legacy)historicalForecasts.push(legacy);
+    if(historicalForecasts.length)legacyForecast=historicalForecasts[0];
+    return {side,at:Number.isFinite(parsed)?parsed:Date.now(),shoeId,shoeRound,forecastBefore,legacyForecast,historicalForecasts};
+  }).filter(Boolean);
+}
+function convertOldShoes(parsed){
+  const out=[],shoes=parsed?.state?.shoes||[];shoes.forEach((shoe,i)=>{if(!Array.isArray(shoe?.results))return;const fs=Array.isArray(shoe.forecasts)?shoe.forecasts:[];shoe.results.forEach((side,j)=>{if(!CLASSES.includes(side))return;const f=fs.find(x=>x&&x.handNo===j+1);out.push({side,at:f?.createdAt&&Number.isFinite(Date.parse(f.createdAt))?Date.parse(f.createdAt):Date.now()+j,shoeId:i+1,shoeRound:j+1,forecastBefore:null,legacyForecast:f?normalizeAnyForecast({modelVersion:'legacy-v1',pick:f.guess||''}):null});});});return out;
+}
+async function importFile(file){
+  try{
+    const text=await file.text();let incoming=[],newActive=null;
+    if(file.name.toLowerCase().endsWith('.json')){
+      const parsed=JSON.parse(text);
+      if(parsed&&parsed.state&&Array.isArray(parsed.state.shoes)){incoming=convertOldShoes(parsed);newActive=Number(parsed.state.activeId)||null;}
+      else{const arr=Array.isArray(parsed)?parsed:parsed.records;if(!Array.isArray(arr))throw new Error('missing records');incoming=normalizeRecords(arr);newActive=Number(parsed.activeShoeId)||null;}
+    }else incoming=parseCSV(text);
+    if(!incoming.length){toast('ไม่พบผล P/B/T ในไฟล์');return;}
+    const audit=validateImported(incoming);
+    if(!window.confirm(`นำเข้า ${incoming.length} ผลและแทนที่ประวัติปัจจุบันใช่หรือไม่?\n${audit.duplicates?`พบเลขตาซ้ำ/ย้อนกลับ ${audit.duplicates} จุด`:'ไม่พบเลขตาซ้ำ'}\nแนะนำให้สำรอง JSON ก่อน`))return;
+    records=normalizeRecords(incoming);activeShoeId=newActive&&newActive>0&&newActive<=nextShoeId()?Math.floor(newActive):(records.length?records[records.length-1].shoeId:1);
+    cacheSignature='';saveState();render();toast(`นำเข้าประวัติ ${records.length} ผลแล้ว · สร้างความจำ V7 ใหม่`);
+  }catch(e){console.error(e);toast('นำเข้าไม่สำเร็จ: ตรวจสอบรูปแบบ CSV / JSON');}finally{$('importFile').value='';}
+}
+function validateImported(rows){const last=new Map();let duplicates=0;for(const r of rows){const prev=last.get(r.shoeId);if(prev!=null&&r.shoeRound<=prev)duplicates++;last.set(r.shoeId,Math.max(prev||0,r.shoeRound));}return {duplicates};}
+function runSelfTests(){
+  const testState=makeState(),seq=[];
+  const p=normalizeDist({P:2,B:1,T:1});if(Math.abs(p.P+p.B+p.T-1)>1e-9)throw new Error('probability normalization failed');
+  const w=boundedWeights(DEFAULT_WEIGHTS,CHANNELS.map(c=>c.id));const sum=Object.values(w).reduce((a,b)=>a+b,0);if(Math.abs(sum-1)>1e-8||CHANNELS.some(c=>w[c.id]>WEIGHT_CAPS[c.id]+1e-8))throw new Error('weight constraints failed');
+  const untouched=estimateFromState(testState,1);if(untouched.globalN!==0||testState.cases.length!==0)throw new Error('future data leaked into an empty state');
+  for(let i=0;i<80;i++){const s=['P','B','P','B','T','P','P','B'][i%8];const est=estimateFromState(testState,1);addObservedCase(testState,seq,s,'HOLD',est.probabilities,1,i+1,'test');updateState(testState,1,s);updateCalibration(testState.calibration,est.probabilities,s);seq.push(s);}
+  const e=estimateFromState(testState,1);if(!Number.isFinite(e.probabilities.P)||Math.abs(e.probabilities.P+e.probabilities.B+e.probabilities.T-1)>1e-8)throw new Error('replay estimate failed');
+  if(e.similarCases<1)throw new Error('historical case index retrieval failed');
+  if(testState.calibration.n!==80)throw new Error('online calibration update failed');
+  const keySet=contextPerformanceKeys(makeContext(seq));updatePerformance(testState.performance.anchor,{P:.5,B:.3,T:.2},'P',keySet);if(!keySet.length||!testState.performance.anchor.contexts.size)throw new Error('contextual expert learning failed');
+  const retrievalAudit=retrieveSimilar(testState.cases,testState.caseIndex,makeContext(seq),MAX_NEIGHBORS);if(retrievalAudit.evaluated!==testState.cases.length||!retrievalAudit.exhaustive)throw new Error('small-history exhaustive retrieval failed');
+  if(testState.sequences.has(2)||countTotal(testState.shoes.get(2)||emptyCounts())!==0)throw new Error('shoe boundary isolation failed');
+  const archived=normalizeRecords([{side:'B',shoeId:1,shoeRound:1,forecastBefore:{modelVersion:'5.0-case-based-adaptive-learning',pick:'P',probabilities:{P:.6,B:.3,T:.1}}}]);
+  if(archived.length!==1||archived[0].historicalForecasts.length!==1||archived[0].historicalForecasts[0].pick!=='P')throw new Error('legacy forecast preservation failed');
+  const csv=parseCSV('\uFEFFround,result,timestamp_iso,shoe_id,shoe_round\n1,P,2026-01-01T00:00:00.000Z,1,1');if(csv.length!==1||csv[0].side!=='P')throw new Error('CSV header/BOM parsing failed');
+  const tests=11;return {passed:true,tests,weightTotal:sum,history:testState.globalN,similarCases:e.similarCases,calibrationN:testState.calibration.n,csvRows:csv.length,shoeIsolation:true,legacyPreservation:true,contextualLearning:true,exhaustiveRetrieval:true};
+}
+
+loadState();
+$('addP').addEventListener('click',()=>addResult('P'));
+$('addB').addEventListener('click',()=>addResult('B'));
+$('addT').addEventListener('click',()=>addResult('T'));
+$('undoBtn').addEventListener('click',undo);
+$('newShoeBtn').addEventListener('click',newShoe);
+$('resetBtn').addEventListener('click',reset);
+$('exportBtn').addEventListener('click',exportCsv);
+$('exportJsonBtn').addEventListener('click',exportJson);
+$('importFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importFile(f);});
+window.addEventListener('keydown',e=>{if(e.target?.matches?.('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p')addResult('P');if(k==='b')addResult('B');if(k==='t')addResult('T');if(k==='z')undo();});
+window.BaccaratV7Diagnostics={runSelfTests,runReplay,normalizeRecords,parseCSV,getRecords:()=>records.slice(),getState:()=>({records:records.length,activeShoeId,modelVersion:MODEL_VERSION}),getReport:()=>engine?({report:engine.report,recordedReport:engine.recordedReport,weights:engine.current.weights,probabilities:engine.current.probabilities,pick:engine.current.pick,similarCases:engine.current.similarCases,similarEvaluated:engine.current.similarEvaluated,similarHistory:engine.current.similarHistory,similarExhaustive:engine.current.similarExhaustive,contextGroups:Object.fromEntries(CHANNELS.map(c=>[c.id,engine.state.performance[c.id].contexts.size])),errorMemory:engine.state.errorMeta,errorCaseCount:engine.state.errorCases.length,caseCount:engine.state.cases.length,guard:engine.guard,dataAudit:engine.state.dataAudit}):null};
+try{const health=runSelfTests();$('integrityStatus').textContent=`✓ ตรวจสอบผ่าน ${health.tests} รายการ`;$('integrityStatus').title='ทดสอบการปรับความน่าจะเป็น น้ำหนัก การไม่ใช้ข้อมูลอนาคต การแยก Shoe ความจำเหตุการณ์ การปรับเทียบ การเรียนรู้ตามบริบท การค้นประวัติครบในฐานเล็ก การเก็บคำทำนายเดิม และ CSV';}catch(err){$('integrityStatus').textContent='⚠ พบข้อผิดพลาดในการตรวจสอบ';$('integrityStatus').title=String(err?.message||err);$('integrityStatus').style.color='#ff9eaa';}
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baccarat Pattern Lab V7 · Meta Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142137;--line:#30435f;--txt:#edf4ff;--muted:#9eafc6;--blue:#3989e8;--red:#e85c70;--gold:#e9c46a;--green:#63c99b}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 38px;background:radial-gradient(900px 450px at 50% -160px,#263d5d,var(--bg) 65%);font-family:system-ui,'Segoe UI',sans-serif;color:var(--txt)}.app{max-width:1120px;margin:auto}
+.top,.brand,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{justify-content:flex-start}.logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid #536887;border-radius:13px;color:var(--gold);font-weight:900;background:#20334f;flex:0 0 auto}
+.sub,.muted,.hint{color:var(--muted);font-size:12px}.version,.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:#cbd8e8;white-space:nowrap}.panel{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(180deg,#192a42f5,#121e31f5);box-shadow:0 12px 35px #0003}.head{margin-bottom:12px;align-items:flex-end}h1{font-size:clamp(20px,3vw,27px);margin:0}h2{font-size:16px;margin:0}h3{font-size:13px;margin:0 0 8px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.entry{height:68px;border:0;border-radius:13px;color:white;font-size:25px;font-weight:900;cursor:pointer}.p{background:linear-gradient(135deg,#3989e8,#1856a7)}.b{background:linear-gradient(135deg,#ed6879,#aa2c45)}.t{background:linear-gradient(135deg,#b38a42,#80602a)}.secondary{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}.secondary button,.action{flex:1;background:#20324c;color:#e4edf9;border:1px solid #405575;border-radius:10px;padding:11px;cursor:pointer;font-weight:650;min-width:110px}.secondary button:disabled{opacity:.35;cursor:not-allowed}
+.prediction{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #405575;border-radius:14px;background:#1b2d47}.bubble{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:#263750;border:1px solid #536985;font-size:24px;font-weight:900}.bubble.P{background:#2266b6}.bubble.B{background:#b63d52}.big{font-size:20px;font-weight:850}.detail{font-size:12px;color:#bdcadd;line-height:1.6;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:11px}.stat,.mini{padding:11px;border:1px solid var(--line);border-radius:11px;background:#101b2d}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:4px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meter{height:7px;background:#293b55;border-radius:9px;overflow:hidden;margin:7px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#e9c46a,#63c99b)}
+.roadwrap{overflow:auto;padding:4px}.road{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,43px);grid-auto-columns:43px;gap:6px;width:max-content}.cell{position:relative;border:1px dashed #3b4d66;border-radius:9px;display:grid;place-items:center;color:#71839b}.cell.P{background:#183b63;border:1px solid #3989e8;color:#9bcaff}.cell.B{background:#542534;border:1px solid #e85c70;color:#ffabb5}.cell em{position:absolute;right:3px;bottom:1px;font-size:8px;font-style:normal;color:#d4dfec}
+.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px;min-width:440px}.table td,.table th{padding:8px;border-bottom:1px solid #2c3e58;text-align:left;white-space:nowrap}.table th{color:#9eafc6;font-weight:600}.good{color:var(--green)}.bad{color:#ff8998}.warn{color:var(--gold)}.note{font-size:11px;line-height:1.7;color:#9eafc6;margin-top:12px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #40516a;border-radius:10px}.tag{font-size:10px;color:#d4e0f0;border:1px solid #405575;border-radius:20px;padding:4px 7px}.foot{font-size:11px;color:#8294ac;line-height:1.65;margin:14px 4px}.statusline{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.statusline span{font-size:11px;border:1px solid #405575;border-radius:8px;padding:5px 8px;color:#cbd8e8}.meterrow{display:grid;grid-template-columns:120px 1fr 48px;gap:8px;align-items:center;margin:9px 0;font-size:11px}.meterrow .meter{margin:0}.positive{color:var(--green)}.negative{color:#ff8998}.cell.shoeStart{outline:2px solid var(--gold);outline-offset:1px}.cell.shoeStart:before{content:attr(data-shoe);position:absolute;left:2px;top:1px;font-size:7px;line-height:1;background:#e9c46a;color:#152033;border-radius:4px;padding:2px 3px;font-weight:800}.shoe-list{display:flex;flex-wrap:wrap;gap:7px}.shoe-chip{border:1px solid #405575;border-radius:9px;padding:7px 9px;background:#101b2d;font-size:11px}.shoe-chip b{display:block;font-size:14px;margin-top:2px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){body{padding:14px 10px}.panel{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.top{align-items:flex-start}.version{font-size:10px}.prediction{align-items:flex-start}.meterrow{grid-template-columns:95px 1fr 42px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">P/B</div><div><h1>Baccarat Pattern Lab</h1><div class="sub">Adaptive Shoe Intelligence · เรียนรู้แยก Shoe และทดสอบชุดข้อมูลอิสระ</div></div></div><span class="version">VERSION 7.0</span></header>
+<section class="panel"><div class="head"><h2>บันทึกผลล่าสุด</h2><span class="hint">เลือกผลหนึ่งตาต่อครั้ง</span></div><div class="controls"><button id="addP" class="entry p">P <small>PLAYER</small></button><button id="addB" class="entry b">B <small>BANKER</small></button><button id="addT" class="entry t">T <small>TIE</small></button></div><div class="secondary"><button id="undo" disabled>ย้อนกลับ</button><button id="newShoe" disabled>เริ่ม Shoe ใหม่</button><button id="reset">รีเซ็ตประวัติ</button><button id="exportBtn">สำรองข้อมูล</button><button id="importBtn">นำเข้าข้อมูล</button><input id="fileInput" type="file" accept="application/json,.json" hidden></div></section>
+<section class="panel"><div class="head"><h2>สมองวิเคราะห์ V7 · Meta Intelligence</h2><span id="status" class="tag">รอข้อมูล</span></div><div class="prediction"><div id="mark" class="bubble">—</div><div><div class="muted">คะแนนเอนเอียงจากหลายโมเดล · ไม่ใช่โอกาสชนะ</div><div id="pred" class="big">ยังไม่มีสัญญาณ</div><div id="why" class="detail">บันทึกผลอย่างน้อย 12 ตาเพื่อเริ่มวิเคราะห์แบบหลายโมเดล</div></div></div><div class="statusline"><span id="consensus">มติ: —</span><span id="models">โมเดลที่ใช้: —</span><span id="edge">ส่วนต่างคะแนน: —</span></div><div class="grid"><div class="stat"><small>จำนวนประวัติ</small><strong id="total">0</strong></div><div class="stat"><small>จุดทดสอบย้อนหลัง</small><strong id="tested">0</strong></div><div class="stat"><small>ความแม่นยำเมื่อออกสัญญาณ</small><strong id="acc">—</strong></div><div class="stat"><small>ความครอบคลุมสัญญาณ</small><strong id="coverage">—</strong></div><div class="stat"><small>ผิดติดกันล่าสุด</small><strong id="streak">0</strong></div></div></section>
+<section class="panel"><div class="head"><h2>ตารางบันทึกประวัติ</h2><span class="hint">แนวตั้ง 6 ผลต่อคอลัมน์</span></div><div id="empty" class="empty">ยังไม่มีประวัติ — กด P หรือ B เพื่อเริ่ม</div><div id="roadwrap" class="roadwrap" hidden><div id="road" class="road"></div></div></section>
+<section class="panel"><div class="head"><h2>1 · Pattern Memory</h2><span class="tag">หลายระดับความยาว</span></div><div id="memory" class="twocol"></div><div class="note">ค้นหารูปแบบเดิมจากทุกตำแหน่ง และลดน้ำหนักตัวอย่างที่เก่าลงตามระยะเวลา</div></section>
+<section class="panel"><div class="head"><h2>2 · Historical Search</h2><span class="hint">ค้นหาทั่วทั้งประวัติ</span></div><div id="historical"></div></section>
+<section class="panel"><div class="head"><h2>3 · Similarity Intelligence</h2><span class="hint">ค้นหารูปแบบใกล้เคียง</span></div><div id="similar"></div></section>
+<section class="panel"><div class="head"><h2>4 · Error Learning</h2><span class="hint">วัดข้อผิดพลาดรายโมเดลแบบเดินหน้า</span></div><div id="errors"></div></section>
+<section class="panel"><div class="head"><h2>5 · Adaptive Regime</h2><span class="hint">ตรวจการเปลี่ยนแปลงช่วงล่าสุด</span></div><div id="adaptive"></div></section>
+<section class="panel"><div class="head"><h2>6 · Prediction Validation</h2><span class="hint">ทดสอบตามลำดับเวลา ไม่ใช้ข้อมูลอนาคต</span></div><div id="validation"></div></section>
+<section class="panel"><div class="head"><h2>7 · Model Health</h2><span class="hint">คะแนน Brier และน้ำหนักที่ปรับจากผลทดสอบ</span></div><div id="health"></div></section>
+<section class="panel"><div class="head"><h2>8 · Prediction Audit</h2><span class="hint">ตรวจสอบสัญญาณย้อนหลังล่าสุด</span></div><div id="audit"></div></section>
+<section class="panel"><div class="head"><h2>9 · Self-Learning by Situation</h2><span class="tag">เรียนรู้แยกตามสภาวะ</span></div><div id="selfLearning"></div></section>
+<section class="panel"><div class="head"><h2>10 · Probability Calibration</h2><span class="tag">ปรับคะแนนจากผลทดสอบก่อนหน้า</span></div><div id="calibration"></div></section>
+<section class="panel"><div class="head"><h2>11 · Shoe Intelligence</h2><span class="tag">แยกประวัติแต่ละ Shoe</span></div><div id="shoeIntel"></div></section>
+<section class="panel"><div class="head"><h2>12 · Change Detection</h2><span class="tag">ตรวจการเปลี่ยนรูปแบบ</span></div><div id="changeDetect"></div></section>
+<section class="panel"><div class="head"><h2>13 · Dynamic Expert Selection</h2><span class="tag">เลือกโมเดลตามผลงานก่อนหน้า</span></div><div id="dynamicSelect"></div></section>
+<section class="panel"><div class="head"><h2>14 · Independent Shoe Validation</h2><span class="tag">แยก Shoe ทั้งชุดระหว่างฝึกและทดสอบ</span></div><div id="holdout"></div></section>
+<section class="panel"><div class="head"><h2>15 · Tie Intelligence</h2><span class="tag">Tie แยกจากลำดับ P/B</span></div><div id="tieIntel"></div></section>
+<section class="panel"><div class="head"><h2>16 · Uncertainty Intelligence</h2><span class="tag">หลักฐาน · ความไม่แน่นอน · งดสัญญาณ</span></div><div id="uncertainty"></div></section>
+<p class="foot">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ · สามารถแยก Shoe ด้วยปุ่ม “เริ่ม Shoe ใหม่” · แนะนำให้สำรองข้อมูลเป็นระยะ · ระบบนี้เป็นเครื่องมือวิเคราะห์สถิติย้อนหลัง ไม่สามารถทำนายผลสุ่มล่วงหน้าได้ โมเดลหลายตัวใช้ประวัติชุดเดียวกันจึงไม่ใช่หลักฐานอิสระ ความแม่นยำย้อนหลัง คะแนนโมเดล หรือการเห็นพ้องไม่รับประกันผลในอนาคต และไม่ควรใช้เป็นเหตุผลเพิ่มเงินเดิมพัน</p>
+</main>
+<script>
+(()=>{'use strict';
+// Preserve the legacy V2/V3/V5 history key; store shoe boundaries separately for backward compatibility.
+const KEY='baccarat-pattern-lab-v2-history', SHOE_KEY='baccarat-pattern-lab-v6-shoe-starts', ACTION_KEY='baccarat-pattern-lab-v7-events';
+const $=id=>document.getElementById(id);
+let actions=loadActions(), hist=[], tieMarks=[], shoeStarts=[];
+function rebuildEvents(){hist=[];tieMarks=[];for(const e of actions){if(e==='T')tieMarks.push(hist.length);else if(e==='P'||e==='B')hist.push(e);}}
+function loadActions(){try{const a=JSON.parse(localStorage.getItem(ACTION_KEY)||'null');if(Array.isArray(a)&&a.every(x=>x==='P'||x==='B'||x==='T'))return a;}catch(e){}return load();}
+rebuildEvents();shoeStarts=loadShoeStarts();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x.filter(v=>v==='P'||v==='B'):[]}catch(e){return[]}}
+function normalizeStarts(starts,data=hist){
+ if(!data.length)return[];
+ const valid=(Array.isArray(starts)?starts:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<=data.length);
+ if(!valid.includes(0))valid.push(0);
+ return [...new Set(valid)].sort((a,b)=>a-b);
+}
+function loadShoeStarts(){try{const x=JSON.parse(localStorage.getItem(SHOE_KEY)||'null');return normalizeStarts(x)}catch(e){return normalizeStarts(null)}}
+function save(){try{shoeStarts=normalizeStarts(shoeStarts);localStorage.setItem(KEY,JSON.stringify(hist));localStorage.setItem(SHOE_KEY,JSON.stringify(shoeStarts));localStorage.setItem(ACTION_KEY,JSON.stringify(actions));return true}catch(e){return false}}
+function getShoeStart(index,starts=shoeStarts){let start=0;for(const x of normalizeStarts(starts,hist)){if(x<=index)start=x;else break;}return start}
+function getShoeSegments(data=hist,starts=shoeStarts){const marks=normalizeStarts(starts,data);return marks.map((start,i)=>({number:i+1,start,end:i+1<marks.length?marks[i+1]:data.length,seq:data.slice(start,i+1<marks.length?marks[i+1]:data.length)}));}
+function currentShoeSeq(data=hist,starts=shoeStarts){if(!data.length)return[];const marks=normalizeStarts(starts,data);return data.slice(marks[marks.length-1]||0);}
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const labels={deep:'Deep Pattern',short:'Pattern ระยะสั้น',medium:'Pattern ระยะกลาง',long:'Pattern ระยะยาว',similar:'Similarity',markov:'Markov Chain',streak:'Streak Model',rhythm:'Rhythm Model',recent:'Recent Baseline'};
+const statTemplate=()=>Object.fromEntries(Object.keys(labels).map(k=>[k,{n:0,hit:0,brierSum:0}]));
+const regimeNames={alternating:'สลับฝั่งถี่',trend:'ต่อเนื่องฝั่งเดิม',transition:'กำลังเปลี่ยนสภาวะ',imbalanced:'สัดส่วนฝั่งเอนเอียง',mixed:'รูปแบบผสม'};
+const regimeStatTemplate=()=>Object.fromEntries(Object.keys(regimeNames).map(r=>[r,statTemplate()]));
+
+// Classify only the recent past. This context is fixed before each walk-forward prediction.
+function detectRegime(seq){
+ const w=seq.slice(-24),n=w.length;let flips=0,runs=[],run=0,prev=null;
+ for(const x of w){if(x!==prev){if(run)runs.push(run);run=1;prev=x;}else run++;}if(run)runs.push(run);
+ for(let i=1;i<n;i++)if(w[i]!==w[i-1])flips++;
+ const transitions=Math.max(0,n-1),flipRate=transitions?flips/transitions:.5;
+ const runMean=runs.length?runs.reduce((a,b)=>a+b,0)/runs.length:0;
+ const longestRun=runs.length?Math.max(...runs):0;
+ const pRate=n?w.filter(x=>x==='P').length/n:.5;
+ const half=Math.floor(n/2),first=w.slice(0,half),second=w.slice(half);
+ const rate=a=>a.length?a.filter((x,i)=>i>0&&x!==a[i-1]).length/Math.max(1,a.length-1):.5;
+ const shift=Math.abs(rate(first)-rate(second));
+ const balance=Math.abs(pRate-.5)*2;
+ let key=flipRate>=.68?'alternating':flipRate<=.32?'trend':shift>=.35?'transition':balance>=.45?'imbalanced':'mixed';
+ const names={alternating:'สลับฝั่งถี่',trend:'ต่อเนื่องฝั่งเดิม',transition:'กำลังเปลี่ยนสภาวะ',imbalanced:'สัดส่วนฝั่งเอนเอียง',mixed:'รูปแบบผสม'};
+ return{key,label:names[key],flips,transitions,flipRate,runLength:runs.length?runs[runs.length-1]:0,runMean,longestRun,pRate,shift,balance,window:n};
+}
+
+// Recency-weighted conditional counts. The returned support is a count, not a probability.
+function votesFor(seq,len,mode='exact'){
+ const votes={P:0,B:0};let matches=0,distSum=0;const n=seq.length;if(n<=len)return{votes,matches:0,avgDistance:0};
+ const query=seq.slice(n-len);
+ for(let i=0;i+len<n;i++){
+  let d=0;for(let j=0;j<len;j++)if(seq[i+j]!==query[j])d++;
+  if(mode==='exact'&&d!==0)continue;
+  if(mode==='near'&&d>Math.max(1,Math.floor(len*.25)))continue;
+  const out=seq[i+len],sim=1-d/len,age=n-(i+len+1),weight=Math.pow(sim,2.5)*Math.pow(.985,age);
+  votes[out]+=weight;matches++;distSum+=d;
+ }
+ return{votes,matches,avgDistance:matches?distSum/matches:0};
+}
+function makeExpert(v,matches,prior=2,extra={}){
+ const total=v.P+v.B;if(total<=0)return null;
+ const pP=(v.P+prior)/(total+2*prior);
+ return{pP,side:pP>=.5?'P':'B',confidence:Math.max(pP,1-pP),support:matches||0,effective:total,...extra};
+}
+function poolExpert(seq,lens,minMatches=2,mode='exact'){
+ const all={P:0,B:0};let support=0,parts=0,dist=0,distN=0;
+ for(const len of lens){const r=votesFor(seq,len,mode);if(r.matches<minMatches)continue;
+  const q=Math.log1p(r.matches)*Math.sqrt(len);all.P+=r.votes.P*q;all.B+=r.votes.B*q;support+=r.matches;parts++;dist+=r.avgDistance*r.matches;distN+=r.matches;
+ }
+ return parts?makeExpert(all,support,2,{parts,avgDistance:distN?dist/distN:0}):null;
+}
+function markovExpert(seq){return poolExpert(seq,[1,2,3,4,5],2,'exact')}
+function streakExpert(seq){
+ const n=seq.length;if(n<5)return null;let current=1;for(let i=n-1;i>0&&seq[i]===seq[i-1];i--)current++;
+ const bucket=current>=4?'4+':String(current),v={P:0,B:0};let matches=0;
+ for(let i=0;i<n-1;i++){
+  let run=1;for(let j=i;j>0&&seq[j]===seq[j-1];j--)run++;
+  const b=run>=4?'4+':String(run);if(b!==bucket)continue;
+  const age=n-(i+1);v[seq[i+1]]+=Math.pow(.985,age);matches++;
+ }
+ return matches>=3?makeExpert(v,matches,2,{runLength:current,bucket}):null;
+}
+function rhythmExpert(seq){
+ const n=seq.length;if(n<8)return null;const sig=[];for(let i=0;i<n-1;i++)sig.push(seq[i]===seq[i+1]?'S':'A');
+ const all={P:0,B:0};let matches=0,parts=0;
+ for(let len=3;len<=Math.min(8,sig.length);len++){
+  const q=sig.slice(sig.length-len);
+  for(let i=0;i+len+1<n;i++){
+   let ok=true;for(let j=0;j<len;j++)if(sig[i+j]!==q[j]){ok=false;break;}
+   if(ok){const age=n-(i+len+2);all[seq[i+len+1]]+=Math.pow(.985,age)*Math.sqrt(len);matches++;parts++;}
+  }
+ }
+ return matches>=3?makeExpert(all,matches,2,{parts}):null;
+}
+function recentExpert(seq){
+ const w=seq.slice(-32),v={P:0,B:0};if(w.length<10)return null;
+ w.forEach((x,i)=>v[x]+=Math.pow(.94,w.length-i-1));
+ return makeExpert(v,w.length,5,{window:w.length});
+}
+function deepPatternExpert(seq){
+ const n=seq.length;if(n<14)return null;const votes={P:0,B:0};let matches=0;
+ // Match nested transition motifs (same/flip), then align the historical continuation by orientation.
+ for(let len=4;len<=Math.min(12,n-1);len++){
+  const q=seq.slice(n-len),motif=[];for(let j=1;j<q.length;j++)motif.push(q[j]===q[j-1]?'S':'A');
+  for(let i=0;i+len<n;i++){
+   let ok=true;for(let j=1;j<len;j++){const m=seq[i+j]===seq[i+j-1]?'S':'A';if(m!==motif[j-1]){ok=false;break;}}
+   if(!ok)continue;
+   const sameOrientation=seq[i+len-1]===q[len-1],historical=seq[i+len],aligned=sameOrientation?historical:(historical==='P'?'B':'P');
+   const age=n-(i+len+1),w=Math.sqrt(len)*Math.pow(.985,age);votes[aligned]+=w;matches++;
+  }
+ }
+ return matches>=2?makeExpert(votes,matches,2,{kind:'nested-transition-motif'}):null;
+}
+function buildExperts(seq){
+ if(seq.length<12)return{};
+ return{
+  deep:deepPatternExpert(seq),
+  short:poolExpert(seq,[2,3,4],2,'exact'),
+  medium:poolExpert(seq,[5,6,7],2,'exact'),
+  long:poolExpert(seq,[8,9,10,11,12],2,'exact'),
+  similar:poolExpert(seq,[3,4,5,6,7,8,9],2,'near'),
+  markov:markovExpert(seq),
+  streak:streakExpert(seq),
+  rhythm:rhythmExpert(seq),
+  recent:recentExpert(seq)
+ };
+}
+// Hierarchical contextual learning: local regime performance is shrunk toward global performance.
+// This prevents a handful of examples in one regime from dominating the model weights.
+function modelLearning(stats,key,localStats=null){
+ const global=stats[key]||{n:0,brierSum:0};
+ const globalBrier=(global.brierSum+6*.25)/(global.n+6);
+ const local=localStats&&localStats[key]?localStats[key]:{n:0,brierSum:0};
+ const localBrier=(local.brierSum+8*globalBrier)/(local.n+8);
+ return{weight:clamp(1+(.25-localBrier)*5,.4,1.6),globalBrier,localBrier,localN:local.n||0,globalN:global.n||0};
+}
+function modelWeight(stats,key,localStats=null){return modelLearning(stats,key,localStats).weight;}
+function ensemble(experts,stats,regimeStats=null,regimeKey='mixed'){
+ const localStats=regimeStats&&regimeStats[regimeKey]?regimeStats[regimeKey]:null;
+ const candidates=[];
+ for(const [key,x] of Object.entries(experts)){
+  if(!x||!Number.isFinite(x.pP)||x.support<2)continue;
+  const learning=modelLearning(stats,key,localStats);
+  const evidence=.65+.35*(1-Math.exp(-Math.max(0,x.support)/7));
+  candidates.push({key,x,skill:learning.weight,evidence,localN:learning.localN,localBrier:learning.localBrier});
+ }
+ // Choose the five strongest experts using only prior walk-forward scores; no current outcome is visible here.
+ const selected=candidates.sort((a,b)=>b.skill-a.skill||b.x.support-a.x.support).slice(0,5);
+ const active=[];let weightedP=0,totalW=0,weightedPside=0,weightedBside=0;
+ for(const c of selected){
+  const w=c.skill*c.evidence,x=c.x;
+  weightedP+=x.pP*w;totalW+=w;
+  if(x.pP>=.5)weightedPside+=w;else weightedBside+=w;
+  active.push({key:c.key,weight:w,skill:c.skill,support:x.support,pP:x.pP,side:x.side,localN:c.localN,localBrier:c.localBrier});
+ }
+ if(!totalW)return{abstain:true,active:[],candidates:candidates.map(c=>c.key),pP:.5,side:null,agreement:0,edge:0};
+ const pP=weightedP/totalW,side=pP>=.5?'P':'B';
+ const agreement=(side==='P'?weightedPside:weightedBside)/totalW;
+ const edge=Math.abs(pP-.5)*2;
+ const abstain=active.length<2||Math.max(pP,1-pP)<.565||agreement<.60;
+ return{abstain,active,candidates:candidates.map(c=>c.key),pP,side,agreement,edge,totalW,regimeKey};
+}
+// Online calibration: use only earlier walk-forward forecasts in the same confidence band.
+// A conservative prior shrinks small samples toward 50%, limiting overconfidence.
+function calibrateForecast(p, priorRows){
+ if(!p||!p.active||!p.active.length)return {...p,rawConfidence:.5,calibrationN:0,calibratedConfidence:.5};
+ const rawSide=p.side|| (p.pP>=.5?'P':'B');
+ const rawConfidence=Math.max(p.pP,1-p.pP);
+ const band=Math.min(9,Math.floor((rawConfidence-.5)/.05));
+ const matched=priorRows.filter(r=>r.rawSide && Math.min(9,Math.floor((r.rawConfidence-.5)/.05))===band);
+ const hits=matched.filter(r=>r.rawSide===r.actual).length;
+ const prior=8;
+ const observed=(hits+prior*.5)/(matched.length+prior);
+ // Do not let a sparse calibration bucket pull the estimate too far from the raw score.
+ const calibratedConfidence=matched.length>=4?clamp(observed,.5,.85):rawConfidence;
+ const side=rawSide;
+ const pP=side==='P'?calibratedConfidence:1-calibratedConfidence;
+ const abstain=p.active.length<2||calibratedConfidence<.565||p.agreement<.60;
+ return {...p,side,pP,abstain,rawSide,rawConfidence,calibratedConfidence,calibrationN:matched.length,calibrationHits:hits};
+}
+function calibrationHtml(rows){
+ const issued=rows.filter(r=>r.rawSide);
+ if(!issued.length)return '<div class="empty">ต้องมีจุดทดสอบย้อนหลังเพื่อเริ่มประเมินการปรับคะแนน</div>';
+ const bands=[];
+ for(let b=0;b<10;b++){const lo=.5+b*.05,hi=lo+.05,group=issued.filter(r=>Math.min(9,Math.floor((r.rawConfidence-.5)/.05))===b);if(!group.length)continue;const hits=group.filter(r=>r.rawSide===r.actual).length;bands.push(`<tr><td>${(lo*100).toFixed(0)}–${(hi*100).toFixed(0)}%</td><td>${group.length}</td><td>${pct(hits,group.length)}</td></tr>`);}
+ const calibrated=issued.filter(r=>r.calibrationN>=4);
+ return `<div class="twocol"><div class="mini"><h3>จุดทดสอบที่มีคะแนนดิบ</h3><div class="big">${issued.length}</div><div class="muted">รวมทั้งสัญญาณและจุดที่งด</div></div><div class="mini"><h3>จุดที่มีข้อมูลในช่วงปรับคะแนน</h3><div class="big">${calibrated.length}</div><div class="muted">มีตัวอย่างก่อนหน้าในช่วงคะแนนเดียวกันอย่างน้อย 4 จุด</div></div></div><div class="tablewrap"><table class="table"><tr><th>คะแนนดิบฝั่งนำ</th><th>ตัวอย่าง</th><th>อัตราถูกจริง</th></tr>${bands.join('')}</table></div><div class="note">ตารางแสดงผลจริงของคะแนนดิบในแต่ละช่วง ส่วนการปรับคะแนนใช้เฉพาะข้อมูลก่อนหน้าของแต่ละจุดและหดค่ากลับหา 50% เมื่อข้อมูลน้อย การจัดกลุ่มนี้ช่วยตรวจสอบความสอดคล้องของคะแนน ไม่ได้สร้างความสามารถทำนายผลสุ่ม</div>`;
+}
+
+// Prequential walk-forward: classify the past, predict, then score after the actual result arrives.
+function backtest(seq,starts=[0]){
+ const stats=statTemplate(),regimeStats=regimeStatTemplate(),rows=[];let wrongStreak=0,maxWrongStreak=0,steps=0,ensembleBrierSum=0;
+ const marks=normalizeStarts(starts,seq);
+ for(let i=0;i<seq.length;i++){
+  let shoeStart=0,shoeNo=1;for(let z=0;z<marks.length;z++){if(marks[z]<=i){shoeStart=marks[z];shoeNo=z+1}else break;}
+  const past=seq.slice(shoeStart,i);if(past.length<12)continue;
+  const regime=detectRegime(past),experts=buildExperts(past),raw=ensemble(experts,stats,regimeStats,regime.key),p=calibrateForecast(raw,rows),actual=seq[i],y=actual==='P'?1:0;
+  const sideHit=p.side===actual;
+  rows.push({index:i,shoe:shoeNo,shoeIndex:i-shoeStart,pred:p.side,actual,hit:sideHit,issued:!p.abstain,pP:p.pP,agreement:p.agreement,models:p.active.length,selected:p.active.map(x=>x.key),regime:regime.key,regimeLabel:regime.label,flipRate:regime.flipRate,rawSide:p.rawSide,rawConfidence:p.rawConfidence,calibrationN:p.calibrationN});
+  ensembleBrierSum+=Math.pow(p.pP-y,2);steps++;
+  if(!p.abstain){if(sideHit)wrongStreak=0;else{wrongStreak++;maxWrongStreak=Math.max(maxWrongStreak,wrongStreak);}}
+  // Update only after observing this shoe's next result.
+  for(const [key,x] of Object.entries(experts))if(x){
+   const hit=(x.pP>=.5?'P':'B')===actual,brier=Math.pow(x.pP-y,2),g=stats[key],local=regimeStats[regime.key][key];
+   g.n++;if(hit)g.hit++;g.brierSum+=brier;
+   local.n++;if(hit)local.hit++;local.brierSum+=brier;
+  }
+ }
+ const signals=rows.filter(x=>x.issued),hits=signals.filter(x=>x.hit).length;
+ return{stats,regimeStats,rows,signals,hits,steps,wrongStreak,maxWrongStreak,coverage:steps?signals.length/steps:0,accuracy:signals.length?hits/signals.length:null,brier:steps?ensembleBrierSum/steps:null};
+}
+function independentHoldout(seq,starts=[0]){
+ const cut=Math.floor(seq.length*.70),trainSeq=seq.slice(0,cut),trainStarts=normalizeStarts(starts,trainSeq),train=backtest(trainSeq,trainStarts),rows=[];
+ if(cut>=seq.length)return{cut,train,rows,steps:0,signals:[],hits:0,brier:null,coverage:0};
+ const marks=normalizeStarts(starts,seq);
+ for(let i=cut;i<seq.length;i++){
+  let shoeStart=0,shoeNo=1;for(let z=0;z<marks.length;z++){if(marks[z]<=i){shoeStart=marks[z];shoeNo=z+1}else break;}
+  const past=seq.slice(shoeStart,i);if(past.length<12)continue;
+  const regime=detectRegime(past),experts=buildExperts(past);
+  // Freeze training weights and calibration at the split: holdout outcomes never update the model.
+  const raw=ensemble(experts,train.stats,train.regimeStats,regime.key),p=calibrateForecast(raw,train.rows),actual=seq[i],y=actual==='P'?1:0;
+  rows.push({index:i,shoe:shoeNo,actual,side:p.side,issued:!p.abstain,hit:p.side===actual,pP:p.pP,confidence:Math.max(p.pP,1-p.pP),regime:regime.label,models:p.active.length});
+ }
+ const signals=rows.filter(r=>r.issued),hits=signals.filter(r=>r.hit).length;
+ return{cut,train,rows,steps:rows.length,signals,hits,brier:rows.length?rows.reduce((a,r)=>a+Math.pow(r.pP-(r.actual==='P'?1:0),2),0)/rows.length:null,coverage:rows.length?signals.length/rows.length:0};
+}
+function detectChange(seq){
+ if(seq.length<24)return{enough:false,changed:false};
+ const recent=seq.slice(-12),prior=seq.slice(-24,-12);
+ const metrics=a=>{let flips=0,runs=[],run=0,prev=null;for(const x of a){if(x!==prev){if(run)runs.push(run);run=1;prev=x;}else run++;}if(run)runs.push(run);for(let i=1;i<a.length;i++)if(a[i]!==a[i-1])flips++;return{flip:flips/Math.max(1,a.length-1),pRate:a.filter(x=>x==='P').length/a.length,meanRun:runs.reduce((x,y)=>x+y,0)/Math.max(1,runs.length),longest:Math.max(0,...runs)};};
+ const r=metrics(recent),p=metrics(prior),delta={flip:r.flip-p.flip,pRate:r.pRate-p.pRate,meanRun:r.meanRun-p.meanRun,longest:r.longest-p.longest};
+ const changed=Math.abs(delta.flip)>=.30||Math.abs(delta.pRate)>=.30||Math.abs(delta.meanRun)>=1.25||Math.abs(delta.longest)>=3;
+ return{enough:true,changed,recent:r,prior:p,delta};
+}
+function memoryHtml(seq){
+ const ranges=[['ระยะสั้น',2,4],['ระยะกลาง',5,7],['ระยะยาว',8,12]];
+ return ranges.map(([name,a,b])=>{const arr=[];for(let l=a;l<=b;l++){const r=votesFor(seq,l,'exact');if(r.matches)arr.push({l,...r});}
+  const n=arr.reduce((s,x)=>s+x.matches,0),p=arr.reduce((s,x)=>s+x.votes.P,0),q=arr.reduce((s,x)=>s+x.votes.B,0);
+  return `<div class="mini"><h3>${name} · ลำดับ ${a}-${b}</h3><div class="muted">ตัวอย่างตรงกัน ${n} ครั้ง · ถ่วงน้ำหนักตามความใหม่</div><div class="meter"><i style="width:${p+q?100*p/(p+q):0}%"></i></div><div class="row"><span class="good">P ${p.toFixed(1)}</span><span class="bad">B ${q.toFixed(1)}</span></div><div class="detail">${arr.length?'รูปแบบที่พบมากสุด: '+arr.sort((x,y)=>y.matches-x.matches)[0].l+' ตาก่อนหน้า':'ยังไม่มีตัวอย่างเพียงพอ'}</div></div>`;
+ }).join('');
+}
+function historicalHtml(seq){
+ const rows=[];for(let l=2;l<=Math.min(12,seq.length-1);l++){const r=votesFor(seq,l,'exact');if(r.matches)rows.push({l,...r});}
+ rows.sort((a,b)=>b.matches-a.matches);if(!rows.length)return'<div class="empty">ยังไม่พบรูปแบบซ้ำที่มีข้อมูลต่อเนื่อง</div>';
+ return `<div class="tablewrap"><table class="table"><tr><th>ความยาวรูปแบบ</th><th>พบ</th><th>ผลถัดไป P</th><th>ผลถัดไป B</th><th>สัดส่วนฝั่งนำ</th></tr>${rows.slice(0,8).map(x=>{const total=x.votes.P+x.votes.B;return `<tr><td>${x.l} ตา</td><td>${x.matches}</td><td class="good">${x.votes.P.toFixed(1)}</td><td class="bad">${x.votes.B.toFixed(1)}</td><td>${x.votes.P>=x.votes.B?'P':'B'} · ${pct(Math.max(x.votes.P,x.votes.B),total)}</td></tr>`}).join('')}</table></div>`;
+}
+function similarHtml(seq){
+ const r=poolExpert(seq,[3,4,5,6,7,8,9],2,'near');if(!r)return'<div class="empty">ยังไม่มีรูปแบบใกล้เคียงมากพอ</div>';
+ return `<div class="mini"><div class="big">${r.side} · ${pct(Math.max(r.pP,1-r.pP)*100,100)}</div><div class="muted">ตัวอย่างใกล้เคียง ${r.support} จุด · ระยะต่างเฉลี่ย ${r.avgDistance?r.avgDistance.toFixed(2):'—'} ตำแหน่ง</div><div class="note">คะแนนนี้เป็นสัดส่วนจากตัวอย่างใกล้เคียงที่ถ่วงน้ำหนัก ไม่ใช่โอกาสชนะของตาถัดไป</div></div>`;
+}
+function errorsHtml(bt){
+ const entries=Object.entries(bt.stats);return `<div class="tablewrap"><table class="table"><tr><th>โมเดล</th><th>จำนวนทดสอบ</th><th>ถูก</th><th>Hit rate</th><th>Brier</th></tr>${entries.map(([k,s])=>`<tr><td>${labels[k]}</td><td>${s.n}</td><td>${s.hit}</td><td>${pct(s.hit,s.n)}</td><td>${s.n?(s.brierSum/s.n).toFixed(3):'—'}</td></tr>`).join('')}</table></div><div class="note">Hit rate วัดเฉพาะทิศทางที่โมเดลเลือก ส่วน Brier วัดความคลาดเคลื่อนของคะแนน 0–1 (ยิ่งต่ำยิ่งดี; 0.25 เป็นจุดอ้างอิงของการเดาสุ่มแบบ 50/50) คะแนนและน้ำหนักถูกปรับจากการทดสอบแบบเดินหน้าเท่านั้น</div>`;
+}
+function adaptiveHtml(bt,seq){
+ const recent=bt.signals.slice(-20),prev=bt.signals.slice(-40,-20),rate=a=>a.length?a.filter(x=>x.hit).length/a.length:null;
+ const a=rate(recent),b=rate(prev),delta=a===null||b===null?null:a-b,last=seq.slice(-12);let changes=0;
+ for(let i=1;i<last.length;i++)if(last[i]!==last[i-1])changes++;
+ const regime=changes>=8?'สลับฝั่งถี่':changes<=2?'ต่อเนื่องฝั่งเดิมมาก':'รูปแบบผสม';
+ return `<div class="twocol"><div class="mini"><h3>20 สัญญาณล่าสุด</h3><div class="big">${a===null?'—':pct(recent.filter(x=>x.hit).length,recent.length)}</div><div class="muted">${recent.length} สัญญาณ</div></div><div class="mini"><h3>20 สัญญาณก่อนหน้า</h3><div class="big">${b===null?'—':pct(prev.filter(x=>x.hit).length,prev.length)}</div><div class="muted">${prev.length} สัญญาณ</div></div></div><p class="detail">${delta===null?'ข้อมูลยังไม่พอเปรียบเทียบสองช่วง':Math.abs(delta)>.15?'ผลสองช่วงต่างกันมาก ควรระวังการเปลี่ยนแปลง':'ผลสองช่วงยังไม่ต่างกันเด่นชัด'} · รูปแบบ 12 ตาล่าสุด: ${regime} (${changes}/11 จุดเปลี่ยน)</p>`;
+}
+function validationHtml(bt){
+ const cut=Math.ceil(bt.rows.length*.7),groups=[bt.rows.slice(0,cut),bt.rows.slice(cut)];
+ const block=(a,name)=>{const s=a.filter(x=>x.issued),hits=s.filter(x=>x.hit).length;return `<div class="mini"><h3>${name}</h3><div class="big">${pct(hits,s.length)}</div><div class="muted">${hits}/${s.length} ถูก · ครอบคลุม ${pct(s.length,a.length)}</div></div>`};
+ return `<div class="twocol">${block(groups[0],'ช่วงทดสอบแรก 70%')}${block(groups[1],'ช่วงทดสอบท้าย 30%')}</div><div class="detail">จุดทดสอบ ${bt.steps} · ออกสัญญาณ ${bt.signals.length} · ความครอบคลุม ${pct(bt.signals.length,bt.steps)} · Brier ${bt.brier===null?'—':bt.brier.toFixed(3)} · ผิดติดกันสูงสุด ${bt.maxWrongStreak}</div><div class="note">ทุกจุดทดสอบคาดการณ์จากข้อมูลก่อนหน้าเท่านั้น ส่วนที่งดสัญญาณยังถูกเก็บไว้เพื่อประเมิน Brier และความครอบคลุม ไม่ซ่อนผลที่ไม่เป็นไปตามเกณฑ์</div>`;
+}
+function healthHtml(bt){
+ const rows=Object.entries(bt.stats).map(([k,s])=>({k,s,w:modelWeight(bt.stats,k),b:s.n?s.brierSum/s.n:null})).sort((a,b)=>b.w-a.w);
+ const bars=rows.map(x=>`<div class="meterrow"><span>${labels[x.k]}</span><div class="meter"><i style="width:${(x.w/1.6*100).toFixed(1)}%"></i></div><b>${x.w.toFixed(2)}×</b></div>`).join('');
+ return `<div class="twocol"><div class="mini"><h3>Brier รวมแบบเดินหน้า</h3><div class="big">${bt.brier===null?'—':bt.brier.toFixed(3)}</div><div class="muted">ยิ่งต่ำยิ่งดี · จุดอ้างอิงสุ่ม 0.250</div></div><div class="mini"><h3>จำนวนโมเดลที่ประเมิน</h3><div class="big">${rows.filter(x=>x.s.n>0).length}/${rows.length}</div><div class="muted">แต่ละโมเดลมีจำนวนตัวอย่างไม่เท่ากัน</div></div></div><h3 style="margin-top:13px">น้ำหนักปรับตามผลงานย้อนหลัง</h3>${bars}<div class="note">น้ำหนักถูกดึงเข้าหาค่ากลาง 1.00× เมื่อมีข้อมูลน้อย และไม่ได้หมายความว่าโมเดลที่น้ำหนักสูงจะทำนายรอบถัดไปถูก</div>`;
+}
+function selfLearningHtml(bt,experts,regime){
+ const local=bt.regimeStats[regime.key]||statTemplate();
+ const sameRegime=bt.rows.filter(x=>x.regime===regime.key).length;
+ const items=Object.entries(labels).map(([k,label])=>{
+  const g=bt.stats[k],l=local[k],learning=modelLearning(bt.stats,k,local),available=!!experts[k];
+  const brier=l.n?l.brierSum/l.n:null;
+  return{key:k,label,n:l.n,brier,weight:learning.weight,globalN:g.n,available};
+ }).sort((a,b)=>b.weight-a.weight);
+ const rows=items.map(x=>`<tr><td>${x.label}</td><td>${x.n}</td><td>${x.brier===null?'—':x.brier.toFixed(3)}</td><td>${x.weight.toFixed(2)}×</td><td>${x.available?'<span class="good">พร้อมใช้</span>':'<span class="muted">ข้อมูลไม่พอ</span>'}</td></tr>`).join('');
+ const best=items.filter(x=>x.n>=5).sort((a,b)=>a.brier-b.brier)[0];
+ return `<div class="twocol"><div class="mini"><h3>สภาวะปัจจุบัน</h3><div class="big">${regime.label}</div><div class="muted">การสลับฝั่ง ${regime.transitions?pct(regime.flips,regime.transitions):'—'} · ต่อเนื่องฝั่งเดิมล่าสุด ${regime.runLength} ตา</div></div><div class="mini"><h3>ประสบการณ์ในสภาวะนี้</h3><div class="big">${sameRegime} จุด</div><div class="muted">ตัวอย่าง walk-forward ที่เคยพบสภาวะเดียวกัน</div></div></div><div class="note">ระบบเลือกน้ำหนักโมเดลจากผลงานในสภาวะปัจจุบันร่วมกับผลงานรวม โดยดึงคะแนนเฉพาะสภาวะกลับเข้าหาค่าเฉลี่ยรวมเมื่อข้อมูลยังน้อย เพื่อไม่ให้ตัวอย่างเพียงไม่กี่ครั้งมีอิทธิพลมากเกินไป</div><div class="tablewrap"><table class="table"><tr><th>โมเดล</th><th>ทดสอบในสภาวะนี้</th><th>Brier เฉพาะสภาวะ</th><th>ตัวคูณการเรียนรู้</th><th>สถานะปัจจุบัน</th></tr>${rows}</table></div><div class="detail">${best?`โมเดลที่มี Brier ต่ำสุดในสภาวะนี้เมื่อมีตัวอย่างอย่างน้อย 5 ครั้ง: ${best.label} (${best.brier.toFixed(3)}, ${best.n} ครั้ง)`:'ยังไม่มีโมเดลใดมีตัวอย่างในสภาวะนี้ครบ 5 ครั้ง จึงยังไม่จัดอันดับเฉพาะสภาวะ'} · น้ำหนักเป็นการปรับคะแนนย้อนหลัง ไม่ใช่การรับประกันผลรอบถัดไป</div>`;
+}
+function auditHtml(bt){
+ const rows=bt.rows.slice(-12).reverse();if(!rows.length)return'<div class="empty">ต้องมีประวัติอย่างน้อย 13 ตาเพื่อเริ่มบันทึกผลทดสอบ</div>';
+ return `<div class="tablewrap"><table class="table"><tr><th>ตาที่</th><th>สภาวะ</th><th>สัญญาณ</th><th>ผลจริง</th><th>ผลประเมิน</th><th>โมเดล</th></tr>${rows.map(x=>`<tr><td>${x.index+1}</td><td>${x.regimeLabel}</td><td>${x.issued?`<b class="${x.pred==='P'?'good':'bad'}">${x.pred}</b>`:'งด'}</td><td class="${x.actual==='P'?'good':'bad'}">${x.actual}</td><td>${x.issued?(x.hit?'<span class="good">ถูก</span>':'<span class="bad">ผิด</span>'):'—'}</td><td>${x.models}</td></tr>`).join('')}</table></div>`;
+}
+function shoeIntelHtml(seq,bt){
+ const segments=getShoeSegments(),current=segments[segments.length-1],recent=segments.slice(-6).reverse();
+ const chips=recent.map(x=>`<div class="shoe-chip">Shoe ${x.number}<b>${x.seq.length} ตา</b><span class="muted">P ${x.seq.filter(v=>v==='P').length} · B ${x.seq.filter(v=>v==='B').length}</span></div>`).join('');
+ return `<div class="twocol"><div class="mini"><h3>Shoe ปัจจุบัน</h3><div class="big">${current?`#${current.number}`:'—'}</div><div class="muted">${seq.length} ตา · เริ่มจากลำดับรวม ${current?current.start+1:0}</div></div><div class="mini"><h3>จำนวน Shoe ทั้งหมด</h3><div class="big">${segments.length}</div><div class="muted">จุดทดสอบรวม ${bt.steps} จุด · ไม่จับรูปแบบข้าม Shoe</div></div></div><h3 style="margin-top:12px">Shoe ล่าสุด</h3><div class="shoe-list">${chips||'<div class="empty">ยังไม่มีประวัติ</div>'}</div><div class="note">การกด “เริ่ม Shoe ใหม่” จะสร้างขอบเขตข้อมูลใหม่ ระบบยังเก็บประวัติเดิมไว้ แต่ Pattern, Similarity, Markov, Streak และ Rhythm จะใช้ข้อมูลภายใน Shoe ปัจจุบันเท่านั้น ส่วนคะแนนฝึกโมเดลสามารถสะสมข้าม Shoe ได้</div>`;
+}
+function changeHtml(seq){
+ const d=detectChange(seq);if(!d.enough)return '<div class="empty">ต้องมีอย่างน้อย 24 ผล P/B ใน Shoe ปัจจุบัน เพื่อเปรียบเทียบหลายมิติระหว่าง 12 ตาล่าสุดกับ 12 ตาก่อนหน้า</div>';
+ const rows=[['อัตราสลับฝั่ง',d.prior.flip,d.recent.flip],['สัดส่วน Player',d.prior.pRate,d.recent.pRate],['ความยาว run เฉลี่ย',d.prior.meanRun,d.recent.meanRun],['run ยาวสุด',d.prior.longest,d.recent.longest]];
+ return `<div class="twocol"><div class="mini"><h3>12 ตาก่อนหน้า</h3><div class="big">${pct(d.prior.flip*100,100)}</div><div class="muted">สลับฝั่ง · P ${(d.prior.pRate*100).toFixed(1)}% · run เฉลี่ย ${d.prior.meanRun.toFixed(2)}</div></div><div class="mini"><h3>12 ตาล่าสุด</h3><div class="big">${pct(d.recent.flip*100,100)}</div><div class="muted">สลับฝั่ง · P ${(d.recent.pRate*100).toFixed(1)}% · run เฉลี่ย ${d.recent.meanRun.toFixed(2)}</div></div></div><div class="tablewrap"><table class="table"><tr><th>มิติ</th><th>ก่อนหน้า</th><th>ล่าสุด</th></tr>${rows.map(([n,a,b])=>`<tr><td>${n}</td><td>${a.toFixed(2)}</td><td>${b.toFixed(2)}</td></tr>`).join('')}</table></div><p class="detail">${d.changed?'<span class="warn">พบความเปลี่ยนแปลงหลายมิติถึงเกณฑ์</span>':'ยังไม่พบความเปลี่ยนแปลงถึงเกณฑ์'} · ใช้เป็นสัญญาณเฝ้าระวัง ไม่ใช่การยืนยัน regime ใหม่</p><div class="note">เปรียบเทียบอัตราสลับฝั่ง สัดส่วน P ความยาว run เฉลี่ย และ run ที่ยาวที่สุด ระบบนี้ตรวจความเปลี่ยนแปลงเชิงพรรณนาเท่านั้น</div>`;
+}
+function dynamicHtml(p,experts){
+ const names=p.active.map(x=>labels[x.key]);
+ const rows=p.active.map(x=>`<tr><td>${labels[x.key]}</td><td>${x.skill.toFixed(2)}×</td><td>${x.support}</td><td>${x.side} · ${(Math.max(x.pP,1-x.pP)*100).toFixed(1)}%</td></tr>`).join('');
+ return `<div class="mini"><div class="big">เลือก ${p.active.length} จาก ${Object.keys(labels).length} โมเดล</div><div class="muted">คัดเลือกจากน้ำหนักที่ได้จากผลก่อนหน้าในสภาวะปัจจุบัน</div></div><div class="tablewrap"><table class="table"><tr><th>โมเดลที่เลือก</th><th>น้ำหนักเรียนรู้</th><th>ตัวอย่างสนับสนุน</th><th>มุมมอง</th></tr>${rows||'<tr><td colspan="4">ยังไม่มีโมเดลที่ผ่านเกณฑ์ข้อมูล</td></tr>'}</table></div><div class="note">ระบบจัดอันดับโมเดลตาม Brier ที่ผ่านการหดค่ากลับเมื่อข้อมูลน้อย และเลือกไม่เกิน 5 โมเดลก่อนรวมคะแนน การเลือกนี้อาจเปลี่ยนตาม Shoe และผลงานย้อนหลัง ไม่ได้หมายความว่าโมเดลที่ถูกเลือกจะทำนายถูก</div>`;
+}
+function holdoutHtml(h){
+ if(!h.steps)return '<div class="empty">ข้อมูลยังไม่พอสำหรับชุดทดสอบท้าย 30% (ต้องมีข้อมูลเพียงพอใน Shoe เพื่อสร้างสัญญาณ)</div>';
+ const hitRate=pct(h.hits,h.signals.length),bins=[];
+ for(const [lo,hi] of [[.5,.6],[.6,.7],[.7,.8],[.8,1.001]]){const a=h.signals.filter(r=>r.confidence>=lo&&r.confidence<hi);if(a.length){const ok=a.filter(r=>r.hit).length;bins.push(`<tr><td>${Math.round(lo*100)}–${Math.min(100,Math.round(hi*100))}%</td><td>${a.length}</td><td>${pct(ok,a.length)}</td></tr>`);}}
+ return `<div class="grid"><div class="stat"><small>จุดทดสอบอิสระ</small><strong>${h.steps}</strong></div><div class="stat"><small>ออกสัญญาณ</small><strong>${h.signals.length}</strong></div><div class="stat"><small>ถูกเมื่อออกสัญญาณ</small><strong>${hitRate}</strong></div><div class="stat"><small>Coverage</small><strong>${pct(h.signals.length,h.steps)}</strong></div><div class="stat"><small>Brier</small><strong>${h.brier===null?'—':h.brier.toFixed(3)}</strong></div></div><div class="detail">แบ่งตามลำดับเวลา: ฝึก/ปรับโมเดลจาก 70% แรก (ตัดที่ผลรวม ${h.cut} ตา) แล้วตรึงน้ำหนักและการปรับคะแนนไว้ตลอด 30% ท้าย</div><h3 style="margin-top:12px">ความน่าเชื่อถือในชุดทดสอบอิสระ</h3><div class="tablewrap"><table class="table"><tr><th>คะแนนเอนเอียง</th><th>จำนวน</th><th>ถูกจริง</th></tr>${bins.join('')||'<tr><td colspan="3">ยังไม่มีสัญญาณในช่วงคะแนนที่ใช้แสดง</td></tr>'}</table></div><div class="note">นี่เป็นการประเมินแบบ holdout ที่ไม่ใช้ผล 30% ท้ายไปปรับน้ำหนักหรือ calibration ระหว่างทดสอบ หากตัวอย่างน้อย ค่าความแม่นยำและความน่าเชื่อถือยังผันผวนสูง</div>`;
+}
+function tieIntelHtml(){
+ const total=tieMarks.length,segments=getShoeSegments(),per=segments.map(x=>({number:x.number,ties:tieMarks.filter(t=>t>=x.start&&t<x.end).length,rounds:x.seq.length}));
+ const latest=per.slice(-6).reverse();
+ return `<div class="twocol"><div class="mini"><h3>Tie ทั้งหมด</h3><div class="big">${total}</div><div class="muted">บันทึกแยกจากผล P/B ${hist.length} ตา</div></div><div class="mini"><h3>อัตรา Tie ที่สังเกต</h3><div class="big">${hist.length+total?pct(total,hist.length+total):'—'}</div><div class="muted">สัดส่วนจากเหตุการณ์ที่บันทึก ไม่ใช่โอกาสรอบถัดไป</div></div></div><div class="shoe-list">${latest.map(x=>`<div class="shoe-chip">Shoe ${x.number}<b>${x.ties} Tie</b><span class="muted">${x.rounds} ผล P/B</span></div>`).join('')||'<div class="empty">ยังไม่มีข้อมูล Shoe</div>'}</div><div class="note">Tie ถูกเก็บเป็นเหตุการณ์แยกในลำดับการป้อนข้อมูล จึงไม่ถูกนับเป็น P/B, ไม่ทำให้ pattern P/B เคลื่อนตำแหน่ง และไม่ถูกใช้เป็นผลเป้าหมายของโมเดลทิศทางนี้</div>`;
+}
+function uncertaintyHtml(p,seq,bt){
+ const support=p.active.reduce((a,x)=>a+x.support,0),independent=p.active.length;
+ const margin=Math.abs(p.pP-.5)*2,agreement=p.agreement||0;
+ const reasons=[];if(seq.length<12)reasons.push('ข้อมูลใน Shoe ปัจจุบันยังไม่ถึง 12 ผล P/B');if(independent<2)reasons.push('มีโมเดลที่ผ่านเกณฑ์น้อยกว่า 2 ตัว');if(agreement<.60)reasons.push('โมเดลเห็นพ้องกันต่ำกว่า 60%');if(Math.max(p.pP,1-p.pP)<.565)reasons.push('คะแนนรวมใกล้ 50% เกินไป');
+ const state=p.abstain?'ควรงดสัญญาณ':'ผ่านเกณฑ์ขั้นต่ำ แต่ยังมีความไม่แน่นอน';
+ return `<div class="twocol"><div class="mini"><h3>สถานะ</h3><div class="big ${p.abstain?'warn':'good'}">${state}</div><div class="muted">ไม่ใช่คำแนะนำการเดิมพัน</div></div><div class="mini"><h3>หลักฐานที่ใช้</h3><div class="big">${independent} โมเดล · ${support} การสนับสนุน</div><div class="muted">คะแนนต่างจาก 50% ${(margin*100).toFixed(1)}% · มติเห็นพ้อง ${(agreement*100).toFixed(1)}%</div></div></div><h3 style="margin-top:12px">เหตุผลที่งด / ข้อควรระวัง</h3><div class="detail">${reasons.length?reasons.map(x=>'• '+x).join('<br>'):'ผ่านเกณฑ์เชิงระบบเท่านั้น; จำนวนโมเดลและตัวอย่างไม่ใช่หลักฐานอิสระ'}</div><div class="note">ความไม่แน่นอนนี้ประเมินจากจำนวนโมเดล การสนับสนุน และความเห็นพ้อง ไม่ใช่ช่วงความเชื่อมั่นทางสถิติที่ผ่านการพิสูจน์ และไม่สามารถขจัดความสุ่มของเกมได้</div>`;
+}
+function independentShoeValidation(data,starts){
+ const seg=getShoeSegments(data,starts);if(seg.length<3)return{enough:false,shoeCount:seg.length,trainShoes:0,testShoes:0,rows:[],steps:0,signals:[],hits:0,brier:null,coverage:0};
+ const cut=Math.max(1,Math.floor(seg.length*.70));if(cut>=seg.length)return{enough:false,shoeCount:seg.length,trainShoes:cut,testShoes:0,rows:[],steps:0,signals:[],hits:0,brier:null,coverage:0};
+ const trainSeg=seg.slice(0,cut),testSeg=seg.slice(cut),trainData=trainSeg.flatMap(x=>x.seq),trainStarts=[];let off=0;for(const x of trainSeg){trainStarts.push(off);off+=x.seq.length;}
+ const train=backtest(trainData,trainStarts),rows=[];
+ for(const sh of testSeg){for(let i=12;i<sh.seq.length;i++){
+  const past=sh.seq.slice(0,i),regime=detectRegime(past),experts=buildExperts(past);
+  const raw=ensemble(experts,train.stats,train.regimeStats,regime.key),p=calibrateForecast(raw,train.rows),actual=sh.seq[i];
+  rows.push({shoe:sh.number,shoeIndex:i,actual,side:p.side,issued:!p.abstain,hit:p.side===actual,pP:p.pP,confidence:Math.max(p.pP,1-p.pP),models:p.active.length,regime:regime.label});
+ }}
+ const signals=rows.filter(r=>r.issued),hits=signals.filter(r=>r.hit).length;
+ return{enough:true,shoeCount:seg.length,trainShoes:trainSeg.length,testShoes:testSeg.length,rows,steps:rows.length,signals,hits,brier:rows.length?rows.reduce((a,r)=>a+Math.pow(r.pP-(r.actual==='P'?1:0),2),0)/rows.length:null,coverage:rows.length?signals.length/rows.length:0};
+}
+function independentShoeHtml(h){
+ if(!h.enough)return `<div class="empty">ต้องมีอย่างน้อย 3 Shoe ที่แยกขอบเขตไว้ จึงจะกัน Shoe ทั้งชุดออกจากการฝึกได้ (ขณะนี้มี ${h.shoeCount} Shoe)</div>`;
+ if(!h.steps)return `<div class="empty">แบ่งฝึก ${h.trainShoes} Shoe และทดสอบ ${h.testShoes} Shoe แล้ว แต่ชุดทดสอบยังไม่มี Shoe ที่มีข้อมูลก่อนหน้าอย่างน้อย 12 ผล P/B</div>`;
+ return `<div class="grid"><div class="stat"><small>Shoe ทั้งหมด</small><strong>${h.shoeCount}</strong></div><div class="stat"><small>ฝึกทั้ง Shoe</small><strong>${h.trainShoes}</strong></div><div class="stat"><small>ทดสอบ Shoe ใหม่</small><strong>${h.testShoes}</strong></div><div class="stat"><small>จุดทดสอบ</small><strong>${h.steps}</strong></div><div class="stat"><small>Brier</small><strong>${h.brier.toFixed(3)}</strong></div></div><div class="detail">ฝึกและเรียนรู้น้ำหนักจาก ${h.trainShoes} Shoe แรกเท่านั้น จากนั้นตรึงน้ำหนักและ calibration แล้วทดสอบกับ ${h.testShoes} Shoe หลังสุดที่ไม่ปรากฏในชุดฝึก</div><div class="twocol"><div class="mini"><h3>ถูกเมื่อออกสัญญาณ</h3><div class="big">${pct(h.hits,h.signals.length)}</div><div class="muted">${h.hits}/${h.signals.length} สัญญาณ</div></div><div class="mini"><h3>Coverage</h3><div class="big">${pct(h.signals.length,h.steps)}</div><div class="muted">สัญญาณจากจุดทดสอบทั้งหมด</div></div></div><div class="note">นี่คือการแยกชุดทดสอบระดับ Shoe ตามขอบเขตที่ผู้ใช้บันทึกไว้ ไม่ใช่การรับประกันความเป็นอิสระทางกายภาพของ Shoe หรือความแม่นยำในอนาคต หากข้อมูลน้อย ผลทดสอบมีความผันผวนสูง</div>`;
+}
+function render(){
+ const seq=currentShoeSeq(),bt=backtest(hist,shoeStarts),experts=buildExperts(seq),currentRegime=detectRegime(seq),raw=ensemble(experts,bt.stats,bt.regimeStats,currentRegime.key),p=calibrateForecast(raw,bt.rows),signals=bt.signals,hold=independentShoeValidation(hist,shoeStarts);
+ $('total').textContent=hist.length+' P/B · '+tieMarks.length+' T';$('tested').textContent=bt.steps;$('acc').textContent=pct(bt.hits,signals.length);$('coverage').textContent=pct(signals.length,bt.steps);$('streak').textContent=bt.wrongStreak;$('undo').disabled=!actions.length;
+ $('status').textContent=hist.length<12?'รอข้อมูลอย่างน้อย 12 ตา':p&&!p.abstain?'ผ่านเกณฑ์หลายโมเดล':'งดออกสัญญาณ';
+ $('mark').textContent=p&&!p.abstain?p.side:'—';$('mark').className='bubble '+(p&&!p.abstain?p.side:'');
+ $('pred').textContent=p&&!p.abstain?(p.side==='P'?'คะแนนเอนเอียงไปทาง Player':'คะแนนเอนเอียงไปทาง Banker'):'ยังไม่มีสัญญาณที่ผ่านเกณฑ์';
+ $('why').textContent=p&&!p.abstain?`คะแนนหลังปรับ ${ (Math.max(p.pP,1-p.pP)*100).toFixed(1)}% (ดิบ ${(p.rawConfidence*100).toFixed(1)}%) · โมเดล ${p.active.length} ตัว · เห็นพ้อง ${(p.agreement*100).toFixed(1)}% · ตัวอย่างช่วงปรับ ${p.calibrationN} · ${currentRegime.label} · ไม่ใช่โอกาสชนะจริง`:hist.length<12?'ต้องมีข้อมูลอย่างน้อย 12 ตาก่อนเริ่มวิเคราะห์หลายระดับ':`มีโมเดลพร้อม ${p.active.length} ตัว · สภาวะ: ${currentRegime.label} แต่คะแนน/มติยังไม่ผ่านเกณฑ์ ระบบจึงงดสัญญาณ`;
+ $('consensus').textContent=`มติ: ${p.active.length?(p.agreement*100).toFixed(1)+'%':'—'}`;$('models').textContent=`โมเดลที่ใช้: ${p.active.length}`;$('edge').textContent=`ส่วนต่างจาก 50%: ${(p.edge*100).toFixed(1)}%`;
+ $('memory').innerHTML=memoryHtml(seq);$('historical').innerHTML=historicalHtml(seq);$('similar').innerHTML=similarHtml(seq);$('errors').innerHTML=errorsHtml(bt);$('adaptive').innerHTML=adaptiveHtml(bt,seq);$('validation').innerHTML=validationHtml(bt);$('health').innerHTML=healthHtml(bt);$('audit').innerHTML=auditHtml(bt);$('selfLearning').innerHTML=selfLearningHtml(bt,experts,currentRegime);$('calibration').innerHTML=calibrationHtml(bt.rows);$('shoeIntel').innerHTML=shoeIntelHtml(seq,bt);$('changeDetect').innerHTML=changeHtml(seq);$('dynamicSelect').innerHTML=dynamicHtml(p,experts);$('holdout').innerHTML=independentShoeHtml(hold);$('tieIntel').innerHTML=tieIntelHtml();$('uncertainty').innerHTML=uncertaintyHtml(p,seq,bt);
+ $('empty').hidden=hist.length>0;$('roadwrap').hidden=!hist.length;let shoeNo=0;const marks=new Set(normalizeStarts(shoeStarts));$('road').innerHTML=hist.map((v,i)=>{if(marks.has(i))shoeNo++;return `<div class="cell ${v} ${marks.has(i)?'shoeStart':''}" data-shoe="S${shoeNo}" title="Tie ที่บันทึก ณ จุดนี้: ${tieMarks.filter(t=>t===i).length}"><b>${v}</b><em>${i+1}</em></div>`}).join('');$('newShoe').disabled=!hist.length||shoeStarts[shoeStarts.length-1]===hist.length;
+}
+function add(v){actions.push(v);rebuildEvents();shoeStarts=normalizeStarts(shoeStarts);if(!shoeStarts.length)shoeStarts=[0];save();render()}
+$('addP').onclick=()=>add('P');$('addB').onclick=()=>add('B');$('addT').onclick=()=>{actions.push('T');rebuildEvents();save();render()};
+$('undo').onclick=()=>{if(!actions.length)return;actions.pop();rebuildEvents();shoeStarts=shoeStarts.filter(x=>x<=hist.length);shoeStarts=normalizeStarts(shoeStarts);save();render()};
+$('newShoe').onclick=()=>{if(!hist.length)return;shoeStarts=normalizeStarts(shoeStarts);if(shoeStarts[shoeStarts.length-1]!==hist.length){shoeStarts.push(hist.length);save();render()}};
+$('reset').onclick=()=>{if(confirm('ต้องการล้างประวัติและขอบเขต Shoe ทั้งหมดหรือไม่?')){actions=[];rebuildEvents();shoeStarts=[];save();render()}};
+$('exportBtn').onclick=()=>{
+ const data={format:'BaccaratPatternLab',version:7,exportedAt:new Date().toISOString(),history:hist,events:actions,tieMarks,shoeStarts:normalizeStarts(shoeStarts)};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='baccarat-v7-backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').addEventListener('change',async ev=>{
+ const file=ev.target.files&&ev.target.files[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed.history;
+  if(!Array.isArray(incoming)&&!Array.isArray(parsed.events))throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+  const clean=Array.isArray(parsed.events)?parsed.events.filter(v=>v==='P'||v==='B'||v==='T'):(incoming||[]).filter(v=>v==='P'||v==='B');if(!clean.length)throw new Error('ไม่พบข้อมูล P/B/T ในไฟล์');
+  const countPB=clean.filter(v=>v==='P'||v==='B').length;if(!confirm(`นำเข้า ${countPB} ผล P/B และ ${clean.filter(v=>v==='T').length} Tie แทนประวัติปัจจุบันใช่หรือไม่?`))return;
+  actions=clean;rebuildEvents();shoeStarts=normalizeStarts(parsed.shoeStarts,hist);if(!shoeStarts.length)shoeStarts=[0];save();render();alert('นำเข้าประวัติเรียบร้อย');
+ }catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}finally{ev.target.value=''}
+});
+render();
+})();
+</script></body></html>

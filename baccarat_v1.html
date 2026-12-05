@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baccarat Pattern Lab — V1</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c1220;
+    --panel: #141e30;
+    --panel-2: #19263b;
+    --line: #2a3951;
+    --text: #edf3fb;
+    --muted: #9aabc1;
+    --blue: #4e9cff;
+    --red: #ff6474;
+    --gold: #f1c66d;
+    --green: #6fd3a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 18px 40px;
+    background: radial-gradient(1000px 500px at 50% -160px, #243958 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .app { max-width: 1040px; margin: 0 auto; }
+  .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .mark { width:42px; height:42px; display:grid; place-items:center; border:1px solid #405574; border-radius:13px; color:var(--gold); font-weight:900; letter-spacing:-1px; background:linear-gradient(145deg,#263a59,#172338); }
+  h1 { font-size: clamp(20px, 3vw, 27px); line-height:1.15; margin:0; letter-spacing:.2px; }
+  .subtitle { color:var(--muted); font-size:13px; margin-top:5px; }
+  .version { border:1px solid var(--line); padding:6px 10px; border-radius:99px; font-size:12px; color:#c4d0df; white-space:nowrap; }
+  .panel { background:linear-gradient(180deg, rgba(25,38,59,.96), rgba(19,29,45,.96)); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 18px 46px rgba(0,0,0,.22); }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  button { font:inherit; cursor:pointer; border:0; transition:transform .12s ease, filter .12s ease, opacity .12s ease; }
+  button:active { transform:translateY(1px) scale(.99); }
+  .entry { min-height:76px; border-radius:15px; color:white; font-size:25px; font-weight:850; letter-spacing:.6px; display:flex; align-items:center; justify-content:center; gap:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 20px rgba(0,0,0,.15); }
+  .entry small { font-size:12px; font-weight:650; letter-spacing:0; opacity:.88; }
+  .entry-p { background:linear-gradient(135deg,#287fe0,#1758af); }
+  .entry-b { background:linear-gradient(135deg,#f05b6b,#b82e49); }
+  .secondary { display:flex; gap:10px; }
+  .secondary button { flex:1; min-height:43px; border-radius:11px; border:1px solid #3a4b65; background:#1b2a40; color:#d8e2ef; font-size:14px; font-weight:650; }
+  .secondary button:hover { filter:brightness(1.13); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:13px; }
+  h2 { margin:0; font-size:16px; font-weight:750; }
+  .hint { color:var(--muted); font-size:12px; }
+  .analysis { margin-top:16px; }
+  .prediction { display:flex; align-items:center; gap:16px; min-height:100px; padding:17px; border-radius:15px; background:linear-gradient(120deg,#1b2b43,#172338); border:1px solid #344761; }
+  .prediction-mark { flex:0 0 62px; width:62px; height:62px; display:grid; place-items:center; border-radius:50%; background:#26354c; color:var(--muted); font-size:25px; font-weight:900; border:1px solid #43546d; }
+  .prediction-mark.p { color:#fff; background:linear-gradient(145deg,#358de9,#1759ad); border-color:#62a9f5; }
+  .prediction-mark.b { color:#fff; background:linear-gradient(145deg,#f16b79,#b82d49); border-color:#ff8792; }
+  .prediction-title { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .prediction-value { font-weight:850; font-size:21px; }
+  .prediction-detail { color:#b7c5d7; font-size:13px; margin-top:5px; line-height:1.55; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:12px; }
+  .stat { border:1px solid var(--line); background:#121d2e; border-radius:12px; padding:12px 13px; min-width:0; }
+  .stat-label { color:var(--muted); font-size:11px; }
+  .stat-value { margin-top:4px; font-weight:800; font-size:19px; font-variant-numeric:tabular-nums; }
+  .history-panel { margin-top:16px; }
+  .road-wrap { overflow-x:auto; padding:4px 2px 9px; scrollbar-color:#465a75 #152137; }
+  .road { display:grid; grid-auto-flow:column; grid-template-rows:repeat(6,48px); grid-auto-columns:48px; gap:7px; width:max-content; min-width:48px; }
+  .cell { display:grid; place-items:center; position:relative; border:1px solid #31435c; border-radius:11px; background:#101a2a; color:#61728a; }
+  .cell .seq { font-size:16px; font-weight:850; }
+  .cell .number { position:absolute; right:4px; bottom:2px; color:rgba(235,243,251,.62); font-size:8px; line-height:1; }
+  .cell.p { border-color:#347fc8; background:linear-gradient(145deg,rgba(40,127,224,.22),rgba(16,36,62,.94)); color:#70b7ff; }
+  .cell.b { border-color:#b94457; background:linear-gradient(145deg,rgba(240,91,107,.2),rgba(54,23,38,.94)); color:#ff8995; }
+  .cell.empty { border-style:dashed; opacity:.55; }
+  .empty-state { color:var(--muted); font-size:13px; padding:21px 12px; text-align:center; border:1px dashed #34445b; border-radius:12px; }
+  .model-note { margin-top:13px; color:#9eafc4; font-size:12px; line-height:1.65; }
+  .model-note strong { color:#c9d5e4; }
+  .footer-note { color:#8192aa; font-size:11px; line-height:1.6; margin:15px 4px 0; }
+  .tag { display:inline-block; border:1px solid #3a4e69; color:#c0cde0; border-radius:99px; padding:4px 8px; font-size:11px; white-space:nowrap; }
+  @media (max-width:640px) {
+    body { padding:17px 11px 28px; }
+    .panel { padding:14px; border-radius:15px; }
+    .topline { align-items:flex-start; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .prediction { gap:12px; padding:13px; }
+    .prediction-mark { flex-basis:54px; width:54px; height:54px; }
+    .hint { max-width:135px; text-align:right; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topline">
+    <div class="brand">
+      <div class="mark">P/B</div>
+      <div>
+        <h1>Baccarat Pattern Lab</h1>
+        <div class="subtitle">ระบบวิเคราะห์จากประวัติผลที่บันทึกไว้เท่านั้น</div>
+      </div>
+    </div>
+    <div class="version">VERSION 1.0</div>
+  </header>
+
+  <section class="panel" aria-label="บันทึกผลบาคาร่า">
+    <div class="section-head">
+      <h2>บันทึกผลล่าสุด</h2>
+      <span class="hint">แตะ P หรือ B เพื่อเพิ่มผลหนึ่งตา</span>
+    </div>
+    <div class="controls">
+      <button id="addP" class="entry entry-p" type="button" aria-label="บันทึก Player">P <small>PLAYER</small></button>
+      <button id="addB" class="entry entry-b" type="button" aria-label="บันทึก Banker">B <small>BANKER</small></button>
+    </div>
+    <div class="secondary">
+      <button id="undo" type="button" disabled>ย้อนกลับ</button>
+      <button id="reset" type="button">รีเซ็ต</button>
+    </div>
+  </section>
+
+  <section class="panel analysis" aria-label="ผลวิเคราะห์">
+    <div class="section-head">
+      <h2>การวิเคราะห์และคาดการณ์</h2>
+      <span class="tag" id="modelStatus">กำลังรอข้อมูล</span>
+    </div>
+    <div class="prediction" aria-live="polite">
+      <div class="prediction-mark" id="predictionMark">—</div>
+      <div>
+        <div class="prediction-title">สัญญาณสำหรับตาถัดไป</div>
+        <div class="prediction-value" id="predictionValue">ยังไม่มีคำคาดการณ์</div>
+        <div class="prediction-detail" id="predictionDetail">บันทึกผลอย่างน้อย 6 ตาก่อน เพื่อเริ่มเปรียบเทียบรูปแบบย้อนหลัง</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">บันทึกทั้งหมด</div><div class="stat-value" id="totalHands">0</div></div>
+      <div class="stat"><div class="stat-label">คาดการณ์ที่ถูก</div><div class="stat-value" id="correctCount">0</div></div>
+      <div class="stat"><div class="stat-label">ความแม่นยำย้อนหลัง</div><div class="stat-value" id="accuracy">—</div></div>
+      <div class="stat"><div class="stat-label">ผิดติดกัน</div><div class="stat-value" id="missStreak">0</div></div>
+    </div>
+    <div class="model-note" id="learningNote"><strong>วิธีเรียนรู้:</strong> ระบบจะค้นหาลำดับที่ซ้ำและใกล้เคียงในประวัติ ตรวจจับวงรอบ และประเมินว่าแนวทางวิเคราะห์แต่ละแบบเคยถูกหรือผิดเพียงใด ก่อนปรับน้ำหนักสัญญาณในครั้งถัดไป</div>
+  </section>
+
+  <section class="panel history-panel" aria-label="ตารางประวัติ">
+    <div class="section-head">
+      <h2>ตารางบันทึกประวัติ</h2>
+      <span class="hint">เรียงจากบนลงล่าง 6 ผลต่อคอลัมน์</span>
+    </div>
+    <div id="emptyState" class="empty-state">ยังไม่มีประวัติ — กด P หรือ B เพื่อเริ่มบันทึก</div>
+    <div class="road-wrap" id="roadWrap" hidden>
+      <div class="road" id="road"></div>
+    </div>
+  </section>
+
+  <p class="footer-note">ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้โดยอัตโนมัติ การย้อนกลับจะคำนวณประวัติและผลการเรียนรู้ใหม่ทั้งหมด ระบบนี้ใช้รูปแบบจากข้อมูลย้อนหลังเท่านั้น ไม่สามารถทราบผลสุ่มล่วงหน้า และไม่รับประกันผลกำไรหรือความแม่นยำ</p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'baccarat-pattern-lab-v1-history';
+  const MIN_HISTORY = 6;
+  const EXPERTS = ['exact', 'near', 'cycle'];
+
+  const $ = (id) => document.getElementById(id);
+  let history = loadHistory();
+
+  function loadHistory() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(v => v === 'P' || v === 'B') : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveHistory() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history)); }
+    catch (_) { /* The current session still works if browser storage is unavailable. */ }
+  }
+
+  function freshStats() {
+    return {
+      exact: { correct: 0, total: 0 },
+      near: { correct: 0, total: 0 },
+      cycle: { correct: 0, total: 0 }
+    };
+  }
+
+  function reliabilityFactor(stat) {
+    // Smoothed online accuracy; an untested expert starts neutral.
+    const accuracy = (stat.correct + 2) / (stat.total + 4);
+    return Math.max(0.55, Math.min(1.45, 1 + (accuracy - 0.5) * 1.5));
+  }
+
+  function weightedChoice(votes) {
+    const total = votes.P + votes.B;
+    if (!total) return null;
+    const side = votes.P >= votes.B ? 'P' : 'B';
+    const share = Math.max(votes.P, votes.B) / total;
+    return { side, share, total };
+  }
+
+  // Expert 1: finds exact historical matches of the current suffix.
+  function exactPattern(historySoFar) {
+    const n = historySoFar.length;
+    const maxLen = Math.min(10, n - 1);
+    const bestByOutcome = new Map();
+
+    for (let len = 1; len <= maxLen; len++) {
+      const current = historySoFar.slice(n - len).join('');
+      for (let start = 0; start + len < n; start++) {
+        if (historySoFar.slice(start, start + len).join('') !== current) continue;
+        const outcomeIndex = start + len;
+        const age = n - 1 - outcomeIndex;
+        const weight = Math.pow(len, 0.78) * Math.pow(0.965, age);
+        const previous = bestByOutcome.get(outcomeIndex);
+        if (!previous || weight > previous.weight) {
+          bestByOutcome.set(outcomeIndex, { side: historySoFar[outcomeIndex], weight, len });
+        }
+      }
+    }
+
+    const votes = { P: 0, B: 0 };
+    let longestMatch = 0;
+    for (const item of bestByOutcome.values()) {
+      votes[item.side] += item.weight;
+      longestMatch = Math.max(longestMatch, item.len);
+    }
+    const choice = weightedChoice(votes);
+    if (!choice) return null;
+    const matches = bestByOutcome.size;
+    if (matches < 2 || choice.share < 0.62) return null;
+    return { ...choice, matches, longestMatch, strength: Math.min(3.2, Math.sqrt(matches)) * (choice.share - 0.5) * 2 };
+  }
+
+  // Expert 2: compares similar, but not identical, historical sequences.
+  function nearPattern(historySoFar) {
+    const n = historySoFar.length;
+    const maxLen = Math.min(10, n - 1);
+    const bestByOutcome = new Map();
+
+    for (let len = 4; len <= maxLen; len++) {
+      const current = historySoFar.slice(n - len);
+      for (let start = 0; start + len < n; start++) {
+        let distance = 0;
+        for (let j = 0; j < len; j++) {
+          if (historySoFar[start + j] !== current[j]) distance++;
+        }
+        if (distance === 0) continue; // Exact matches belong to the exact-pattern expert.
+        const similarity = 1 - distance / len;
+        if (similarity < 0.74) continue;
+        const outcomeIndex = start + len;
+        const age = n - 1 - outcomeIndex;
+        const weight = Math.pow(similarity, 3) * Math.pow(len, 0.62) * Math.pow(0.97, age);
+        const previous = bestByOutcome.get(outcomeIndex);
+        if (!previous || weight > previous.weight) {
+          bestByOutcome.set(outcomeIndex, { side: historySoFar[outcomeIndex], weight, similarity, len });
+        }
+      }
+    }
+
+    const votes = { P: 0, B: 0 };
+    for (const item of bestByOutcome.values()) votes[item.side] += item.weight;
+    const choice = weightedChoice(votes);
+    if (!choice) return null;
+    const matches = bestByOutcome.size;
+    if (matches < 2 || choice.share < 0.66) return null;
+    return { ...choice, matches, strength: Math.min(2.8, Math.sqrt(matches)) * (choice.share - 0.5) * 2 };
+  }
+
+  // Expert 3: detects a repeating period in the most recent history.
+  function cyclePattern(historySoFar) {
+    const n = historySoFar.length;
+    const candidates = [];
+    const maxPeriod = Math.min(8, Math.floor(n / 3));
+    for (let period = 1; period <= maxPeriod; period++) {
+      const checks = Math.min(n - period, Math.max(6, period * 3));
+      if (checks < 6) continue;
+      let matches = 0;
+      const start = n - checks;
+      for (let i = start; i < n; i++) {
+        if (historySoFar[i] === historySoFar[i - period]) matches++;
+      }
+      const consistency = matches / checks;
+      if (consistency >= 0.78) {
+        candidates.push({
+          side: historySoFar[n - period],
+          consistency,
+          period,
+          checks,
+          strength: (consistency - 0.5) * 2 * Math.min(2.2, checks / 7)
+        });
+      }
+    }
+    if (!candidates.length) return null;
+    const votes = { P: 0, B: 0 };
+    for (const c of candidates) votes[c.side] += c.strength;
+    const choice = weightedChoice(votes);
+    if (!choice || choice.share < 0.68) return null;
+    const best = candidates.slice().sort((a, b) => b.strength - a.strength)[0];
+    return { ...choice, matches: candidates.length, period: best.period, checks: best.checks, consistency: best.consistency,
+      strength: Math.min(2.8, choice.total) * (choice.share - 0.5) * 2 };
+  }
+
+  function makeForecast(historySoFar, stats) {
+    if (historySoFar.length < MIN_HISTORY) return null;
+    const raw = {
+      exact: exactPattern(historySoFar),
+      near: nearPattern(historySoFar),
+      cycle: cyclePattern(historySoFar)
+    };
+    const signals = [];
+    for (const key of EXPERTS) {
+      const item = raw[key];
+      if (!item) continue;
+      const factor = reliabilityFactor(stats[key]);
+      const strength = item.strength * factor;
+      if (strength > 0) signals.push({ key, side: item.side, weight: strength, details: item });
+    }
+    if (!signals.length) return null;
+
+    const votes = { P: 0, B: 0 };
+    for (const signal of signals) votes[signal.side] += signal.weight;
+    const combined = weightedChoice(votes);
+    if (!combined) return null;
+    const strongest = Math.max(...signals.map(s => s.weight));
+    const independentSignals = signals.length;
+    // Require agreement from more than one analysis route, or one unusually strong route.
+    if (combined.share < 0.67 || (independentSignals < 2 && strongest < 2.15)) return null;
+
+    return {
+      pick: combined.side,
+      agreement: combined.share,
+      signals: signals.map(s => ({ key: s.key, pick: s.side })),
+      exactMatches: raw.exact ? raw.exact.matches : 0,
+      nearMatches: raw.near ? raw.near.matches : 0,
+      cyclePeriod: raw.cycle ? raw.cycle.period : null,
+      signalCount: independentSignals
+    };
+  }
+
+  // Replay the full record in chronological order. Each forecast only sees earlier results.
+  function analyzeAll(historySoFar) {
+    const stats = freshStats();
+    const records = [];
+    let correct = 0;
+    let scored = 0;
+    let missStreak = 0;
+    let pauseRemaining = 0;
+
+    for (let i = 0; i < historySoFar.length; i++) {
+      const prefix = historySoFar.slice(0, i);
+      if (pauseRemaining > 0) {
+        pauseRemaining--;
+        if (pauseRemaining === 0) missStreak = 0;
+        records.push({ actual: historySoFar[i], forecast: null, paused: true });
+        continue;
+      }
+
+      const forecast = makeForecast(prefix, stats);
+      if (forecast && forecast.pick) {
+        const actual = historySoFar[i];
+        const hit = forecast.pick === actual;
+        scored++;
+        if (hit) {
+          correct++;
+          missStreak = 0;
+        } else {
+          missStreak++;
+        }
+        for (const signal of forecast.signals) {
+          stats[signal.key].total++;
+          if (signal.pick === actual) stats[signal.key].correct++;
+        }
+        if (missStreak >= 3) pauseRemaining = 3;
+        records.push({ actual, forecast, hit, paused: false });
+      } else {
+        records.push({ actual: historySoFar[i], forecast: null, paused: false });
+      }
+    }
+
+    const currentForecast = pauseRemaining > 0 ? null : makeForecast(historySoFar, stats);
+    return { stats, records, correct, scored, missStreak, pauseRemaining, currentForecast };
+  }
+
+  function renderRoad() {
+    const road = $('road');
+    road.innerHTML = '';
+    $('emptyState').hidden = history.length !== 0;
+    $('roadWrap').hidden = history.length === 0;
+    if (!history.length) return;
+
+    const columns = Math.ceil(history.length / 6);
+    for (let col = 0; col < columns; col++) {
+      for (let row = 0; row < 6; row++) {
+        const index = col * 6 + row;
+        const cell = document.createElement('div');
+        if (index < history.length) {
+          const value = history[index];
+          cell.className = `cell ${value.toLowerCase()}`;
+          const mark = document.createElement('span');
+          mark.className = 'seq';
+          mark.textContent = value;
+          const number = document.createElement('span');
+          number.className = 'number';
+          number.textContent = String(index + 1);
+          cell.append(mark, number);
+          cell.title = `ตาที่ ${index + 1}: ${value}`;
+        } else {
+          cell.className = 'cell empty';
+          cell.setAttribute('aria-hidden', 'true');
+        }
+        road.appendChild(cell);
+      }
+    }
+  }
+
+  function render() {
+    const result = analyzeAll(history);
+    $('totalHands').textContent = String(history.length);
+    $('correctCount').textContent = `${result.correct}/${result.scored}`;
+    $('accuracy').textContent = result.scored ? `${Math.round(result.correct / result.scored * 100)}%` : '—';
+    $('missStreak').textContent = String(result.missStreak);
+    $('undo').disabled = history.length === 0;
+
+    const mark = $('predictionMark');
+    const value = $('predictionValue');
+    const detail = $('predictionDetail');
+    const status = $('modelStatus');
+    mark.className = 'prediction-mark';
+
+    if (result.pauseRemaining > 0) {
+      mark.textContent = 'พัก';
+      value.textContent = 'พักการคาดการณ์ชั่วคราว';
+      detail.textContent = `ระบบพลาดติดกัน 3 ครั้ง จึงงดออกสัญญาณอีก ${result.pauseRemaining} ตา ระหว่างนี้ยังบันทึก P/B และเรียนรู้จากประวัติได้`;
+      status.textContent = 'พักเพื่อทบทวน';
+    } else if (result.currentForecast) {
+      const f = result.currentForecast;
+      mark.textContent = f.pick;
+      mark.classList.add(f.pick.toLowerCase());
+      value.textContent = f.pick === 'P' ? 'เอนเอียงไปทาง Player (P)' : 'เอนเอียงไปทาง Banker (B)';
+      const labels = [];
+      if (f.exactMatches) labels.push(`รูปแบบตรงกัน ${f.exactMatches} จุด`);
+      if (f.nearMatches) labels.push(`รูปแบบใกล้เคียง ${f.nearMatches} จุด`);
+      if (f.cyclePeriod) labels.push(`พบวงรอบ ${f.cyclePeriod} ตา`);
+      detail.textContent = `${labels.join(' • ') || 'พบสัญญาณจากรูปแบบย้อนหลัง'} • แนววิเคราะห์เห็นตรงกัน ${Math.round(f.agreement * 100)}% (เป็นคะแนนความสอดคล้อง ไม่ใช่โอกาสชนะ)`;
+      status.textContent = 'พบรูปแบบที่พอใช้ได้';
+    } else if (history.length < MIN_HISTORY) {
+      mark.textContent = '—';
+      value.textContent = 'ข้อมูลยังไม่เพียงพอ';
+      detail.textContent = `มี ${history.length} จาก ${MIN_HISTORY} ตาที่ต้องใช้เป็นข้อมูลตั้งต้น ระบบจะยังไม่ฝืนคาดการณ์`;
+      status.textContent = 'กำลังรอข้อมูล';
+    } else {
+      mark.textContent = '—';
+      value.textContent = 'ยังไม่พบสัญญาณที่น่าเชื่อถือ';
+      detail.textContent = 'รูปแบบที่ตรงกัน ใกล้เคียง หรือวงรอบยังให้ผลไม่สอดคล้องกัน จึงงดคาดการณ์แทนการเดาสุ่ม';
+      status.textContent = 'งดคาดการณ์';
+    }
+
+    const noteParts = [];
+    for (const key of EXPERTS) {
+      const stat = result.stats[key];
+      const label = key === 'exact' ? 'ตรงกัน' : key === 'near' ? 'ใกล้เคียง' : 'วงรอบ';
+      if (stat.total) noteParts.push(`${label} ${stat.correct}/${stat.total}`);
+    }
+    $('learningNote').innerHTML = `<strong>การเรียนรู้จากผลจริง:</strong> ระบบปรับน้ำหนักจากความถูกต้องย้อนหลังของแต่ละแนววิเคราะห์${noteParts.length ? ` — ${noteParts.join(' · ')}` : ' — ยังไม่มีผลคาดการณ์ที่นำมาประเมินได้'} ระบบใช้ทั้งประวัติที่บันทึกไว้ ไม่เลือกฝั่งจากจำนวน P/B ที่มากกว่าเพียงอย่างเดียว`;
+    renderRoad();
+  }
+
+  function add(value) {
+    history.push(value);
+    saveHistory();
+    render();
+  }
+
+  $('addP').addEventListener('click', () => add('P'));
+  $('addB').addEventListener('click', () => add('B'));
+  $('undo').addEventListener('click', () => {
+    if (!history.length) return;
+    history.pop();
+    saveHistory();
+    render();
+  });
+  $('reset').addEventListener('click', () => {
+    if (!history.length) return;
+    if (!window.confirm('ต้องการรีเซ็ตและลบประวัติทั้งหมดหรือไม่?')) return;
+    history = [];
+    saveHistory();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

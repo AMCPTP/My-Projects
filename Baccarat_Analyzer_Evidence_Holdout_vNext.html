@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baccarat Analyzer — Evidence & Holdout Intelligence</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#2b3c55;--text:#edf3fb;--muted:#9eb0c7;--gold:#e8bd62;--blue:#58a6ff;--red:#f06c75;--green:#54c99a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08101d,#101b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px max(16px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0d1728}
+h1{font-size:clamp(22px,4vw,32px);margin:0;color:var(--gold)}header p{margin:5px 0 0;color:var(--muted)}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px;display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 10px 30px #0002}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px;color:var(--gold)}
+.top{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.pred{display:flex;align-items:center;gap:18px;min-height:125px}.ball{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:35px;font-weight:800;background:#25344a;border:3px solid var(--line)}
+.ball.B{background:#4a2029;border-color:var(--red)}.ball.P{background:#17385d;border-color:var(--blue)}.ball.none{font-size:22px;color:var(--muted)}
+.pred strong{font-size:25px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+button{border:1px solid var(--line);border-radius:10px;padding:11px 17px;background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.2)}button:disabled{opacity:.35;cursor:not-allowed}
+button.B{background:#542630;border-color:#a94d5a}button.P{background:#1b416a;border-color:#397bb6}button.gold{background:#6b5425;border-color:#b38c3c}button.danger{background:#48232a;border-color:#8b424b}
+.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.roadwrap{overflow-x:auto;padding-bottom:5px}.road{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,42px);grid-auto-columns:42px;gap:3px;min-height:267px;align-content:start}.cell{border:1px solid #31445e;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:#1b2a40}.cell.B{background:#642d38;border-color:#d46b79}.cell.P{background:#1e4e7d;border-color:#67aef2}.cell.T{background:#66552a;border-color:#e8bd62;color:#ffe5a3}.empty{background:#0e1929;border-style:dashed;opacity:.35}
+.roadLegend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.derived-grid{margin:9px 0 4px}.derived-grid .cell{font-size:27px;line-height:1}.derived-grid .cell.big-eye{background:#111c2d;border-width:3px}.derived-grid .cell.small-road{font-size:25px}.derived-grid .cell.cockroach{background:transparent;border-color:transparent;font-size:31px}.cell.mark-red{color:#f06c75;border-color:#f06c75}.cell.mark-blue{color:#58a6ff;border-color:#58a6ff}.cell.big-eye.mark-red,.cell.big-eye.mark-blue{background:transparent}.cell.small-road.mark-red{background:#642d38}.cell.small-road.mark-blue{background:#1e4e7d}.log-wrap{overflow-x:auto;max-height:440px}.log-table{min-width:700px}.mark-label{font-weight:800;white-space:nowrap}.mark-label.red{color:#f06c75}.mark-label.blue{color:#58a6ff}.subtle{font-size:12px;color:var(--muted)}
+.formulas{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}.formula .vote{font-weight:800;font-size:20px}.yes{color:var(--green)}.no{color:var(--muted)}
+.derived{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.derived .formula{min-height:80px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--gold);font-weight:700}
+.history{display:flex;flex-wrap:wrap;gap:6px}.chip{border-radius:7px;padding:5px 8px;font-weight:700;font-size:12px}.chip.B{background:#642d38}.chip.P{background:#1e4e7d}
+#learnDetails{margin-top:12px;line-height:1.8}#learnDetails b{color:var(--gold)}.note{background:#17253b;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#c6d3e4;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.gridstats{grid-template-columns:repeat(2,1fr)}.formulas{grid-template-columns:repeat(2,1fr)}.derived{grid-template-columns:1fr}}
+
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted)}.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}.audit{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:13px}.auditdetails{font-size:12px;color:var(--muted);margin-top:6px}.btresults{margin-top:12px}.tiegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.subtle{line-height:1.55}.analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.analysis-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}.analysis-card b{color:var(--gold)}.analysis-table{overflow-x:auto}.status-pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--gold)}
+@media(max-width:760px){.fieldgrid{grid-template-columns:1fr}.tiegrid{grid-template-columns:repeat(2,1fr)}.analysis-grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>♠ Baccarat Analyzer</h1><p>Offline Intelligence · Discovery · Frozen Holdout · Strategy Comparison · Adaptive Learning</p></header>
+<main>
+<section class="panel">
+ <h2>บริบทฐานข้อมูล</h2>
+ <div class="fieldgrid">
+  <div class="field"><label for="sourceInput">แหล่งเกม / คาสิโน / โต๊ะ / ไฟล์ที่มา</label><input id="sourceInput" type="text" value="Manual / ไม่ระบุ" placeholder="เช่น คาสิโน A · โต๊ะ 03"></div>
+  <div class="field"><label for="rulesInput">กติกา / รูปแบบเกม</label><input id="rulesInput" type="text" value="กติกามาตรฐาน (ยังไม่ระบุรายละเอียด)" placeholder="เช่น 8 decks · commission · no commission"></div>
+  <button class="gold" id="applyContext">เปิด/สร้างฐานข้อมูลนี้</button>
+ </div>
+ <p class="small" id="contextLabel">ฐานข้อมูลแยกตามแหล่งเกมและกติกา</p>
+</section>
+<section class="top">
+ <div class="panel">
+  <h2>ผลคาดการณ์ตาถัดไป</h2>
+  <div class="pred"><div id="predictionBall" class="ball none">—</div><div><strong id="predictionText">รอข้อมูล</strong><div id="predictionReason" class="muted">บันทึกผล P หรือ B เพื่อเริ่มวิเคราะห์</div><div id="confidence" class="small"></div></div></div>
+  <div class="controls"><button class="P" id="addP">P · Player</button><button class="B" id="addB">B · Banker</button><button id="addT">T · Tie</button><button id="undo">↶ ย้อนกลับ</button><button class="danger" id="reset">รีเซ็ต Shoe</button></div>
+ </div>
+ <div class="panel"><h2>ภาพรวม Shoe ปัจจุบัน</h2><div class="gridstats">
+  <div class="stat"><b id="total">0</b><span>จำนวนตาทั้งหมด</span></div><div class="stat"><b id="countB">0</b><span>Banker</span></div><div class="stat"><b id="countP">0</b><span>Player</span></div><div class="stat"><b id="hitRate">—</b><span>อัตราถูกของระบบ</span></div>
+ </div><p class="small" id="streakInfo">ยังไม่มีข้อมูล</p></div>
+</section>
+<section class="panel"><h2>ตารางบันทึกผล (Bead Plate)</h2><div class="roadLegend"><span><i class="dot" style="background:#d46b79"></i>B · Banker</span><span><i class="dot" style="background:#67aef2"></i>P · Player</span><span>บันทึกตามลำดับตา: บนลงล่าง แล้วไปคอลัมน์ถัดไป</span></div><div class="roadwrap"><div id="road" class="road"></div></div><div class="small" id="historyCount">0 ผล</div><p class="subtle">Tie แสดงกำกับผลล่าสุดและไม่นับเป็นการเปลี่ยนฝั่งใน Big Road · ไม่ใช้ Tie เป็นผลแพ้ชนะของโมเดล B/P</p></section>
+<section class="panel"><h2>Big Road — ฐานคำนวณเค้าไพ่รอง</h2><div class="roadLegend"><span><i class="dot" style="background:#d46b79"></i>B · Banker</span><span><i class="dot" style="background:#67aef2"></i>P · Player</span><span>ผลฝั่งเดิมลงต่อด้านล่าง · เมื่อสลับฝั่งเริ่มคอลัมน์ใหม่</span></div><div class="roadwrap"><div id="bigRoad" class="road"></div></div><p class="subtle">แต่ละคอลัมน์แทนชุดผลฝั่งเดียวกันที่ออกติดต่อกัน; เมื่อครบ 6 แถว ชุดที่ยาวต่อจะเลี้ยวไปทางขวาตามรูปแบบ Big Road</p></section>
+<section class="panel"><h2>การวิเคราะห์สูตรหลัก</h2><div class="formulas" id="formulaCards"></div></section>
+<section class="panel"><h2>Advanced Pattern Analysis — วิเคราะห์บริบทและจุดเปลี่ยน</h2><p class="small">จำแนกเค้าไพ่จากลำดับ B/P ที่เกิดแล้วเท่านั้น เปรียบเทียบหลายหน้าต่าง และแสดงความขัดแย้งระหว่างสัญญาณโดยไม่ตีความคะแนนเป็นโอกาสชนะ</p><div class="analysis-grid"><div class="analysis-card"><b>Regime ปัจจุบัน</b><div id="regimeLabel">ข้อมูลยังไม่พอ</div><div class="small" id="regimeDetail">ต้องมีผลสะสมก่อนจำแนกรูปแบบ</div></div><div class="analysis-card"><b>การเปลี่ยนรูปแบบ</b><div id="regimeShift">ยังประเมินไม่ได้</div><div class="small" id="regimeShiftDetail">ต้องมีข้อมูลอย่างน้อย 16 ตา</div></div><div class="analysis-card"><b>Similarity Matching</b><div id="similaritySummary">ยังไม่มีตัวอย่างที่ตรง</div><div class="small" id="similarityDetail">เทียบช่วงท้าย 4, 6, 8 และ 12 ตา</div></div><div class="analysis-card"><b>ความคุ้นเคยของรูปแบบ (Novelty)</b><div id="noveltySummary">รอข้อมูล</div><div class="small" id="noveltyDetail">ตรวจว่าบริบทนี้เคยพบตรงหรือใกล้เคียงในข้อมูลก่อนหน้าหรือไม่</div></div></div><div class="analysis-table"><table><thead><tr><th>หน้าต่าง</th><th>ผล B/P</th><th>อัตราสลับ</th><th>ชุดล่าสุด</th><th>รูปแบบที่ตรวจพบ</th></tr></thead><tbody id="windowRows"><tr><td colspan="5">ยังไม่มีข้อมูล</td></tr></tbody></table></div><div class="analysis-card" style="margin-top:10px"><b>Prediction Conflict Engine</b><div id="conflictSummary">รอข้อมูล</div><div class="small" id="conflictDetail">ระบบจะไม่ฟันธงเมื่อคะแนนใกล้กันหรือหลักฐานขัดแย้งมาก</div></div><div class="analysis-card" style="margin-top:10px"><b>Error Learning — บริบทที่เคยพลาดและจังหวะที่ควรระวัง</b><div id="errorSummary">ยังไม่มีผลทำนายผิดให้วิเคราะห์</div><div class="small" id="errorDetail">จัดกลุ่มตามบริบท เช่น ตาม/สวนชุดยาวหรือช่วงเปลี่ยนรูปแบบ; เป็นความสัมพันธ์จากข้อมูล ไม่ใช่การพิสูจน์สาเหตุ และจะพักบริบทเมื่อหลักฐานมีจำนวนมากพอ</div></div></section>
+<section class="panel" id="integrityPanel">
+<h2>Pattern Integrity Engine — ตรวจความเสถียร รูปแบบลวงเชิงสถิติ และจุดเปลี่ยน</h2>
+<p class="small">Pattern Discovery ค้นหาลำดับ B/P 2–20 ตา, รูปแบบชุด (run-length), อัตราสลับ และ Road รองที่เกิดจาก Big Road; Pattern Validation แยกตัวอย่างตรง/ใกล้เคียง, ช่วงความไม่แน่นอน, ความคงที่ตามเวลา และปรับเกณฑ์เมื่อทดลองหลายรูปแบบพร้อมกัน ผลที่ยังไม่ผ่านเกณฑ์จะไม่ถูกยกเป็นหลักฐานยืนยัน</p>
+<div class="analysis-grid">
+ <div class="analysis-card"><b>ความน่าเชื่อถือของรูปแบบท้ายสุด</b><div id="integrityStatus">รอข้อมูล</div><div class="small" id="integrityDetail">ต้องมีข้อมูลย้อนหลังและตัวอย่างเปรียบเทียบ</div></div>
+ <div class="analysis-card"><b>ความไม่เสถียร / รูปแบบอาจหลอก</b><div id="deceptionStatus">ยังประเมินไม่ได้</div><div class="small" id="deceptionDetail">ตรวจความขัดแย้งระหว่างหน้าต่างและการเปลี่ยนทิศ</div></div>
+ <div class="analysis-card"><b>ความเปลี่ยนแปลงของสถิติ</b><div id="changeStatus">ยังประเมินไม่ได้</div><div class="small" id="changeDetail">เปรียบเทียบข้อมูลก่อนหน้าและช่วงล่าสุด</div></div>
+</div>
+<div class="analysis-grid" style="margin-top:10px"><div class="analysis-card"><b>Pattern Discovery</b><div id="discoverySummary">รอข้อมูล</div><div class="small" id="discoveryDetail">ค้นหาจากรูปแบบที่กำหนดและรูปแบบที่ระบบสร้างจากข้อมูล</div></div><div class="analysis-card"><b>Pattern Validation</b><div id="validationSummary">ยังไม่ผ่านการตรวจ</div><div class="small" id="validationDetail">ต้องมีตัวอย่างตรงมากพอและผ่านการตรวจตามลำดับเวลา</div></div><div class="analysis-card"><b>False Pattern Detector</b><div id="falsePatternSummary">ยังประเมินไม่ได้</div><div class="small" id="falsePatternDetail">ตรวจผลสวนทาง การเปลี่ยนทิศ และการค้นหาหลายรูปแบบ</div></div></div>
+<div class="analysis-table"><table><thead><tr><th>ยาว</th><th>รูปแบบท้าย</th><th>ตัวอย่างตรง / ใกล้</th><th>ผลตามจริง</th><th>95% Wilson CI ของฝั่งเด่น</th><th>ขอบล่างปรับหลายการทดสอบ</th><th>ผลตรวจ</th></tr></thead><tbody id="integrityRows"><tr><td colspan="7">ยังไม่มีข้อมูลเพียงพอ</td></tr></tbody></table></div>
+<div class="analysis-card" style="margin-top:10px"><b>Decision Engine — ตาม / สวน / หยุด</b><div id="decisionStatus">รอข้อมูล</div><div class="small" id="decisionDetail">ระบบจะเลือก “รอ” เมื่อข้อมูลไม่พอ ขัดแย้ง หรือเจอจุดเปลี่ยนที่ยังยืนยันไม่ได้</div></div>
+<p class="subtle" id="integrityFootnote">ระบบจะไม่เรียกรูปแบบว่า “หลอก” เพียงเพราะทำนายผิดหนึ่งครั้ง แต่จะตรวจหลายเงื่อนไขประกอบกัน</p>
+</section>
+<section class="panel"><h2>หลักการรอง — ตารางบันทึกเค้าไพ่</h2><p class="small">Big Eye Boy เปรียบเทียบย้อนหลัง 1 คอลัมน์, Small Road ย้อนหลัง 2 คอลัมน์ และ Cockroach Road ย้อนหลัง 3 คอลัมน์ โดยสร้างจาก Big Road เท่านั้น สีแดงหมายถึงรูปแบบซ้ำตามเงื่อนไข สีฟ้าหมายถึงแตกต่าง ไม่ใช่ Banker/Player และไม่ใช่คำทำนายผลถัดไป</p><div class="derived" id="derivedCards"></div><div class="log-wrap"><table class="log-table"><thead><tr><th>ตาที่</th><th>ผลจริง</th><th>ชุด Big Road</th><th>ลำดับในชุด</th><th>Big Eye Boy</th><th>Small Road</th><th>Cockroach Road</th></tr></thead><tbody id="derivedLogRows"></tbody></table></div><p class="subtle">เครื่องหมายจะเริ่มบันทึกเมื่อมีข้อมูล Big Road เพียงพอตามกติกาของแต่ละ Road; เครื่องหมาย — หมายถึงยังไม่ถึงจุดเริ่มคำนวณ</p></section>
+<section class="panel"><h2>Historical Pattern Learning — เรียนรู้จากรูปแบบที่เคยเกิด</h2><p class="small">ค้นหารูปแบบจากหลายความยาว (2–20 ตา), รูปแบบใกล้เคียง, ลำดับฝั่งและความยาวชุดบน Big Road รวมถึงอัตราสลับและสี Road รอง โดยใช้น้ำหนักตามจำนวนตัวอย่าง ความคล้าย และความใหม่ของข้อมูล ข้อมูล Tie ไม่ถูกนำไปนับเป็นผล B/P; คะแนนของแต่ละสูตรบันทึกแยกครั้งเดียว ส่วนสี Road เป็นคุณลักษณะเรียนรู้ ไม่ได้ถูกนับซ้ำเป็นคะแนนสูตรอีกชุด</p><div class="gridstats"><div class="stat"><b id="learnPatterns">0</b><span>รูปแบบที่พบ</span></div><div class="stat"><b id="learnSamples">0</b><span>การจับคู่รูปแบบรวม</span></div><div class="stat"><b id="learnB">0</b><span>ผล B ที่ตามมา</span></div><div class="stat"><b id="learnP">0</b><span>ผล P ที่ตามมา</span></div></div><div id="learnDetails" class="small">ยังไม่มีข้อมูลเพียงพอสำหรับเรียนรู้</div></section>
+<section class="panel"><h2>Tie Learning — การเรียนรู้ผลเสมอ</h2><p class="small">เรียนรู้ความถี่ Tie ที่เกิดตามบริบทก่อนหน้า โดยแยกออกจากคะแนน Banker/Player และใช้ prior 10% และหดค่าประมาณเข้าหาฐานเมื่อมีตัวอย่างน้อย</p><div class="tiegrid"><div class="stat"><b id="tieRate">—</b><span>อัตรา Tie ที่ประเมินจากบริบท</span></div><div class="stat"><b id="tieBase">—</b><span>อัตรา Tie ฐาน (prior + ข้อมูลจริง)</span></div><div class="stat"><b id="tieMatches">0</b><span>ตัวอย่างบริบทที่คล้ายกัน</span></div><div class="stat"><b id="tieSamples">0</b><span>Effective sample size</span></div></div><p class="subtle" id="tieDescription">ยังไม่มีข้อมูลสำหรับเรียนรู้ Tie</p></section>
+<section class="panel"><h2>Walk-forward Backtest — ทดสอบไฟล์ประวัติ</h2><p class="small">นำเข้าไฟล์ CSV, TXT หรือ JSON ที่มีผล B/P/T ระบบจะทดสอบ Walk-forward และ Frozen Holdout แยก Train 60% / Validation 20% / Untouched Test 20% โดยช่วงทดสอบไม่ย้อนกลับไปฝึกโมเดล พร้อมเปรียบเทียบตาม/สวน/หยุด</p><div class="controls"><button class="gold" id="backtestBtn">เลือกไฟล์ประวัติสำหรับ Backtest</button><input type="file" id="backtestFile" accept=".csv,.txt,.json,text/csv,text/plain,application/json" hidden></div><p class="small" id="backtestStatus">ยังไม่ได้ทดสอบไฟล์</p><div class="btresults" id="backtestSummary"></div></section>
+<section class="panel"><h2>ตรวจสอบความผิดพลาดและปรับโมเดล</h2><div class="audit" id="auditStatus">กำลังตรวจสอบข้อมูล…</div><div class="auditdetails" id="auditDetails"></div><div class="controls"><button id="runAudit">ตรวจสอบและซ่อมโครงสร้างข้อมูล</button></div><p class="small">น้ำหนักสูตรปรับตามจำนวนตัวอย่าง ผลงานย้อนหลัง และผลงานช่วงล่าสุด; Similarity Matching เปรียบเทียบช่วงท้าย 4/6/8/12 ตาด้วย tolerance ที่จำกัด; Historical Learning ลดน้ำหนักข้อมูลเก่าตาม half-life 60 ตา; Road เป็น feature เท่านั้น ไม่เพิ่มคะแนนซ้ำในตารางสูตร และ Tie ถูกแยกจากคะแนน B/P</p></section>
+<section class="panel"><h2>สถิติการตรวจสอบย้อนหลัง</h2><div class="gridstats">
+ <div class="stat"><b id="tested">0</b><span>คำทำนายที่มีผลตรวจสอบ</span></div><div class="stat"><b id="correct">0</b><span>ทายถูก</span></div><div class="stat"><b id="wrong">0</b><span>ทายผิด</span></div><div class="stat"><b id="baseline">—</b><span>เทียบฐานเดิม (ฝั่งที่ออกมากกว่า)</span></div>
+</div><p class="note">คำทำนายจะถูกบันทึกก่อนรับผลตาถัดไป และตรวจสอบเมื่อมีผลใหม่ ระบบปรับน้ำหนักจากผลงานจริงแบบจำกัด ไม่ใช้ผลที่ยังไม่เกิดมาฝึกตัวเอง</p><div style="overflow-x:auto"><table><thead><tr><th>สูตร</th><th>คำทำนายล่าสุด</th><th>จำนวนครั้งที่ทดสอบ</th><th>ถูก</th><th>ความแม่นยำ</th><th>น้ำหนักปัจจุบัน</th></tr></thead><tbody id="scoreRows"></tbody></table></div></section>
+<section class="panel"><h2>ข้อมูลและการสำรอง</h2><div class="controls"><button class="gold" id="export">ส่งออก JSON</button><button id="importBtn">นำเข้า JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div><p class="small">ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้ และสามารถส่งออก JSON เพื่อสำรองหรือย้ายเครื่องได้</p></section>
+<footer>เครื่องมือศึกษารูปแบบและบันทึกสถิติ · ไม่ใช่ระบบรับประกันผลหรือคำแนะนำการเดิมพัน</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const KEY='baccarat_analyzer_integrated_v3';
+const PREVIOUS_KEY='baccarat_analyzer_integrated_v2';
+const LEGACY_KEY='baccarat_analyzer_offline_v1';
+const names={dragon:'มังกร (Dragon)',pingpong:'ปิงปอง (Ping Pong)',two:'สองตัวตัด (2-2)',three:'สามตัวตัด (3-3)'};
+const ROAD_SPECS=[
+ {key:'bigEye',title:'Big Eye Boy',lookback:1,shape:'big-eye'},
+ {key:'small',title:'Small Road',lookback:2,shape:'small-road'},
+ {key:'cockroach',title:'Cockroach Road',lookback:3,shape:'cockroach'}
+];
+const HALF_LIFE=60;
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const freshState=()=>({history:[],predictions:[],scores:{},archiveShoes:[]});
+let database={version:3,activeKey:'',contexts:{}};
+let activeContext={source:'Manual / ไม่ระบุ',rules:'กติกามาตรฐาน (ยังไม่ระบุรายละเอียด)'};
+let state=freshState();
+
+function contextKey(source,rules){return [String(source||'').trim().toLowerCase(),String(rules||'').trim().toLowerCase()].join('::');}
+function normalizeHistory(a){return Array.isArray(a)?a.filter(v=>v==='B'||v==='P'||v==='T'):[];}
+function normalizeArchive(item){
+ if(Array.isArray(item))return {history:normalizeHistory(item),predictions:[]};
+ if(item&&Array.isArray(item.history))return {history:normalizeHistory(item.history),predictions:Array.isArray(item.predictions)?item.predictions:[]};
+ return {history:[],predictions:[]};
+}
+function normalizeContext(raw,source,rules){
+ const x=raw&&typeof raw==='object'?raw:{};
+ return {source:String(x.source||source||'Manual / ไม่ระบุ'),rules:String(x.rules||rules||'กติกามาตรฐาน (ยังไม่ระบุรายละเอียด)'),history:normalizeHistory(x.history),predictions:Array.isArray(x.predictions)?x.predictions:[],scores:x.scores&&typeof x.scores==='object'?x.scores:{},archiveShoes:Array.isArray(x.archiveShoes)?x.archiveShoes.map(normalizeArchive):[]};
+}
+function load(){
+ let loaded=false;
+ try{
+  const raw=localStorage.getItem(KEY)||localStorage.getItem(PREVIOUS_KEY);
+  if(raw){const x=JSON.parse(raw);if(x&&x.contexts&&typeof x.contexts==='object'){
+   database={version:3,activeKey:x.activeKey||'',contexts:x.contexts};
+   if(database.activeKey&&database.contexts[database.activeKey]){const c=database.contexts[database.activeKey];activeContext={source:c.source||'Manual / ไม่ระบุ',rules:c.rules||'กติกามาตรฐาน (ยังไม่ระบุรายละเอียด)'};state=normalizeContext(c,activeContext.source,activeContext.rules);loaded=true;}
+  }}
+  if(!loaded){
+   const old=localStorage.getItem(LEGACY_KEY);
+   if(old){const x=JSON.parse(old);if(x&&Array.isArray(x.history)){
+    activeContext={source:'ข้อมูลเดิม (ก่อนแยกแหล่งเกม)',rules:'กติกาเดิม (ไม่ระบุ)'};
+    state=normalizeContext(x,activeContext.source,activeContext.rules);
+    state.archiveShoes=(state.archiveShoes||[]).map(normalizeArchive);
+    const k=contextKey(activeContext.source,activeContext.rules);database={version:3,activeKey:k,contexts:{[k]:clone(state)}};loaded=true;
+   }}
+  }
+ }catch(e){console.warn('Load failed',e);}
+ if(!loaded){const k=contextKey(activeContext.source,activeContext.rules);database.activeKey=k;database.contexts[k]=clone(state);}
+ $('sourceInput').value=activeContext.source;
+ $('rulesInput').value=activeContext.rules;
+}
+function save(){
+ try{const k=contextKey(activeContext.source,activeContext.rules);database.activeKey=k;database.contexts[k]={...clone(state),source:activeContext.source,rules:activeContext.rules};localStorage.setItem(KEY,JSON.stringify(database));}catch(e){console.error('Save failed',e);setAuditMessage('บันทึกอัตโนมัติไม่สำเร็จ: '+e.message,true);}
+}
+function activateContext(){
+ const source=$('sourceInput').value.trim()||'ไม่ระบุแหล่งเกม';
+ const rules=$('rulesInput').value.trim()||'ไม่ระบุกติกา';
+ save();
+ const k=contextKey(source,rules);
+ activeContext={source,rules};
+ if(database.contexts[k])state=normalizeContext(database.contexts[k],source,rules);else state=freshState();
+ database.activeKey=k;runDiagnostics(true);save();render();
+}
+function ensureScores(){
+ for(const k of Object.keys(names)){
+  const s=state.scores[k];
+  if(!s||typeof s!=='object')state.scores[k]={n:0,hit:0,recent:[]};
+  else{state.scores[k].n=Math.max(0,Number(state.scores[k].n)||0);state.scores[k].hit=Math.max(0,Number(state.scores[k].hit)||0);state.scores[k].recent=Array.isArray(state.scores[k].recent)?state.scores[k].recent.filter(v=>v===0||v===1).slice(-30):[];}
+ }
+}
+function getShoes(){
+ const old=(state.archiveShoes||[]).map(normalizeArchive).filter(x=>x.history.length);
+ const all=old.slice();if(state.history.length)all.push({history:state.history.slice(),predictions:state.predictions.slice()});
+ return all;
+}
+function addScore(scores,key,hit){
+ const s=scores[key]||(scores[key]={n:0,hit:0,recent:[]});s.n++;if(hit)s.hit++;if(!Array.isArray(s.recent))s.recent=[];s.recent.push(hit?1:0);if(s.recent.length>30)s.recent.shift();
+}
+function rebuildScores(){
+ const scores={};for(const k of Object.keys(names))scores[k]={n:0,hit:0,recent:[]};
+ for(const shoe of getShoes()){
+  const h=shoe.history,p=shoe.predictions||[];
+  for(let i=0;i<h.length-1;i++){
+   const actual=h[i+1];if(actual!=='B'&&actual!=='P')continue;
+   const pred=p[i];if(!pred||!pred.votes)continue;
+   for(const [k,v] of Object.entries(pred.votes))if(names[k]&&(v==='B'||v==='P'))addScore(scores,k,v===actual);
+  }
+ }
+ state.scores=scores;ensureScores();
+}
+function formulaWeight(s){
+ if(!s||!s.n)return 1;
+ const reliability=s.n/(s.n+8);
+ const accuracy=(s.hit+2)/(s.n+4);
+ const recent=Array.isArray(s.recent)?s.recent:[];
+ const recentAcc=recent.length?recent.reduce((a,b)=>a+b,0)/recent.length:.5;
+ const recentReliability=recent.length/(recent.length+6);
+ const w=1+1.15*(accuracy-.5)*reliability+.55*(recentAcc-.5)*recentReliability;
+ return Math.max(.4,Math.min(1.8,w));
+}
+function clean(h){return (h||[]).filter(x=>x==='B'||x==='P');}
+function runs(h){const a=[];for(const x of clean(h)){const z=a[a.length-1];if(!z||z.side!==x)a.push({side:x,len:1});else z.len++;}return a;}
+function getStreak(h){if(!h.length)return null;let n=1;for(let i=h.length-2;i>=0&&h[i]===h[h.length-1];i--)n++;return {side:h[h.length-1],n};}
+
+// Detect only a pattern in the current suffix; a pattern found far back in the shoe is not a live signal.
+function alternatingSuffix(x){
+ let n=0;for(let i=x.length-1;i>=1;i--){if(x[i]===x[i-1])break;n++;}return x.length?Math.min(12,n+1):0;
+}
+function detectRegime(sequence){
+ const x=clean(sequence),rr=runs(x),last=rr[rr.length-1];
+ const alt=alternatingSuffix(x);
+ if(alt>=5)return {key:'pingpong',label:'Ping Pong',strength:Math.min(1,alt/8),detail:`สลับฝั่งต่อเนื่อง ${alt} ตา`};
+ if(rr.length>=2){
+  const prev=rr[rr.length-2];
+  if(prev.side!==last.side&&prev.len===2&&last.len<=2)return {key:'two',label:'2-2',strength:last.len===2?0.9:0.72,detail:`ชุดก่อนหน้า 2 ตา และชุดปัจจุบัน ${last.len}/2 ตา`};
+  if(prev.side!==last.side&&prev.len===3&&last.len<=3)return {key:'three',label:'3-3',strength:last.len===3?0.9:0.72,detail:`ชุดก่อนหน้า 3 ตา และชุดปัจจุบัน ${last.len}/3 ตา`};
+ }
+ if(x.length<4)return {key:'insufficient',label:'ข้อมูลยังไม่พอ',strength:0,detail:'ต้องมีอย่างน้อย 4 ผล B/P'};
+ if(last&&last.len>=4)return {key:'dragon',label:'Dragon',strength:Math.min(1,last.len/8),detail:`ฝั่ง ${last.side} ต่อเนื่อง ${last.len} ตา`};
+ return {key:'chaotic',label:'Chaotic / ไม่ชัดเจน',strength:0.25,detail:'ยังไม่พบรูปแบบท้ายช่วงที่ผ่านเกณฑ์'};
+}
+function blockSuffix(x,n){
+ const rr=runs(x);if(rr.length<2)return null;const last=rr[rr.length-1],prev=rr[rr.length-2];
+ if(last.side===prev.side||prev.len!==n||last.len>n)return null;
+ const next=last.len<n?last.side:(last.side==='B'?'P':'B');
+ return {vote:next,errors:0,window:`${prev.side.repeat(prev.len)}${last.side.repeat(last.len)}`,progress:last.len/n};
+}
+function patternVotes(h){
+ const x=clean(h),out={},meta={},regime=detectRegime(x);
+ if(regime.key==='dragon'){out.dragon=x[x.length-1];meta.dragon=`Dragon: ฝั่งเดิมต่อเนื่อง ${runs(x).at(-1).len} ตา`;}
+ if(regime.key==='pingpong'){out.pingpong=x[x.length-1]==='B'?'P':'B';meta.pingpong=regime.detail;}
+ const two=blockSuffix(x,2);if(two){out.two=two.vote;meta.two=`ตรวจช่วงท้าย 2-2 (${two.window}) · ความคืบหน้าชุดปัจจุบัน ${(two.progress*100).toFixed(0)}%`;}
+ const three=blockSuffix(x,3);if(three){out.three=three.vote;meta.three=`ตรวจช่วงท้าย 3-3 (${three.window}) · ความคืบหน้าชุดปัจจุบัน ${(three.progress*100).toFixed(0)}%`;}
+ return {votes:out,meta,regime};
+}
+
+function makeTracker(){return {bp:[],runs:[],marks:{bigEye:[],small:[],cockroach:[]},lastOutcome:null};}
+function trackerFeatures(t){
+ const f={};
+ for(let n=2;n<=20;n++)if(t.bp.length>=n)f[`bp:${n}`]=t.bp.slice(-n).join('');
+ for(const n of [4,6,8,12,16])if(t.bp.length>=n){const q=t.bp.slice(-n);f[`switch:${n}`]=q.slice(1).map((v,i)=>v===q[i]?'S':'A').join('');}
+ for(let n=2;n<=6;n++)if(t.runs.length>=n)f[`run:${n}`]=t.runs.slice(-n).map(r=>r.side+Math.min(12,r.len)).join('|');
+ for(const key of ['bigEye','small','cockroach'])for(let n=2;n<=8;n++)if(t.marks[key].length>=n)f[`road:${key}:${n}`]=t.marks[key].slice(-n).join('');
+ if(t.runs.length){const r=t.runs[t.runs.length-1];f['streak:last']=r.side+Math.min(12,r.len);}
+ if(t.lastOutcome!==null)f['tie:prev']=t.lastOutcome==='T'?'T':'N';
+ return f;
+}
+function advanceTracker(t,outcome){
+ if(outcome==='T'){t.lastOutcome='T';return;}
+ const side=outcome;let c,r,newRun=false;
+ if(!t.runs.length||t.runs[t.runs.length-1].side!==side){t.runs.push({side,len:0});c=t.runs.length-1;r=0;newRun=true;}
+ else{c=t.runs.length-1;r=t.runs[c].len;}
+ for(const spec of ROAD_SPECS){let color=null,k=spec.lookback;
+  if(r===0){if(c>=k+1){const left=t.runs[c-1],far=t.runs[c-k-1];color=left.len===far.len?'R':'B';}}
+  else if(c>=k){const target=t.runs[c-k];color=target.len===r?'B':'R';}
+  if(color)t.marks[spec.key].push(color);
+ }
+ t.runs[c].len++;t.bp.push(side);t.lastOutcome=side;
+}
+function scanShoe(history){
+ const t=makeTracker(),observations=[];
+ for(let i=0;i<history.length;i++){
+  const features=trackerFeatures(t);
+  observations.push({outcome:history[i],features,localIndex:i});
+  advanceTracker(t,history[i]);
+ }
+ return {observations,finalFeatures:trackerFeatures(t)};
+}
+function buildTimeline(shoes){
+ const observations=[];let offset=0,finalFeatures={};
+ for(const shoe of shoes){const h=normalizeHistory(shoe.history||shoe);const scan=scanShoe(h);
+  for(const o of scan.observations)observations.push({...o,globalIndex:offset+o.localIndex});
+  offset+=h.length;finalFeatures=scan.finalFeatures;
+ }
+ return {observations,featureIndex:buildFeatureIndex(observations),finalFeatures,endIndex:offset-1,total:offset};
+}
+function parseFeatureKey(key){const a=key.split(':');return {family:a[0],name:a.slice(1).join(':')};}
+function featureSimilarity(key,a,b){
+ if(a===undefined||b===undefined)return 0;
+ const {family,name}=parseFeatureKey(key);
+ if(family==='bp'||family==='switch'||family==='road'){
+  if(a.length!==b.length)return 0;let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;
+  const max=(a.length>=8)?1:0;return d<=max?1-d/Math.max(1,a.length):0;
+ }
+ if(family==='run'){
+  const parse=s=>s.split('|').map(v=>({side:v[0],len:Number(v.slice(1))}));
+  const aa=parse(a),bb=parse(b);if(aa.length!==bb.length)return 0;
+  let diff=0;for(let i=0;i<aa.length;i++){if(aa[i].side!==bb[i].side)return 0;diff+=Math.abs(aa[i].len-bb[i].len);}
+  const max=Math.max(1,Math.floor(aa.length*.6));return diff<=max?1-diff/(aa.length*2):0;
+ }
+ if(family==='streak'){
+  if(a[0]!==b[0])return 0;const d=Math.abs(Number(a.slice(1))-Number(b.slice(1)));return d<=2?1-d/6:0;
+ }
+ if(family==='tie')return a===b?1:0;
+ return a===b?1:0;
+}
+function occurrenceWeight(similarity,age){return similarity*similarity*Math.pow(.5,Math.max(0,age)/HALF_LIFE);}
+function effectiveN(sumW,sumW2){return sumW2>0?(sumW*sumW/sumW2):0;}
+function buildFeatureIndex(observations){
+ const index=new Map();
+ for(const o of observations){for(const [key,sig] of Object.entries(o.features||{})){
+  let bySignature=index.get(key);if(!bySignature){bySignature=new Map();index.set(key,bySignature);}
+  let list=bySignature.get(sig);if(!list){list=[];bySignature.set(sig,list);}list.push(o);
+ }}
+ return index;
+}
+function indexedFeatureMatches(key,sig,index,latestIndex,allowNear=true){
+ const bySignature=index&&index.get(key);if(!bySignature)return [];
+ const {family}=parseFeatureKey(key),out=[];const add=(value,similarity)=>{
+  const rows=bySignature.get(value);if(!rows)return;
+  for(const o of rows)if(o.globalIndex<=latestIndex)out.push({o,similarity});
+ };
+ add(sig,1);
+ if(!allowNear||sig.length<8||!['bp','switch','road'].includes(family))return out;
+ const alphabet=family==='bp'?['B','P']:family==='switch'?['S','A']:['R','B'];
+ for(let i=0;i<sig.length;i++)for(const ch of alphabet){if(ch===sig[i])continue;const variant=sig.slice(0,i)+ch+sig.slice(i+1);add(variant,1-1/sig.length);}
+ return out;
+}
+function historicalLearning(query,observations,latestIndex,featureIndex){
+ const results=[],groups={bp:[],switch:[],run:[],road:[],streak:[]};let support=0,totalB=0,totalP=0;
+ for(const [key,sig] of Object.entries(query||{})){
+  const {family}=parseFeatureKey(key);if(!groups[family])continue;
+  let b=0,p=0,wb=0,wp=0,sumW2=0,n=0;
+  const matches=indexedFeatureMatches(key,sig,featureIndex,latestIndex,true);
+  for(const m of matches){const o=m.o;if(o.outcome!=='B'&&o.outcome!=='P')continue;
+   const age=Math.max(0,latestIndex-o.globalIndex),w=occurrenceWeight(m.similarity,age);n++;if(o.outcome==='B'){b++;wb+=w;}else{p++;wp+=w;}sumW2+=w*w;
+  }
+  const sw=wb+wp,neff=effectiveN(sw,sumW2);
+  if(n&&sw>0){const rateB=(wb+1)/(sw+2),rateP=(wp+1)/(sw+2),rel=neff/(neff+5),direction=(rateB-rateP)*rel;
+   let label='';if(family==='bp')label=`ลำดับ B/P ${key.split(':')[1]} ตา`;
+   else if(family==='switch')label=`จังหวะต่อ/สลับ ${key.split(':')[1]} ตา`;
+   else if(family==='run')label=`Big Road: ฝั่งและความยาว ${key.split(':')[1]} ชุด`;
+   else if(family==='road')label=`${({bigEye:'Big Eye Boy',small:'Small Road',cockroach:'Cockroach Road'})[key.split(':')[1]]} ${key.split(':')[2]} สี`;
+   else label='ความยาวชุดล่าสุด';
+   const item={key,label,sig,b,p,n,weightedB:wb,weightedP:wp,effectiveN:neff,rateB,rateP,reliability:rel,direction};results.push(item);groups[family].push(item);support+=n;totalB+=b;totalP+=p;
+  }
+ }
+ const familyWeights={bp:.75,switch:.6,run:.65,road:.55,streak:.35};let weighted=0,totalWeight=0,effectiveSupport=0,families=0;
+ for(const family of Object.keys(familyWeights)){const arr=groups[family];if(!arr.length)continue;const avg=arr.reduce((s,r)=>s+r.direction,0)/arr.length,eff=arr.reduce((s,r)=>s+r.effectiveN,0)/arr.length,w=familyWeights[family];weighted+=avg*w;totalWeight+=w;effectiveSupport+=eff;families++;}
+ const margin=totalWeight?Math.max(-.55,Math.min(.55,weighted/totalWeight*.55)):0;
+ return {results,pick:Math.abs(margin)<.025?null:margin>0?'B':'P',margin,totalB,totalP,support,effectiveSupport:families?effectiveSupport/families:0,families,b:totalB,p:totalP};
+}
+function similarityLearning(history,observations,latestIndex,featureIndex){
+ const x=clean(history),windows=[];let aggregate=0,used=0,totalMatches=0;
+ for(const n of [4,6,8,12,16]){
+  if(x.length<n)continue;const sig=x.slice(-n).join('');let wb=0,wp=0,sumW2=0,matches=0,rawB=0,rawP=0;
+  const found=indexedFeatureMatches(`bp:${n}`,sig,featureIndex,latestIndex,n>=8);
+  for(const m of found){const o=m.o;if(o.outcome!=='B'&&o.outcome!=='P')continue;const w=occurrenceWeight(m.similarity,latestIndex-o.globalIndex);
+   matches++;sumW2+=w*w;if(o.outcome==='B'){wb+=w;rawB++;}else{wp+=w;rawP++;}
+  }
+  const sw=wb+wp,neff=effectiveN(sw,sumW2);if(matches&&sw>0){const rateB=(wb+1)/(sw+2),direction=(rateB-(1-rateB))*(neff/(neff+6));windows.push({length:n,signature:sig,matches,rawB,rawP,effectiveN:neff,rateB,direction});totalMatches+=matches;aggregate+=direction;used++;}
+ }
+ const margin=used?Math.max(-.35,Math.min(.35,(aggregate/used)*.35)):0,best=windows.slice().sort((a,b)=>b.effectiveN-a.effectiveN)[0]||null;
+ return {windows,margin,pick:Math.abs(margin)<.04?null:margin>0?'B':'P',matches:totalMatches,best,effectiveN:windows.length?windows.reduce((s,w)=>s+w.effectiveN,0)/windows.length:0};
+}
+
+function tieLearning(query,observations,latestIndex,featureIndex){
+ let weightedTie=0,weightedOther=0,sumW2=0,matched=0,rawTie=0,allTie=0,allN=0;const bestByIndex=new Map();
+ for(const [key,sig] of Object.entries(query||{})){
+  const matches=indexedFeatureMatches(key,sig,featureIndex,latestIndex,true);
+  for(const m of matches){const o=m.o,prior=bestByIndex.get(o.globalIndex)||0;if(m.similarity>prior)bestByIndex.set(o.globalIndex,m.similarity);}
+ }
+ for(const o of observations){if(o.globalIndex>latestIndex)continue;allN++;if(o.outcome==='T')allTie++;const sim=bestByIndex.get(o.globalIndex)||0;if(!sim)continue;
+  const w=occurrenceWeight(sim,latestIndex-o.globalIndex);matched++;sumW2+=w*w;if(o.outcome==='T'){weightedTie+=w;rawTie++;}else weightedOther+=w;
+ }
+ const totalW=weightedTie+weightedOther,neff=effectiveN(totalW,sumW2),baseRate=(allTie+1)/(allN+10),rawRate=totalW?(weightedTie/totalW):baseRate;
+ const rate=baseRate+(rawRate-baseRate)*(neff/(neff+20));
+ return {rate,baseRate,matched,rawTie,effectiveN:neff,weightedTie,weightedOther};
+}
+function noveltyAnalysis(query,featureIndex,latestIndex){
+ const available=Object.entries(query||{}),anchors=available.filter(([key])=>{
+  const f=parseFeatureKey(key);if(f.family==='bp')return Number(f.name)>=6;
+  if(f.family==='switch')return Number(f.name)>=6;
+  return f.family==='run'||f.family==='road';
+ });
+ const exactFamilies=new Set(),nearFamilies=new Set(),exactIndices=new Set(),nearIndices=new Set();
+ let exactFeatures=0,nearFeatures=0,anchorExactFeatures=0,anchorNearFeatures=0;
+ const anchorExactFamilies=new Set(),anchorNearFamilies=new Set();
+ for(const [key,sig] of available){
+  const family=parseFeatureKey(key).family,isAnchor=anchors.some(x=>x[0]===key);
+  const exact=indexedFeatureMatches(key,sig,featureIndex,latestIndex,false);
+  const near=indexedFeatureMatches(key,sig,featureIndex,latestIndex,true).filter(m=>m.similarity<1);
+  if(exact.length){exactFeatures++;exactFamilies.add(family);for(const m of exact)exactIndices.add(m.o.globalIndex);if(isAnchor){anchorExactFeatures++;anchorExactFamilies.add(family);}}
+  else if(near.length){nearFeatures++;nearFamilies.add(family);for(const m of near)nearIndices.add(m.o.globalIndex);if(isAnchor){anchorNearFeatures++;anchorNearFamilies.add(family);}}
+ }
+ const unseen=anchors.length>=2&&anchorExactFeatures===0&&anchorNearFeatures===0;
+ let status='คุณลักษณะเชิงโครงสร้างยังไม่พอ';
+ if(unseen)status='ไม่พบตัวอย่างตรงหรือใกล้เคียง';
+ else if(anchorExactFamilies.size>=2)status='พบรูปแบบตรงในหลายกลุ่ม';
+ else if(anchorExactFeatures)status='พบรูปแบบตรงบางกลุ่ม';
+ else if(anchorNearFeatures)status='พบเฉพาะรูปแบบใกล้เคียง';
+ return {availableFeatures:available.length,anchorFeatures:anchors.length,exactFeatures,nearFeatures,anchorExactFeatures,anchorNearFeatures,exactFamilies:exactFamilies.size,nearFamilies:nearFamilies.size,anchorExactFamilies:anchorExactFamilies.size,anchorNearFamilies:anchorNearFamilies.size,exactSupport:exactIndices.size,nearSupport:nearIndices.size,unseen,nearOnly:anchorExactFeatures===0&&anchorNearFeatures>0,status};
+}
+function windowAnalysis(history){
+ const x=clean(history),sizes=[4,6,8,12,20],rows=[];
+ for(const n of sizes){if(x.length<n)continue;const seg=x.slice(-n),b=seg.filter(v=>v==='B').length,p=seg.length-b,changes=seg.slice(1).filter((v,i)=>v!==seg[i]).length,st=getStreak(seg),reg=detectRegime(seg);
+  rows.push({n,b,p,changeRate:seg.length>1?changes/(seg.length-1):0,streak:st,regime:reg});
+ }
+ let shift=null;if(x.length>=16){const prev=detectRegime(x.slice(-16,-8)),current=detectRegime(x.slice(-8));if(prev.key!=='insufficient'&&current.key!=='insufficient')shift={changed:prev.key!==current.key,from:prev.label,to:current.label};}
+ return {rows,shift};
+}
+// Standard Big Road visualization. Tie attaches to the prior B/P cell and does not create a new cell.
+function buildBigRoad(history){
+ const grid=new Map(),runsList=[],entries=[];const occupied=(c,r)=>grid.has(`${c},${r}`);let active=null;
+ history.forEach((side,i)=>{if(side==='T'){if(entries.length)entries[entries.length-1].ties=(entries[entries.length-1].ties||[]).concat(i+1);return;}
+  let visualCol,visualRow,logicalRow,run;
+  if(!active||active.side!==side){let c=active?active.startCol+1:0;while(occupied(c,0))c++;run={side,startCol:c,length:0,direction:'vertical',entries:[]};runsList.push(run);active=run;visualCol=c;visualRow=0;logicalRow=0;}
+  else{run=active;logicalRow=run.length;const prev=run.entries[run.entries.length-1];if(run.direction==='vertical'&&prev.visualRow<5&&!occupied(prev.visualCol,prev.visualRow+1)){visualCol=prev.visualCol;visualRow=prev.visualRow+1;}else{run.direction='horizontal';visualRow=prev.visualRow;visualCol=prev.visualCol+1;while(occupied(visualCol,visualRow))visualCol++;}}
+  const entry={side,handNo:i+1,runIndex:runsList.length-1,logicalRow,visualCol,visualRow};grid.set(`${visualCol},${visualRow}`,entry);run.length++;run.entries.push(entry);entries.push(entry);
+ });
+ return {runs:runsList,entries};
+}
+function deriveRoads(bigRoad){
+ const log=bigRoad.entries.map(entry=>{const row={handNo:entry.handNo,side:entry.side,runNo:entry.runIndex+1,runOrder:entry.logicalRow+1,marks:{}};
+  for(const spec of ROAD_SPECS){const c=entry.runIndex,k=spec.lookback,r=entry.logicalRow;let color=null;
+   if(r===0){if(c>=k+1){const left=bigRoad.runs[c-1],far=bigRoad.runs[c-k-1];color=left.length===far.length?'R':'B';}}
+   else if(c>=k){const target=bigRoad.runs[c-k];color=target.length===r?'B':'R';}
+   row.marks[spec.key]=color;
+  }return row;
+ });
+ return {roads:ROAD_SPECS.map(spec=>{const marks=log.filter(x=>x.marks[spec.key]).map(x=>({side:x.marks[spec.key],handNo:x.handNo}));return {...spec,marks,latest:marks.length?marks[marks.length-1].side:null,count:marks.length};}),log};
+}
+function layoutMarkRoad(marks){
+ const cells=[],grid=new Set();let active=null;const occupied=(c,r)=>grid.has(`${c},${r}`);
+ marks.forEach(mark=>{let col,row,run;if(!active||active.side!==mark.side){let c=active?active.startCol+1:0;while(occupied(c,0))c++;run={side:mark.side,startCol:c,direction:'vertical',entries:[]};active=run;col=c;row=0;}
+  else{run=active;const prev=run.entries[run.entries.length-1];if(run.direction==='vertical'&&prev.row<5&&!occupied(prev.col,prev.row+1)){col=prev.col;row=prev.row+1;}else{run.direction='horizontal';row=prev.row;col=prev.col+1;while(occupied(col,row))col++;}}
+  const cell={side:mark.side,handNo:mark.handNo,col,row};grid.add(`${col},${row}`);run.entries.push(cell);cells.push(cell);
+ });return cells;
+}
+function drawRoadGrid(elementId,entries,kind){
+ const el=$(elementId);el.innerHTML='';const getCol=x=>kind==='main'?x.visualCol:x.col,getRow=x=>kind==='main'?x.visualRow:x.row;const maxCol=entries.length?Math.max(...entries.map(getCol))+1:8,cols=Math.max(8,maxCol);el.style.gridTemplateColumns=`repeat(${cols},42px)`;el.classList.toggle('derived-grid',kind!=='main');const map=new Map(entries.map(x=>[`${getCol(x)},${getRow(x)}`,x]));
+ for(let r=0;r<6;r++)for(let c=0;c<cols;c++){const item=map.get(`${c},${r}`),d=document.createElement('div');d.style.gridColumn=String(c+1);d.style.gridRow=String(r+1);
+  if(!item)d.className='cell empty';else if(kind==='main'){d.className=`cell ${item.side}`;d.textContent=item.side+(item.ties&&item.ties.length?'ᵀ':'');d.title=`ตาที่ ${item.handNo}: ${item.side==='B'?'Banker':'Player'}${item.ties&&item.ties.length?' · Tie: '+item.ties.join(', '):''}`;}
+  else{const color=item.side==='R'?'red':'blue';d.className=`cell mark-${color} ${kind}`;d.textContent=kind==='big-eye'?'○':kind==='small-road'?'●':'╱';d.title=`ตาที่ ${item.handNo}: ${color==='red'?'แดง — รูปแบบซ้ำ':'น้ำเงิน — รูปแบบแตกต่าง'}`;}el.appendChild(d);
+ }
+}
+function road(){const el=$('road');el.innerHTML='';const h=state.history,cols=Math.max(8,Math.ceil(h.length/6));el.style.gridTemplateColumns=`repeat(${cols},42px)`;for(let i=0;i<cols*6;i++){const d=document.createElement('div'),v=h[i];d.className='cell '+(v||'empty');d.textContent=v||'';if(v)d.title=`ตาที่ ${i+1}: ${v==='B'?'Banker':v==='P'?'Player':'Tie'}`;el.appendChild(d);}}
+function renderSecondaryRoads(){
+ const big=buildBigRoad(state.history),derived=deriveRoads(big);drawRoadGrid('bigRoad',big.entries,'main');const cards=$('derivedCards');cards.innerHTML='';
+ for(const spec of derived.roads){const d=document.createElement('div');d.className='formula';const latest=spec.latest==='R'?'แดง':spec.latest==='B'?'น้ำเงิน':'ยังไม่มีสัญญาณ',cls=spec.latest==='R'?'yes':spec.latest==='B'?'no':'';d.innerHTML=`<h3>${spec.title}</h3><div class="roadwrap"><div id="grid-${spec.key}" class="road derived-grid"></div></div><div class="vote ${cls}">${latest}</div><div class="small">บันทึกแล้ว ${spec.count} เครื่องหมาย</div>`;cards.appendChild(d);drawRoadGrid(`grid-${spec.key}`,layoutMarkRoad(spec.marks),spec.shape);}
+ const tbody=$('derivedLogRows');tbody.innerHTML=derived.log.map(row=>{const mark=k=>{const v=row.marks[k];if(!v)return '<span class="muted">—</span>';return `<span class="mark-label ${v==='R'?'red':'blue'}">${v==='R'?'🔴 แดง':'🔵 น้ำเงิน'}</span>`;};return `<tr><td>${row.handNo}</td><td>${row.side==='B'?'Banker (B)':'Player (P)'}</td><td>${row.runNo}</td><td>${row.runOrder}</td><td>${mark('bigEye')}</td><td>${mark('small')}</td><td>${mark('cockroach')}</td></tr>`;}).join('');
+}
+function formulaHtml(a){const v=a.votes,el=$('formulaCards');el.innerHTML='';for(const [k,n] of Object.entries(names)){const card=document.createElement('div');card.className='formula';const vote=v[k],s=state.scores[k]||{n:0,hit:0};card.innerHTML=`<h3>${n}</h3><div class="vote ${vote?'yes':'no'}">${vote||'ยังไม่มีสัญญาณ'}</div><div class="small">${s.n} ครั้งทดสอบ · ${s.n?(100*s.hit/s.n).toFixed(1)+'%':'ยังไม่มีสถิติ'} · น้ำหนัก ${formulaWeight(s).toFixed(2)}</div><div class="subtle">${a.meta[k]||'ตรวจเฉพาะช่วงท้ายที่เข้าเงื่อนไข'}</div>`;el.appendChild(card);}}
+
+function escapeHtml(value){return String(value).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));}
+
+function setAuditMessage(message,isError=false){const el=$('auditStatus');if(!el)return;el.textContent=message;el.style.color=isError?'#f06c75':'#54c99a';}
+function runDiagnostics(repair=false){
+ const issues=[],fixes=[];
+ if(!Array.isArray(state.history)){issues.push('history ไม่ใช่อาร์เรย์');if(repair){state.history=[];fixes.push('สร้างประวัติ Shoe ใหม่');}}
+ const good=normalizeHistory(state.history);if(good.length!==state.history.length){issues.push('มีผลลัพธ์ที่ไม่ใช่ B/P/T');if(repair){state.history=good;fixes.push('นำค่าผลลัพธ์ที่ไม่ถูกต้องออก');}}
+ if(!Array.isArray(state.predictions)){issues.push('predictions ไม่ใช่อาร์เรย์');if(repair){state.predictions=[];fixes.push('สร้างรายการคำทำนายใหม่');}}
+ if(state.predictions.length!==state.history.length){issues.push('จำนวนคำทำนายไม่ตรงกับจำนวนตา');if(repair){state.predictions=state.predictions.slice(0,state.history.length);while(state.predictions.length<state.history.length)state.predictions.push({votes:{},pick:null,actual:null});fixes.push('ปรับคำทำนายให้ตรงกับลำดับตา');}}
+ if(repair){
+  const hadScoreData=!!(state.scores&&Object.keys(state.scores).length);const beforeScores=JSON.stringify(state.scores||{});
+  state.predictions=state.predictions.map((p,i)=>{p=p&&typeof p==='object'?p:{votes:{},pick:null};const votes={};for(const [k,v] of Object.entries(p.votes||{}))if(names[k]&&(v==='B'||v==='P'))votes[k]=v;const expected=i<state.history.length-1?state.history[i+1]:null;if(p.actual!==expected)issues.push(`ผลจริงของคำทำนายลำดับ ${i+1} ไม่ตรงกับประวัติ`);return {...p,votes,actual:expected};});
+  state.archiveShoes=(Array.isArray(state.archiveShoes)?state.archiveShoes:[]).map(normalizeArchive).filter(x=>x.history.length).map((shoe,index)=>{
+   let predictions=Array.isArray(shoe.predictions)?shoe.predictions.slice(0,shoe.history.length):[];
+   if(predictions.length!==shoe.history.length){issues.push(`คำทำนายใน Shoe เก็บถาวร ${index+1} ไม่ครบ`);predictions=predictions.slice(0,shoe.history.length);while(predictions.length<shoe.history.length)predictions.push({votes:{},pick:null,actual:null});}
+   predictions=predictions.map((p,i)=>{p=p&&typeof p==='object'?p:{votes:{},pick:null};const votes={};for(const [k,v] of Object.entries(p.votes||{}))if(names[k]&&(v==='B'||v==='P'))votes[k]=v;return {...p,votes,actual:i<shoe.history.length-1?shoe.history[i+1]:null};});
+   return {...shoe,predictions};
+  });
+  ensureScores();rebuildScores();if(hadScoreData&&beforeScores!==JSON.stringify(state.scores))fixes.push('คำนวณคะแนนสูตรใหม่จากผลจริงเพื่อกำจัดคะแนนซ้ำ/คะแนน Tie');
+  if(issues.length&&!fixes.length)fixes.push('ปรับข้อมูลคำทำนายและประวัติให้สอดคล้องกัน');
+ }
+ let badArchive=(state.archiveShoes||[]).filter(x=>!Array.isArray(x.history)||!Array.isArray(x.predictions)).length;if(badArchive)issues.push('พบ Shoe เก็บถาวรผิดรูปแบบ');
+ const expected=state.history.length,actual=state.predictions.length;
+ const msg=fixes.length?`ตรวจพบและปรับแก้ ${fixes.length} รายการ: ${fixes.join(' · ')}`:issues.length?`ตรวจพบ ${issues.length} จุดที่ควรตรวจ: ${issues.join(' · ')}`:'ตรวจสอบผ่าน: ลำดับผล/คำทำนาย/คะแนนสอดคล้องกัน';
+ setAuditMessage(msg,issues.length>0&&!repair);
+ $('auditDetails').textContent=`บริบท ${activeContext.source} · ${activeContext.rules} | ประวัติปัจจุบัน ${expected} ตา | คำทำนาย ${actual} รายการ | Shoe เก็บถาวร ${(state.archiveShoes||[]).length} ชุด | สูตรนับผล B/P เท่านั้น; Tie ไม่นับเป็นแพ้`;
+ return {issues,fixes};
+}
+// Pattern integrity engine: exhaustive suffix lengths, same-shoe walk-forward matches,
+// stability across chronological halves, and a conservative multiple-pattern penalty.
+function wilsonInterval(successes,n,z=1.96){
+ if(!n)return {lower:0,upper:1};
+ const p=successes/n,z2=z*z,den=1+z2/n,center=(p+z2/(2*n))/den,half=z*Math.sqrt((p*(1-p)+z2/(4*n))/n)/den;
+ return {lower:Math.max(0,center-half),upper:Math.min(1,center+half)};
+}
+function wilsonLower(successes,n,z=1.96){return wilsonInterval(successes,n,z).lower;}
+function wilsonUpper(successes,n,z=1.96){return wilsonInterval(successes,n,z).upper;}
+function regimeAnalysis(history){
+ const x=clean(history),recent=x.slice(-8),prior=x.slice(-16,-8),last=getStreak(x);
+ const switches=a=>a.length>1?a.slice(1).filter((v,i)=>v!==a[i]).length/(a.length-1):0;
+ const rateB=a=>a.length?a.filter(v=>v==='B').length/a.length:null;
+ const rB=rateB(recent),pB=rateB(prior),rSw=switches(recent),pSw=switches(prior);
+ const rCI=rB===null?null:wilsonInterval(recent.filter(v=>v==='B').length,recent.length),pCI=pB===null?null:wilsonInterval(prior.filter(v=>v==='B').length,prior.length);
+ const separated=!!(rCI&&pCI&&(rCI.lower>pCI.upper||pCI.lower>rCI.upper));
+ const transition=recent.length>=6&&prior.length>=6&&separated&&Math.abs(rB-pB)>=.22;
+ let key='uncertain',label='หลักฐานยังไม่พอ',detail=`มีผล B/P ${x.length} ตา`,strength=0;
+ const alt=alternatingSuffix(x),lastShare=recent.length&&last?last.n/recent.length:0;
+ const entropy= rB===null?0:((rB===0||rB===1)?0:-(rB*Math.log2(rB)+(1-rB)*Math.log2(1-rB)));
+ if(x.length<12){key='uncertain';label='ข้อมูลยังไม่พอ';detail=`มีผล B/P ${x.length} ตา · ต้องมีอย่างน้อย 12 ตาเพื่อเริ่มจำแนกสภาวะ`;}
+ else if(transition){key='transition';label='สงสัยจุดเปลี่ยน';detail=`อัตรา Banker เปลี่ยนจาก ${(pB*100).toFixed(1)}% เป็น ${(rB*100).toFixed(1)}% และช่วง Wilson ไม่ทับกัน`;strength=Math.min(1,Math.abs(rB-pB)*1.6);}
+ else if(alt>=6&&rSw>=.72){key='alternating';label='สลับฝั่งถี่';detail=`พบการสลับ ${alt} ตาต่อเนื่อง · อัตราสลับใน 8 ตาล่าสุด ${(rSw*100).toFixed(0)}%`;strength=Math.min(1,rSw);}
+ else if(last&&last.n>=4&&lastShare>=.5){key='continuation';label='ช่วงต่อเนื่อง';detail=`ฝั่ง ${last.side} ต่อเนื่อง ${last.n} ตา · กินสัดส่วน ${(lastShare*100).toFixed(0)}% ของ 8 ตาล่าสุด`;strength=lastShare;}
+ else if(rSw>=.35&&rSw<=.65){key='mixed';label='ผสม / ยังไม่ชัด';detail=`อัตราสลับ ${(rSw*100).toFixed(0)}% · entropy ${(entropy*100).toFixed(0)}/100`;strength=.5;}
+ else if(entropy>.9){key='high-variance';label='ผันผวนสูง';detail=`สัดส่วน B/P ใกล้กันและการเปลี่ยนฝั่ง ${(rSw*100).toFixed(0)}%`;strength=entropy;}
+ else{key='uncertain';label='ยังไม่พบรูปแบบเด่น';detail=`อัตราสลับ ${(rSw*100).toFixed(0)}% · ยังไม่มีรูปแบบท้ายช่วงที่เด่นพอ`;strength=.25;}
+ return {key,label,detail,strength,transition,recentB:rB,priorB:pB,recentSwitch:rSw,priorSwitch:pSw,entropy,lastStreak:last?last.n:0,shortN:recent.length,priorN:prior.length};
+}
+function patternDiscovery(history,observations,latestIndex,featureIndex){
+ const x=clean(history),rows=[],candidateCount=Math.max(1,Math.min(19,x.length-1));
+ for(let n=2;n<=20;n++){
+  if(x.length<n)continue;const sig=x.slice(-n).join('');let exactB=0,exactP=0,nearB=0,nearP=0,sumW=0,sumW2=0,weightedB=0,weightedP=0;const exact=[];
+  const found=indexedFeatureMatches(`bp:${n}`,sig,featureIndex,latestIndex,n>=8);
+  for(const m of found){const o=m.o;if(o.outcome!=='B'&&o.outcome!=='P')continue;const near=m.similarity<1,age=Math.max(0,latestIndex-o.globalIndex),w=occurrenceWeight(near?.35:1,age)*m.similarity;
+   sumW+=w;sumW2+=w*w;if(o.outcome==='B')weightedB+=w;else weightedP+=w;
+   if(!near){exact.push({outcome:o.outcome,index:o.globalIndex});if(o.outcome==='B')exactB++;else exactP++;}
+   else if(o.outcome==='B')nearB++;else nearP++;
+  }
+  const exactN=exactB+exactP,nearN=nearB+nearP,totalW=weightedB+weightedP;if(!exactN&&!nearN)continue;
+  const effN=effectiveN(totalW,sumW2),dominantCount=Math.max(exactB,exactP),dominant=exactN?dominantCount/exactN:.5,direction=exactB===exactP?null:(exactB>exactP?'B':'P');
+  const chronological=exact.slice().sort((a,b)=>a.index-b.index),cut=Math.floor(chronological.length/2),first=chronological.slice(0,cut),second=chronological.slice(cut);
+  const firstB=first.filter(v=>v.outcome==='B').length,secondB=second.filter(v=>v.outcome==='B').length,firstRate=first.length?firstB/first.length:.5,secondRate=second.length?secondB/second.length:.5;
+  const firstDirection=first.length?(firstRate>.5?'B':firstRate<.5?'P':null):null,secondDirection=second.length?(secondRate>.5?'B':secondRate<.5?'P':null):null;
+  const splitStable=first.length>=4&&second.length>=4&&firstDirection!==null&&firstDirection===secondDirection,splitDelta=Math.abs(firstRate-secondRate),consistency=1-Math.min(1,splitDelta);
+  const ci=direction?wilsonInterval(dominantCount,exactN):{lower:0,upper:1},adjustedZ=Math.max(1.96,Math.sqrt(2*Math.log((2*candidateCount)/.05))),correctedLower=direction?wilsonLower(dominantCount,exactN,adjustedZ):0;
+  const support=effN/(effN+10),score=Math.max(0,Math.min(1,(dominant-.5)*2*support*consistency)),validated=!!(direction&&exactN>=12&&correctedLower>.5&&splitStable&&splitDelta<=.2);
+  const unstable=exactN>=8&&(!splitStable||splitDelta>=.35||(firstDirection&&secondDirection&&firstDirection!==secondDirection));
+  let verdict='หลักฐานยังอ่อน';if(validated)verdict='ผ่านเกณฑ์หลักฐาน';else if(exactN<6)verdict='ตัวอย่างน้อยเกินไป';else if(unstable)verdict='ไม่เสถียร / อาจเป็นรูปแบบลวง';else if(direction&&correctedLower>.5)verdict='มีแนวโน้ม แต่ยังไม่ผ่าน split';else if(exactN>=6)verdict='ยังไม่ผ่านเกณฑ์หลายการทดสอบ';
+  rows.push({n,sig,exactN,nearN,exactB,exactP,nearB,nearP,effectiveN:effN,direction,dominant,ci,correctedLower,adjustedZ,splitStable,splitDelta,firstN:first.length,secondN:second.length,score,validated,unstable,verdict});
+ }
+ const validatedRows=rows.filter(r=>r.validated).sort((a,b)=>b.score-a.score),bestValidated=validatedRows[0]||null,topAny=rows.slice().sort((a,b)=>(b.exactN+b.nearN*.25)-(a.exactN+a.nearN*.25))[0]||null;
+ const unstableRows=rows.filter(r=>r.unstable),directions=new Set(validatedRows.map(r=>r.direction)),contradictory=directions.size>1;
+ const margin=bestValidated?Math.max(-.28,Math.min(.28,(bestValidated.direction==='B'?1:-1)*bestValidated.score*.28)):0,effectiveSupport=bestValidated?bestValidated.effectiveN:0;
+ return {rows,topAny,bestValidated,validatedCount:validatedRows.length,unstable:unstableRows.length,contradictory,margin,effectiveSupport,exactTotal:rows.reduce((a,r)=>a+r.exactN,0),nearTotal:rows.reduce((a,r)=>a+r.nearN,0),candidateCount};
+}
+function adaptiveRecordsFromDatabase(){
+ const out=[];for(const shoe of getShoes()){
+  const h=normalizeHistory(shoe.history||[]),pred=Array.isArray(shoe.predictions)?shoe.predictions:[];
+  for(let i=0;i<Math.min(pred.length,h.length-1);i++){
+   const p=pred[i],snap=p&&p.snapshot;if(!snap||snap.adaptVersion!==2||!Array.isArray(snap.categories))continue;
+   const actual=h[i+1],pick=snap.preAdaptivePick;if((actual==='B'||actual==='P')&&(pick==='B'||pick==='P'))out.push({pick,actual,categories:snap.categories,action:snap.action||null,streak:snap.streak||null});
+  }
+ }
+ return out;
+}
+function buildAdaptiveProfiles(records=[]){
+ const map={};for(const r of records){if(!r||!Array.isArray(r.categories)||(r.actual!=='B'&&r.actual!=='P')||(r.pick!=='B'&&r.pick!=='P'))continue;
+  for(const category of r.categories){const p=map[category]||(map[category]={n:0,hit:0});p.n++;if(r.pick===r.actual)p.hit++;}}
+ const blocked=[];for(const [category,p] of Object.entries(map)){p.accuracy=p.n?p.hit/p.n:0;p.upper=wilsonUpper(p.hit,p.n);p.blocked=p.n>=24&&p.upper<.5;if(p.blocked)blocked.push(category);}
+ return {map,blocked};
+}
+function decisionCategories(regime,conflict,discovery,learning,similarity,novelty,rawPick,history){
+ const c=[`regime:${regime.key}`];if(regime.transition)c.push('transition');if(conflict)c.push('conflict');
+ if(!discovery.bestValidated&&learning.effectiveSupport<4&&similarity.effectiveN<4)c.push('weak-evidence');
+ if(novelty&&novelty.unseen)c.push('novelty:unseen');else if(novelty&&novelty.nearOnly)c.push('novelty:near-only');
+ if(discovery.unstable>0)c.push('unstable-pattern');
+ const st=getStreak(clean(history));
+ if(rawPick&&st){const action=rawPick===st.side?'FOLLOW':'FADE';c.push(`action:${action}`);
+  if(st.n>=4)c.push('streak:long');
+  if(action==='FOLLOW'&&st.n>=4)c.push('timing:follow-long-streak');
+  if(action==='FADE'&&st.n>=4)c.push('timing:fade-against-long-streak');
+  if(action==='FADE'&&st.n<=2)c.push('timing:fade-at-run-start');
+  if(action==='FOLLOW'&&st.n<=2)c.push('timing:follow-at-run-start');
+ }
+ c.push(discovery.bestValidated?`pattern:validated-length:${discovery.bestValidated.n}`:'pattern:not-validated');
+ return [...new Set(c)];
+}
+function errorLearningSummary(){
+ const records=adaptiveRecordsFromDatabase(),profiles=buildAdaptiveProfiles(records);let misses=0,hits=0;
+ for(const r of records){if(r.pick===r.actual)hits++;else misses++;}
+ const label=k=>({'action:FOLLOW':'ตามแนวโน้ม','action:FADE':'สวนแนวโน้ม','streak:long':'เจอชุดยาว','timing:follow-long-streak':'ตามชุดยาว','timing:fade-against-long-streak':'สวนชุดยาว','timing:fade-at-run-start':'สวนตั้งแต่ชุดเริ่ม','timing:follow-at-run-start':'ตามช่วงเริ่มชุด','pattern:not-validated':'รูปแบบยังไม่ผ่านการยืนยัน','unstable-pattern':'มีรูปแบบไม่เสถียร','conflict':'สัญญาณขัดแย้ง','transition':'ช่วงสงสัยจุดเปลี่ยน','novelty:unseen':'รูปแบบใหม่ไม่พบตัวอย่าง','novelty:near-only':'พบแต่รูปแบบใกล้เคียง'})[k]||k;
+ const rows=Object.entries(profiles.map).sort((a,b)=>b[1].n-a[1].n);
+ const detail=rows.length?rows.slice(0,8).map(([k,v])=>`${label(k)}: ถูก ${v.hit} / ผิด ${v.n-v.hit} จาก ${v.n} (${(v.accuracy*100).toFixed(1)}%)${v.blocked?' · พักบริบทนี้จากหลักฐานย้อนหลัง':''}`).join(' · '):'ยังไม่มีคำแนะนำรุ่นใหม่นี้ที่มีผลจริงสำหรับเรียนรู้';
+ return {total:records.length,hits,misses,profiles,detail};
+}
+function analyze(h,modelScores=state.scores,timeline=null,atIndex=null,adaptiveProfiles=null){
+ const pat=patternVotes(h),votes=pat.votes,meta=pat.meta,regime=regimeAnalysis(h),weights={};let formulaB=0,formulaP=0;
+ for(const k of Object.keys(names)){weights[k]=formulaWeight(modelScores[k]||{n:0,hit:0,recent:[]});if(votes[k]==='B')formulaB+=weights[k];if(votes[k]==='P')formulaP+=weights[k];}
+ const tl=timeline||buildTimeline([...(state.archiveShoes||[]),{history:h}]);
+ const query=atIndex===null?tl.finalFeatures:(tl.states?tl.states[atIndex]:{});
+ const latest=atIndex===null?tl.endIndex:atIndex-1;
+ const featureIndex=tl.featureIndex||buildFeatureIndex(tl.observations);
+ const learning=historicalLearning(query,tl.observations,latest,featureIndex);
+ const similarity=similarityLearning(h,tl.observations,latest,featureIndex);
+ const discovery=patternDiscovery(h,tl.observations,latest,featureIndex);
+ const tie=tieLearning(query,tl.observations,latest,featureIndex);
+ const novelty=noveltyAnalysis(query,featureIndex,latest);
+ let b=formulaB,p=formulaP;
+ b+=Math.max(0,learning.margin)+Math.max(0,similarity.margin)*.65+Math.max(0,discovery.margin);
+ p+=Math.max(0,-learning.margin)+Math.max(0,-similarity.margin)*.65+Math.max(0,-discovery.margin);
+ const total=b+p,ratio=total?Math.abs(b-p)/total:0;
+ const familySignals=[];if(Math.abs(formulaB-formulaP)>=.15)familySignals.push(formulaB>formulaP?'B':'P');
+ if(Math.abs(learning.margin)>=.10)familySignals.push(learning.margin>0?'B':'P');if(Math.abs(similarity.margin)>=.10)familySignals.push(similarity.margin>0?'B':'P');
+ if(discovery.bestValidated)familySignals.push(discovery.bestValidated.direction);
+ const conflict=familySignals.includes('B')&&familySignals.includes('P');
+ const rawPick=total===0||ratio<.16?null:(b>p?'B':'P');
+ const profiles=adaptiveProfiles||buildAdaptiveProfiles(adaptiveRecordsFromDatabase());
+ const categories=decisionCategories(regime,conflict,discovery,learning,similarity,novelty,rawPick,h);
+ const blockedCategory=categories.find(c=>c.startsWith('timing:')&&profiles.blocked.includes(c))||categories.find(c=>profiles.blocked.includes(c))||null;
+ const reasons=[];
+ const bpCount=clean(h).length;
+ if(bpCount<12)reasons.push(`ข้อมูล B/P ${bpCount} ตา ยังต่ำกว่าเกณฑ์เริ่มตัดสิน 12 ตา`);
+ if(regime.transition)reasons.push('สงสัยจุดเปลี่ยน: สถิติช่วงล่าสุดต่างจากช่วงก่อนอย่างมีนัยสำคัญในช่วง Wilson');
+ if(regime.key==='uncertain')reasons.push('ยังไม่พบสภาวะเกมที่จำแนกได้ชัด');
+ if(novelty.unseen)reasons.push('บริบทนี้ไม่พบตัวอย่างตรงหรือใกล้เคียงในประวัติที่ใช้เรียนรู้ จึงปฏิเสธการคาดการณ์');
+ if(discovery.unstable>=2&&!discovery.bestValidated)reasons.push('พบรูปแบบย้อนหลังไม่เสถียรหลายชุด แต่ยังไม่มีชุดที่ผ่านการตรวจ');
+ if(conflict&&ratio<.32)reasons.push('สัญญาณจากสูตร/ข้อมูลย้อนหลังให้ทิศทางขัดแย้ง');
+ if(ratio<.16)reasons.push('คะแนนสองฝั่งใกล้กันเกินไป');
+ const formulaZ=Math.sqrt(2*Math.log((2*4)/.05));const formulaValidated=Object.values(modelScores||{}).some(sc=>sc&&sc.n>=30&&wilsonLower(sc.hit,sc.n,formulaZ)>.5);
+ const evidenceAdequate=!!(!novelty.unseen&&(discovery.bestValidated||learning.effectiveSupport>=3||similarity.effectiveN>=3||formulaValidated));
+ if(!evidenceAdequate)reasons.push('หลักฐานย้อนหลังที่มี effective sample ยังไม่ถึงเกณฑ์');
+ if(blockedCategory)reasons.push(`ระบบเรียนรู้จากข้อผิดพลาดแล้วพบว่าบริบท ${blockedCategory} มีผลย้อนหลังต่ำกว่าฐานอย่างชัดเจน`);
+ const preAdaptivePick=(bpCount>=12&&!regime.transition&&regime.key!=='uncertain'&&!(discovery.unstable>=2&&!discovery.bestValidated)&&!(conflict&&ratio<.32)&&ratio>=.16&&evidenceAdequate)?rawPick:null;
+ let pick=preAdaptivePick;
+ if(blockedCategory&&pick)pick=null;
+ const decisionReasons=reasons.length?reasons:['หลักฐานและสัญญาณผ่านเกณฑ์ขั้นต่ำ'];
+ let action='WAIT',label='หยุด / รอข้อมูล';if(pick){const last=clean(h).slice(-1)[0];action=pick===last?'FOLLOW':'FADE';label=action==='FOLLOW'?`ตามแนวโน้มล่าสุด ${pick}`:`สวนผลล่าสุดไปทาง ${pick}`;}
+ const decision={action,label,reasons:decisionReasons,categories,rawPick,preAdaptivePick,pick,blockedCategory,adaptiveBlocked:!!(blockedCategory&&preAdaptivePick),evidenceAdequate};
+ return {votes,meta,b,p,pick,preAdaptivePick,share:total?Math.max(b,p)/total:0,learning,similarity,discovery,tie,novelty,weights,regime,windows:windowAnalysis(h),conflict,decisionRatio:ratio,formulaB,formulaP,familySignals,decision};
+}
+function renderPatternIntegrity(a){
+ const d=a.discovery,r=d.rows,reg=a.regime;
+ const best=d.bestValidated,top=d.topAny;
+ $('integrityStatus').textContent=best?`ผ่านเกณฑ์ ${best.sig} (${best.n} ตา) → ${best.direction}`:top?top.verdict:'ยังไม่มีข้อมูล';
+ $('integrityDetail').textContent=best?`พบตรง ${best.exactN} ครั้ง · B ${best.exactB} / P ${best.exactP} · adjusted lower ${(best.correctedLower*100).toFixed(1)}% · split ${best.firstN}/${best.secondN}`:top?`รูปแบบที่พบมากสุด ${top.sig} · ตรง ${top.exactN} / ใกล้ ${top.nearN} · ยังไม่ผ่านเกณฑ์ยืนยัน`:'ยังไม่มีตัวอย่างย้อนหลังที่ตามด้วยผลจริง';
+ $('deceptionStatus').textContent=d.unstable||d.contradictory?'พบความเสี่ยงรูปแบบไม่เสถียร':'ยังไม่พบสัญญาณเด่น';
+ $('deceptionDetail').textContent=`รูปแบบไม่เสถียร ${d.unstable} ชุด · ทิศทางของรูปแบบที่ผ่านเกณฑ์ขัดแย้ง ${d.contradictory?'ใช่':'ไม่พบ'} · คะแนนไม่ได้แปลว่ามีการจัดฉาก`;
+ $('changeStatus').textContent=reg.transition?'สงสัยจุดเปลี่ยน':reg.label;
+ $('changeDetail').textContent=reg.detail;
+ $('discoverySummary').textContent=`ตรวจรูปแบบท้าย ${d.candidateCount} ความยาว · พบตัวอย่างตรง ${d.exactTotal} และใกล้เคียง ${d.nearTotal}`;
+ $('discoveryDetail').textContent='ค้นหาลำดับ B/P 2–20 ตา พร้อม run-length, อัตราสลับ, Big Eye Boy, Small Road และ Cockroach Road จากประวัติที่มีอยู่';
+ $('validationSummary').textContent=`ผ่านเกณฑ์ ${d.validatedCount} รูปแบบ`;
+ $('validationDetail').textContent=best?`รูปแบบเด่น ${best.sig} · CI 95% ${(best.ci.lower*100).toFixed(1)}–${(best.ci.upper*100).toFixed(1)}% · ขอบล่างปรับหลายการทดสอบ ${(best.correctedLower*100).toFixed(1)}%`:'ยังไม่มีรูปแบบที่ผ่านทั้งจำนวนตัวอย่าง, multiple-testing correction และ chronological split';
+ $('falsePatternSummary').textContent=d.unstable||d.contradictory?`เตือน ${d.unstable} รูปแบบ / ${d.contradictory?'มีทิศทางขัดแย้ง':'ไม่พบความขัดแย้ง'}`:'ยังไม่มีหลักฐานเตือนเด่น';
+ $('falsePatternDetail').textContent='ระบบเรียกว่ารูปแบบไม่เสถียรเมื่อมีตัวอย่างมากพอแต่ทิศทางเปลี่ยนหรือผลต่างระหว่างครึ่งแรก/ครึ่งหลังสูง ไม่ใช้การพลาดครั้งเดียวเป็นหลักฐาน';
+ $('integrityRows').innerHTML=r.length?r.map(v=>`<tr><td>${v.n}</td><td>${v.sig}</td><td>${v.exactN} / ${v.nearN}</td><td>B ${v.exactB} / P ${v.exactP} (ใกล้ B ${v.nearB} / P ${v.nearP})</td><td>${(v.ci.lower*100).toFixed(1)}–${(v.ci.upper*100).toFixed(1)}%</td><td>${(v.correctedLower*100).toFixed(1)}%</td><td>${v.verdict}</td></tr>`).join(''):'<tr><td colspan="7">ยังไม่มีข้อมูลเพียงพอ</td></tr>';
+}
+function render(){
+ ensureScores();const h=state.history,tl=buildTimeline([...(state.archiveShoes||[]),{history:h}]),profiles=buildAdaptiveProfiles(adaptiveRecordsFromDatabase()),a=analyze(h,state.scores,tl,null,profiles),ball=$('predictionBall');
+ ball.className='ball '+(a.pick||'none');ball.textContent=a.pick||'—';$('predictionText').textContent=a.pick?(a.pick==='B'?'Banker (B)':'Player (P)'):'หยุด / รอข้อมูล';
+ $('predictionReason').textContent=`${a.decision.label} · ${a.decision.reasons.join(' · ')}`;
+ $('confidence').textContent=`สัดส่วนคะแนน ${ (a.share*100).toFixed(0)}% (ไม่ใช่ความน่าจะเป็นชนะ) · effective historical support ${a.learning.effectiveSupport.toFixed(1)} · validated pattern ${a.discovery.validatedCount} ชุด · ${a.conflict?'มีสัญญาณขัดแย้ง':'ไม่พบสัญญาณขัดแย้ง'} · Novelty ${a.novelty.status} · Tie estimate ${(a.tie.rate*100).toFixed(1)}% (แยกจาก B/P)`;
+ $('total').textContent=h.length;$('countB').textContent=h.filter(x=>x==='B').length;$('countP').textContent=h.filter(x=>x==='P').length;
+ const done=state.predictions.slice(0,-1).filter(x=>x&& (x.actual==='B'||x.actual==='P'));const hits=done.filter(x=>x.pick&&x.pick===x.actual).length;$('hitRate').textContent=done.length?(100*hits/done.length).toFixed(1)+'%':'—';
+ const st=getStreak(clean(h));$('streakInfo').textContent=st?`ผลล่าสุดที่ไม่ใช่ Tie: ${st.side} ต่อเนื่อง ${st.n} ครั้ง · Tie ${h.filter(x=>x==='T').length} ครั้ง`:'ยังไม่มีข้อมูล';$('historyCount').textContent=`${h.length} ผล · เรียงจากตาแรกไปตาล่าสุด ซ้ายไปขวา และบนลงล่างในแต่ละคอลัมน์`;
+ road();formulaHtml(a);renderSecondaryRoads();renderPatternIntegrity(a);
+ $('learnPatterns').textContent=a.learning.results.length;$('learnSamples').textContent=a.learning.support;$('learnB').textContent=a.learning.b;$('learnP').textContent=a.learning.p;
+ $('learnDetails').innerHTML=a.learning.results.length?a.learning.results.slice().sort((x,y)=>y.effectiveN-x.effectiveN).slice(0,18).map(r=>`<div><b>${r.label}</b> · รูปแบบ ${escapeHtml(r.sig)} · พบ ${r.n} ครั้ง (effective n ${r.effectiveN.toFixed(1)}) · B ${r.b} / P ${r.p} · อัตรา B หลังลดน้ำหนัก ${(r.rateB*100).toFixed(1)}%</div>`).join(''):'ยังไม่พบรูปแบบเดิมที่มีผลถัดไปให้ตรวจสอบ';
+ $('regimeLabel').textContent=a.regime.label;$('regimeDetail').textContent=`${a.regime.detail} · ความชัดของการจำแนก ${(a.regime.strength*100).toFixed(0)}% (ไม่ใช่โอกาสชนะ)`;
+ $('regimeShift').textContent=a.regime.transition?'สงสัยจุดเปลี่ยน':a.windows.shift?(a.windows.shift.changed?'มีความเปลี่ยนแปลง':'ยังเป็นรูปแบบเดิม'):'ยังประเมินไม่ได้';
+ $('regimeShiftDetail').textContent=a.regime.transition?a.regime.detail:a.windows.shift?`${a.windows.shift.from} → ${a.windows.shift.to}`:'ต้องมีข้อมูล B/P มากพอ';
+ $('windowRows').innerHTML=a.windows.rows.length?a.windows.rows.map(w=>`<tr><td>${w.n} ตา</td><td>B ${w.b} / P ${w.p}</td><td>${(w.changeRate*100).toFixed(0)}%</td><td>${w.streak.side} × ${w.streak.n}</td><td>${w.regime.label}</td></tr>`).join(''):'<tr><td colspan="5">ยังไม่มีข้อมูลเพียงพอ</td></tr>';
+ $('similaritySummary').textContent=a.similarity.best?`พบ ${a.similarity.matches} matches · เด่นสุด ${a.similarity.best.length} ตา`:'ยังไม่พบตัวอย่าง';
+ $('similarityDetail').textContent=a.similarity.best?`รูปแบบ ${a.similarity.best.signature} · effective n ${a.similarity.best.effectiveN.toFixed(1)} · ผลตามมา B ${a.similarity.best.rawB} / P ${a.similarity.best.rawP}`:'ต้องมีตัวอย่างย้อนหลังที่เหมือนหรือคลาดได้ไม่เกินเกณฑ์';
+ $('noveltySummary').textContent=a.novelty.status;
+ $('noveltyDetail').textContent=`โครงสร้างที่ใช้ตรวจ ${a.novelty.anchorFeatures} · พบตรง ${a.novelty.anchorExactFeatures} / ใกล้เคียง ${a.novelty.anchorNearFeatures} · พบในกลุ่ม ${a.novelty.anchorExactFamilies} · ตัวอย่างย้อนหลังที่ตรง ${a.novelty.exactSupport} รายการ`;
+ $('conflictSummary').innerHTML=`<span class="status-pill ${a.conflict?'negative':'positive'}">${a.conflict?'พบสัญญาณขัดแย้ง':'สัญญาณไม่ขัดแย้ง'}</span> · ${a.pick?'เลือก '+a.pick:'ไม่ฟันธง'}`;
+ $('conflictDetail').textContent=`สูตร B ${a.formulaB.toFixed(2)} / P ${a.formulaP.toFixed(2)} · Historical ${a.learning.margin.toFixed(2)} · Similarity ${a.similarity.margin.toFixed(2)} · Validated discovery ${a.discovery.margin.toFixed(2)} · ความต่างสัมพัทธ์ ${(a.decisionRatio*100).toFixed(1)}%`;
+ $('decisionStatus').textContent=a.decision.label;$('decisionDetail').textContent=`ผลก่อนใช้ adaptive filter: ${a.decision.rawPick||'ไม่เลือก'} · ผลหลัง filter: ${a.pick||'รอ'} · ${a.decision.reasons.join(' · ')}`;
+ const err=errorLearningSummary();$('errorSummary').textContent=`ประเมินคำทำนายที่มีผลจริง ${err.total} ครั้ง · ถูก ${err.hits} / ผิด ${err.misses} · บล็อกบริบท ${err.profiles.blocked.length} แบบ`;
+ $('errorDetail').textContent=err.detail+' · พักบริบทเมื่อมีอย่างน้อย 24 ตัวอย่างและ Wilson upper ของความแม่นยำยังต่ำกว่า 50%; การจัดกลุ่มนี้ไม่ยืนยันเหตุเชิงสาเหตุ';
+ $('tieRate').textContent=(a.tie.rate*100).toFixed(2)+'%';$('tieBase').textContent=(a.tie.baseRate*100).toFixed(2)+'%';$('tieMatches').textContent=a.tie.matched;$('tieSamples').textContent=a.tie.effectiveN.toFixed(1);$('tieDescription').textContent=`พบ Tie ${a.tie.rawTie} ครั้งในกลุ่มตัวอย่างที่คล้ายกัน · ค่าอัตราหดเข้าหาค่าเฉลี่ยรวมเพื่อกันตัวอย่างน้อย (ไม่ใช่คำแนะนำเดิมพัน)`;
+ $('tested').textContent=done.length;$('correct').textContent=hits;$('wrong').textContent=done.length-hits;
+ const bp=h.filter(x=>x==='B'||x==='P'),bN=bp.filter(x=>x==='B').length,pN=bp.length-bN;$('baseline').textContent=done.length&&bp.length?(100*Math.max(bN,pN)/bp.length).toFixed(1)+'%':'—';
+ $('scoreRows').innerHTML=Object.keys(names).map(k=>{const sc=state.scores[k],last=[...state.predictions].reverse().find(x=>x.votes&&x.votes[k]);return `<tr><td>${names[k]}</td><td>${last?last.votes[k]:'—'}</td><td>${sc.n}</td><td>${sc.hit}</td><td>${sc.n?(100*sc.hit/sc.n).toFixed(1)+'%':'—'}</td><td>${formulaWeight(sc).toFixed(2)}</td></tr>`;}).join('');
+ $('undo').disabled=!h.length;$('contextLabel').textContent=`ฐานข้อมูลแยก: ${activeContext.source} / ${activeContext.rules}`;
+ runDiagnostics(false);
+}
+function add(side){
+ if(!['B','P','T'].includes(side))return;
+ if(state.history.length){const last=state.predictions[state.predictions.length-1];if(last)last.actual=side;}
+ state.history.push(side);rebuildScores();const a=analyze(state.history);state.predictions.push({votes:a.votes,pick:a.pick,actual:null,meta:a.meta,snapshot:{adaptVersion:2,regime:{key:a.regime.key,label:a.regime.label},conflict:a.conflict,similarityN:a.similarity.effectiveN,learningN:a.learning.effectiveSupport,rawCandidatePick:a.decision.rawPick,preAdaptivePick:a.decision.preAdaptivePick,finalPick:a.pick,action:a.decision.action,streak:getStreak(clean(state.history)),categories:a.decision.categories,decisionReasons:a.decision.reasons,validatedPattern:a.discovery.bestValidated?a.discovery.bestValidated.sig:null,unstablePatterns:a.discovery.unstable,novelty:a.novelty.status}});
+ runDiagnostics(true);save();render();
+}
+function undo(){if(!state.history.length)return;state.history.pop();state.predictions.pop();runDiagnostics(true);save();render();}
+function resetShoe(){if(!confirm('ต้องการปิด Shoe ปัจจุบันและเริ่ม Shoe ใหม่หรือไม่? ข้อมูลเดิมจะถูกเก็บในฐานข้อมูลบริบทนี้'))return;
+ if(state.history.length)state.archiveShoes.push({history:state.history.slice(),predictions:state.predictions.slice()});state.history=[];state.predictions=[];rebuildScores();runDiagnostics(true);save();render();
+}
+
+function exportDatabase(){save();const blob=new Blob([JSON.stringify(database,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='baccarat-analyzer-database.json';a.click();URL.revokeObjectURL(url);}
+function importDataObject(x){
+ if(x&&x.contexts&&typeof x.contexts==='object'){
+  const contexts={};for(const [k,v] of Object.entries(x.contexts))contexts[k]=normalizeContext(v,v.source,v.rules);
+  database={version:3,activeKey:x.activeKey||Object.keys(contexts)[0]||'',contexts};
+  if(!database.activeKey||!contexts[database.activeKey])database.activeKey=Object.keys(contexts)[0]||'';
+  if(database.activeKey){const c=contexts[database.activeKey];activeContext={source:c.source,rules:c.rules};state=normalizeContext(c,c.source,c.rules);}
+ }else if(x&&Array.isArray(x.history)){
+  state=normalizeContext(x,activeContext.source,activeContext.rules);
+  const k=contextKey(activeContext.source,activeContext.rules);database.contexts[k]=clone(state);database.activeKey=k;
+ }else throw new Error('ไฟล์ไม่ใช่ฐานข้อมูล Baccarat หรือประวัติ Shoe ที่รองรับ');
+ $('sourceInput').value=activeContext.source;$('rulesInput').value=activeContext.rules;runDiagnostics(true);save();render();
+}
+function normalizeTokens(tokens){
+ const out=[];for(const token of tokens){const s=String(token).trim().toUpperCase().replace(/["'`]/g,'').replace(/\s+/g,' ');
+  if(['B','BANKER','BANKER WIN','BANKERWIN','BANKER_WIN','BANKER-WIN','เจ้ามือ'].includes(s))out.push('B');
+  else if(['P','PLAYER','PLAYER WIN','PLAYERWIN','PLAYER_WIN','PLAYER-WIN','ผู้เล่น'].includes(s))out.push('P');
+  else if(['T','TIE','DRAW','เสมอ'].includes(s))out.push('T');
+ }
+ return out;
+}
+function extractShoesFromContext(context){
+ const shoes=[];for(const a of (context.archiveShoes||[])){const h=normalizeArchive(a).history;if(h.length)shoes.push(h);}
+ const current=normalizeHistory(context.history||[]);if(current.length)shoes.push(current);return shoes;
+}
+function parseBacktestFile(text){
+ let parsed=null;try{parsed=JSON.parse(text);}catch(e){}
+ if(parsed){
+  if(parsed.contexts&&typeof parsed.contexts==='object'){
+   const c=parsed.contexts[parsed.activeKey]||Object.values(parsed.contexts)[0];if(c){const shoes=extractShoesFromContext(c);if(shoes.length)return shoes;}
+  }
+  if(Array.isArray(parsed.archiveShoes)||Array.isArray(parsed.history)){
+   const shoes=extractShoesFromContext(parsed);if(shoes.length)return shoes;
+  }
+  if(Array.isArray(parsed)){
+   if(parsed.length&&typeof parsed[0]==='object'&&!Array.isArray(parsed[0])){
+    const grouped=new Map();for(const row of parsed){const id=String(row.shoe??row.shoeId??row.session??'Shoe 1');const value=row.result??row.outcome??row.winner??row.value;const vals=normalizeTokens([value]);if(vals.length){if(!grouped.has(id))grouped.set(id,[]);grouped.get(id).push(...vals);}}
+    const shoes=[...grouped.values()].filter(x=>x.length);if(shoes.length)return shoes;
+   }
+   const seq=normalizeTokens(parsed);if(seq.length)return [seq];
+  }
+  for(const k of ['history','results','sequence','shoe','hands','data'])if(Array.isArray(parsed[k])){
+   const rows=parsed[k];if(rows.length&&typeof rows[0]==='object'&&!Array.isArray(rows[0])){const grouped=new Map();for(const row of rows){const id=String(row.shoe??row.shoeId??row.session??'Shoe 1'),value=row.result??row.outcome??row.winner??row.value,vals=normalizeTokens([value]);if(vals.length){if(!grouped.has(id))grouped.set(id,[]);grouped.get(id).push(...vals);}}const groupedShoes=[...grouped.values()].filter(x=>x.length);if(groupedShoes.length)return groupedShoes;}
+   const seq=normalizeTokens(rows);if(seq.length)return [seq];
+  }
+  if(parsed.history&&typeof parsed.history==='string'){const seq=normalizeTokens(parsed.history.split(/[\s,;|]+/));if(seq.length)return [seq];}
+ }
+ // CSV with explicit shoe/session and result columns keeps shoe boundaries intact.
+ const lines=String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),rows=lines.map(x=>x.split(',').map(v=>v.trim().replace(/^"|"$/g,'')));
+ if(rows.length>1){const header=rows[0].map(x=>x.toLowerCase().replace(/[ _-]/g,''));const resultIdx=header.findIndex(x=>['result','outcome','winner','side'].includes(x));const shoeIdx=header.findIndex(x=>['shoe','shoeid','session','gameid'].includes(x));
+  if(resultIdx>=0){const groups=new Map();for(const row of rows.slice(1)){const vals=normalizeTokens([row[resultIdx]||'']);if(!vals.length)continue;const id=shoeIdx>=0?(row[shoeIdx]||'Shoe 1'):'Shoe 1';if(!groups.has(id))groups.set(id,[]);groups.get(id).push(...vals);}const shoes=[...groups.values()].filter(x=>x.length);if(shoes.length)return shoes;}
+ }
+ const tokens=String(text).toUpperCase().split(/[\s,;|\t]+/).map(s=>s.trim()).filter(Boolean);const seq=normalizeTokens(tokens);return seq.length?[seq]:[];
+}
+function emptyEvaluationMetrics(){
+ return {tested:0,ties:0,trendFollowN:0,trendFollowHit:0,trendFadeN:0,trendFadeHit:0,candidateN:0,candidateFollowHit:0,candidateFadeHit:0,modelN:0,modelHit:0,waitN:0,waitCandidates:0,avoidedErrors:0,missedCorrect:0,novelN:0,nearOnlyN:0,regimes:{}};
+}
+function addEvaluationObservation(m,a,actual,prefix){
+ if(actual==='T'){m.ties++;return;}
+ if(actual!=='B'&&actual!=='P')return;
+ m.tested++;
+ const last=clean(prefix).slice(-1)[0];
+ if(last){m.trendFollowN++;if(last===actual)m.trendFollowHit++;m.trendFadeN++;if((last==='B'?'P':'B')===actual)m.trendFadeHit++;}
+ const candidate=a.decision.rawPick;
+ if(candidate){m.candidateN++;if(candidate===actual)m.candidateFollowHit++;if((candidate==='B'?'P':'B')===actual)m.candidateFadeHit++;}
+ if(a.pick){m.modelN++;if(a.pick===actual)m.modelHit++;}
+ else{
+  m.waitN++;
+  if(candidate){m.waitCandidates++;if(candidate===actual)m.missedCorrect++;else m.avoidedErrors++;}
+ }
+ if(a.novelty&&a.novelty.unseen)m.novelN++;
+ else if(a.novelty&&a.novelty.nearOnly)m.nearOnlyN++;
+ const key=a.regime.key,rg=m.regimes[key]||(m.regimes[key]={tested:0,modelN:0,modelHit:0,followN:0,followHit:0,fadeHit:0,waitCandidates:0,avoidedErrors:0,missedCorrect:0});
+ rg.tested++;
+ if(a.pick){rg.modelN++;if(a.pick===actual)rg.modelHit++;}
+ if(candidate){rg.followN++;if(candidate===actual)rg.followHit++;if((candidate==='B'?'P':'B')===actual)rg.fadeHit++;}
+ if(!a.pick&&candidate){rg.waitCandidates++;if(candidate===actual)rg.missedCorrect++;else rg.avoidedErrors++;}
+}
+function metricRates(m){
+ return {...m,trendFollowRate:m.trendFollowN?m.trendFollowHit/m.trendFollowN:null,trendFadeRate:m.trendFadeN?m.trendFadeHit/m.trendFadeN:null,candidateFollowRate:m.candidateN?m.candidateFollowHit/m.candidateN:null,candidateFadeRate:m.candidateN?m.candidateFadeHit/m.candidateN:null,modelCoverage:m.tested?m.modelN/m.tested:0,modelAccuracy:m.modelN?m.modelHit/m.modelN:null,overallAccuracy:m.tested?m.modelHit/m.tested:0,trendFollowCI:m.trendFollowN?wilsonInterval(m.trendFollowHit,m.trendFollowN):null,trendFadeCI:m.trendFadeN?wilsonInterval(m.trendFadeHit,m.trendFadeN):null,candidateFollowCI:m.candidateN?wilsonInterval(m.candidateFollowHit,m.candidateN):null,candidateFadeCI:m.candidateN?wilsonInterval(m.candidateFadeHit,m.candidateN):null,modelCI:m.modelN?wilsonInterval(m.modelHit,m.modelN):null};
+}
+function phasePatternCounts(shoes,trainEnd,valEnd){
+ const map=new Map();let offset=0;
+ for(const raw of shoes){const seq=normalizeHistory(raw),scan=scanShoe(seq);
+  for(const o of scan.observations){
+   const gi=offset+o.localIndex,phase=gi<trainEnd?'train':gi<valEnd?'validation':'test';
+   for(let n=2;n<=20;n++){
+    const sig=o.features[`bp:${n}`];if(!sig)continue;const key=`${n}:${sig}`;let row=map.get(key);
+    if(!row){row={n,sig,train:{n:0,b:0,p:0,t:0},validation:{n:0,b:0,p:0,t:0},test:{n:0,b:0,p:0,t:0}};map.set(key,row);}
+    const q=row[phase];q.n++;if(o.outcome==='B')q.b++;else if(o.outcome==='P')q.p++;else if(o.outcome==='T')q.t++;
+   }
+  }
+  offset+=seq.length;
+ }
+ return [...map.values()].filter(r=>r.train.n>0).sort((a,b)=>b.train.n-a.train.n||b.n-a.n).slice(0,12);
+}
+function evaluateFrozenHoldout(shoes){
+ const total=shoes.reduce((n,h)=>n+h.length,0);
+ if(total<30)return {available:false,total,reason:'ข้อมูลรวมต่ำกว่า 30 ตา ยังไม่เหมาะแบ่ง Train / Validation / Untouched Test อย่างมีความหมาย'};
+ const trainEnd=Math.floor(total*.60),validationEnd=Math.floor(total*.80);
+ const full=buildTimeline(shoes.map(history=>({history})));
+ const states=new Array(total);for(const o of full.observations)states[o.globalIndex]=o.features;
+ const trainObs=full.observations.filter(o=>o.globalIndex<trainEnd);
+ const trainTimeline={observations:trainObs,featureIndex:buildFeatureIndex(trainObs),states,total,endIndex:trainEnd-1};
+ const scores={};for(const k of Object.keys(names))scores[k]={n:0,hit:0,recent:[]};
+ const adaptiveTrain=[];let offset=0,trainingPredictions=0;
+ for(const seq of shoes){
+  for(let i=1;i<seq.length;i++){
+   const gi=offset+i;if(gi>=trainEnd)break;
+   const prefix=seq.slice(0,i),profiles=buildAdaptiveProfiles(adaptiveTrain),a=analyze(prefix,scores,trainTimeline,gi,profiles),actual=seq[i];trainingPredictions++;
+   if(actual==='B'||actual==='P'){
+    for(const [k,v] of Object.entries(a.votes))if(v==='B'||v==='P')addScore(scores,k,v===actual);
+    if(a.decision.preAdaptivePick)adaptiveTrain.push({pick:a.decision.preAdaptivePick,actual,categories:a.decision.categories});
+   }
+  }
+  offset+=seq.length;
+ }
+ const frozenProfiles=buildAdaptiveProfiles(adaptiveTrain);
+ const evaluateRange=(start,end)=>{
+  const metrics=emptyEvaluationMetrics();let baseN=0,baseHit=0;
+  const trainB=trainObs.filter(o=>o.outcome==='B').length,trainP=trainObs.filter(o=>o.outcome==='P').length,baseline=trainB===trainP?null:(trainB>trainP?'B':'P');
+  let off=0;
+  for(const seq of shoes){
+   for(let i=1;i<seq.length;i++){
+    const gi=off+i;if(gi<start||gi>=end)continue;
+    const prefix=seq.slice(0,i),a=analyze(prefix,scores,trainTimeline,gi,frozenProfiles),actual=seq[i];
+    addEvaluationObservation(metrics,a,actual,prefix);
+    if((actual==='B'||actual==='P')&&baseline){baseN++;if(baseline===actual)baseHit++;}
+   }
+   off+=seq.length;
+  }
+  return {...metricRates(metrics),baselineN:baseN,baselineAccuracy:baseN?baseHit/baseN:null};
+ };
+ const validation=evaluateRange(trainEnd,validationEnd),test=evaluateRange(validationEnd,total);
+ const countPhase=(lo,hi)=>{let n=0,b=0,p=0,t=0;for(const o of full.observations)if(o.globalIndex>=lo&&o.globalIndex<hi){n++;if(o.outcome==='B')b++;else if(o.outcome==='P')p++;else if(o.outcome==='T')t++;}return {hands:n,b,p,t};};
+ return {available:true,total,trainEnd,validationEnd,trainingPredictions,trainingSamples:trainObs.length,train:countPhase(0,trainEnd),validationData:countPhase(trainEnd,validationEnd),testData:countPhase(validationEnd,total),validation,test,patternRows:phasePatternCounts(shoes,trainEnd,validationEnd),learnedFormulaSamples:Object.fromEntries(Object.entries(scores).map(([k,v])=>[k,v.n])),adaptiveContexts:adaptiveTrain.length,baseline:trainObs.filter(o=>o.outcome==='B').length===trainObs.filter(o=>o.outcome==='P').length?'เสมอ':(trainObs.filter(o=>o.outcome==='B').length>trainObs.filter(o=>o.outcome==='P').length?'B':'P')};
+}
+function holdoutMetricHtml(label,m){
+ const pct=v=>v===null||v===undefined?'—':`${(v*100).toFixed(1)}%`;
+ const cell=(hit,n,rate,ci)=>n?`${hit}/${n} (${pct(rate)})${ci?` · CI ${pct(ci.lower)}–${pct(ci.upper)}`:''}`:'—';
+ return `<tr><td>${label}</td><td>${m.tested}</td><td>${cell(m.trendFollowHit,m.trendFollowN,m.trendFollowRate,m.trendFollowCI)}</td><td>${cell(m.trendFadeHit,m.trendFadeN,m.trendFadeRate,m.trendFadeCI)}</td><td>${cell(m.candidateFollowHit,m.candidateN,m.candidateFollowRate,m.candidateFollowCI)}</td><td>${cell(m.candidateFadeHit,m.candidateN,m.candidateFadeRate,m.candidateFadeCI)}</td><td>${m.modelN}/${m.tested} (${pct(m.modelCoverage)})</td><td>${cell(m.modelHit,m.modelN,m.modelAccuracy,m.modelCI)}</td><td>${m.waitCandidates} (${m.avoidedErrors} ผิดที่เลี่ยง / ${m.missedCorrect} ถูกที่พลาด)</td></tr>`;
+}
+function backtest(shoeHistories){
+ const parsedShoes=(Array.isArray(shoeHistories)&&Array.isArray(shoeHistories[0]))?shoeHistories.map(normalizeHistory):[normalizeHistory(shoeHistories)];const shoes=parsedShoes.filter(x=>x.length);
+ const hands=shoes.reduce((n,x)=>n+x.length,0);if(hands<3)throw new Error('ต้องมีประวัติรวมอย่างน้อย 3 ตา');
+ const observations=[],states=[],steps=[];let offset=0;
+ shoes.forEach(seq=>{const scan=scanShoe(seq);scan.observations.forEach((o,j)=>{observations.push({...o,globalIndex:offset+j});states[offset+j]=o.features;});for(let i=1;i<seq.length;i++)steps.push({seq,i,atIndex:offset+i});offset+=seq.length;});
+ const timeline={observations,featureIndex:buildFeatureIndex(observations),states,total:hands,endIndex:hands-1};
+ const localScores={};for(const k of Object.keys(names))localScores[k]={n:0,hit:0,recent:[]};
+ let tested=0,hits=0,covered=0,correctCovered=0,baselineN=0,baselineHit=0,skippedTie=0,unpredicted=0,tieBrier=0,tieN=0;
+ let rawN=0,rawHits=0,adaptiveSuppressed=0,avoidedErrors=0,suppressedHits=0,adaptiveBlocks=0;
+ const adaptiveHistory=[],formula={};for(const k of Object.keys(names))formula[k]={n:0,hit:0};
+ const regimes={};
+ for(const step of steps){const {seq,i,atIndex}=step,prefix=seq.slice(0,i),profiles=buildAdaptiveProfiles(adaptiveHistory),a=analyze(prefix,localScores,timeline,atIndex,profiles),actual=seq[i],cat=a.regime.key;
+  if(!regimes[cat])regimes[cat]={n:0,hit:0,covered:0};
+  if(actual==='T')skippedTie++;
+  if(actual==='B'||actual==='P'){
+   tested++;regimes[cat].n++;if(a.pick){covered++;regimes[cat].covered++;if(a.pick===actual){hits++;correctCovered++;regimes[cat].hit++;}}else unpredicted++;
+   if(a.decision.rawPick){rawN++;if(a.decision.rawPick===actual)rawHits++;}
+   if(a.decision.preAdaptivePick){if(a.decision.adaptiveBlocked){adaptiveSuppressed++;adaptiveBlocks++;if(a.decision.preAdaptivePick===actual)suppressedHits++;else avoidedErrors++;}
+    adaptiveHistory.push({pick:a.decision.preAdaptivePick,actual,categories:a.decision.categories});}
+   const prior=prefix.filter(x=>x==='B'||x==='P'),bn=prior.filter(x=>x==='B').length,pn=prior.length-bn;
+   const base=bn===pn?null:(bn>pn?'B':'P');if(base){baselineN++;if(base===actual)baselineHit++;}
+   for(const [k,v] of Object.entries(a.votes))if(v==='B'||v==='P'){formula[k].n++;if(v===actual)formula[k].hit++;addScore(localScores,k,v===actual);}
+  }
+  const tieError=a.tie.rate-(actual==='T'?1:0);tieBrier+=tieError*tieError;tieN++;
+ }
+ for(const v of Object.values(regimes))v.accuracy=v.covered?v.hit/v.covered:0;
+ const holdout=evaluateFrozenHoldout(shoes);
+ return {hands,shoeCount:shoes.length,tested,hits,accuracy:tested?hits/tested:0,covered,coverage:tested?covered/tested:0,coveredAccuracy:covered?correctCovered/covered:0,baselineN,baselineAccuracy:baselineN?baselineHit/baselineN:0,skippedTie,unpredicted,tieBrier:tieN?tieBrier/tieN:0,formula,rawN,rawHits,rawAccuracy:rawN?rawHits/rawN:0,adaptiveSuppressed,avoidedErrors,suppressedHits,adaptiveBlocks,regimes,holdout};
+}
+function renderBacktest(r,fileName){
+ const regimeRows=Object.entries(r.regimes||{}).map(([k,v])=>`<tr><td>${escapeHtml(k)}</td><td>${v.n}</td><td>${v.covered}</td><td>${v.hit}</td><td>${v.covered?(100*v.accuracy).toFixed(1)+'%':'—'}</td></tr>`).join('');
+ $('backtestSummary').innerHTML=`<div class="gridstats"><div class="stat"><b>${r.hands}</b><span>จำนวนตาในไฟล์ (${r.shoeCount} Shoe)</span></div><div class="stat"><b>${r.tested}</b><span>ผล B/P ที่ใช้ตรวจ</span></div><div class="stat"><b>${(r.accuracy*100).toFixed(2)}%</b><span>ความแม่นยำรวม (รวมการรอเป็นไม่ถูก)</span></div><div class="stat"><b>${(r.coverage*100).toFixed(2)}%</b><span>Coverage · สัดส่วนที่ให้คำทำนาย</span></div></div>
+ <p class="small">ไฟล์: ${escapeHtml(fileName)} · ความแม่นยำเฉพาะครั้งที่ทำนาย ${(r.coveredAccuracy*100).toFixed(2)}% จาก ${r.covered} ครั้ง · ฐานเสียงข้างมากจากข้อมูลก่อนหน้า ${(r.baselineAccuracy*100).toFixed(2)}% (มี ${r.baselineN} ครั้ง) · raw candidate ก่อนเกณฑ์หลัก ${r.rawN} ครั้งถูก ${(r.rawAccuracy*100).toFixed(2)}% · Adaptive filter ระงับเฉพาะคำแนะนำที่ผ่านเกณฑ์หลักแล้ว ${r.adaptiveSuppressed} ครั้ง: หลีกเลี่ยงคำทำนายผิด ${r.avoidedErrors} ครั้ง แต่ระงับคำทำนายที่เดิมจะถูก ${r.suppressedHits} ครั้ง · Tie Brier ${(r.tieBrier).toFixed(4)}</p>
+ <div style="overflow-x:auto"><table><thead><tr><th>สูตร</th><th>จำนวนสัญญาณ</th><th>ถูก</th><th>ความแม่นยำ</th></tr></thead><tbody>${Object.keys(names).map(k=>{const sc=r.formula[k];return `<tr><td>${names[k]}</td><td>${sc.n}</td><td>${sc.hit}</td><td>${sc.n?(100*sc.hit/sc.n).toFixed(2)+'%':'—'}</td></tr>`;}).join('')}</tbody></table></div>
+ <h3 style="margin-top:12px">ผลแยกตาม Regime</h3><div style="overflow-x:auto"><table><thead><tr><th>Regime</th><th>ทดสอบ</th><th>ให้คำทำนาย</th><th>ถูก</th><th>แม่นยำเมื่อทำนาย</th></tr></thead><tbody>${regimeRows||'<tr><td colspan="5">ไม่มีข้อมูล</td></tr>'}</tbody></table></div>
+ <p class="subtle">Walk-forward: แต่ละตาทำนายด้วยข้อมูลก่อนหน้าเท่านั้น; น้ำหนักสูตรและ adaptive error profiles อัปเดตหลังเห็นผลจริงของตานั้น ไม่มีข้อมูลอนาคตย้อนกลับไปใช้ฝึก การระงับคำทำนายประเมินทั้งข้อผิดพลาดที่หลีกเลี่ยงและคำทำนายถูกที่ถูกระงับ จึงไม่ถือว่าการหยุดทุกครั้งเป็นข้อดีโดยอัตโนมัติ</p>
+ ${r.holdout&&r.holdout.available?`<h3 style="margin-top:18px">Frozen Holdout — ทดสอบกับข้อมูลที่ไม่ใช้ฝึก</h3><p class="small">แบ่งตามลำดับเวลา: Train ${r.holdout.train.hands} ตา · Validation ${r.holdout.validationData.hands} ตา · Untouched Test ${r.holdout.testData.hands} ตา · โมเดล/น้ำหนัก/รูปแบบถูกสร้างจาก Train เท่านั้น และไม่อัปเดตจาก Validation หรือ Test ในการประเมินชุดนี้</p><div style="overflow-x:auto"><table><thead><tr><th>ช่วง</th><th>ผล B/P ที่ประเมิน</th><th>ตามผลล่าสุด (95% CI)</th><th>สวนผลล่าสุด (95% CI)</th><th>ตาม Candidate (95% CI)</th><th>สวน Candidate (95% CI)</th><th>คำแนะนำระบบ / Coverage</th><th>ถูกเมื่อแนะนำ (95% CI)</th><th>หยุดเมื่อมี Candidate</th></tr></thead><tbody>${holdoutMetricHtml('Validation',r.holdout.validation)}${holdoutMetricHtml('Untouched Test',r.holdout.test)}</tbody></table></div><p class="small">ฐานเสียงข้างมากที่คำนวณจาก Train: ${r.holdout.baseline} · Baseline Validation ${r.holdout.validation.baselineAccuracy===null?'—':(100*r.holdout.validation.baselineAccuracy).toFixed(1)+'%'} · Baseline Test ${r.holdout.test.baselineAccuracy===null?'—':(100*r.holdout.test.baselineAccuracy).toFixed(1)+'%'} · Novelty ใน Test: ไม่พบตัวอย่าง ${r.holdout.test.novelN} ครั้ง / พบเพียงใกล้เคียง ${r.holdout.test.nearOnlyN} ครั้ง</p><h3>ผล Untouched Test แยกตามสภาวะ (Regime)</h3><div style="overflow-x:auto"><table><thead><tr><th>Regime</th><th>ผล B/P</th><th>คำแนะนำ</th><th>ถูก</th><th>ความแม่นยำเมื่อแนะนำ</th><th>หยุดเมื่อมี Candidate</th></tr></thead><tbody>${Object.entries(r.holdout.test.regimes).map(([k,v])=>`<tr><td>${escapeHtml(k)}</td><td>${v.tested}</td><td>${v.modelN}</td><td>${v.modelHit}</td><td>${v.modelN?(100*v.modelHit/v.modelN).toFixed(1)+'%':'—'}</td><td>${v.waitCandidates} (${v.avoidedErrors} ผิดที่เลี่ยง / ${v.missedCorrect} ถูกที่พลาด)</td></tr>`).join('')||'<tr><td colspan="6">ไม่มีข้อมูล</td></tr>'}</tbody></table></div><h3>การถ่ายโอนรูปแบบจาก Train ไปยังข้อมูลใหม่</h3><div style="overflow-x:auto"><table><thead><tr><th>รูปแบบ B/P (ยาว)</th><th>Train: พบ / B-P-T</th><th>Validation: พบ / B-P-T</th><th>Test: พบ / B-P-T</th></tr></thead><tbody>${r.holdout.patternRows.length?r.holdout.patternRows.map(x=>`<tr><td>${escapeHtml(x.sig)} (${x.n})</td><td>${x.train.n} / ${x.train.b}-${x.train.p}-${x.train.t}</td><td>${x.validation.n} / ${x.validation.b}-${x.validation.p}-${x.validation.t}</td><td>${x.test.n} / ${x.test.b}-${x.test.p}-${x.test.t}</td></tr>`).join(''):'<tr><td colspan="4">ยังไม่มีรูปแบบที่ปรากฏใน Train</td></tr>'}</tbody></table></div><p class="subtle">หมายเหตุ: ตารางรูปแบบแสดงการนับการเกิดซ้ำแบบทับซ้อน (overlapping windows) จึงเป็นสถิติเชิงพรรณนา ไม่ใช่ตัวอย่างอิสระสำหรับคำนวณโอกาสชนะ · ความหมาย: “ตามผลล่าสุด” คือเลือกฝั่งเดียวกับ B/P ล่าสุดใน Shoe; “สวนผลล่าสุด” คือเลือกฝั่งตรงข้าม; “ตาม Candidate” คือเลือกคำตอบดิบของโมเดลก่อนระบบกรอง; “สวน Candidate” คือกลับฝั่งคำตอบดิบ; “หยุดเมื่อมี Candidate” แยกจำนวนคำตอบที่หลีกเลี่ยงการผิดออกจากคำตอบที่หยุดแล้วพลาดถูก ตัวเลขเป็นผลย้อนหลังในไฟล์นี้ ไม่ใช่โอกาสชนะในอนาคต</p>`:`<h3 style="margin-top:18px">Frozen Holdout</h3><p class="small">${escapeHtml(r.holdout?.reason||'ยังประเมินไม่ได้')}</p>`}`;
+}
+
+$('addP').onclick=()=>add('P');$('addB').onclick=()=>add('B');$('addT').onclick=()=>add('T');$('undo').onclick=undo;$('reset').onclick=resetShoe;
+$('applyContext').onclick=activateContext;$('export').onclick=exportDatabase;
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());importDataObject(x);alert('นำเข้าฐานข้อมูลสำเร็จ');}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message);}e.target.value='';};
+$('backtestBtn').onclick=()=>$('backtestFile').click();
+$('backtestFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const shoes=parseBacktestFile(await f.text());const total=shoes.reduce((n,x)=>n+x.length,0);if(total<3)throw new Error('ไม่พบผล B/P/T ที่อ่านได้อย่างน้อย 3 ตา (รองรับ CSV/TXT/JSON)');const r=backtest(shoes);renderBacktest(r,f.name);$('backtestStatus').textContent=`ทดสอบเสร็จแล้ว ${total} ผล จาก ${shoes.length} Shoe โดยไม่แก้ข้อมูล Shoe ปัจจุบัน`; }catch(err){$('backtestStatus').textContent='Backtest ไม่สำเร็จ: '+err.message;}e.target.value='';};
+$('runAudit').onclick=()=>{const r=runDiagnostics(true);save();render();alert(r.fixes.length?'ตรวจพบและซ่อมโครงสร้างข้อมูลอัตโนมัติแล้ว':'ตรวจสอบผ่าน ไม่พบข้อผิดพลาดเชิงโครงสร้าง');};
+
+load();runDiagnostics(true);save();render();
+})();
+
+</script></body></html>

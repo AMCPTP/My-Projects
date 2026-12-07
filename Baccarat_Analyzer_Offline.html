@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baccarat Analyzer — Offline Intelligence</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#2b3c55;--text:#edf3fb;--muted:#9eb0c7;--gold:#e8bd62;--blue:#58a6ff;--red:#f06c75;--green:#54c99a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08101d,#101b2d);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px max(16px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0d1728}
+h1{font-size:clamp(22px,4vw,32px);margin:0;color:var(--gold)}header p{margin:5px 0 0;color:var(--muted)}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px;display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 10px 30px #0002}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px;color:var(--gold)}
+.top{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.pred{display:flex;align-items:center;gap:18px;min-height:125px}.ball{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:35px;font-weight:800;background:#25344a;border:3px solid var(--line)}
+.ball.B{background:#4a2029;border-color:var(--red)}.ball.P{background:#17385d;border-color:var(--blue)}.ball.none{font-size:22px;color:var(--muted)}
+.pred strong{font-size:25px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+button{border:1px solid var(--line);border-radius:10px;padding:11px 17px;background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.2)}button:disabled{opacity:.35;cursor:not-allowed}
+button.B{background:#542630;border-color:#a94d5a}button.P{background:#1b416a;border-color:#397bb6}button.gold{background:#6b5425;border-color:#b38c3c}button.danger{background:#48232a;border-color:#8b424b}
+.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.roadwrap{overflow-x:auto;padding-bottom:5px}.road{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,42px);grid-auto-columns:42px;gap:3px;min-height:267px;align-content:start}.cell{border:1px solid #31445e;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:#1b2a40}.cell.B{background:#642d38;border-color:#d46b79}.cell.P{background:#1e4e7d;border-color:#67aef2}.empty{background:#0e1929;border-style:dashed;opacity:.35}
+.roadLegend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.formulas{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}.formula .vote{font-weight:800;font-size:20px}.yes{color:var(--green)}.no{color:var(--muted)}
+.derived{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.derived .formula{min-height:80px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--gold);font-weight:700}
+.history{display:flex;flex-wrap:wrap;gap:6px}.chip{border-radius:7px;padding:5px 8px;font-weight:700;font-size:12px}.chip.B{background:#642d38}.chip.P{background:#1e4e7d}
+.note{background:#17253b;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#c6d3e4;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.gridstats{grid-template-columns:repeat(2,1fr)}.formulas{grid-template-columns:repeat(2,1fr)}.derived{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>♠ Baccarat Analyzer</h1><p>Offline Intelligence · วิเคราะห์หลายสูตร · ตรวจสอบด้วยผลจริง</p></header>
+<main>
+<section class="top">
+ <div class="panel">
+  <h2>ผลคาดการณ์ตาถัดไป</h2>
+  <div class="pred"><div id="predictionBall" class="ball none">—</div><div><strong id="predictionText">รอข้อมูล</strong><div id="predictionReason" class="muted">บันทึกผล P หรือ B เพื่อเริ่มวิเคราะห์</div><div id="confidence" class="small"></div></div></div>
+  <div class="controls"><button class="P" id="addP">P · Player</button><button class="B" id="addB">B · Banker</button><button id="undo">↶ ย้อนกลับ</button><button class="danger" id="reset">รีเซ็ต Shoe</button></div>
+ </div>
+ <div class="panel"><h2>ภาพรวม Shoe ปัจจุบัน</h2><div class="gridstats">
+  <div class="stat"><b id="total">0</b><span>จำนวนตาทั้งหมด</span></div><div class="stat"><b id="countB">0</b><span>Banker</span></div><div class="stat"><b id="countP">0</b><span>Player</span></div><div class="stat"><b id="hitRate">—</b><span>อัตราถูกของระบบ</span></div>
+ </div><p class="small" id="streakInfo">ยังไม่มีข้อมูล</p></div>
+</section>
+<section class="panel"><h2>ตารางบันทึกประวัติ (6 แถวต่อคอลัมน์)</h2><div class="roadLegend"><span><i class="dot" style="background:#d46b79"></i>B · Banker</span><span><i class="dot" style="background:#67aef2"></i>P · Player</span><span>อ่านจากบนลงล่าง แล้วขึ้นคอลัมน์ใหม่</span></div><div class="roadwrap"><div id="road" class="road"></div></div><div class="small" id="historyCount">0 ผล</div></section>
+<section class="panel"><h2>การวิเคราะห์สูตรหลัก</h2><div class="formulas" id="formulaCards"></div></section>
+<section class="panel"><h2>การวิเคราะห์เค้าไพ่ประกอบ</h2><div class="derived" id="derivedCards"></div><p class="small">Big Road ใช้แสดงการเรียงผลย้อนหลังตามคอลัมน์ 6 แถว ส่วน Road สีด้านล่างเป็นการเทียบโครงสร้างคอลัมน์ตามระยะย้อนหลัง ไม่ใช่การบอกผลไพ่ที่เหลือ</p></section>
+<section class="panel"><h2>สถิติการตรวจสอบย้อนหลัง</h2><div class="gridstats">
+ <div class="stat"><b id="tested">0</b><span>คำทำนายที่มีผลตรวจสอบ</span></div><div class="stat"><b id="correct">0</b><span>ทายถูก</span></div><div class="stat"><b id="wrong">0</b><span>ทายผิด</span></div><div class="stat"><b id="baseline">—</b><span>เทียบฐานเดิม (ฝั่งที่ออกมากกว่า)</span></div>
+</div><p class="note">คำทำนายจะถูกบันทึกก่อนรับผลตาถัดไป และตรวจสอบเมื่อมีผลใหม่ ระบบปรับน้ำหนักจากผลงานจริงแบบจำกัด ไม่ใช้ผลที่ยังไม่เกิดมาฝึกตัวเอง</p><div style="overflow-x:auto"><table><thead><tr><th>สูตร</th><th>คำทำนายล่าสุด</th><th>จำนวนครั้งที่ทดสอบ</th><th>ถูก</th><th>ความแม่นยำ</th></tr></thead><tbody id="scoreRows"></tbody></table></div></section>
+<section class="panel"><h2>ข้อมูลและการสำรอง</h2><div class="controls"><button class="gold" id="export">ส่งออก JSON</button><button id="importBtn">นำเข้า JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div><p class="small">ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้ และสามารถส่งออก JSON เพื่อสำรองหรือย้ายเครื่องได้</p></section>
+<footer>เครื่องมือศึกษารูปแบบและบันทึกสถิติ · ไม่ใช่ระบบรับประกันผลหรือคำแนะนำการเดิมพัน</footer>
+</main>
+<script>
+(()=>{
+const KEY='baccarat_analyzer_offline_v1';
+let state={history:[],predictions:[],scores:{}};
+const names={dragon:'มังกร (Dragon)',pingpong:'ปิงปอง (Ping Pong)',two:'สองตัวตัด (2-2)',three:'สามตัวตัด (3-3)'};
+const $=id=>document.getElementById(id);
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.history)&&Array.isArray(x.predictions))state=x;}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function ensureScores(){for(const k of Object.keys(names))if(!state.scores[k])state.scores[k]={n:0,hit:0};}
+function runs(h){let a=[];for(let x of h){let z=a[a.length-1];if(!z||z.side!==x)a.push({side:x,len:1});else z.len++;}return a;}
+function patternVotes(h){
+ const out={};
+ if(h.length>=1)out.dragon=h[h.length-1];
+ if(h.length>=2){let alt=true;for(let i=1;i<h.length;i++)if(h[i]===h[i-1]){alt=false;break;}if(alt)out.pingpong=h[h.length-1]==='B'?'P':'B';}
+ // Detect repeated fixed-length blocks, then predict continuation of the observed alternating block.
+ for(const [key,n] of [['two',2],['three',3]]){
+  if(h.length>=2*n){let tail=h.slice(-2*n),a=tail.slice(0,n),b=tail.slice(n);
+   if(a.every(x=>x===a[0])&&b.every(x=>x===b[0])&&a[0]!==b[0])out[key]=a[0];
+  }
+ }
+ return out;
+}
+function getStreak(h){if(!h.length)return null;let n=1;for(let i=h.length-2;i>=0&&h[i]===h[h.length-1];i--)n++;return {side:h[h.length-1],n};}
+function analyze(h){
+ const votes=patternVotes(h),weights={},scores=state.scores;let b=0,p=0;
+ for(const k of Object.keys(names)){let s=scores[k]||{n:0,hit:0};weights[k]=1+Math.min(1.5,s.n>=5?(s.hit/s.n-.5)*3:0);if(votes[k]==='B')b+=weights[k];if(votes[k]==='P')p+=weights[k];}
+ let total=b+p, pick=total===0?null:(b===p?null:b>p?'B':'P');
+ // If no formula has a valid signal, remain neutral rather than fabricate a prediction.
+ return {votes,b,p,pick,share:total?Math.max(b,p)/total:0};
+}
+function scorePrediction(actual){let last=state.predictions[state.predictions.length-1];if(!last||last.actual)return;last.actual=actual;
+ for(const [k,v] of Object.entries(last.votes)){let s=state.scores[k]||(state.scores[k]={n:0,hit:0});s.n++;if(v===actual)s.hit++;}
+}
+function add(side){scorePrediction(side);state.history.push(side);let a=analyze(state.history);state.predictions.push({votes:a.votes,pick:a.pick,actual:null});save();render();}
+function undo(){if(!state.history.length)return;state.history.pop();state.predictions.pop();rebuildScores();save();render();}
+function rebuildScores(){state.scores={};ensureScores();for(let i=1;i<state.history.length;i++){let pred=state.predictions[i-1];if(!pred)continue;for(let [k,v] of Object.entries(pred.votes||{})){let s=state.scores[k];s.n++;if(v===state.history[i])s.hit++;}}}
+function road(){let el=$('road');el.innerHTML='';let h=state.history;let cols=Math.max(8,Math.ceil(h.length/6));el.style.gridTemplateColumns=`repeat(${cols},42px)`;for(let i=0;i<cols*6;i++){let d=document.createElement('div');let v=h[i];d.className='cell '+(v||'empty');d.textContent=v||'';if(v)d.title=`ตาที่ ${i+1}: ${v==='B'?'Banker':'Player'}`;el.appendChild(d);}}
+function formulaHtml(){let v=patternVotes(state.history),el=$('formulaCards');el.innerHTML='';for(let [k,n] of Object.entries(names)){let card=document.createElement('div');card.className='formula';let vote=v[k];let s=state.scores[k]||{n:0,hit:0};card.innerHTML=`<h3>${n}</h3><div class="vote ${vote?'yes':'no'}">${vote||'ยังไม่มีสัญญาณ'}</div><div class="small">${s.n} ครั้งทดสอบ · ${s.n?(100*s.hit/s.n).toFixed(1)+'%':'ยังไม่มีสถิติ'}</div>`;el.appendChild(card);}}
+function roadSignals(h){let rs=runs(h);let arr=[];for(let lag=1;lag<=3;lag++){let vals=[];for(let i=lag;i<rs.length;i++){let prev=rs[i-lag],cur=rs[i];vals.push((prev.len===cur.len)?'R':'B');}let tail=vals.slice(-5);let label=tail.length?tail.join(' '):'ข้อมูลไม่พอ';arr.push({title:['Big Eye Boy','Small Road','Cockroach Road'][lag-1],desc:`เทียบความยาวชุดย้อนหลัง ${lag} คอลัมน์`,val:label,trend:tail.length?(tail.filter(x=>x==='R').length>=tail.filter(x=>x==='B').length?'แดงมากกว่า/เท่ากัน':'น้ำเงินมากกว่า'):'รอข้อมูล'});}return arr;}
+function render(){
+ ensureScores();let h=state.history,a=analyze(h),ball=$('predictionBall');ball.className='ball '+(a.pick||'none');ball.textContent=a.pick||'—';$('predictionText').textContent=a.pick?(a.pick==='B'?'Banker (B)':'Player (P)'):'ยังไม่ฟันธง';
+ $('predictionReason').textContent=a.pick?`เสียงสูตรที่สนับสนุน B ${a.b.toFixed(1)} · P ${a.p.toFixed(1)}`:'ข้อมูลยังไม่พอ หรือสูตรให้สัญญาณเสมอกัน';
+ $('confidence').textContent=a.pick?`สัดส่วนคะแนนเสียงของฝั่งนำ ${(a.share*100).toFixed(0)}% (ไม่ใช่ความน่าจะเป็นชนะ)`:'ระบบจะรอรูปแบบที่เข้าเงื่อนไข';
+ $('total').textContent=h.length;$('countB').textContent=h.filter(x=>x==='B').length;$('countP').textContent=h.filter(x=>x==='P').length;
+ let done=state.predictions.filter(x=>x.actual);let hits=done.filter(x=>x.pick&&x.pick===x.actual).length;$('hitRate').textContent=done.length?(100*hits/done.length).toFixed(1)+'%':'—';
+ let st=getStreak(h);$('streakInfo').textContent=st?`ผลล่าสุด: ${st.side} ต่อเนื่อง ${st.n} ครั้ง`:'ยังไม่มีข้อมูล';$('historyCount').textContent=`${h.length} ผล · เรียงจากตาแรกไปตาล่าสุด ซ้ายไปขวา และบนลงล่างในแต่ละคอลัมน์`;
+ road();formulaHtml();
+ let de=$('derivedCards');de.innerHTML='';for(let x of roadSignals(h)){let d=document.createElement('div');d.className='formula';d.innerHTML=`<h3>${x.title}</h3><div>${x.val}</div><div class="small">${x.desc} · ${x.trend}</div>`;de.appendChild(d);}
+ $('tested').textContent=done.length;$('correct').textContent=hits;$('wrong').textContent=done.length-hits;
+ let bN=h.filter(x=>x==='B').length,pN=h.filter(x=>x==='P').length;$('baseline').textContent=done.length?((Math.max(bN,pN)/h.length)*100).toFixed(1)+'%':'—';
+ $('scoreRows').innerHTML=Object.keys(names).map(k=>{let s=state.scores[k],last=[...state.predictions].reverse().find(x=>x.votes&&x.votes[k]);return `<tr><td>${names[k]}</td><td>${last?last.votes[k]:'—'}</td><td>${s.n}</td><td>${s.hit}</td><td>${s.n?(100*s.hit/s.n).toFixed(1)+'%':'—'}</td></tr>`}).join('');
+ $('undo').disabled=!h.length;
+}
+$('addP').onclick=()=>add('P');$('addB').onclick=()=>add('B');$('undo').onclick=undo;
+$('reset').onclick=()=>{if(confirm('ต้องการล้างประวัติ Shoe ปัจจุบันทั้งหมดหรือไม่?')){state={history:[],predictions:[],scores:{}};ensureScores();save();render();}};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='baccarat-analyzer-backup.json';a.click();URL.revokeObjectURL(url);};
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.history)||!x.history.every(v=>v==='B'||v==='P'))throw Error('รูปแบบประวัติไม่ถูกต้อง');state={history:x.history,predictions:Array.isArray(x.predictions)?x.predictions:[],scores:x.scores||{}};while(state.predictions.length<state.history.length)state.predictions.push({votes:{},pick:null,actual:null});state.predictions=state.predictions.slice(0,state.history.length);rebuildScores();save();render();alert('นำเข้าข้อมูลสำเร็จ');}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message);}e.target.value='';};
+load();ensureScores();if(state.predictions.length!==state.history.length){state.predictions=state.predictions.slice(0,state.history.length);while(state.predictions.length<state.history.length)state.predictions.push({votes:{},pick:null,actual:null});rebuildScores();}render();
+})();
+</script></body></html>

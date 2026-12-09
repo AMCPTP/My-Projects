@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical Multi-Length Pattern Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--line:#293650;--muted:#9aa9c2;--text:#eef3ff;--gold:#e6bd69;--blue:#70a7ff;--red:#fa777d;--green:#55d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746 0,#0b1020 55%);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:24px max(18px,calc((100vw - 1440px)/2));border-bottom:1px solid var(--line);background:#0b1020cc}
+h1{font-size:clamp(21px,3vw,30px);margin:0 0 4px;letter-spacing:.2px}header p{margin:0;color:var(--muted)}
+main{max-width:1440px;margin:auto;padding:20px;display:grid;gap:16px}
+.grid{display:grid;grid-template-columns: minmax(320px,1.1fr) minmax(320px,.9fr);gap:16px}
+.panel{background:linear-gradient(150deg,#172239,#111a2b);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 30px #0002;min-width:0}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:0 0 8px;color:#cbd7eb}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+button,select,input{font:inherit;color:var(--text);background:#202d45;border:1px solid #3a4b69;border-radius:10px;padding:9px 12px}
+button{cursor:pointer;transition:.15s}button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button.primary{background:#24477c;border-color:#4779ba}button.b{background:#75404b;border-color:#a75c67}button.p{background:#234e7b;border-color:#477db5}button.t{background:#68552e;border-color:#a98b4b}button.danger{background:#542d38;border-color:#824552}
+button.ghost{background:transparent}
+.big{font-size:18px;font-weight:750;min-width:88px;padding:13px 18px}
+.muted{color:var(--muted)}.tiny{font-size:12px}.metric{font-size:24px;font-weight:750;line-height:1.2}.metric small{font-size:12px;color:var(--muted);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.kpi{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:11px}
+.prediction{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0d1729;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}
+.prediction .pick{font-size:28px;font-weight:850;letter-spacing:1px}.wait{color:var(--gold)}.prob{height:9px;background:#293650;border-radius:10px;overflow:hidden;display:flex;margin:8px 0}.prob span{height:100%}
+.barB{background:var(--red)}.barP{background:var(--blue)}.barT{background:var(--gold)}
+.bead{display:grid;grid-template-rows:repeat(6,42px);grid-auto-flow:column;grid-auto-columns:42px;gap:5px;overflow-x:auto;padding:8px;background:#0b1425;border-radius:12px;min-height:294px}
+.cell{border:1px solid #34425a;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;position:relative;background:#18253a}
+.cell.B{color:#ff9ca1;border-color:#9c525d}.cell.P{color:#8fc0ff;border-color:#4c79ad}.cell.T{color:#f1d28b;border-color:#9b8047}
+.cell .tie{position:absolute;font-size:8px;bottom:-3px;right:-2px;background:#6d572d;color:white;border-radius:5px;padding:0 3px}
+.tablewrap{overflow:auto;max-height:340px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid #293650;white-space:nowrap}th{color:#aebdd4;font-weight:650;position:sticky;top:0;background:#172239}
+.pill{display:inline-block;border:1px solid #3b4a64;border-radius:99px;padding:2px 8px;font-size:11px;color:#cbd7eb}.status{font-weight:700}.good{color:var(--green)}.warn{color:var(--gold)}.bad{color:var(--red)}
+.scanner{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.scan{padding:10px;background:#0d1729;border:1px solid var(--line);border-radius:10px;min-width:0}.scan code{font-size:14px;font-weight:800;color:#f1d28b;overflow-wrap:anywhere}
+.note{border-left:3px solid var(--gold);padding:9px 12px;background:#1d2637;color:#c7d2e5;border-radius:0 9px 9px 0;font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab.active{background:#2b4770;border-color:#6d91c5}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:6px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){main{padding:12px}.panel{padding:13px}.big{min-width:70px}.prediction{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><h1>Historical Multi-Length Pattern Intelligence</h1><p>ระบบจดจำรูปแบบหลายความยาว · วิเคราะห์พฤติกรรมย้อนหลัง · เรียนรู้จากผลจริง · IndexedDB</p></header>
+<main>
+<section class="grid">
+ <div class="panel">
+  <div class="row between"><h2>บันทึกผล Shoe ปัจจุบัน</h2><span class="pill" id="dbStatus">กำลังเชื่อมต่อฐานข้อมูล…</span></div>
+  <div class="row" style="margin-bottom:12px"><label for="shoeSelect" class="muted">เลือก Shoe</label><select id="shoeSelect"></select><button id="newShoe" class="primary">＋ Shoe ใหม่</button></div>
+  <div class="row" style="margin-bottom:12px">
+ <button class="big p" data-result="P">P · Player</button>
+  <button class="big b" data-result="B">B · Banker</button>
+<button class="big t" data-result="T">T · Tie</button>
+   <button id="undo" class="ghost">↶ ย้อนกลับ</button><button id="reset" class="danger">รีเซ็ต Shoe</button>
+  </div>
+  <div class="row between"><h3>Bead Plate · เรียงบนลงล่าง ครบ 6 เริ่มคอลัมน์ใหม่</h3><span id="shoeCount" class="muted tiny">0 ตา</span></div>
+  <div class="bead" id="bead"></div>
+  <div class="kpis">
+   <div class="kpi"><div class="muted tiny">Banker</div><div class="metric" id="countB">0</div></div>
+   <div class="kpi"><div class="muted tiny">Player</div><div class="metric" id="countP">0</div></div>
+   <div class="kpi"><div class="muted tiny">Tie</div><div class="metric" id="countT">0</div></div>
+   <div class="kpi"><div class="muted tiny">จำนวน Shoe ในฐาน</div><div class="metric" id="shoeTotal">0</div></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>ผลคาดการณ์ตาถัดไป</h2>
+  <div class="prediction"><div><div class="muted tiny">Historical Match Decision</div><div class="pick wait" id="decision">WAIT</div><div class="muted tiny" id="decisionReason">รอข้อมูลอย่างน้อย 3 ตา</div></div><div style="text-align:right"><div class="muted tiny">ระดับหลักฐาน</div><div class="metric" id="evidence">—</div><div class="muted tiny" id="support">ยังไม่มีตัวอย่าง</div></div></div>
+  <div class="row between tiny"><span>Banker <b id="probB">33.3%</b></span><span>Player <b id="probP">33.3%</b></span><span>Tie <b id="probT">33.3%</b></span></div>
+  <div class="prob"><span class="barB" id="barB" style="width:33.3%"></span><span class="barP" id="barP" style="width:33.3%"></span><span class="barT" id="barT" style="width:33.4%"></span></div>
+  <div class="note">ระบบเลือก Pattern ที่ตรงกับส่วนท้ายของ Shoe และมีประวัติผลถัดไปมากที่สุด แล้วใช้ผล H1 ที่เกิดบ่อยสุดเป็นคำคาดการณ์ หากยังไม่มีประวัติ H1 ที่ตรงกัน ระบบจะแสดง WAIT · ผลย้อนหลังไม่รับประกันผลจริง</div>
+  <div class="kpis">
+   <div class="kpi"><div class="muted tiny">Prediction ที่ตรวจแล้ว</div><div class="metric" id="tested">0</div></div>
+   <div class="kpi"><div class="muted tiny">Brier Score</div><div class="metric" id="brier">—</div></div>
+   <div class="kpi"><div class="muted tiny">ถูกต้อง (เฉพาะที่เลือก)</div><div class="metric" id="hitRate">—</div></div>
+   <div class="kpi"><div class="muted tiny">WAIT</div><div class="metric" id="waitRate">—</div></div>
+  </div>
+ </div>
+</section>
+<section class="panel">
+ <div class="row between"><h2>Current Pattern Scanner · ตรวจส่วนท้ายทุกความยาวพร้อมกัน</h2><span class="pill">N = 3 ถึง 20</span></div>
+ <div id="scanner" class="scanner"><div class="muted">เพิ่มผลอย่างน้อย 3 ตาเพื่อเริ่มสแกน</div></div>
+</section>
+<section class="grid">
+ <div class="panel">
+  <div class="row between"><h2>Historical Pattern Database</h2><span class="pill" id="patternCount">0 Pattern</span></div>
+  <div class="tabs" id="lengthTabs"></div>
+  <div class="tablewrap"><table><thead><tr><th>Pattern ID / Pattern</th><th>พบ</th><th>Shoe</th><th>H1 B/P/T</th><th>H2 B/P/T</th><th>ตำแหน่งตัวอย่าง</th></tr></thead><tbody id="patternRows"><tr><td colspan="6" class="muted">ยังไม่มีข้อมูลเพียงพอ</td></tr></tbody></table></div>
+ </div>
+ <div class="panel">
+  <h2>Most-Frequent Historical Match Engine</h2>
+  <div id="consensusDetails" class="muted tiny">รอข้อมูลสำหรับเปรียบเทียบหลายความยาว</div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <h2>Continuous Pattern Learning · บันทึกการเรียนรู้</h2>
+  <div class="tablewrap"><table><thead><tr><th>เวลา</th><th>Shoe</th><th>Pattern ที่ใช้</th><th>คาดการณ์</th><th>ผลจริง</th><th>ผลประเมิน</th></tr></thead><tbody id="learningRows"><tr><td colspan="5" class="muted">ยังไม่มี Prediction ที่ตรวจสอบได้</td></tr></tbody></table></div>
+ </div>
+</section>
+<section class="panel">
+ <div class="row between"><h2>การจัดการข้อมูลและความสมบูรณ์</h2><div class="row"><button id="exportBtn">ส่งออก JSON</button><button id="importBtn">นำเข้า JSON</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
+ <div class="row between"><div><div class="muted tiny">IndexedDB · เก็บ Shoe, Prediction Snapshot และผลประเมิน</div><div id="integrity" class="tiny">กำลังตรวจสอบ…</div></div><button id="verifyBtn" class="ghost">ตรวจสอบฐานข้อมูลอีกครั้ง</button></div>
+ <p class="tiny muted">Pattern ทุกความยาวสร้างจาก Sliding Windows ของทุก Shoe โดยเก็บตำแหน่งจริงและผลต่อเนื่อง H1–H3 แยกตาม Shoe · T ถูกเก็บเป็นผลลัพธ์หนึ่งตาและไม่ถูกตัดทิ้งจากลำดับ</p>
+</section>
+<footer>Historical Multi-Length Pattern Intelligence · เวอร์ชันทดลองใช้งานในเบราว์เซอร์ · ข้อมูลเก็บในอุปกรณ์นี้</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), now=()=>new Date().toLocaleString('th-TH');
+let db, shoes=[], currentId=null, activeN=3, patterns=new Map(), currentPred=null;
+const STORE='hmpi_db_v1';
+function uid(){return 'S-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function openDB(){return new Promise((resolve,reject)=>{
+ const req=indexedDB.open(STORE,1);
+ req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('shoes'))d.createObjectStore('shoes',{keyPath:'id'});if(!d.objectStoreNames.contains('predictions'))d.createObjectStore('predictions',{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'key'});};
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+})}
+function tx(store,mode,fn){return new Promise((resolve,reject)=>{const t=db.transaction(store,mode),s=t.objectStore(store);let result;try{result=fn(s)}catch(e){reject(e);return}t.oncomplete=()=>resolve(result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
+function getAll(store){return new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveShoe(shoe){return tx('shoes','readwrite',s=>s.put(shoe))}
+function savePrediction(pred){return tx('predictions','readwrite',s=>s.add(pred))}
+function current(){return shoes.find(s=>s.id===currentId)}
+function symbolSeq(seq){return seq.map(x=>x.r).join('')}
+function fmtPct(x){return (x*100).toFixed(1)+'%'}
+function addOccurrence(map,shoe,start,n,seq){
+ const pat=seq.slice(start,start+n).map(x=>x.r).join('');
+ if(!map.has(n+'|'+pat))map.set(n+'|'+pat,{n,pattern:pat,occ:[]});
+ const after=seq.slice(start+n,start+n+3).map(x=>x.r);
+ map.get(n+'|'+pat).occ.push({shoeId:shoe.id,shoeName:shoe.name,start,end:start+n-1,after});
+}
+function buildPatterns(){
+ patterns=new Map();
+ for(const shoe of shoes){
+  const seq=shoe.results||[];
+  for(let n=3;n<=Math.min(20,seq.length);n++)for(let i=0;i+n<=seq.length;i++)addOccurrence(patterns,shoe,i,n,seq);
+ }
+}
+function outcomes(occ,h=1){const c={B:0,P:0,T:0};for(const o of occ)if(o.after[h-1])c[o.after[h-1]]++;return c}
+function patternId(n,pat){let h=2166136261;for(const ch of (n+'|'+pat)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return 'P-'+n+'-'+(h>>>0).toString(16).toUpperCase()}
+function dist(counts,prior=1){const total=counts.B+counts.P+counts.T+3*prior;return {B:(counts.B+prior)/total,P:(counts.P+prior)/total,T:(counts.T+prior)/total}}
+function scannerData(){
+ const seq=current()?.results||[],s=symbolSeq(seq),out=[];
+ for(let n=3;n<=Math.min(20,s.length);n++){
+  const pat=s.slice(-n),entry=patterns.get(n+'|'+pat),occ=entry?.occ||[];
+  // Count only occurrences with a known next hand. The live suffix itself has no known H1 and is excluded.
+  const valid=occ.filter(o=>['B','P','T'].includes(o.after[0]));
+  const c=outcomes(valid,1);
+  out.push({n,pat,occ,c,valid,dist:dist(c)});
+ }
+ return out;
+}
+function brier(pred,actual){return ['B','P','T'].reduce((s,k)=>s+(pred[k]-(k===actual?1:0))**2,0)/3}
+function makePrediction(scan){
+ // Choose the matching suffix Pattern with the most historical occurrences that have a known H1 outcome.
+ const ranked=scan.filter(x=>x.valid.length>0).map(x=>{
+  const c=outcomes(x.valid,1),total=c.B+c.P+c.T;
+  const shoesN=new Set(x.valid.map(o=>o.shoeId)).size;
+  const topCount=Math.max(c.B,c.P,c.T);
+  return {...x,c,dist:dist(c),total,shoesN,consistency:total?topCount/total:0};
+ }).sort((a,b)=>b.total-a.total||b.shoesN-a.shoesN||b.consistency-a.consistency||b.n-a.n);
+ const chosen=ranked[0]||null;
+ if(!chosen){
+  return {probs:{B:1/3,P:1/3,T:1/3},decision:'WAIT',reason:'ยังไม่พบ Pattern ในอดีตที่มีผลถัดไปให้ใช้อ้างอิง',used:[],ranked:[],support:0,diversity:0,selected:null};
+ }
+ const maxCount=Math.max(chosen.c.B,chosen.c.P,chosen.c.T);
+ const tied=['B','P','T'].filter(k=>chosen.c[k]===maxCount);
+ // If H1 counts tie, use the most recent matching occurrence among the tied outcomes as a transparent tie-break.
+ const decision=tied.length===1?tied[0]:[...chosen.valid].reverse().find(o=>tied.includes(o.after[0]))?.after[0]||tied[0];
+ return {
+  probs:chosen.dist,decision,
+  reason:`เลือก Pattern ${chosen.n} ตา (${chosen.pattern}) · พบย้อนหลัง ${chosen.total} ครั้ง · ผล H1 ที่พบมากสุด ${maxCount}/${chosen.total}`,
+  used:[chosen],ranked,support:chosen.total,diversity:chosen.shoesN,selected:chosen
+ };
+}
+async function addResult(r){
+ const s=current();if(!s)return;
+ // Resolve previous forecast before adding the new actual outcome.
+ const preds=await getAll('predictions');
+ const pending=preds.filter(p=>p.shoeId===s.id&&!p.actual);
+ if(pending.length){const p=pending[pending.length-1];p.actual=r;p.resolvedAt=Date.now();p.brier=brier(p.probs,r);p.hit=p.decision!=='WAIT'&&p.decision===r;await tx('predictions','readwrite',st=>st.put(p));}
+ s.results.push({r,at:Date.now()});await saveShoe(s);
+ // Prediction snapshot is recorded before the next actual result is known.
+ shoes=await getAll('shoes');buildPatterns();currentPred=makePrediction(scannerData());
+ await savePrediction({shoeId:s.id,shoeName:s.name,at:Date.now(),decision:currentPred.decision,probs:currentPred.probs,reason:currentPred.reason,selectedPattern:currentPred.selected?.pattern||null,selectedLength:currentPred.selected?.n||null,matchedCount:currentPred.selected?.total||0,matchedShoes:currentPred.selected?.shoesN||0,outcomeCounts:currentPred.selected?.c||null,actual:null});
+ render();
+}
+async function refresh(){shoes=await getAll('shoes');if(!shoes.length){const s={id:uid(),name:'Shoe 1',created:Date.now(),results:[]};await saveShoe(s);shoes=[s]}if(!shoes.some(s=>s.id===currentId))currentId=shoes[0].id;buildPatterns();currentPred=makePrediction(scannerData());render();await verify()}
+function render(){
+ const s=current(),seq=s?.results||[];
+ $('shoeSelect').innerHTML=shoes.map(x=>`<option value="${x.id}" ${x.id===currentId?'selected':''}>${esc(x.name)} (${x.results.length})</option>`).join('');
+ $('shoeCount').textContent=seq.length+' ตา';$('shoeTotal').textContent=shoes.length;
+ for(const r of ['B','P','T'])$('count'+r).textContent=seq.filter(x=>x.r===r).length;
+ const bead=$('bead');bead.innerHTML='';
+ seq.forEach((x,i)=>{const el=document.createElement('div');el.className='cell '+x.r;el.textContent=x.r;el.title=`ตาที่ ${i+1} · ${x.r}`;bead.appendChild(el)});
+ const p=currentPred||makePrediction(scannerData());
+ $('decision').textContent=p.decision;$('decision').className='pick '+(p.decision==='WAIT'?'wait':'');
+ $('decisionReason').textContent=p.reason;$('evidence').textContent=p.selected?`N=${p.selected.n}`:'—';$('support').textContent=p.selected?`${p.support} ครั้ง · ${p.diversity} Shoe`:'ยังไม่มีตัวอย่าง';
+ for(const r of ['B','P','T']){$('prob'+r).textContent=fmtPct(p.probs[r]);$('bar'+r).style.width=(p.probs[r]*100)+'%'}
+ renderScanner();renderPatterns();renderConsensus(p);renderLearning();
+ $('undo').disabled=!seq.length;
+}
+function renderScanner(){
+ const sc=scannerData(),el=$('scanner');if(!sc.length){el.innerHTML='<div class="muted">เพิ่มผลอย่างน้อย 3 ตาเพื่อเริ่มสแกน</div>';return}
+ el.innerHTML=sc.map(x=>`<div class="scan"><div class="row between"><b>N=${x.n}</b><span class="pill">ย้อนหลัง ${x.valid.length} พบ</span></div><code>${x.pat}</code><div class="tiny muted">H1 B ${x.c.B} · P ${x.c.P} · T ${x.c.T}</div><div class="tiny">${x.valid.length?'มีผลถัดไปครบ '+x.valid.length+' ครั้ง':'ยังไม่มีประวัติผลถัดไป'}</div></div>`).join('');
+}
+function renderPatterns(){
+ const tabs=$('lengthTabs');tabs.innerHTML='';
+ [3,4,5,6,7,8,9,10,11,15,20].forEach(n=>{const b=document.createElement('button');b.textContent=n===11?'11+':`N=${n}`;b.className='tab '+(activeN===n?'active':'');b.onclick=()=>{activeN=n;renderPatterns()};tabs.appendChild(b)});
+ const rows=[...patterns.values()].filter(x=>x.n===activeN).sort((a,b)=>b.occ.length-a.occ.length).slice(0,80);
+ $('patternCount').textContent=patterns.size+' Pattern';
+ $('patternRows').innerHTML=rows.length?rows.map(x=>{const c=outcomes(x.occ,1),c2=outcomes(x.occ,2),nS=new Set(x.occ.map(o=>o.shoeId)).size,total=c.B+c.P+c.T;const loc=x.occ.slice(0,3).map(o=>esc(o.shoeName)+' #'+(o.start+1)).join(', ');return `<tr><td><span class="muted tiny">${patternId(x.n,x.pattern)}</span><br><code>${x.pattern}</code></td><td>${x.occ.length}</td><td>${nS}</td><td>${c.B}/${c.P}/${c.T}</td><td>${c2.B}/${c2.P}/${c2.T}</td><td title="${loc}">${loc||'—'}${x.occ.length>3?' …':''}</td></tr>`}).join(''):'<tr><td colspan="6" class="muted">ยังไม่พบรูปแบบความยาวนี้</td></tr>';
+}
+function renderConsensus(p){
+ const el=$('consensusDetails');
+ if(!p.ranked?.length){el.textContent='ยังไม่พบ Pattern ย้อนหลังที่มีผล H1 ให้ใช้คาดการณ์';return}
+ el.innerHTML=p.ranked.slice(0,12).map((x,i)=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${i===0?'✓ เลือกใช้':'อันดับ '+(i+1)} · N=${x.n}</b> <code>${x.pat}</code><div class="muted tiny">พบ ${x.total} ครั้ง · ${x.shoesN} Shoe</div></div><div style="text-align:right"><b>${x.c.B}/${x.c.P}/${x.c.T}</b><div class="tiny muted">H1 B/P/T</div></div></div>`).join('')+`<p class="tiny muted">กติกา: เลือก Pattern ที่พบในอดีตมากที่สุด โดยนับเฉพาะ occurrence ที่มีผล H1 จริง จากนั้นเลือกผล H1 ที่เกิดมากที่สุดใน Pattern นั้น หากผล H1 เสมอกัน ใช้ผลจาก occurrence ล่าสุดเป็นตัวตัดสิน</p>`;
+}
+async function renderLearning(){
+ const ps=await getAll('predictions'),resolved=ps.filter(x=>x.actual),chosen=resolved.filter(x=>x.decision!=='WAIT');
+ $('tested').textContent=resolved.length;
+ $('brier').textContent=resolved.length?(resolved.reduce((a,x)=>a+(x.brier??brier(x.probs,x.actual)),0)/resolved.length).toFixed(3):'—';
+ $('hitRate').textContent=chosen.length?fmtPct(chosen.filter(x=>x.hit).length/chosen.length):'—';
+ $('waitRate').textContent=resolved.length?fmtPct(resolved.filter(x=>x.decision==='WAIT').length/resolved.length):'—';
+ $('learningRows').innerHTML=resolved.length?resolved.slice(-30).reverse().map(x=>`<tr><td>${new Date(x.resolvedAt||x.at).toLocaleTimeString('th-TH')}</td><td>${esc(x.shoeName)}</td><td>${x.selectedPattern?`<code>${esc(x.selectedPattern)}</code> <span class="muted">N=${x.selectedLength} · ${x.matchedCount}×</span>`:'—'}</td><td>${x.decision} <span class="muted">${fmtPct(Math.max(...Object.values(x.probs)))}</span></td><td><b>${x.actual}</b></td><td class="${x.decision==='WAIT'?'warn':x.hit?'good':'bad'}">${x.decision==='WAIT'?'WAIT':x.hit?'ตรง':'ไม่ตรง'}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">ยังไม่มี Prediction ที่ตรวจสอบได้</td></tr>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function verify(){
+ try{const all=await getAll('shoes'),ps=await getAll('predictions');let ok=all.every(s=>Array.isArray(s.results)&&s.results.every(x=>['B','P','T'].includes(x.r)));$('integrity').innerHTML=ok?`<span class="good">✓ ผ่าน</span> · ${all.length} Shoe · ${ps.length} Snapshot · ตรวจโครงสร้างและผลลัพธ์แล้ว`:'<span class="bad">พบข้อมูลผิดรูปแบบ</span>';$('dbStatus').textContent='IndexedDB พร้อมใช้งาน'}catch(e){$('integrity').textContent='ตรวจสอบไม่สำเร็จ: '+e.message}
+}
+document.querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>addResult(b.dataset.result)));
+$('shoeSelect').addEventListener('change',e=>{currentId=e.target.value;currentPred=makePrediction(scannerData());render()});
+$('newShoe').onclick=async()=>{const s={id:uid(),name:'Shoe '+(shoes.length+1),created:Date.now(),results:[]};await saveShoe(s);currentId=s.id;await refresh()};
+$('undo').onclick=async()=>{const s=current();if(!s?.results.length)return;s.results.pop();await saveShoe(s);await refresh()};
+$('reset').onclick=async()=>{const s=current();if(!s)return;if(!confirm('ลบผลทั้งหมดของ Shoe นี้ใช่หรือไม่?'))return;s.results=[];await saveShoe(s);await refresh()};
+$('verifyBtn').onclick=verify;
+$('exportBtn').onclick=async()=>{const data={format:'HMPI-1',exportedAt:new Date().toISOString(),shoes:await getAll('shoes'),predictions:await getAll('predictions')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hmpi-backup-'+Date.now()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='HMPI-1'||!Array.isArray(d.shoes))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');if(!confirm('นำเข้าข้อมูลและแทนที่ฐานข้อมูลปัจจุบัน?'))return;await new Promise((resolve,reject)=>{const t=db.transaction(['shoes','predictions'],'readwrite');const a=t.objectStore('shoes'),b=t.objectStore('predictions');a.clear();b.clear();d.shoes.forEach(x=>a.put(x));(d.predictions||[]).forEach(x=>{const y={...x};delete y.id;b.add(y)});t.oncomplete=resolve;t.onerror=()=>reject(t.error)});currentId=null;await refresh();alert('นำเข้าข้อมูลสำเร็จ')}catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}e.target.value=''};
+(async()=>{try{db=await openDB();$('dbStatus').textContent='IndexedDB พร้อมใช้งาน';await refresh();}catch(e){$('dbStatus').textContent='ไม่สามารถเปิด IndexedDB';$('integrity').textContent=e.message;alert('เบราว์เซอร์ไม่อนุญาตให้ใช้ IndexedDB กรุณาเปิดผ่านเบราว์เซอร์ปกติหรือ localhost')}})();
+})();
+</script>
+</body></html>

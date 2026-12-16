@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<title>Baccarat AI Context Intelligence v11 — Cross-Room Learning System</title>
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--panel2:#16243a;--line:#263751;--muted:#9aabc2;--text:#eef4ff;--blue:#3994ff;--red:#ff6878;--green:#46d6a0;--gold:#f3c66b;--shadow:0 16px 42px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(45,104,170,.18),transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;line-height:1.48}button{font:inherit;cursor:pointer}.app{max-width:1180px;margin:0 auto;padding:22px 16px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1d79c9,#24427a);box-shadow:0 8px 22px #0005;font-weight:900;font-size:18px}.eyebrow{font-size:11px;letter-spacing:.13em;color:#7f9abc;text-transform:uppercase}.brand h1{font-size:20px;line-height:1.2;margin:2px 0 0}.save-state{font-size:12px;color:var(--green);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #46d6a080}.panel{background:linear-gradient(180deg,rgba(21,35,56,.98),rgba(15,27,44,.98));border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.top-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:14px;font-weight:750}.section-title small{color:var(--muted);font-size:11px;font-weight:500}.pred-main{display:flex;align-items:center;gap:14px}.forecast-token{width:70px;height:70px;flex:0 0 70px;border-radius:20px;display:grid;place-items:center;font-size:34px;font-weight:900;border:1px solid var(--line);background:var(--panel2)}.forecast-token.p{background:linear-gradient(145deg,#1a5b9b,#153c68);border-color:#367fc0}.forecast-token.b{background:linear-gradient(145deg,#923744,#552632);border-color:#c65b68}.forecast-token.none{color:var(--gold)}.forecast-copy{min-width:0}.forecast-copy .label{font-size:12px;color:var(--muted)}.forecast-copy h2{font-size:23px;margin:2px 0 3px}.forecast-copy p{margin:0;color:#a9b9ce;font-size:12px}.prob-wrap{margin-top:17px}.prob-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:9px 0 5px}.prob-line strong{font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:99px;background:#0a1321;overflow:hidden;border:1px solid #243650;display:flex}.bar .pfill{height:100%;background:linear-gradient(90deg,#1e6ab0,#51a8ff)}.bar .bfill{height:100%;background:linear-gradient(90deg,#a33d4d,#ff7885)}.signal{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1px solid #3d506b;background:#14243a;color:#c3d0e2;padding:5px 9px;border-radius:99px;font-size:11px}.signal.good{border-color:#286d59;background:#102b29;color:#8de5c2}.signal.warn{border-color:#665337;background:#2a2419;color:#f0d59d}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:rgba(7,15,27,.42);border:1px solid #263750;border-radius:13px;padding:12px;min-width:0}.stat .num{font-size:23px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stat .cap{font-size:11px;color:var(--muted);margin-top:2px}.ptext{color:#69b5ff}.btext{color:#ff8994}.gtext{color:var(--green)}.controls{display:grid;grid-template-columns:1fr 1fr auto auto auto;gap:10px;margin:14px 0}.entry-btn{min-height:68px;border-radius:15px;border:1px solid transparent;color:white;font-weight:850;font-size:22px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .12s,filter .12s}.entry-btn span{display:block;text-align:left}.entry-btn small{display:block;font-size:11px;font-weight:550;opacity:.82}.entry-btn:active,.action-btn:active{transform:scale(.98)}.entry-btn.pbtn{background:linear-gradient(145deg,#267ecb,#16528c);box-shadow:0 8px 24px #1260a333}.entry-btn.bbtn{background:linear-gradient(145deg,#d14e60,#87313f);box-shadow:0 8px 24px #a2324233}.entry-btn:focus-visible,.action-btn:focus-visible{outline:3px solid #f3c66b;outline-offset:2px}.action-btn{border:1px solid #344963;border-radius:13px;background:#192941;color:#dce7f7;padding:0 16px;min-height:56px;font-size:13px;font-weight:700}.action-btn.danger{border-color:#673744;color:#ff9aa4;background:#281b2a}.action-btn:disabled{opacity:.38;cursor:not-allowed}.history-panel{margin-bottom:14px}.history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.history-head .section-title{margin:0}.legend{display:flex;gap:10px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.legend .lp{background:var(--blue)}.legend .lb{background:var(--red)}.history-scroll{overflow-x:auto;padding-bottom:5px}.history-columns{display:flex;align-items:flex-start;gap:9px;min-height:246px;width:max-content;min-width:100%}.history-col{width:53px;display:grid;grid-template-rows:repeat(6,34px);gap:7px;padding:7px;border:1px solid #263750;background:rgba(6,14,25,.3);border-radius:12px}.cell{width:37px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px dashed #33445d;color:#60738d;font-size:11px}.cell.filled{border:1px solid transparent;color:#fff;font-size:16px;font-weight:850;box-shadow:inset 0 1px 0 #ffffff20}.cell.filled.p{background:linear-gradient(145deg,#267ecb,#164a7c)}.cell.filled.b{background:linear-gradient(145deg,#c94d5e,#79313e)}.col-number{text-align:center;color:#627792;font-size:9px;margin-top:-2px}.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.analysis-list{display:grid;gap:9px}.analysis-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #24344c;padding:7px 0;font-size:12px}.analysis-row:last-child{border-bottom:0}.analysis-row span:first-child{color:var(--muted)}.analysis-row strong{text-align:right;font-variant-numeric:tabular-nums}.expert{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:8px;margin:9px 0;font-size:11px}.expert .name{color:#bac8dc}.expert .track{height:7px;background:#091422;border-radius:99px;overflow:hidden}.expert .track i{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#2f80c7,#64d6bb)}.expert .weight{text-align:right;color:#eff5ff;font-variant-numeric:tabular-nums}.muted-note{font-size:11px;color:#8fa1b9;line-height:1.65;margin:10px 0 0}.notice{border:1px solid #665337;background:rgba(105,78,31,.16);border-radius:13px;padding:12px 14px;color:#e5d5af;font-size:11px;line-height:1.65;margin-top:14px}.notice strong{color:#f6d98f}.tools-row{display:flex;flex-wrap:wrap;gap:8px}.tools-row .action-btn{min-height:42px}.footer{color:#687d99;text-align:center;font-size:10px;margin:20px 0 0}.metric-good{color:#76e0b5}.metric-warn{color:#f2d28c}.metric-bad{color:#ff9aa4}.mini-table{width:100%;border-collapse:collapse;font-size:11px}.mini-table th,.mini-table td{text-align:left;padding:8px 6px;border-bottom:1px solid #263750}.mini-table th{color:#91a5bf;font-weight:600}.mini-table td:last-child,.mini-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}.bar-track{height:8px;background:#091422;border-radius:99px;overflow:hidden}.bar-track i{height:100%;display:block;background:linear-gradient(90deg,#287fc6,#52c7a1);border-radius:99px}.tag{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #344963;border-radius:99px;font-size:10px;color:#b9c8dc}.tag.good{border-color:#286d59;color:#8de5c2;background:#102b29}.tag.warn{border-color:#665337;color:#f0d59d;background:#2a2419}.tag.bad{border-color:#673744;color:#ff9aa4;background:#281b2a}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subpanel{background:rgba(7,15,27,.32);border:1px solid #263750;border-radius:13px;padding:12px}.subpanel h3{font-size:12px;margin:0 0 8px}.subpanel p{font-size:11px;color:var(--muted);margin:5px 0}.disclaimer{margin-top:12px;font-size:10px;color:#8498b2;line-height:1.6}.case-table-wrap{overflow-x:auto}.case-evidence{font-size:11px;color:#a9b9ce;line-height:1.7;margin:8px 0 12px}.field-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;font-size:11px;color:#a9b9ce}.field input,.field select{min-width:0;width:100%;border:1px solid #344963;border-radius:10px;background:#091422;color:#eef4ff;padding:10px 11px;font:inherit;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:#3994ff;box-shadow:0 0 0 2px #3994ff25}.holdout-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.holdout-metrics .stat .num{font-size:20px}.inline-note{font-size:11px;color:#91a5bf;margin:8px 0 0;line-height:1.65}.state-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}@media(max-width:760px){.field-grid{grid-template-columns:1fr 1fr}.holdout-metrics{grid-template-columns:1fr 1fr}}@media(max-width:390px){.field-grid,.holdout-metrics{grid-template-columns:1fr}}
+@media(max-width:760px){.app{padding:16px 12px 34px}.top-grid,.lower-grid{grid-template-columns:1fr}.top-grid{gap:10px}.panel{padding:14px}.controls{grid-template-columns:1fr 1fr;gap:8px}.entry-btn{min-height:64px}.action-btn{min-height:46px}.history-columns{min-height:240px}.stats{gap:7px}.stat{padding:10px}.stat .num{font-size:21px}.brand h1{font-size:18px}.save-state{font-size:10px}.expert{grid-template-columns:118px 1fr 40px}.split{grid-template-columns:1fr}}
+@media(max-width:370px){.save-state{display:none}.forecast-token{width:60px;height:60px;flex-basis:60px}.forecast-copy h2{font-size:20px}.stat .num{font-size:19px}.expert{grid-template-columns:105px 1fr 38px}}
+</style>
+
+<style id="v11-learning-styles">
+.v11-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v11-metric{background:rgba(7,15,27,.42);border:1px solid #263750;border-radius:12px;padding:12px;min-width:0}.v11-metric h3{font-size:12px;margin:0 0 6px;color:#dbe7f8}.v11-metric strong{display:block;font-size:16px;margin:2px 0;color:#f2f6ff}.v11-metric p{font-size:11px;color:#9aabc2;margin:4px 0 0;line-height:1.6}.v11-audit-wrap{overflow-x:auto;margin-top:10px}.v11-audit{width:100%;border-collapse:collapse;font-size:11px;min-width:700px}.v11-audit th,.v11-audit td{padding:8px 7px;border-bottom:1px solid #263750;text-align:left;vertical-align:top}.v11-audit th{color:#91a5bf;font-weight:650}.v11-audit td:last-child{white-space:normal;min-width:300px}.v11-state{display:inline-flex;padding:3px 7px;border-radius:99px;border:1px solid #344963;color:#cbd8e9;font-size:10px}.v11-state.good{border-color:#286d59;color:#8de5c2;background:#102b29}.v11-state.warn{border-color:#665337;color:#f0d59d;background:#2a2419}.v11-state.bad{border-color:#673744;color:#ff9aa4;background:#281b2a}@media(max-width:760px){.v11-grid{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">AI+</div><div><div class="eyebrow">Prequential · Adaptive · Auditable</div><h1>Baccarat AI · P/B Cross-Room Learning v11</h1></div></div><div class="save-state"><i class="dot"></i><span id="saveStatus">กำลังตรวจสอบข้อมูล</span></div></header>
+
+<section class="top-grid">
+ <div class="panel">
+  <div class="section-title"><span>ผลวิเคราะห์และคาดการณ์</span><small id="sampleLabel">ข้อมูล 0 ตา</small></div>
+  <div class="pred-main"><div class="forecast-token none" id="forecastToken">—</div><div class="forecast-copy"><div class="label">เทียบเหตุการณ์ในอดีตที่ใกล้เคียง · ไม่ใช่ผลที่รับประกัน</div><h2 id="forecastTitle">รอข้อมูลแรก</h2><p id="forecastSubtitle">บันทึกผลจริงเพื่อเริ่มวิเคราะห์แบบลำดับเวลา</p></div></div>
+  <div class="prob-wrap"><div class="prob-line"><span class="ptext">P · Player</span><strong id="pPercent">50.0%</strong></div><div class="bar"><div class="pfill" id="pBar" style="width:50%"></div><div class="bfill" id="bBar" style="width:50%"></div></div><div class="prob-line"><span class="btext">B · Banker</span><strong id="bPercent">50.0%</strong></div></div>
+  <div class="signal warn" id="signalTag">● ยังไม่มีข้อมูลสำหรับวิเคราะห์</div>
+  <p class="inline-note" id="adaptiveDecisionDetail">นโยบายอัจฉริยะจะปรับเทียบคำทาย เรียนรู้จากกรณีคล้าย และงดเลือกเมื่อหลักฐานไม่พอ</p>
+ </div>
+ <div class="panel"><div class="section-title"><span>ภาพรวมสถิติ</span><small>จากผลที่บันทึก</small></div><div class="stats">
+  <div class="stat"><div class="num" id="totalCount">0</div><div class="cap">จำนวนตาทั้งหมด</div></div><div class="stat"><div class="num ptext" id="pCount">0</div><div class="cap">Player (P)</div></div><div class="stat"><div class="num btext" id="bCount">0</div><div class="cap">Banker (B)</div></div>
+  <div class="stat"><div class="num" id="accuracy">—</div><div class="cap">อัตราถูกของคำทายแบบเลือกฝั่ง</div></div><div class="stat"><div class="num" id="evaluatedCount">0</div><div class="cap">จำนวนผลที่ประเมิน Brier (1,000 ล่าสุด)</div></div><div class="stat"><div class="num" id="wrongCount">0</div><div class="cap">คำทายเลือกฝั่งที่ผิด</div></div><div class="stat"><div class="num" id="currentStreak">—</div><div class="cap">ชุดผลปัจจุบัน (บรรยายเท่านั้น)</div></div><div class="stat"><div class="num" id="brierScore">—</div><div class="cap">Brier score (1,000 ล่าสุด)</div></div><div class="stat"><div class="num" id="vsBaseline">—</div><div class="cap">เทียบฐาน 50/50</div></div>
+ </div></div>
+</section>
+
+<section class="controls" aria-label="ปุ่มบันทึกผล"><button class="entry-btn pbtn" id="addP" aria-label="บันทึก Player P">P <span>Player<small>บันทึกผล P</small></span></button><button class="entry-btn bbtn" id="addB" aria-label="บันทึก Banker B">B <span>Banker<small>บันทึกผล B</small></span></button><button class="action-btn" id="undoBtn" disabled>↶ ย้อนกลับ</button><button class="action-btn" id="newRoomBtn">＋ เริ่มห้องใหม่</button><button class="action-btn danger" id="resetBtn">ล้างทุกห้อง</button></section>
+
+<section class="panel history-panel"><div class="history-head"><div class="section-title"><span>ตารางบันทึกประวัติ P / B · แยกตามห้อง</span><small><span id="roomStatus">ห้อง ROOM-1 · 0/60 ตา</span> · <span id="columnLabel">1 คอลัมน์ = 6 ผล</span></small></div>
+ <p class="muted-note" id="roomAnalysisStatus">แต่ละห้องวิเคราะห์แยกกัน · เก็บข้อมูลห้องเก่าไว้เป็นประสบการณ์สำหรับห้องใหม่</p><div class="legend"><span><i class="lp"></i>P</span><span><i class="lb"></i>B</span></div></div><div class="history-scroll" id="historyScroll"><div class="history-columns" id="historyColumns"></div></div><p class="muted-note">บันทึกจากบนลงล่างจนครบ 6 ผล แล้วเริ่มคอลัมน์ใหม่ทางขวา · เลื่อนแนวนอนเพื่อดูประวัติ</p></section>
+
+<!-- Legacy Shoe controls are retained off-screen only for backward-compatible data parsing. The active engine is P/B-history-only. -->
+<div id="legacyShoeCompatibility" hidden aria-hidden="true">
+ <input id="shoeIdInput" type="text" value="Shoe-1">
+ <select id="shoeDecksInput"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8" selected>8</option></select>
+ <input id="playerCardsInput" type="text"><input id="bankerCardsInput" type="text">
+ <input id="removedCardsInput" type="text"><button id="addRemovedCardsBtn" type="button"></button>
+ <input id="shoeCompleteInput" type="checkbox">
+ <p id="shoeStatus"></p><p id="shoeExactStatus"></p>
+ <button id="addTieCardsBtn" type="button"></button>
+</div>
+
+<section class="lower-grid">
+ <div class="panel"><div class="section-title"><span>วิเคราะห์รูปแบบและการเปลี่ยนแปลง</span><small>อธิบายข้อมูล ไม่ฟันธงผลสุ่ม</small></div><div class="analysis-list" id="analysisList"></div><p class="muted-note" id="patternSummary">เมื่อมีข้อมูล ระบบจะค้นหาเหตุการณ์ในอดีตที่มีโครงสร้างใกล้เคียง และเทียบผลที่เกิดตามมา</p></div>
+ <div class="panel"><div class="section-title"><span>น้ำหนักโมเดลค้นหาเหตุการณ์คล้ายกัน</span><small>อัปเดตจากคำทายก่อนเห็นผลจริง</small></div><div id="expertWeights"></div><p class="muted-note" id="learningSummary">น้ำหนักอิงคะแนน Brier แบบลดความผันผวนและใช้เฉพาะผลทดสอบตามลำดับเวลา</p></div>
+</section>
+
+<section class="panel" style="margin-bottom:14px"><div class="section-title"><span>เหตุการณ์ในอดีตที่ใกล้เคียง</span><small>Case-Based Retrieval · เปรียบเทียบหลายเหตุการณ์</small></div><p class="muted-note" id="caseEvidence">เมื่อมีข้อมูล ระบบจะค้นหาเหตุการณ์ในอดีตที่มีบริบทคล้ายกันและตรวจสอบผลที่เกิดตามมา</p><div id="similarCases"></div><p class="muted-note">ระบบไม่ใช้เพียงการนับว่า P หรือ B ออกมากกว่า แต่ใช้ความคล้ายของลำดับ การสลับผล โครงสร้างช่วงท้าย และการเรียนรู้จากคำทายผิดในกรณีใกล้เคียง</p></section>
+
+<section class="panel" style="margin-bottom:14px"><div class="section-title"><span>ค้นพบและทดสอบกฎวิเคราะห์ใหม่อัตโนมัติ</span><small>Automated Rule Discovery · Chronological Holdout</small></div>
+ <div class="split">
+  <div class="subpanel"><h3>สถานะการค้นพบกฎ</h3><p id="discoveryStatus">ใช้ข้อมูลสะสมจากหลายห้อง ก่อนเริ่มสร้างและทดสอบกฎ</p><p id="discoveryDetail">ระบบจะสร้างชุดกฎจากน้ำหนักคุณลักษณะหลายแบบ แล้วทดสอบตามลำดับเวลา</p></div>
+  <div class="subpanel"><h3>กฎที่ดีที่สุดจากการค้นหา</h3><p id="bestRuleName">ยังไม่มีผลการค้นหา</p><p id="bestRuleScore">Training / Holdout: —</p><p id="activeRuleStatus">กฎที่ใช้จริง: ยังไม่มีกฎที่ผ่านเกณฑ์</p></div>
+ </div>
+ <div class="tools-row" style="margin-top:12px"><button class="action-btn" id="discoverBtn">⟳ ค้นหาและทดสอบกฎใหม่ตอนนี้</button></div>
+ <div style="overflow-x:auto;margin-top:12px"><table class="mini-table"><thead><tr><th>กลุ่มคุณลักษณะ</th><th>หน้าต่าง</th><th>กำลังความคล้าย</th><th>Train Brier</th><th>Holdout Brier</th></tr></thead><tbody id="strategyRows"><tr><td colspan="5">ยังไม่มีข้อมูลเพียงพอ</td></tr></tbody></table></div>
+ <p class="disclaimer">กฎที่ค้นพบเป็นการผสมและปรับน้ำหนักคุณลักษณะจากชุดกฎที่กำหนดไว้ ระบบจะเปิดใช้กฎใหม่ต่อเมื่อผ่านข้อมูล holdout ที่เกิดภายหลังช่วงค้นหาเท่านั้น ไม่ได้สร้างความสามารถทำนายผลสุ่มโดยอัตโนมัติ</p>
+</section>
+
+<section class="panel" style="margin-bottom:14px"><div class="section-title"><span>Context Intelligence · การปรับตัวตามสภาวะ</span><small>Regime · Dynamic Features · Memory</small></div><div class="split"><div class="subpanel"><h3>สภาวะข้อมูลปัจจุบัน</h3><p id="regimeStatus">รอข้อมูล</p><p id="regimeDetail">ระบบจะเลือกน้ำหนักโมเดลจากผลงานในสภาวะคล้ายกัน</p></div><div class="subpanel"><h3>การเรียนรู้น้ำหนักคุณลักษณะ</h3><p id="featureLearningStatus">รอข้อมูล</p><p id="featureLearningDetail">ค้นหาส่วนผสมคุณลักษณะที่ทำผลงานดีในข้อมูลตามลำดับเวลา</p></div></div><div class="tools-row" style="margin-top:10px"><button class="action-btn" id="relearnBtn">⟳ เรียนรู้น้ำหนักและกฎใหม่</button><button class="action-btn" id="memoryBtn">ตรวจสอบคลังความจำ</button></div><p class="muted-note" id="memoryStatus">คลังประวัติหลักเก็บในเบราว์เซอร์ และสำรองลง IndexedDB เมื่อรองรับ</p></section>
+
+
+<section class="panel" id="v11LearningPanel" style="margin-bottom:14px">
+ <div class="section-title"><span>ระบบเรียนรู้ v11 · หลักฐานจากข้อมูลจริง</span><small>Cross-Room · Mistake Memory · Drift · Challenge · Audit</small></div>
+ <div class="v11-grid">
+  <div class="v11-metric"><h3>1 · Cross-Room Knowledge Bank</h3><strong id="v11BankHeadline">กำลังสร้างคลังความรู้</strong><p id="v11BankDetail">ค้นหาบริบทที่คล้ายกันจากห้องก่อนหน้า โดยไม่ต่อชุดลำดับ P/B ข้ามห้อง และจำกัดจำนวนตัวอย่างต่อห้อง</p></div>
+  <div class="v11-metric"><h3>2 · Mistake Memory</h3><strong id="v11MistakeHeadline">กำลังจัดหมวดความผิดพลาด</strong><p id="v11MistakeDetail">บันทึกตาที่คำทายผิดจากห้องก่อนหน้า พร้อมบริบท ความน่าจะเป็น และ residual เพื่อใช้เป็นบทเรียนอย่างระมัดระวัง</p></div>
+  <div class="v11-metric"><h3>3 · Context Change Detection</h3><strong id="v11ContextHeadline">รอข้อมูลในห้อง</strong><p id="v11ContextDetail">เทียบช่วงล่าสุดกับช่วงก่อนหน้าและความคล้ายกับคลังเดิม เมื่อบริบทต่าง ระบบจะลดน้ำหนักบทเรียนเก่า</p></div>
+  <div class="v11-metric"><h3>4 · Strategy Challenge</h3><strong id="v11ChallengeHeadline">ยังไม่มีชุดแข่งขัน</strong><p id="v11ChallengeDetail">ท้าทายโมเดลเดิมด้วยการผสมโมเดลตามผลงานที่ทราบก่อนแต่ละตาเท่านั้น และเลื่อนใช้ได้เมื่อผ่านเกณฑ์ข้อมูลนอกตัวอย่าง</p></div>
+ </div>
+ <div class="section-title" style="margin-top:16px"><span>5 · Learning Audit</span><small>แสดงว่าระบบเรียนรู้อะไรและผลเป็นอย่างไร</small></div>
+ <p class="muted-note" id="v11AuditSummary">ประวัติจากรุ่นก่อนจะไม่ถูกเขียนคำทายย้อนหลังใหม่โดยอัตโนมัติ ส่วนคำทายใหม่จะบันทึกภาพการเรียนรู้ไว้ตรวจสอบได้</p>
+ <div class="v11-audit-wrap"><table class="v11-audit"><thead><tr><th>ห้อง / ตา</th><th>คำทาย → ผลจริง</th><th>สถานะ</th><th>สิ่งที่ระบบใช้ / ปรับ</th></tr></thead><tbody id="v11AuditRows"><tr><td colspan="4">ยังไม่มีข้อมูลการตรวจสอบ</td></tr></tbody></table></div>
+ <p class="disclaimer">การค้นหากรณีคล้าย การจดจำข้อผิดพลาด และการทดสอบแข่งขันเป็นการปรับความน่าจะเป็นจากข้อมูลย้อนหลังเท่านั้น ไม่ทำให้ผล Baccarat ที่สุ่มอิสระทำนายได้แน่นอน การผ่านเกณฑ์ในอดีตไม่รับประกันผลในห้องถัดไป</p>
+</section>
+
+<section class="panel" style="margin-bottom:14px" aria-label="การทดสอบล่วงหน้าแบบล็อกโมเดล">
+ <div class="section-title"><span>ทดสอบจริงกับข้อมูลใหม่ที่ยังไม่เคยเห็น</span><small>Frozen walk-forward · 20 ตาถัดไป</small></div>
+ <div class="split">
+  <div class="subpanel"><h3>การทดสอบชุดใหม่</h3><p id="holdoutStatus">ต้องมีข้อมูลฝึกสะสมอย่างน้อย 40 ตา (รวมหลายห้องได้) ก่อนเริ่มทดสอบนำร่อง 20 ตา</p><p id="holdoutDetail">ระหว่างทดสอบ ระบบจะตรึงน้ำหนักและคลังกฎ/กรณีฝึกไว้ ไม่ใช้ผลของ 20 ตานี้ไปปรับโมเดลจนจบชุด</p></div>
+  <div class="subpanel"><h3>ผลทดสอบนอกตัวอย่าง</h3><p id="holdoutResult">ยังไม่มีชุดทดสอบใหม่</p><p id="holdoutInterval">ช่วงความไม่แน่นอน: —</p></div>
+ </div>
+ <div class="holdout-metrics">
+  <div class="stat"><div class="num" id="holdoutProgress">0/20</div><div class="cap">จำนวนตาที่ทดสอบแล้ว</div></div>
+  <div class="stat"><div class="num" id="holdoutBrier">—</div><div class="cap">Brier ของโมเดลที่ล็อก</div></div>
+  <div class="stat"><div class="num" id="holdoutBaseBrier">—</div><div class="cap">Brier ฐานจากชุดฝึก</div></div>
+  <div class="stat"><div class="num" id="holdoutCorrect">—</div><div class="cap">ถูก / คำทายที่เลือกฝั่ง</div></div>
+ </div>
+ <div class="state-actions"><button class="action-btn" id="startHoldoutBtn">▶ เริ่มทดสอบนำร่อง 20 ตา</button><button class="action-btn danger" id="cancelHoldoutBtn" disabled>ยกเลิกชุดทดสอบ</button></div>
+ <p class="disclaimer">การทดสอบนำร่อง 20 ตาใช้ตรวจการทำงานเบื้องต้นเท่านั้น ยังไม่พอพิสูจน์ความได้เปรียบทางสถิติ ต้องสะสมผลทดสอบจากหลายห้องเพิ่มเติม</p>
+</section>
+
+<section class="panel" style="margin-bottom:14px"><div class="section-title"><span>ตรวจสอบคุณภาพการคาดการณ์รวมทุกห้อง</span><small>Walk-forward / Out-of-sample</small></div><div class="split">
+ <div class="subpanel"><h3>ผลเทียบการเดา 50/50</h3><p id="qualityStatus">ยังไม่มีข้อมูลเพียงพอสำหรับประเมิน</p><p id="qualityInterval">ช่วงความไม่แน่นอน: —</p><p id="logLossText">Log loss: —</p></div>
+ <div class="subpanel"><h3>การตรวจจับ distribution shift</h3><p id="shiftStatus">รอข้อมูล</p><p id="shiftDetail">ต้องมีข้อมูลในช่วงล่าสุดและช่วงก่อนหน้าอย่างเพียงพอ</p></div>
+ </div><div style="overflow-x:auto;margin-top:12px"><table class="mini-table"><thead><tr><th>โมเดล</th><th>จำนวนตัวอย่าง</th><th>Brier score</th><th>เทียบฐาน 0.25</th></tr></thead><tbody id="modelScoreRows"><tr><td colspan="4">ยังไม่มีข้อมูล</td></tr></tbody></table></div><div class="subpanel" style="margin-top:12px"><h3>วินิจฉัยคำทายผิดแยกตามสภาวะ</h3><p id="errorDiagnosisSummary">ต้องมีตัวอย่างในแต่ละสภาวะเพียงพอก่อนแยกได้ว่าโมเดลไม่เหมาะกับบริบทหรือยังไม่พบสัญญาณที่เสถียร</p><div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>สภาวะ</th><th>จำนวน</th><th>Brier โมเดลรวม</th><th>โมเดลเดี่ยวที่ดีที่สุด</th><th>ข้อสังเกต</th></tr></thead><tbody id="errorDiagnosisRows"><tr><td colspan="5">ยังไม่มีข้อมูลพอ</td></tr></tbody></table></div><p class="inline-note">การวินิจฉัยเป็นสมมติฐานจากผลทดสอบตามลำดับเวลา ไม่สามารถพิสูจน์สาเหตุของผลสุ่มจากคำทายผิดเพียงครั้งเดียว</p></div><p class="disclaimer">ค่าความต่างและช่วงความไม่แน่นอนเป็นสถิติเชิงประมาณจากข้อมูลที่บันทึก ไม่ใช่การรับรองความได้เปรียบทางคณิตศาสตร์ และอาจไม่น่าเชื่อถือเมื่อข้อมูลมีการพึ่งพากันหรือมีจำนวนตัวอย่างน้อย</p></section>
+
+<section class="panel"><div class="section-title"><span>สำรองและจัดการข้อมูล</span><small>เก็บในเบราว์เซอร์ของอุปกรณ์นี้</small></div><div class="tools-row"><button class="action-btn" id="exportBtn">↓ สำรองข้อมูล JSON</button><button class="action-btn" id="importBtn">↑ นำเข้าข้อมูลสำรอง</button><input type="file" id="importFile" accept="application/json,.json" hidden><button class="action-btn" id="copyBtn">คัดลอกผล P/B</button><button class="action-btn" id="rebuildBtn">⟳ ประมวลผลใหม่จากประวัติ</button></div><div class="notice"><strong>ข้อจำกัดสำคัญ:</strong> เมื่อมีเพียงประวัติ P/B ระบบไม่สามารถรู้ไพ่ที่ถูกใช้ไปหรือไพ่ที่เหลือ และไม่สามารถอนุมานผลรอบหน้าได้อย่างน่าเชื่อถือในเกม RNG ที่แต่ละรอบสุ่มอิสระ การค้นหาเหตุการณ์คล้ายกันช่วยเปรียบเทียบกรณีที่ผ่านมา แต่ไม่เปลี่ยนความสุ่มให้กลายเป็นรูปแบบที่ทำนายได้ ระบบจะไม่อ้างว่าเก่งขึ้น หากผลทดสอบนอกตัวอย่างไม่ดีกว่าฐาน 50/50 อย่างมีหลักฐาน</div><p class="muted-note">ข้อมูลไม่ถูกส่งออกอินเทอร์เน็ต · ควรดาวน์โหลดไฟล์สำรองเป็นระยะ · การล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนอุปกรณ์อาจทำให้ข้อมูลหาย</p></section>
+<div class="footer">Baccarat AI Context Intelligence v11 · Cross-Room Knowledge Bank · Mistake Memory · Context Change Detection · Strategy Challenge · Learning Audit · P/B-only</div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const STORAGE_KEY='baccarat-ai-casebased-v5';
+const LEGACY_KEYS=['baccarat-ai-casebased-v4','baccarat-ai-casebased-v3','baccarat-ai-adaptive-v2','baccarat-ai-adaptive-v1'];
+const MAX_ENTRIES=20000;
+const $=id=>document.getElementById(id);
+const MODEL_KEYS=['base','case6','case10','case16','rich','shoe','shoeExact','discovered']; // fixed legacy storage layout
+const ACTIVE_MODEL_KEYS=['base','case6','case10','case16','rich','discovered']; // active P/B-only prediction ensemble
+const CASE_WINDOWS={case6:6,case10:10,case16:16};
+const MODEL_NAMES={base:'ฐานอ้างอิง 50/50',case6:'เหตุการณ์คล้ายกัน · 6 ตา',case10:'เหตุการณ์คล้ายกัน · 10 ตา',case16:'เหตุการณ์คล้ายกัน · 16 ตา',rich:'คุณลักษณะเชิงโครงสร้าง',shoe:'บริบทไพ่คงเหลือใน Shoe',shoeExact:'คำนวณไพ่คงเหลือจริง · Punto Banco',discovered:'กฎค้นพบอัตโนมัติ'};
+const MODEL_COLORS={base:'#7188a6',case6:'#3994ff',case10:'#46d6a0',case16:'#b18be8',rich:'#d18be8',shoe:'#e8a85b',shoeExact:'#62c9d4',discovered:'#f3c66b'};
+const MAX_CASE_CANDIDATES=420;
+const RECENT_CASE_CANDIDATES=280;
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const pct=n=>(n*100).toFixed(1)+'%';
+let entries=[];
+let historyRenderedCount=-1;
+let discoveryState=null;
+let lastDiscoveryLength=-1;
+let suppressDiscovery=false;
+const DISCOVERY_REFRESH_EVERY=40;
+const FEATURE_PROFILES=buildFeatureProfiles();
+
+function safeTime(value){return typeof value==='string' && !Number.isNaN(Date.parse(value)) ? value : new Date().toISOString();}
+function rawResultsFrom(parsed){const list=Array.isArray(parsed)?parsed:parsed&&Array.isArray(parsed.entries)?parsed.entries:null;if(!list)throw new Error('ไม่พบรายการประวัติ');if(list.length>MAX_ENTRIES)throw new Error('รองรับสูงสุด '+MAX_ENTRIES+' ตาต่อชุดข้อมูล');if(!list.every(x=>x&& ((x.result==='P'||x.result==='B')||(Array.isArray(x)&&(x[0]==='P'||x[0]==='B')))))throw new Error('พบผลที่ไม่ใช่ P หรือ B');return list.map(x=>({result:Array.isArray(x)?x[0]:x.result,timestamp:safeTime(Array.isArray(x)?x[1]:x.timestamp)}));}
+function decodeStored(parsed){
+ if(!parsed||parsed.version!==4||!Array.isArray(parsed.entries))return null;
+ const decoded=[];
+ for(const row of parsed.entries){
+  if(!row||!Array.isArray(row)||row.length<6||(row[0]!=='P'&&row[0]!=='B')||!Array.isArray(row[4])||!Array.isArray(row[5]))return null;
+  const models={};MODEL_KEYS.forEach((key,i)=>{models[key]=Number(row[4][i]);});
+  if(!MODEL_KEYS.every(key=>Number.isFinite(models[key]))||!Number.isFinite(Number(row[3])))return null;
+  const caseFeatures={};Object.keys(CASE_WINDOWS).forEach((key,i)=>{const v=row[5][i];caseFeatures[key]=Array.isArray(v)&&v.every(Number.isFinite)?v:null;});
+  decoded.push({result:row[0],timestamp:safeTime(row[1]),predicted:row[2]==='P'||row[2]==='B'?row[2]:null,pB:clamp(Number(row[3]),0,1),pP:1-clamp(Number(row[3]),0,1),models,caseFeatures,strategyId:typeof row[6]==='string'&&row[6]?row[6]:null});
+ }
+ return decoded;
+}
+function getStored(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);const decoded=decodeStored(parsed);if(decoded)return decoded;return replay(rawResultsFrom(parsed));}}
+ catch(e){try{$('saveStatus').textContent='อ่านข้อมูลเดิมไม่สำเร็จ';}catch(_){}}
+ for(const oldKey of LEGACY_KEYS){
+  try{const old=localStorage.getItem(oldKey);if(old){const migrated=replay(rawResultsFrom(JSON.parse(old)));entries=migrated;persist();return migrated;}}
+  catch(e){try{$('saveStatus').textContent='ข้อมูลเดิมเสียหาย · โปรดนำเข้าไฟล์สำรอง';}catch(_){}}
+ }
+ return [];
+}
+function persist(){try{const compact=entries.map(e=>[e.result,e.timestamp,e.predicted||'',Number(e.pB.toFixed(6)),MODEL_KEYS.map(key=>Number(e.models[key].toFixed(6))),Object.keys(CASE_WINDOWS).map(key=>e.caseFeatures&&e.caseFeatures[key]||null),e.strategyId||'']);localStorage.setItem(STORAGE_KEY,JSON.stringify({app:'Baccarat AI Context Intelligence',version:4,updatedAt:new Date().toISOString(),entries:compact}));$('saveStatus').textContent='บันทึกในอุปกรณ์นี้แล้ว';}catch(e){$('saveStatus').textContent='บันทึกไม่สำเร็จ · โปรดสำรอง JSON';}}
+function countB(a){let n=0;for(const x of a)if(x==='B')n++;return n;}
+// Case-based reasoning: compare the current situation with earlier contexts,
+// then learn from the actual next result and the model's past errors in those cases.
+function extractCaseFeatures(seq,windowSize){
+ if(seq.length<windowSize)return null;
+ const a=seq.slice(-windowSize);let b=0,changes=0,currentRun=1,maxRun=1;
+ const trans=[0,0,0,0];
+ for(let i=0;i<a.length;i++){
+  if(a[i]==='B')b++;
+  if(i>0){if(a[i]!==a[i-1]){changes++;currentRun=1;}else currentRun++;maxRun=Math.max(maxRun,currentRun);}
+ }
+ for(let i=1;i<a.length;i++){
+  const code=(a[i-1]==='P'?0:2)+(a[i]==='P'?0:1);trans[code]++;
+ }
+ const tn=Math.max(1,a.length-1);for(let i=0;i<4;i++)trans[i]/=tn;
+ const tail=a.slice(-4).map(x=>x==='B'?1:0);while(tail.length<4)tail.unshift(0);
+ return [b/a.length,changes/tn,currentRun/a.length,maxRun/a.length,...trans,...tail];
+}
+function normalizeWeights(values){const sum=values.reduce((a,b)=>a+b,0)||1;return values.map(v=>v/sum);}
+function buildFeatureProfiles(){
+ // Automatically generated candidate rules distribute attention across four feature families:
+ // B-frequency, run/alternation structure, transition matrix, and ordered recent tail.
+ const recipes=[
+  {id:'balanced',name:'สมดุลทุกองค์ประกอบ',g:[.10,.25,.30,.35]},
+  {id:'sequence',name:'เน้นลำดับช่วงท้าย',g:[.04,.12,.24,.60]},
+  {id:'transition',name:'เน้นการเปลี่ยนผ่าน',g:[.04,.12,.70,.14]},
+  {id:'runs',name:'เน้นชุดต่อเนื่อง/สลับ',g:[.04,.70,.16,.10]},
+  {id:'frequency',name:'เน้นสัดส่วนในบริบท',g:[.65,.10,.15,.10]},
+  {id:'hybrid',name:'ผสมชุดต่อเนื่องกับลำดับ',g:[.10,.42,.18,.30]},
+  {id:'transitionTail',name:'ผสมการเปลี่ยนผ่านกับลำดับ',g:[.04,.18,.43,.35]},
+  {id:'balanced2',name:'สมดุลแบบลดน้ำหนักความถี่',g:[.22,.22,.28,.28]}
+ ];
+ const out={};
+ for(const r of recipes){const [freq,runs,trans,tail]=r.g;const w=[freq,runs*.40,runs*.30,runs*.30,trans/4,trans/4,trans/4,trans/4,tail/4,tail/4,tail/4,tail/4];out[r.id]={id:r.id,name:r.name,weights:normalizeWeights(w),groups:r.g};}
+ return out;
+}
+function featureDistance(a,b,profileId='balanced'){
+ if(!a||!b||a.length!==12||b.length!==12)return 1;
+ const profile=FEATURE_PROFILES[profileId]||FEATURE_PROFILES.balanced;const w=profile.weights;
+ let distance=0;
+ for(let i=0;i<12;i++){
+  const scale=(i>=8?1:(i>=4?1:1));
+  distance+=w[i]*Math.min(1,Math.abs(a[i]-b[i])/scale);
+ }
+ return clamp(distance,0,1);
+}
+function buildCaseFeatureSet(history){const out={};for(const key of Object.keys(CASE_WINDOWS))out[key]=extractCaseFeatures(history,CASE_WINDOWS[key]);return out;}
+function selectCaseCandidates(priorEntries){
+ const n=priorEntries.length;if(n<=MAX_CASE_CANDIDATES)return priorEntries.map((e,index)=>({e,index}));
+ const recentStart=Math.max(0,n-RECENT_CASE_CANDIDATES),oldCount=MAX_CASE_CANDIDATES-RECENT_CASE_CANDIDATES,selected=[];
+ for(let k=0;k<oldCount;k++){const index=Math.min(recentStart-1,Math.floor((k+0.5)*recentStart/oldCount));if(index>=0)selected.push({e:priorEntries[index],index});}
+ for(let index=recentStart;index<n;index++)selected.push({e:priorEntries[index],index});
+ return selected;
+}
+function caseModel(history,priorEntries,key,config={}){
+ const windowSize=CASE_WINDOWS[key],current=extractCaseFeatures(history,windowSize);
+ if(!current||priorEntries.length<windowSize+8)return {p:0.5,matches:0,effectiveN:0,similarity:0,neighbors:[],localAccuracy:null,localError:0,context:'—',reliability:0};
+ const profileId=config.profileId||'balanced',power=config.power||6,topK=config.topK||16;
+ const candidates=selectCaseCandidates(priorEntries),ranked=[];
+ for(let i=0;i<candidates.length;i++){
+  const e=candidates[i].e,features=e.caseFeatures&&e.caseFeatures[key];
+  if(!features)continue;
+  const sim=1-featureDistance(current,features,profileId);
+  if(sim<0.48)continue;
+  const index=candidates[i].index,age=priorEntries.length-1-index;
+  const recency=0.70+0.30*Math.exp(-age/2000);
+  const weight=Math.pow(Math.max(0,sim),power)*recency;
+  if(weight>0)ranked.push({e,sim,weight,index});
+ }
+ ranked.sort((a,b)=>b.weight-a.weight);
+ const selected=[];const minGap=Math.max(2,Math.floor(windowSize/2));
+ for(const c of ranked){if(selected.every(x=>Math.abs(x.index-c.index)>=minGap)){selected.push(c);if(selected.length>=topK)break;}}
+ if(!selected.length)return {p:0.5,matches:0,effectiveN:0,similarity:0,neighbors:[],localAccuracy:null,localError:0,context:history.slice(-windowSize).join(''),reliability:0};
+ let sumW=0,sumW2=0,sumB=0,sumSim=0,residual=0,residualW=0,correctW=0,classifiedW=0;
+ for(const c of selected){
+  const y=c.e.result==='B'?1:0;sumW+=c.weight;sumW2+=c.weight*c.weight;sumB+=c.weight*y;sumSim+=c.weight*c.sim;
+  const modelField=config.modelField||key;const sameRule=!config.strategyId||c.e.strategyId===config.strategyId;const oldP=sameRule&&c.e.models&&Number.isFinite(c.e.models[modelField])?c.e.models[modelField]:0.5;
+  if(sameRule){residual+=c.weight*(y-oldP);residualW+=c.weight;}
+  if(c.e.predicted==='P'||c.e.predicted==='B'){classifiedW+=c.weight;if(c.e.predicted===c.e.result)correctW+=c.weight;}
+ }
+ const effectiveN=sumW2>0?(sumW*sumW/sumW2):0;
+ const avgSim=sumW?sumSim/sumW:0;
+ const smoothed=(sumB+4)/(sumW+8);
+ const reliability=Math.min(0.62,effectiveN/(effectiveN+9))*clamp((avgSim-0.58)/0.34,0,1);
+ let p=0.5+(smoothed-0.5)*reliability;
+ const localError=residualW?residual/residualW:0;
+ p=clamp(p+clamp(localError*0.28,-0.055,0.055)*clamp(effectiveN/8,0,1),0.05,0.95);
+ const neighbors=selected.slice(0,8).map(c=>({index:c.index+1,context:(c.e.caseContext||priorEntries.slice(Math.max(0,c.index-windowSize),c.index).map(x=>x.result).join('')),result:c.e.result,predicted:c.e.predicted||null,similarity:c.sim,correct:c.e.predicted?c.e.predicted===c.e.result:null}));
+ return {p,matches:selected.length,effectiveN,similarity:avgSim,neighbors,localAccuracy:classifiedW?correctW/classifiedW:null,localError,context:history.slice(-windowSize).join(''),reliability,profileId,power};
+}
+function modelProbabilities(history,priorEntries){
+ const out={base:0.5},cases={};
+ for(const key of Object.keys(CASE_WINDOWS)){const c=caseModel(history,priorEntries,key);cases[key]=c;out[key]=c.p;}
+ const rule=discoveryState&&discoveryState.approved?discoveryState.best:null;
+ if(rule){const ruleId=rule.windowKey+':'+rule.profileId+':'+rule.power;const d=caseModel(history,priorEntries,rule.windowKey,{profileId:rule.profileId,power:rule.power,topK:16,modelField:'discovered',strategyId:ruleId});cases.discovered=d;out.discovered=d.p;}
+ else{cases.discovered={p:0.5,matches:0,effectiveN:0,similarity:0,neighbors:[],context:'—',reliability:0};out.discovered=0.5;}
+ return {probs:out,cases};
+}
+function modelWeights(priorEntries){
+ const recent=priorEntries.slice(-250),weights={base:0.16};
+ for(const key of Object.keys(CASE_WINDOWS)){
+  let lossSum=0,weightSum=0;
+  for(let i=0;i<recent.length;i++){
+   const e=recent[i];if(!e.models||!Number.isFinite(e.models[key]))continue;
+   const actual=e.result==='B'?1:0,age=recent.length-1-i,recency=Math.pow(0.994,age);
+   lossSum+=Math.pow(e.models[key]-actual,2)*recency;weightSum+=recency;
+  }
+  const adjusted=(lossSum+0.25*35)/(weightSum+35);
+  weights[key]=clamp(Math.exp((0.25-adjusted)*4),0.55,1.65);
+ }
+ if(discoveryState&&discoveryState.approved){
+  const rule=discoveryState.best,ruleId=rule.windowKey+':'+rule.profileId+':'+rule.power;let lossSum=0,weightSum=0;
+  for(let i=0;i<recent.length;i++){const e=recent[i];if(e.strategyId!==ruleId||!e.models||!Number.isFinite(e.models.discovered))continue;const y=e.result==='B'?1:0,age=recent.length-1-i,r=Math.pow(0.994,age);lossSum+=Math.pow(e.models.discovered-y,2)*r;weightSum+=r;}
+  const adjusted=weightSum?(lossSum+0.25*24)/(weightSum+24):discoveryState.best.validationBrier;
+  weights.discovered=clamp(Math.exp((0.25-adjusted)*4),0.60,1.40);
+ }else weights.discovered=0;
+ return weights;
+}
+function makeForecast(history,priorEntries){
+ if(!suppressDiscovery)ensureDiscovery(priorEntries,false);
+ const {probs,cases}=modelProbabilities(history,priorEntries),weights=modelWeights(priorEntries);let num=0,den=0;
+ for(const key of ACTIVE_MODEL_KEYS){num+=probs[key]*weights[key];den+=weights[key];}
+ const blended=den?num/den:0.5,pB=clamp(0.5+(blended-0.5)*0.88,0.05,0.95),pP=1-pB;
+ let spreadSum=0;for(const key of ACTIVE_MODEL_KEYS)spreadSum+=weights[key]*Math.pow(probs[key]-blended,2);
+ const disagreement=den?Math.sqrt(spreadSum/den):0;
+ const choice=Math.abs(pB-0.5)<0.012?null:(pB>0.5?'B':'P');
+ const rankedCases=Object.keys(CASE_WINDOWS).map(key=>({key,...cases[key]})).sort((a,b)=>(b.reliability*b.similarity)-(a.reliability*a.similarity));
+ const bestCase=rankedCases[0]||null;
+ const strategyId=discoveryState&&discoveryState.approved?discoveryState.best.windowKey+':'+discoveryState.best.profileId+':'+discoveryState.best.power:null;
+ return {pB,pP,choice,models:probs,weights,cases,bestCase,disagreement,strategyId};
+}
+function replay(raw){
+ const rebuilt=[],history=[];suppressDiscovery=true;discoveryState=null;lastDiscoveryLength=-1;
+ try{for(const item of raw){const f=makeForecast(history,rebuilt);rebuilt.push({result:item.result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,caseFeatures:buildCaseFeatureSet(history),strategyId:f.strategyId||null,timestamp:safeTime(item.timestamp),version:4});history.push(item.result);}}
+ finally{suppressDiscovery=false;discoveryState=null;lastDiscoveryLength=-1;}
+ return rebuilt;
+}
+function addResult(result){if(entries.length>=MAX_ENTRIES){alert('ถึงขีดจำกัด '+MAX_ENTRIES+' ตาแล้ว กรุณาสำรองข้อมูลก่อนเริ่มชุดใหม่');return;}const history=entries.map(e=>e.result);const f=makeForecast(history,entries);entries.push({result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,caseFeatures:buildCaseFeatureSet(history),strategyId:f.strategyId||null,timestamp:new Date().toISOString(),version:4});persist();render();}
+function undo(){if(!entries.length)return;entries.pop();persist();render(true);}
+function reset(){if(!entries.length)return;if(!confirm('ต้องการลบประวัติ P/B ทั้งหมดหรือไม่? แนะนำให้สำรองข้อมูลก่อน การกระทำนี้ย้อนกลับไม่ได้'))return;entries=[];persist();render(true);}
+function currentRun(history){if(!history.length)return '—';const last=history[history.length-1];let n=0;for(let i=history.length-1;i>=0&&history[i]===last;i--)n++;return last+' × '+n;}
+function scored(records){return records.filter(e=>Number.isFinite(e.pB));}
+function qualityStats(records){const data=scored(records.slice(-1000));if(!data.length)return {n:0,brier:null,logLoss:null,improvement:null,ciLow:null,ciHigh:null,accuracy:null,directional:0,wrong:0,ece:null};let loss=0,ll=0,improve=[],correct=0,directional=0,wrong=0;const bins=Array.from({length:5},()=>({n:0,p:0,b:0}));
+ for(const e of data){const actual=e.result==='B'?1:0;const p=clamp(e.pB,0.000001,0.999999);const l=Math.pow(p-actual,2);loss+=l;ll+=-(actual*Math.log(p)+(1-actual)*Math.log(1-p));improve.push(0.25-l);if(e.predicted==='P'||e.predicted==='B'){directional++;if(e.predicted===e.result)correct++;else wrong++;}const ix=Math.min(4,Math.floor(p*5));bins[ix].n++;bins[ix].p+=p;bins[ix].b+=actual;}
+ const mean=improve.reduce((a,b)=>a+b,0)/improve.length;const variance=improve.reduce((a,b)=>a+Math.pow(b-mean,2),0)/(improve.length>1?improve.length-1:1);const se=Math.sqrt(variance/improve.length);let ece=0;for(const bin of bins)if(bin.n)ece+=(bin.n/data.length)*Math.abs(bin.p/bin.n-bin.b/bin.n);
+ return {n:data.length,brier:loss/data.length,logLoss:ll/data.length,improvement:mean,ciLow:mean-1.96*se,ciHigh:mean+1.96*se,accuracy:directional?correct/directional:null,directional,wrong,ece};}
+function perModelStats(records,key){const activeId=key==='discovered'&&discoveryState&&discoveryState.approved?discoveryState.best.windowKey+':'+discoveryState.best.profileId+':'+discoveryState.best.power:null;const subset=records.slice(-1000).filter(e=>e.models&&Number.isFinite(e.models[key])&&(key!=='discovered'||(activeId&&e.strategyId===activeId)));if(!subset.length)return {n:0,brier:null};let sum=0;for(const e of subset){const y=e.result==='B'?1:0;sum+=Math.pow(e.models[key]-y,2);}return {n:subset.length,brier:sum/subset.length};}
+function twoPropTest(a,n1,b,n2){
+ if(!n1||!n2)return {diff:0,z:0};const p1=a/n1,p2=b/n2,pooled=(a+b)/(n1+n2),se=Math.sqrt(Math.max(1e-10,pooled*(1-pooled)*(1/n1+1/n2)));return {diff:p1-p2,z:(p1-p2)/se,p1,p2};
+}
+function switchStats(seq){let switches=0;for(let i=1;i<seq.length;i++)if(seq[i]!==seq[i-1])switches++;return {n:Math.max(0,seq.length-1),switches,rate:seq.length>1?switches/(seq.length-1):0};}
+function cusumShift(history){
+ const base=history.slice(-120,-60),recent=history.slice(-60);if(base.length<40||recent.length<40)return {available:false,signal:false,score:0,detail:'ข้อมูลยังไม่พอสำหรับ CUSUM'};
+ const p0=(countB(base)+1)/(base.length+2),sigma=Math.sqrt(p0*(1-p0));let up=0,down=0,maxUp=0,maxDown=0;
+ for(const x of recent){const y=x==='B'?1:0;up=Math.max(0,up+(y-p0)-0.5*sigma);down=Math.min(0,down+(y-p0)+0.5*sigma);maxUp=Math.max(maxUp,up);maxDown=Math.max(maxDown,Math.abs(down));}
+ const score=Math.max(maxUp,maxDown)/(sigma||0.5),signal=score>=4.5;return {available:true,signal,score,p0,detail:`CUSUM ${score.toFixed(2)} เทียบเกณฑ์ 4.50`};
+}
+function detectShift(history){
+ const recent=history.slice(-24),prior=history.slice(-120,-24);
+ if(recent.length<20||prior.length<48)return {state:'ข้อมูลยังไม่พอ',detail:`ต้องมีข้อมูลช่วงล่าสุดอย่างน้อย 20 ตาและช่วงก่อนหน้าอย่างน้อย 48 ตา (ตอนนี้ ${recent.length} / ${prior.length})`,changed:false,distribution:false,structure:false,cusum:false};
+ const prop=twoPropTest(countB(recent),recent.length,countB(prior),prior.length);
+ const distribution=Math.abs(prop.diff)>=0.18&&Math.abs(prop.z)>=2.3;
+ const recentSwitch=switchStats(recent),priorSwitch=switchStats(prior);
+ const switchTest=twoPropTest(recentSwitch.switches,recentSwitch.n,priorSwitch.switches,priorSwitch.n);
+ // Transition tests are descriptive because adjacent pairs overlap; require a large effect.
+ const structure=Math.abs(switchTest.diff)>=0.22&&Math.abs(switchTest.diff)>=0.18;
+ const cusumResult=cusumShift(history),cusum=cusumResult.signal;
+ let state='ยังไม่พบสัญญาณเปลี่ยนแปลงชัดเจน';
+ if(distribution&&structure)state='พบสัญญาณเปลี่ยนทั้งสัดส่วน B และโครงสร้างการสลับ';
+ else if(distribution)state=prop.diff>0?'พบสัญญาณว่า B เพิ่มขึ้นในช่วงล่าสุด':'พบสัญญาณว่า B ลดลงในช่วงล่าสุด';
+ else if(structure)state=switchTest.diff>0?'พบสัญญาณว่าเกิดการสลับ P/B มากขึ้น':'พบสัญญาณว่าผลออกต่อเนื่องฝั่งเดิมมากขึ้น';
+ else if(cusum)state='พบการเบี่ยงเบนสะสมจากช่วงอ้างอิง';
+ const detail=`B ล่าสุด ${pct(prop.p1)} เทียบก่อนหน้า ${pct(prop.p2)} · ต่าง ${(prop.diff*100).toFixed(1)} จุด · z=${prop.z.toFixed(2)} · อัตราสลับล่าสุด ${pct(recentSwitch.rate)} เทียบก่อนหน้า ${pct(priorSwitch.rate)} · ${cusumResult.detail} · ใช้เพื่อเตือนการเปลี่ยนแปลง ไม่ใช่ทำนายผลถัดไป`;
+ return {state,detail,changed:distribution||structure||cusum,distribution,structure,cusum,pRecent:prop.p1,pPrior:prop.p2,z:prop.z,switchRecent:recentSwitch.rate,switchPrior:priorSwitch.rate};
+}
+function candidateProbability(records,targetIndex,cfg,candidateSets){
+ const current=records[targetIndex]&&records[targetIndex].caseFeatures&&records[targetIndex].caseFeatures[cfg.windowKey];
+ if(!current)return 0.5;
+ const prior=records.slice(0,targetIndex),candidateList=candidateSets?candidateSets[targetIndex]:selectCaseCandidates(prior),ranked=[];
+ for(const c of candidateList){const e=c.e,features=e.caseFeatures&&e.caseFeatures[cfg.windowKey];if(!features)continue;
+  const sim=1-featureDistance(current,features,cfg.profileId);if(sim<0.48)continue;
+  const age=targetIndex-1-c.index,recency=0.70+0.30*Math.exp(-age/2000),weight=Math.pow(Math.max(0,sim),cfg.power)*recency;
+  if(weight>0)ranked.push({index:c.index,sim,weight,result:e.result});
+ }
+ ranked.sort((a,b)=>b.weight-a.weight);const selected=[],gap=Math.max(2,Math.floor(CASE_WINDOWS[cfg.windowKey]/2));
+ for(const c of ranked){if(selected.every(x=>Math.abs(x.index-c.index)>=gap)){selected.push(c);if(selected.length>=12)break;}}
+ if(!selected.length)return 0.5;
+ let sumW=0,sumW2=0,sumB=0,sumSim=0;for(const c of selected){sumW+=c.weight;sumW2+=c.weight*c.weight;sumB+=c.weight*(c.result==='B'?1:0);sumSim+=c.weight*c.sim;}
+ const eff=sumW2?sumW*sumW/sumW2:0,avgSim=sumW?sumSim/sumW:0,smoothed=(sumB+4)/(sumW+8),reliability=Math.min(0.62,eff/(eff+9))*clamp((avgSim-0.58)/0.34,0,1);
+ return clamp(0.5+(smoothed-0.5)*reliability,0.05,0.95);
+}
+function strategyScore(records,cfg,from,to,candidateSets){
+ let loss=0,n=0,improvements=[];
+ for(let i=from;i<to;i++){const p=candidateProbability(records,i,cfg,candidateSets),y=records[i].result==='B'?1:0,l=(p-y)*(p-y);loss+=l;n++;improvements.push(0.25-l);}
+ const brier=n?loss/n:null,mean=n?improvements.reduce((a,b)=>a+b,0)/n:0;
+ // Newey-West HAC standard error; forecast losses can be serially dependent because contexts overlap.
+ let varianceMean=0;
+ if(n){const centered=improvements.map(v=>v-mean);let gamma0=centered.reduce((a,v)=>a+v*v,0)/n;varianceMean=gamma0/n;const maxLag=Math.min(CASE_WINDOWS[cfg.windowKey]-1,Math.floor(n/4));for(let lag=1;lag<=maxLag;lag++){let cov=0;for(let t=lag;t<n;t++)cov+=centered[t]*centered[t-lag];cov/=n;const bartlett=1-lag/(maxLag+1);varianceMean+=2*bartlett*cov/n;}}
+ const se=n?Math.sqrt(Math.max(0,varianceMean)):Infinity;
+ return {n,brier,improvement:0.25-(brier??0.25),ciLow:mean-1.96*se,ciHigh:mean+1.96*se,se};
+}
+function discoverStrategies(records){
+ const n=records.length;if(n<210)return {status:'need-data',approved:false,n,best:null,rows:[],detail:`ต้องมีข้อมูลสะสมอย่างน้อย 210 ตาจากหลายห้องเพื่อค้นหากฎและทดสอบแยกอีก 80 ตา · ตอนนี้ ${n} ตา`};
+ const validationSize=80,trainEnd=n-validationSize,trainStart=Math.max(40,trainEnd-110);
+ if(trainEnd-trainStart<50)return {status:'need-data',approved:false,n,best:null,rows:[],detail:'ข้อมูลช่วงค้นหายังไม่ครบ 50 ตัวอย่าง'};
+ const candidates=[];const candidateSets=new Array(n);
+ for(let i=trainStart;i<n;i++)candidateSets[i]=selectCaseCandidates(records.slice(0,i));
+ const windows=Object.keys(CASE_WINDOWS),powers=[4,7];
+ for(const windowKey of windows)for(const profileId of Object.keys(FEATURE_PROFILES))for(const power of powers){
+  const cfg={windowKey,profileId,power};const train=strategyScore(records,cfg,trainStart,trainEnd,candidateSets);
+  candidates.push({...cfg,train});
+ }
+ candidates.sort((a,b)=>(a.train.brier??1)-(b.train.brier??1));
+ const best=candidates[0];if(!best)return {status:'no-candidate',approved:false,n,best:null,rows:[],detail:'ไม่สามารถสร้างกฎจากข้อมูลนี้ได้'};
+ const validation=strategyScore(records,best,trainEnd,n,candidateSets);
+ // Promotion requires a separate chronological holdout and a positive lower confidence bound.
+ const approved=validation.n>=70&&validation.improvement>0.005&&validation.ciLow>0;
+ const bestFull={...best,validationBrier:validation.brier,validationImprovement:validation.improvement,validationLow:validation.ciLow,validationHigh:validation.ciHigh,validationN:validation.n,approved};
+ const rows=candidates.slice(0,5).map(x=>({...x,validation:null}));
+ return {status:approved?'approved':'candidate-only',approved,n,best:bestFull,rows,trainN:best.train.n,validationN:validation.n,trainStart,trainEnd,detail:`ค้น ${candidates.length} กฎ · Train ${best.train.n} ตัวอย่าง · Holdout ${validation.n} ตัวอย่าง · Holdout Brier ${(validation.brier??0.25).toFixed(4)} เทียบฐาน 0.2500 · ช่วงผลต่าง ${(validation.ciLow*100).toFixed(2)} ถึง ${(validation.ciHigh*100).toFixed(2)} จุด`};
+}
+function ensureDiscovery(records,force=false){
+ if(suppressDiscovery)return;
+ const n=records.length;
+ if(typeof holdoutState!=='undefined'&&holdoutState&&holdoutState.status==='active'){lastDiscoveryLength=n;return;}
+ if(!force&&discoveryState&&n>=lastDiscoveryLength&&n-lastDiscoveryLength<DISCOVERY_REFRESH_EVERY)return;
+ discoveryState=discoverStrategies(records);lastDiscoveryLength=n;
+}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function makeHistoryColumn(index){const col=el('div','history-col');col.setAttribute('aria-label','คอลัมน์ '+(index+1));for(let r=0;r<6;r++)col.appendChild(el('div','cell','·'));col.appendChild(el('div','col-number','คอลัมน์ '+(index+1)));return col;}
+function fillHistoryCell(cell,item,index){cell.className=item?'cell filled '+(item.result==='P'?'p':'b'):'cell';cell.textContent=item?item.result:'·';cell.title=item?'ตาที่ '+(index+1)+' · ผลจริง '+item.result+(item.predicted?' · คาดการณ์ '+item.predicted+(item.predicted===item.result?' · ถูก':' · ผิด'):' · ไม่มีคำทายแบบเลือกฝั่ง'):'';}
+function renderHistory(force=false){
+ const holder=$('historyColumns');
+ if(!force&&historyRenderedCount>=0&&entries.length===historyRenderedCount)return;
+ if(!force&&historyRenderedCount>=0&&entries.length===historyRenderedCount+1){
+  const index=historyRenderedCount,colIndex=Math.floor(index/6),rowIndex=index%6;
+  if(colIndex>=holder.children.length)holder.appendChild(makeHistoryColumn(colIndex));
+  const cell=holder.children[colIndex].children[rowIndex];fillHistoryCell(cell,entries[index],index);historyRenderedCount=entries.length;
+  $('columnLabel').textContent=Math.max(1,Math.ceil(entries.length/6))+' คอลัมน์ · 6 ผลต่อคอลัมน์';$('historyScroll').scrollLeft=$('historyScroll').scrollWidth;return;
+ }
+ holder.replaceChildren();const cols=Math.max(1,Math.ceil(entries.length/6));for(let c=0;c<cols;c++){const col=makeHistoryColumn(c);for(let r=0;r<6;r++){const index=c*6+r;fillHistoryCell(col.children[r],entries[index],index);}holder.appendChild(col);}
+ historyRenderedCount=entries.length;$('columnLabel').textContent=cols+' คอลัมน์ · 6 ผลต่อคอลัมน์';$('historyScroll').scrollLeft=$('historyScroll').scrollWidth;
+}
+function renderAnalysis(history,f){
+ const p=countB(history),n=history.length,shift=detectShift(history);
+ const last=entries[entries.length-1];
+ const rows=[['วิธีตัดสินหลัก','ค้นหาเหตุการณ์คล้ายกัน + กฎที่ผ่านการทดสอบ'],['จำนวนข้อมูลย้อนหลัง',String(n)+' ตา'],['ชุดเหตุการณ์ปัจจุบัน',f.bestCase?f.bestCase.context:'ยังสร้างบริบทไม่ครบ'],['การเปลี่ยนแปลงข้อมูล',shift.state],['กฎวิเคราะห์ใหม่',discoveryState&&discoveryState.approved?discoveryState.best.profileId+' · '+CASE_WINDOWS[discoveryState.best.windowKey]+' ตา':'ยังไม่มีกฎผ่าน holdout'],['ความเห็นต่างระหว่างโมเดล',pct(f.disagreement)],['ผลล่าสุดเทียบคำทายก่อนหน้า',last?(last.predicted?`${last.predicted===last.result?'ถูก':'ผิด'} · คาด ${last.predicted} / จริง ${last.result}`:'คำทายเป็นกลาง 50/50'):'ยังไม่มีผล']];
+ $('analysisList').replaceChildren(...rows.map(([a,b])=>{const row=el('div','analysis-row');row.append(el('span','',a),el('strong','',b));return row;}));
+ const best=f.bestCase,neighbors=best?best.neighbors:[];
+ if(!best||!best.matches||!neighbors.length){$('caseEvidence').textContent='ยังไม่พบเหตุการณ์ในอดีตที่ใกล้เคียงพอ หรือข้อมูลยังไม่ครบ ระบบจึงไม่ฝืนสรุปจากจำนวน P/B';$('similarCases').replaceChildren(el('div','muted-note','เมื่อมีข้อมูลมากขึ้น ระบบจะค้นหากรณีใกล้เคียงและแสดงผลจริงที่ตามมา'));return;}
+ const correct=neighbors.filter(x=>x.correct===true).length,wrong=neighbors.filter(x=>x.correct===false).length;
+ const pCount=neighbors.filter(x=>x.result==='P').length,bCount=neighbors.filter(x=>x.result==='B').length;
+ const localAcc=best.localAccuracy===null?'ยังไม่มีคำทายเดิมให้ตรวจ':`ความถูกต้องของคำทายเดิมในกรณีคล้ายกัน ${pct(best.localAccuracy)}`;const correction=`ค่าคลาดเคลื่อนเฉพาะกรณี ${best.localError>=0?'+':''}${(best.localError*100).toFixed(1)} จุดเปอร์เซ็นต์`;
+ $('caseEvidence').textContent=`บริบทปัจจุบัน ${best.context} · ใช้โมเดลหน้าต่าง ${CASE_WINDOWS[best.key]} ตา · พบกรณีใกล้เคียง ${best.matches} กรณี · คะแนนความคล้ายเฉลี่ย ${pct(best.similarity)} · ผลจริงในกลุ่มตัวอย่าง P ${pCount} / B ${bCount} · คำทายเดิมของ AI ถูก ${correct} ผิด ${wrong} กรณี · ${localAcc} · ${correction}`;
+ const table=document.createElement('table');table.className='mini-table';const thead=document.createElement('thead');const hr=document.createElement('tr');['บริบทก่อนหน้า','ผลที่เกิดจริง','คำทายเดิม','ความคล้าย'].forEach(t=>hr.appendChild(el('th','',t)));thead.appendChild(hr);table.appendChild(thead);const tbody=document.createElement('tbody');
+ for(const item of neighbors.slice(0,8)){const tr=document.createElement('tr');tr.appendChild(el('td','',item.context||'—'));tr.appendChild(el('td',item.result==='P'?'ptext':'btext',item.result));tr.appendChild(el('td',item.predicted?(item.correct?'metric-good':'metric-bad'):'',item.predicted?(item.predicted+(item.correct?' · ถูก':' · ผิด')):'—'));tr.appendChild(el('td','',pct(item.similarity)));tbody.appendChild(tr);}table.appendChild(tbody);$('similarCases').replaceChildren(table);
+}
+function renderWeights(f){
+ $('expertWeights').replaceChildren(...ACTIVE_MODEL_KEYS.map(key=>{const row=el('div','expert');const name=el('div','name',MODEL_NAMES[key]);const track=el('div','track');const fill=el('i');fill.style.width=(f.weights[key]/1.65*100)+'%';fill.style.background=MODEL_COLORS[key];track.appendChild(fill);const value=el('div','weight','×'+f.weights[key].toFixed(2));row.append(name,track,value);return row;}));
+ const n=entries.length;$('learningSummary').textContent=`Case-Based Retrieval · เปรียบเทียบลำดับ การสลับ ชุดต่อเนื่อง และ transition · ค้นสูงสุด ${MAX_CASE_CANDIDATES} เหตุการณ์ต่อโมเดล · ปรับน้ำหนักจากคำทายก่อนเห็นผลจริง · สร้างและทดสอบกฎคุณลักษณะ ${Object.keys(FEATURE_PROFILES).length} แบบ × 3 หน้าต่าง × 2 ค่ากำลังความคล้าย · สะสม ${n} ตา`+(n<210?' · ยังไม่ถึงจำนวนขั้นต่ำสำหรับค้นพบกฎ':'');
+}
+function renderDiscovery(){
+ const d=discoveryState||{status:'need-data',approved:false,n:entries.length,best:null,rows:[],detail:'รอข้อมูล'};
+ $('discoveryStatus').textContent=d.status==='approved'?'พบกฎที่ผ่านการทดสอบช่วง Holdout แยกตามเวลา':d.status==='candidate-only'?'พบกฎผู้สมัคร แต่ยังไม่ผ่านเกณฑ์เปิดใช้งาน':'ยังไม่มีหลักฐานเพียงพอสำหรับเปิดใช้กฎใหม่';
+ $('discoveryDetail').textContent=d.detail||'—';
+ if(d.best){const b=d.best,profile=FEATURE_PROFILES[b.profileId];$('bestRuleName').textContent=`${profile?profile.name:b.profileId} · ${CASE_WINDOWS[b.windowKey]} ตา · power ${b.power}`;$('bestRuleScore').textContent=`Train Brier ${(b.train.brier??0.25).toFixed(4)} · Holdout Brier ${(b.validationBrier??0.25).toFixed(4)} · Holdout n=${b.validationN}`;$('activeRuleStatus').textContent=d.approved?'กฎที่ใช้จริง: เปิดใช้งานเป็นโมเดลเสริม':'กฎที่ใช้จริง: ยังใช้โมเดลพื้นฐาน เพราะหลักฐานยังไม่ผ่าน';}
+ else{$('bestRuleName').textContent='ยังไม่มีผลการค้นหา';$('bestRuleScore').textContent='Train / Holdout: —';$('activeRuleStatus').textContent='กฎที่ใช้จริง: ยังไม่มีกฎที่ผ่านเกณฑ์';}
+ const tbody=$('strategyRows');tbody.replaceChildren();if(!d.rows||!d.rows.length){const tr=document.createElement('tr');tr.appendChild(el('td','','ต้องมีข้อมูลสะสมจากหลายห้องอย่างน้อย 210 ตา และช่วงทดสอบแยก 80 ตา'));tbody.appendChild(tr);return;}
+ for(const r of d.rows){const tr=document.createElement('tr');const p=FEATURE_PROFILES[r.profileId];const vals=[p?p.name:r.profileId,CASE_WINDOWS[r.windowKey]+' ตา',String(r.power),r.train.brier.toFixed(4),r.profileId===d.best.profileId&&r.windowKey===d.best.windowKey&&r.power===d.best.power?(d.best.validationBrier??0.25).toFixed(4):'—'];vals.forEach((v,i)=>{const td=el('td','',v);if(i===4&&d.approved&&r.profileId===d.best.profileId&&r.windowKey===d.best.windowKey&&r.power===d.best.power)td.className='metric-good';tr.appendChild(td);});tbody.appendChild(tr);}
+}
+function renderAudit(){const q=qualityStats(entries);$('qualityStatus').textContent=q.n<40?`มีผลประเมิน ${q.n} ตา · ยังไม่สรุปว่าโมเดลดีกว่าฐาน 50/50`:(q.ciLow>0?`โมเดลมี Brier ดีกว่าฐานในข้อมูลนี้ · improvement ${q.improvement.toFixed(4)}`:q.ciHigh<0?`โมเดลแย่กว่าฐานในข้อมูลนี้ · improvement ${q.improvement.toFixed(4)}`:`ยังพิสูจน์ไม่ได้ว่าเหนือกว่าฐาน · improvement ${q.improvement.toFixed(4)}`);$('qualityInterval').textContent=q.n?`ช่วง 95%: ${q.ciLow.toFixed(4)} ถึง ${q.ciHigh.toFixed(4)} · ${q.method||'ประมาณแบบเดิม'} · ค่าบวกหมายถึงดีกว่าฐาน`:'ช่วงความไม่แน่นอน: —';$('logLossText').textContent=q.n?`Log loss ${q.logLoss.toFixed(4)} · ECE ${q.ece.toFixed(4)} (ยิ่งต่ำยิ่งดี)`:'Log loss: —';const shift=detectShift(entries.map(e=>e.result));$('shiftStatus').textContent=shift.state;$('shiftDetail').textContent=shift.detail;const tbody=$('modelScoreRows');tbody.replaceChildren();for(const key of ACTIVE_MODEL_KEYS){const s=perModelStats(entries,key);const tr=document.createElement('tr');const vals=[MODEL_NAMES[key],String(s.n),s.brier===null?'—':s.brier.toFixed(4),s.brier===null?'—':(0.25-s.brier>=0?'+':'')+(0.25-s.brier).toFixed(4)];vals.forEach((v,i)=>{const td=el('td','',v);if(i===3&&s.brier!==null)td.className=s.brier<0.25?'metric-good':s.brier>0.25?'metric-bad':'metric-warn';tr.appendChild(td);});tbody.appendChild(tr);}renderDiscovery();}
+function render(forceHistory=false){ensureDiscovery(entries,false);const history=entries.map(e=>e.result);const f=makeForecast(history,entries);const n=history.length,p=countB(history),b=n-p;const q=qualityStats(entries);$('sampleLabel').textContent='ข้อมูล '+n+' ตา';$('totalCount').textContent=n;$('pCount').textContent=n-p;$('bCount').textContent=p;$('accuracy').textContent=q.accuracy===null?'—':pct(q.accuracy);$('evaluatedCount').textContent=q.n;$('wrongCount').textContent=q.wrong;$('currentStreak').textContent=currentRun(history);$('brierScore').textContent=q.brier===null?'—':q.brier.toFixed(3);$('vsBaseline').textContent=q.improvement===null?'—':(q.improvement>=0?'+':'')+q.improvement.toFixed(3);$('undoBtn').disabled=!entries.length;
+ $('pPercent').textContent=pct(f.pP);$('bPercent').textContent=pct(f.pB);$('pBar').style.width=(f.pP*100)+'%';$('bBar').style.width=(f.pB*100)+'%';const token=$('forecastToken');token.className='forecast-token '+(f.choice==='P'?'p':f.choice==='B'?'b':'none');token.textContent=f.choice||'—';
+ const enough=q.n>=100&&q.ciLow>0.002&&Math.abs(f.pB-0.5)>=0.04&&f.disagreement<0.08;
+ if(!n){$('forecastTitle').textContent='รอข้อมูลแรก';$('forecastSubtitle').textContent='ค่าตั้งต้น P/B เท่ากัน · ไม่มีข้อมูลย้อนหลัง';$('signalTag').textContent='● ยังไม่มีข้อมูลสำหรับวิเคราะห์';$('signalTag').className='signal warn';}
+ else{$('forecastTitle').textContent=f.choice==='B'?'เอนเอียงตามโมเดลไปทาง Banker':f.choice==='P'?'เอนเอียงตามโมเดลไปทาง Player':'โมเดลให้ค่าใกล้ 50/50';const evidence=f.bestCase&&f.bestCase.matches?`เหตุการณ์ใกล้เคียง ${f.bestCase.matches} กรณี · ความคล้าย ${pct(f.bestCase.similarity)}`:'ยังไม่มีกรณีคล้ายที่น่าเชื่อถือ';$('forecastSubtitle').textContent=`ค่าประเมิน ${f.choice||'เป็นกลาง'} · ${evidence} · ความเห็นต่างระหว่างโมเดล ${pct(f.disagreement)} · ไม่ใช่ความน่าจะเป็นที่รับรองผลจริง`;
+  if(enough){$('signalTag').textContent='● พบสัญญาณจากผลทดสอบย้อนหลัง แต่ยังไม่รับประกัน';$('signalTag').className='signal good';}
+  else{$('signalTag').textContent='● ยังไม่มีหลักฐานเพียงพอสำหรับสัญญาณที่เชื่อถือได้';$('signalTag').className='signal warn';}}
+ renderHistory(forceHistory);renderAnalysis(history,f);renderWeights(f);renderAudit();}
+
+
+// === Context Intelligence upgrade: regime-aware selection, learned feature search,
+// expanded rule generation, dependence-robust validation and IndexedDB archive. ===
+function classifyRegime(seq){
+ const a=seq.slice(-30); if(a.length<20)return {id:'insufficient',label:'ข้อมูลยังไม่พอ',confidence:0};
+ const b=countB(a)/a.length,sw=switchStats(a).rate;
+ let run=1,maxRun=1;for(let i=1;i<a.length;i++){run=a[i]===a[i-1]?run+1:1;maxRun=Math.max(maxRun,run);}
+ const runRate=maxRun/a.length;
+ let id='balanced',label='สมดุล/ผสม';
+ if(sw>=0.68){id='alternating';label='สลับ P/B สูง';}
+ else if(runRate>=0.30||sw<=0.30){id='streak';label='ชุดต่อเนื่องเด่น';}
+ else if(b>=0.62){id='b-heavy';label='B สูงในช่วงล่าสุด';}
+ else if(b<=0.38){id='p-heavy';label='P สูงในช่วงล่าสุด';}
+ const confidence=clamp(Math.max(Math.abs(b-.5)*2,Math.abs(sw-.5)*1.6,runRate*.8),0,1);
+ return {id,label,bRate:b,switchRate:sw,maxRun,confidence};
+}
+function regimeAdaptiveWeights(priorEntries,regime){
+ const keys=ACTIVE_MODEL_KEYS, scores={};
+ for(const key of keys){let loss=0,wSum=0,n=0;
+  for(let i=Math.max(40,priorEntries.length-600);i<priorEntries.length;i++){
+   const e=priorEntries[i];if(!e.models||!Number.isFinite(e.models[key]))continue;
+   const past=priorEntries.slice(Math.max(0,i-30),i).map(x=>x.result),r=classifyRegime(past);if(r.id!==regime.id)continue;
+   const age=priorEntries.length-1-i,wt=Math.pow(.996,age),y=e.result==='B'?1:0;
+   loss+=wt*Math.pow(e.models[key]-y,2);wSum+=wt;n++;
+  }
+  const brier=(loss+.25*18)/(wSum+18);scores[key]={brier,n};
+ }
+ const raw={};for(const key of keys){const s=scores[key];raw[key]=s.n<12?1:clamp(Math.exp((.25-s.brier)*5),.55,1.8);}
+ return {weights:raw,scores};
+}
+const originalMakeForecast=makeForecast;
+makeForecast=function(history,priorEntries){
+ const f=originalMakeForecast(history,priorEntries),regime=classifyRegime(history);
+ if(regime.id==='insufficient')return {...f,regime,regimeWeights:null};
+ const local=regimeAdaptiveWeights(priorEntries,regime),baseWeights=f.weights,blend=clamp(regime.confidence,0,.75);
+ let num=0,den=0;const used={};
+ for(const key of ACTIVE_MODEL_KEYS){const w=baseWeights[key]*((1-blend)+blend*local.weights[key]);used[key]=w;num+=(f.models[key]??.5)*w;den+=w;}
+ const pRaw=den?num/den:.5,pB=clamp(.5+(pRaw-.5)*.88,.05,.95),pP=1-pB;
+ const spread=Math.sqrt(ACTIVE_MODEL_KEYS.reduce((a,k)=>a+used[k]*Math.pow((f.models[k]??.5)-pRaw,2),0)/(den||1));
+ const choice=Math.abs(pB-.5)<.012?null:(pB>.5?'B':'P');
+ return {...f,pB,pP,choice,weights:used,disagreement:spread,regime,regimeWeights:local};
+};
+// Generate a broader, deterministic family of feature recipes. These are candidates,
+// not claimed discoveries; chronological validation decides whether any can be used.
+function extendFeatureProfiles(){
+ const groups=[[.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,.80]];
+ let idx=0;
+ for(const freq of [.05,.15,.25,.35,.45,.55,.65])for(const runs of [.05,.20,.35,.50,.65]){
+  const trans=(1-freq-runs)*.55,tail=(1-freq-runs)*.45;if(trans<.03||tail<.03)continue;
+  const g=[freq,runs,trans,tail],w=[freq,runs*.40,runs*.30,runs*.30,trans/4,trans/4,trans/4,trans/4,tail/4,tail/4,tail/4,tail/4];
+  const id='learned_'+(++idx);FEATURE_PROFILES[id]={id,name:`AutoMix ${idx} · F${Math.round(freq*100)} R${Math.round(runs*100)} T${Math.round(trans*100)} O${Math.round(tail*100)}`,weights:normalizeWeights(w),groups:g,generated:true};
+ }
+}
+extendFeatureProfiles();
+// HAC/Newey-West interval plus moving-block bootstrap. Blocks preserve short-range dependence.
+function qualityStats(records){
+ const data=scored(records.slice(-1000));if(!data.length)return {n:0,brier:null,logLoss:null,improvement:null,ciLow:null,ciHigh:null,accuracy:null,directional:0,wrong:0,ece:null,method:'—'};
+ let loss=0,ll=0,correct=0,directional=0,wrong=0;const bins=Array.from({length:10},()=>({n:0,p:0,y:0}));
+ const d=data.map(e=>{const y=e.result==='B'?1:0,p=clamp(e.pB,.000001,.999999),imp=.25-Math.pow(p-y,2);loss+=Math.pow(p-y,2);ll+=-(y*Math.log(p)+(1-y)*Math.log(1-p));if(e.predicted==='P'||e.predicted==='B'){directional++;if(e.predicted===e.result)correct++;else wrong++;}const ix=Math.min(9,Math.floor(p*10));bins[ix].n++;bins[ix].p+=p;bins[ix].y+=y;return imp;});
+ const n=d.length,mean=d.reduce((a,x)=>a+x,0)/n;let ece=0;for(const b of bins)if(b.n)ece+=b.n/n*Math.abs(b.p/b.n-b.y/b.n);
+ const L=Math.min(12,Math.max(3,Math.floor(Math.sqrt(n))));let centered=d.map(x=>x-mean),gamma0=centered.reduce((a,x)=>a+x*x,0)/n,variance=gamma0/n,maxLag=Math.min(L-1,n-1);
+ for(let lag=1;lag<=maxLag;lag++){let cov=0;for(let t=lag;t<n;t++)cov+=centered[t]*centered[t-lag];cov/=n;variance+=2*(1-lag/(maxLag+1))*cov/n;}
+ const hacSE=Math.sqrt(Math.max(0,variance));
+ // Deterministic moving-block bootstrap, circular blocks, reproducible from sample length.
+ let seed=(n*2654435761)>>>0;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};const reps=500,boot=[];
+ for(let r=0;r<reps;r++){let sum=0,k=0;while(k<n){const start=Math.floor(rand()*n);for(let j=0;j<L&&k<n;j++,k++)sum+=d[(start+j)%n];}boot.push(sum/n);}
+ boot.sort((a,b)=>a-b);const q=(p)=>boot[Math.floor((reps-1)*p)];
+ const ciLow=Math.min(mean-1.96*hacSE,q(.025)),ciHigh=Math.max(mean+1.96*hacSE,q(.975));
+ return {n,brier:loss/n,logLoss:ll/n,improvement:mean,ciLow,ciHigh,accuracy:directional?correct/directional:null,directional,wrong,ece,method:`HAC + moving-block bootstrap (${reps} รอบ, block ${L})`};
+}
+// Add regime-conditioned selection and expose diagnostics in the UI.
+const originalRender=render;
+render=function(forceHistory=false){originalRender(forceHistory);const h=entries.map(e=>e.result),r=classifyRegime(h),f=makeForecast(h,entries);
+ const rs=$('regimeStatus'),rd=$('regimeDetail');if(rs){rs.textContent=r.label+(r.id==='insufficient'?'':' · '+r.id);rd.textContent=r.id==='insufficient'?'ต้องมีอย่างน้อย 20 ผลเพื่อจำแนกสภาวะ':`B ${(r.bRate*100).toFixed(1)}% · สลับ ${(r.switchRate*100).toFixed(1)}% · ชุดยาวสุด ${r.maxRun} · ความชัด ${(r.confidence*100).toFixed(0)}% · น้ำหนักโมเดลปรับตามผลงานใน regime เดียวกัน`;
+ }
+ const fs=$('featureLearningStatus'),fd=$('featureLearningDetail');if(fs){fs.textContent=`ชุดกฎผู้สมัคร ${Object.keys(FEATURE_PROFILES).length} แบบ`;fd.textContent='สร้าง feature recipes จากสัดส่วนความถี่ / run / transition / tail แล้วค้นหาแบบ walk-forward; กฎใหม่ใช้ได้ต่อเมื่อผ่าน holdout';}
+ const ms=$('memoryStatus');if(ms)ms.textContent=`ประวัติ ${entries.length.toLocaleString()} ตา · รองรับ IndexedDB เมื่อเบราว์เซอร์อนุญาต · LocalStorage เป็นสำเนาสำรอง`;
+};
+// Context memory: IndexedDB keeps a durable full-history snapshot; localStorage remains fallback.
+const DB_NAME='BaccaratAIContextMemory',DB_STORE='snapshots';
+function openMemoryDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window))return reject(new Error('IndexedDB unavailable'));const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function saveMemoryDB(){try{const db=await openMemoryDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put({id:'main',updatedAt:new Date().toISOString(),results:entries.map(e=>({result:e.result,timestamp:e.timestamp}))});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return true;}catch(e){return false;}}
+async function restoreMemoryDB(){try{const db=await openMemoryDB();const row=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly');const req=tx.objectStore(DB_STORE).get('main');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(row&&Array.isArray(row.results)&&row.results.length>entries.length){entries=replay(rawResultsFrom(row.results));persist();render(true);$('memoryStatus').textContent=`กู้คืนประวัติ ${entries.length.toLocaleString()} ตาจาก IndexedDB แล้ว`;return true;}return false;}catch(e){return false;}}
+const originalPersist=persist;
+persist=function(){originalPersist();saveMemoryDB().then(ok=>{const n=$('memoryStatus');if(n)n.textContent=ok?`สำรองคลังความจำ IndexedDB แล้ว · ${entries.length.toLocaleString()} ตา`:'ใช้ LocalStorage เป็นหลัก · แนะนำส่งออก JSON สำรอง';});};
+$('relearnBtn')?.addEventListener('click',()=>{ensureDiscovery(entries,true);render(true);$('featureLearningDetail').textContent='ค้นหากฎและน้ำหนักใหม่เสร็จแล้ว · กฎที่ไม่ผ่าน holdout จะไม่ถูกเปิดใช้';});
+$('memoryBtn')?.addEventListener('click',async()=>{const ok=await restoreMemoryDB();if(!ok)alert('ไม่พบประวัติใน IndexedDB ที่ใหม่กว่าข้อมูลปัจจุบัน หรือเบราว์เซอร์ไม่รองรับ');});
+
+// === v5 completion layer: soft regimes, richer context, real card-count context,
+// diagnosed mistakes, and a genuinely new frozen prequential test block. ===
+let activeShoeId='Shoe-1', activeDecks=8, holdoutState=null, shoeContextSourceEntries=null, shoeContextSourceSnapshot=null, shoeTieEvents=[], shoeRemovedEvents=[], shoeTrackingComplete={}, shoeTieRevision=0;
+const HOLDOUT_KEY='baccarat-ai-holdout-v5';
+const HOLDOUT_SIZE=20;
+
+function safeShoeId(v){const s=String(v||'Shoe-1').trim().slice(0,40);return s||'Shoe-1';}
+function validDecks(v){const n=Number(v);return [1,2,4,6,8].includes(n)?n:8;}
+function shoeTrackingKey(id=activeShoeId,decks=activeDecks){return JSON.stringify([safeShoeId(id),validDecks(decks)]);}
+function isShoeTrackingComplete(id=activeShoeId,decks=activeDecks){return shoeTrackingComplete[shoeTrackingKey(id,decks)]===true;}
+function sanitizeTrackingFlags(obj){const clean={};if(obj&&typeof obj==='object'&&!Array.isArray(obj))for(const [k,v] of Object.entries(obj)){if(typeof k==='string'&&k.length<=60&&v===true)clean[k]=true;}return clean;}
+function parseSingleOrMoreRanks(raw){const txt=String(raw||'').trim();if(!txt)return [];const parts=txt.toUpperCase().split(/[\s,;|/]+/).filter(Boolean);const allowed=new Set(['A','2','3','4','5','6','7','8','9','10','J','Q','K']);if(!parts.length||parts.length>20||parts.some(x=>!allowed.has(x)))throw new Error('อันดับไพ่รับเฉพาะ A, 2–10, J, Q, K และไม่เกิน 20 ใบต่อครั้ง');return parts;}
+function parseRanks(raw){
+ const txt=String(raw||'').trim();if(!txt)return [];
+ const parts=txt.toUpperCase().split(/[\s,;|/]+/).filter(Boolean);
+ if(parts.length<2||parts.length>3)throw new Error('ไพ่ของแต่ละฝั่งต้องมี 2 หรือ 3 ใบ');
+ const allowed=new Set(['A','2','3','4','5','6','7','8','9','10','J','Q','K']);
+ if(parts.some(x=>!allowed.has(x)))throw new Error('อันดับไพ่รับเฉพาะ A, 2–10, J, Q, K');
+ return parts;
+}
+function rankIndex(rank){return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'].indexOf(rank);}
+function sanitizeTieEvents(list){
+ if(!Array.isArray(list))return [];
+ const invalidKeys=new Set();
+ const clean=list.slice(0,MAX_ENTRIES).map(x=>{
+  if(!x)return null;
+  const shoeId=safeShoeId(x.shoeId||'LEGACY'),shoeDecks=validDecks(x.shoeDecks||8);
+  // Current saves use x.cards.{player,banker}; accept legacy flat records too.
+  const playerRaw=Array.isArray(x.player)?x.player:x.cards&&x.cards.player;
+  const bankerRaw=Array.isArray(x.banker)?x.banker:x.cards&&x.cards.banker;
+  if(!Array.isArray(playerRaw)||!Array.isArray(bankerRaw)){invalidKeys.add(shoeTrackingKey(shoeId,shoeDecks));return null;}
+  const player=playerRaw.map(v=>String(v).toUpperCase()),banker=bankerRaw.map(v=>String(v).toUpperCase());
+  if(player.length<2||player.length>3||banker.length<2||banker.length>3||player.concat(banker).some(v=>rankIndex(v)<0)||!baccaratHandValidation({player,banker},'T').valid){invalidKeys.add(shoeTrackingKey(shoeId,shoeDecks));return null;}
+  return {shoeId,shoeDecks,cards:{player,banker},timestamp:safeTime(x.timestamp),afterEntryCount:Math.max(0,Math.min(MAX_ENTRIES,Math.floor(Number(x.afterEntryCount)||0)))};
+ }).filter(Boolean).sort((a,b)=>a.afterEntryCount-b.afterEntryCount||Date.parse(a.timestamp)-Date.parse(b.timestamp));
+ for(const key of invalidKeys)delete shoeTrackingComplete[key];
+ return clean;
+}
+function sanitizeRemovedEvents(list){
+ if(!Array.isArray(list))return [];
+ const invalidKeys=new Set();
+ const clean=list.slice(0,MAX_ENTRIES*2).map(x=>{
+  if(!x||!Array.isArray(x.cards)){if(x)invalidKeys.add(shoeTrackingKey(x.shoeId||'LEGACY',x.shoeDecks||8));return null;}
+  const shoeId=safeShoeId(x.shoeId||'LEGACY'),shoeDecks=validDecks(x.shoeDecks||8),cards=x.cards.map(v=>String(v).toUpperCase());
+  if(cards.length<1||cards.length>20||cards.some(v=>rankIndex(v)<0)){invalidKeys.add(shoeTrackingKey(shoeId,shoeDecks));return null;}
+  return {shoeId,shoeDecks,cards,timestamp:safeTime(x.timestamp),afterEntryCount:Math.max(0,Math.min(MAX_ENTRIES,Math.floor(Number(x.afterEntryCount)||0)))};
+ }).filter(Boolean).sort((a,b)=>a.afterEntryCount-b.afterEntryCount||Date.parse(a.timestamp)-Date.parse(b.timestamp));
+ for(const key of invalidKeys)delete shoeTrackingComplete[key];
+ return clean;
+}
+function cardRowsFrom(entriesForShoe,shoeId){
+ const rows=[];for(const e of entriesForShoe){if(e.shoeId!==shoeId||!e.cards)continue;rows.push(e.cards);}return rows;
+}
+function deriveShoeContext(priorEntries,shoeId=activeShoeId,decks=activeDecks){
+ const deckCount=validDecks(decks),initial=Array(13).fill(deckCount*4),used=Array(13).fill(0);
+ let hands=0,seen=0,deckMismatch=false;
+ const addCards=(arr)=>{for(const r of arr){const ix=rankIndex(r);if(ix>=0)used[ix]++;}};
+ for(const e of priorEntries){if(e.shoeId!==shoeId)continue;if(validDecks(e.shoeDecks||8)!==deckCount){deckMismatch=true;continue;}if(!e.cards)continue;const cards=[...(e.cards.player||[]),...(e.cards.banker||[])];if(!cards.length)continue;hands++;addCards(cards);}
+ for(const ev of shoeTieEvents){if(ev.afterEntryCount>priorEntries.length||ev.shoeId!==shoeId)continue;if(validDecks(ev.shoeDecks)!==deckCount){deckMismatch=true;continue;}hands++;addCards([...ev.cards.player,...ev.cards.banker]);}
+ for(const ev of shoeRemovedEvents){if(ev.afterEntryCount>priorEntries.length||ev.shoeId!==shoeId)continue;if(validDecks(ev.shoeDecks)!==deckCount){deckMismatch=true;continue;}addCards(ev.cards);}
+ let overused=false;for(let i=0;i<13;i++){if(used[i]>initial[i])overused=true;}
+ const valid=!overused&&!deckMismatch;seen=used.reduce((a,b)=>a+b,0);const remainingCounts=initial.map((x,i)=>Math.max(0,x-used[i])),remaining=remainingCounts.reduce((a,b)=>a+b,0);
+ const distribution=remaining?remainingCounts.map(x=>x/remaining):initial.map(x=>x/(deckCount*52));
+ const depletion=used.map(x=>x/(deckCount*4));
+ const tenShare=remaining?(remainingCounts[9]+remainingCounts[10]+remainingCounts[11]+remainingCounts[12])/remaining:0;
+ return {shoeId,decks:deckCount,hands,seen,remaining,remainingCounts,rankRemaining:remainingCounts.map((x,i)=>x/initial[i]),distribution,depletion,tenShare,valid,overused,deckMismatch,trackingComplete:isShoeTrackingComplete(shoeId,deckCount)};
+}
+function shoeContextSimilarity(a,b){
+ if(!a||!b||!a.valid||!b.valid||a.decks!==b.decks||a.seen<16||b.seen<16)return null;
+ let d=0;for(let i=0;i<13;i++)d+=Math.abs(a.rankRemaining[i]-b.rankRemaining[i]);d/=13;
+ const stage=Math.abs(a.seen-b.seen)/Math.max(40,a.seen,b.seen);
+ const distance=clamp(d*2.8+stage*.22,0,1);return 1-distance;
+}
+// Exact finite-shoe enumeration for standard Punto Banco drawing rules.
+// Returned P/B probabilities are conditional on a non-Tie result; Tie is separate.
+const exactShoeOddsCache=new Map();
+function toBaccaratPointCounts(remainingCounts){
+ if(!Array.isArray(remainingCounts)||remainingCounts.length!==13)return null;
+ return [remainingCounts[9]+remainingCounts[10]+remainingCounts[11]+remainingCounts[12],remainingCounts[0],remainingCounts[1],remainingCounts[2],remainingCounts[3],remainingCounts[4],remainingCounts[5],remainingCounts[6],remainingCounts[7],remainingCounts[8]];
+}
+function exactPuntoBancoOdds(remainingCounts){
+ const counts=toBaccaratPointCounts(remainingCounts);if(!counts||counts.some(x=>!Number.isInteger(x)||x<0))return null;
+ const N=counts.reduce((a,b)=>a+b,0);if(N<6)return null;
+ const key=counts.join(',');if(exactShoeOddsCache.has(key))return exactShoeOddsCache.get(key);
+ let pWin=0,bWin=0,tie=0;const settle=(p,b,w)=>{if(p>b)pWin+=w;else if(b>p)bWin+=w;else tie+=w;};
+ const bankerDraw=(bt,playerDrew,p3)=>{if(!playerDrew)return bt<=5;if(bt<=2)return true;if(bt===3)return p3!==8;if(bt===4)return p3>=2&&p3<=7;if(bt===5)return p3>=4&&p3<=7;if(bt===6)return p3===6||p3===7;return false;};
+ for(let c1=0;c1<10;c1++)if(counts[c1])for(let c2=0;c2<10;c2++)if(counts[c2]-(c2===c1?1:0)>0)for(let c3=0;c3<10;c3++)if(counts[c3]-(c3===c1?1:0)-(c3===c2?1:0)>0)for(let c4=0;c4<10;c4++){
+  const n4=counts[c4]-(c4===c1?1:0)-(c4===c2?1:0)-(c4===c3?1:0);if(n4<=0)continue;
+  const w=counts[c1]/N*(counts[c2]-(c2===c1?1:0))/(N-1)*(counts[c3]-(c3===c1?1:0)-(c3===c2?1:0))/(N-2)*n4/(N-3);
+  const rem=counts.slice();rem[c1]--;rem[c2]--;rem[c3]--;rem[c4]--;
+  const pt=(c1+c3)%10,bt=(c2+c4)%10;
+  if(pt>=8||bt>=8){settle(pt,bt,w);continue;}
+  const left=N-4;
+  if(pt<=5){
+   for(let p3=0;p3<10;p3++)if(rem[p3]>0){const wp=w*rem[p3]/left,pf=(pt+p3)%10;
+    if(bankerDraw(bt,true,p3)){const after=rem.slice();after[p3]--;const den=left-1;for(let b3=0;b3<10;b3++)if(after[b3]>0)settle(pf,(bt+b3)%10,wp*after[b3]/den);}
+    else settle(pf,bt,wp);
+   }
+  }else if(bt<=5){for(let b3=0;b3<10;b3++)if(rem[b3]>0)settle(pt,(bt+b3)%10,w*rem[b3]/left);}
+  else settle(pt,bt,w);
+ }
+ const total=pWin+bWin+tie;if(!(total>0))return null;
+ const out={pWin:pWin/total,bWin:bWin/total,tie:tie/total,pConditional:pWin/(pWin+bWin),bConditional:bWin/(pWin+bWin),totalMass:total,remainingCards:N,method:'Exact finite-shoe enumeration · Punto Banco'};
+ exactShoeOddsCache.set(key,out);if(exactShoeOddsCache.size>48)exactShoeOddsCache.delete(exactShoeOddsCache.keys().next().value);return out;
+}
+function shoeExactModel(priorEntries){
+ const current=activeShoeContext(priorEntries);
+ if(!current.valid||!current.trackingComplete||current.seen<4)return {p:.5,valid:false,tie:null,seen:current.seen,trackingComplete:current.trackingComplete,reason:!current.trackingComplete?'ยังไม่ยืนยันการติดตาม Shoe ครบถ้วน':current.seen<4?'ต้องบันทึกไพ่จริงอย่างน้อย 4 ใบ':'ข้อมูลไพ่มีความขัดแย้ง'};
+ const odds=exactPuntoBancoOdds(current.remainingCounts);if(!odds)return {p:.5,valid:false,tie:null,seen:current.seen,trackingComplete:true,reason:'จำนวนไพ่คงเหลือไม่พอสำหรับจำลองกติกา'};
+ return {p:odds.bConditional,valid:true,tie:odds.tie,pWin:odds.pWin,bWin:odds.bWin,pConditional:odds.pConditional,bConditional:odds.bConditional,remainingCards:odds.remainingCards,seen:current.seen,trackingComplete:true,method:odds.method};
+}
+const shoeContextCache=new WeakMap();
+function createShoeTracker(){
+ const byId=new Map();
+ function getState(id){if(!byId.has(id))byId.set(id,{decksSeen:new Set(),decks:new Map()});return byId.get(id);}
+ function context(id,decks){
+  const deckCount=validDecks(decks),group=getState(id),state=group.decks.get(deckCount)||{used:Array(13).fill(0),hands:0};
+  const initial=Array(13).fill(deckCount*4),remainingCounts=initial.map((x,i)=>Math.max(0,x-state.used[i])),remaining=remainingCounts.reduce((a,b)=>a+b,0),seen=state.used.reduce((a,b)=>a+b,0),overused=state.used.some((x,i)=>x>initial[i]),deckMismatch=group.decksSeen.size>1||(group.decksSeen.size===1&&!group.decksSeen.has(deckCount));
+  const distribution=remaining?remainingCounts.map(x=>x/remaining):initial.map(x=>x/(deckCount*52)),depletion=state.used.map(x=>x/(deckCount*4));
+  return {shoeId:id,decks:deckCount,hands:state.hands,seen,remaining,remainingCounts,rankRemaining:remainingCounts.map((x,i)=>x/initial[i]),distribution,depletion,tenShare:remaining?(remainingCounts[9]+remainingCounts[10]+remainingCounts[11]+remainingCounts[12])/remaining:0,valid:!overused&&!deckMismatch,overused,deckMismatch,trackingComplete:isShoeTrackingComplete(id,deckCount)};
+ }
+ function add(id,decks,cards){const deckCount=validDecks(decks),group=getState(id);group.decksSeen.add(deckCount);if(!group.decks.has(deckCount))group.decks.set(deckCount,{used:Array(13).fill(0),hands:0});if(!cards)return;const state=group.decks.get(deckCount),all=[...(cards.player||[]),...(cards.banker||[])];if(!all.length)return;state.hands++;for(const rank of all){const ix=rankIndex(rank);if(ix>=0)state.used[ix]++;}}
+ return {context,add,addRemoved:(id,decks,cards)=>add(id,decks,{player:cards,banker:[]})};
+}
+function activeShoeContext(priorEntries){
+ if(shoeContextSourceSnapshot&&shoeContextSourceSnapshot.shoeId===activeShoeId&&shoeContextSourceSnapshot.decks===activeDecks)return shoeContextSourceSnapshot;
+ // Frozen holdout may use a live card context while keeping the model's candidate memory frozen.
+ if(shoeContextSourceEntries&&shoeContextSourceEntries!==priorEntries)return deriveShoeContext(shoeContextSourceEntries,activeShoeId,activeDecks);
+ const last=priorEntries.length?priorEntries[priorEntries.length-1]:null,key=activeShoeId+'|'+activeDecks+'|'+shoeTieRevision;
+ if(last){const cached=shoeContextCache.get(last);if(cached&&cached.has(key))return cached.get(key);}
+ const result=deriveShoeContext(priorEntries,activeShoeId,activeDecks);
+ if(last){let cached=shoeContextCache.get(last);if(!cached){cached=new Map();shoeContextCache.set(last,cached);}cached.set(key,result);}
+ return result;
+}
+function richFeatures(seq){
+ if(seq.length<24)return null;
+ const out=[];const binEntropy=(p)=>{if(p<=0||p>=1)return 0;return -(p*Math.log2(p)+(1-p)*Math.log2(1-p));};
+ for(const w of [8,16,32]){const a=seq.slice(-w);let b=0,sw=0,run=1,maxRun=1,runSum=0,runCount=0,trans=[0,0,0,0];
+  for(let i=0;i<a.length;i++){if(a[i]==='B')b++;if(i>0){if(a[i]!==a[i-1]){sw++;runSum+=run;runCount++;run=1;}else run++;maxRun=Math.max(maxRun,run);const code=(a[i-1]==='P'?0:2)+(a[i]==='P'?0:1);trans[code]++;}}
+  runSum+=run;runCount++;const tn=Math.max(1,a.length-1);const probs=trans.map(x=>x/tn);let th=0;for(const q of probs)if(q>0)th-=q*Math.log2(q);
+  out.push(b/w,sw/tn,maxRun/w,(runSum/runCount)/w,binEntropy(b/w),th/2);
+ }
+ const a=seq.slice(-32);let hist=[0,0,0,0],run=1,runLens=[];for(let i=1;i<a.length;i++){if(a[i]===a[i-1])run++;else{hist[Math.min(3,run-1)]++;runLens.push(run);run=1;}}hist[Math.min(3,run-1)]++;runLens.push(run);const hn=hist.reduce((x,y)=>x+y,0)||1;out.push(...hist.map(x=>x/hn));
+ const gap=(x)=>{for(let i=seq.length-1;i>=0;i--)if(seq[i]===x)return (seq.length-1-i)/32;return 1;};out.push(Math.min(1,gap('P')),Math.min(1,gap('B')));
+ for(const lag of [2,3,4,5,6]){let same=0,n=0;for(let i=Math.max(0,seq.length-32);i<seq.length-lag;i++){if(seq[i]===seq[i+lag])same++;n++;}out.push(n?same/n:.5);}
+ const s8=seq.slice(-8),s16=seq.slice(-16),s32=seq.slice(-32),rate=x=>countB(x)/Math.max(1,x.length);
+ out.push(clamp((rate(s8)-rate(s32)+1)/2,0,1),clamp((rate(s16)-rate(s32)+1)/2,0,1));
+ const grams=(x,k)=>{const set=new Set();for(let i=0;i<=x.length-k;i++)set.add(x.slice(i,i+k).join(''));return set.size/Math.max(1,x.length-k+1);};
+ out.push(grams(a,2),grams(a,3),grams(a,4));
+ // Additional generated context: directional transitions, short motifs, block volatility, and run dispersion.
+ let pToB=0,pFrom=0,bToP=0,bFrom=0;for(let i=1;i<a.length;i++){if(a[i-1]==='P'){pFrom++;if(a[i]==='B')pToB++;}else{bFrom++;if(a[i]==='P')bToP++;}}
+ out.push(pFrom?pToB/pFrom:0.5,bFrom?bToP/bFrom:0.5);
+ for(const motif of ['PBP','PBB','BPP','BPB']){let seen=0,total=0;for(let i=0;i<=a.length-3;i++){total++;if(a.slice(i,i+3).join('')===motif)seen++;}out.push(total?seen/total:0);}
+ const blocks=[];for(let i=0;i<4;i++){const block=a.slice(i*8,i*8+8);if(block.length===8)blocks.push(rate(block));}
+ const blockMean=blocks.reduce((x,y)=>x+y,0)/Math.max(1,blocks.length),blockVar=blocks.reduce((x,y)=>x+(y-blockMean)**2,0)/Math.max(1,blocks.length);
+ out.push(clamp(Math.sqrt(blockVar)/0.5,0,1));
+ const runMean=runLens.reduce((x,y)=>x+y,0)/Math.max(1,runLens.length),runVar=runLens.reduce((x,y)=>x+(y-runMean)**2,0)/Math.max(1,runLens.length);
+ out.push(clamp(runMean/8,0,1),clamp(Math.sqrt(runVar)/8,0,1));
+ return out;
+}
+function learnedRichFeatureWeights(priorEntries,dimension){
+ const rows=priorEntries.slice(-600).filter(e=>Array.isArray(e.richFeatures)&&e.richFeatures.length===dimension);
+ if(rows.length<40)return Array(dimension).fill(1);
+ const weights=Array(dimension).fill(1),n=rows.length,shrink=n/(n+80);
+ for(let d=0;d<dimension;d++){
+  let pN=0,bN=0,pSum=0,bSum=0,pSq=0,bSq=0;
+  for(const e of rows){const x=e.richFeatures[d];if(!Number.isFinite(x))continue;if(e.result==='B'){bN++;bSum+=x;bSq+=x*x;}else{pN++;pSum+=x;pSq+=x*x;}}
+  if(pN<10||bN<10)continue;
+  const pm=pSum/pN,bm=bSum/bN,pv=Math.max(0,pSq/pN-pm*pm),bv=Math.max(0,bSq/bN-bm*bm),scale=Math.sqrt((pv+bv)/2+0.025);
+  const effect=Math.abs(bm-pm)/scale;
+  // Shrunk univariate relevance: a feature cannot dominate solely from a small sample.
+  weights[d]=clamp(0.70+0.85*clamp(effect/1.25,0,1)*shrink,0.70,1.55);
+ }
+ return weights;
+}
+function richCaseModel(history,priorEntries){
+ const current=richFeatures(history);if(!current||priorEntries.length<40)return {p:.5,matches:0,effectiveN:0,similarity:0,reliability:0,features:current?current.length:0};
+ const featureWeights=learnedRichFeatureWeights(priorEntries,current.length),weightSum=featureWeights.reduce((a,b)=>a+b,0),candidates=selectCaseCandidates(priorEntries),ranked=[];
+ for(const c of candidates){const f=c.e.richFeatures;if(!f||f.length!==current.length)continue;let d=0;for(let i=0;i<f.length;i++)d+=featureWeights[i]*Math.abs(current[i]-f[i]);d/=weightSum;const sim=1-clamp(d/0.34,0,1);if(sim<.55)continue;const age=priorEntries.length-1-c.index,recency=.72+.28*Math.exp(-age/1800),weight=Math.pow(sim,5)*recency;if(weight>0)ranked.push({index:c.index,e:c.e,sim,weight});}
+ ranked.sort((a,b)=>b.weight-a.weight);const picked=[],gap=6;for(const x of ranked){if(picked.every(z=>Math.abs(z.index-x.index)>=gap)){picked.push(x);if(picked.length>=18)break;}}
+ if(!picked.length)return {p:.5,matches:0,effectiveN:0,similarity:0,reliability:0,features:current.length};let sw=0,sw2=0,sb=0,ss=0;for(const x of picked){sw+=x.weight;sw2+=x.weight*x.weight;sb+=x.weight*(x.e.result==='B'?1:0);ss+=x.weight*x.sim;}
+ const eff=sw2?sw*sw/sw2:0,sim=sw?ss/sw:0,rel=Math.min(.30,eff/(eff+14))*clamp((sim-.58)/.32,0,1),p=.5+(((sb+4)/(sw+8))-.5)*rel;
+ return {p:clamp(p,.05,.95),matches:picked.length,effectiveN:eff,similarity:sim,reliability:rel,features:current.length,weightedFeatures:featureWeights.filter(x=>x>1.05).length};
+}
+function shoeCaseModel(priorEntries){
+ const current=activeShoeContext(priorEntries);if(!current.valid||current.seen<16)return {p:.5,matches:0,effectiveN:0,similarity:0,reliability:0,seen:current.seen};
+ const candidates=selectCaseCandidates(priorEntries),ranked=[];
+ for(const c of candidates){const old=c.e.shoeBefore;if(!old)continue;const sim=shoeContextSimilarity(current,old);if(sim===null||sim<.58)continue;const age=priorEntries.length-1-c.index,recency=.75+.25*Math.exp(-age/2500),weight=Math.pow(sim,7)*recency;if(weight>0)ranked.push({index:c.index,e:c.e,sim,weight});}
+ ranked.sort((a,b)=>b.weight-a.weight);const picked=[],gap=4;for(const x of ranked){if(picked.every(z=>Math.abs(z.index-x.index)>=gap)){picked.push(x);if(picked.length>=16)break;}}
+ if(!picked.length)return {p:.5,matches:0,effectiveN:0,similarity:0,reliability:0,seen:current.seen};let sw=0,sw2=0,sb=0,ss=0;for(const x of picked){sw+=x.weight;sw2+=x.weight*x.weight;sb+=x.weight*(x.e.result==='B'?1:0);ss+=x.weight*x.sim;}
+ const eff=sw2?sw*sw/sw2:0,sim=sw?ss/sw:0,rel=Math.min(.24,eff/(eff+18))*clamp((sim-.62)/.30,0,1),p=.5+(((sb+5)/(sw+10))-.5)*rel;
+ return {p:clamp(p,.05,.95),matches:picked.length,effectiveN:eff,similarity:sim,reliability:rel,seen:current.seen};
+}
+const _modelProbabilitiesV5=modelProbabilities;
+modelProbabilities=function(history,priorEntries){
+ const out=_modelProbabilitiesV5(history,priorEntries);const rich=richCaseModel(history,priorEntries);
+ out.probs.rich=rich.p;out.cases.rich=rich;
+ // Legacy Shoe model slots stay present only for old archive compatibility; never score or use them.
+ out.probs.shoe=.5;out.probs.shoeExact=.5;
+ out.cases.shoe={p:.5,matches:0,effectiveN:0,similarity:0,reliability:0,disabled:true};
+ out.cases.shoeExact={p:.5,valid:false,trackingComplete:false,disabled:true};
+ return out;
+};
+const _modelWeightsV5=modelWeights;
+modelWeights=function(priorEntries){
+ const w=_modelWeightsV5(priorEntries);
+ let loss=0,ws=0,n=0;const recent=priorEntries.slice(-300);
+ for(let i=0;i<recent.length;i++){const e=recent[i];if(!e.models||!Number.isFinite(e.models.rich)||!e.richModelValid)continue;const age=recent.length-1-i,wt=Math.pow(.995,age),y=e.result==='B'?1:0;loss+=Math.pow(e.models.rich-y,2)*wt;ws+=wt;n++;}
+ const brier=(loss+.25*24)/(ws+24);w.rich=n<30?0:clamp(Math.exp((.25-brier)*4),.35,1.35);
+ w.shoe=0;w.shoeExact=0;
+ return w;
+};
+
+// Conservative abstention: keep probability estimates visible, but avoid forced P/B calls
+// when the edge is tiny, the models disagree, or there is not enough prequential history.
+const _makeForecastConservative=makeForecast;
+makeForecast=function(history,priorEntries){const f=_makeForecastConservative(history,priorEntries),edge=Math.abs(f.pB-.5);f.choice=history.length>=40&&edge>=.025&&(f.disagreement||0)<=.16?(f.pB>.5?'B':'P'):null;return f;};
+
+// Soft, multi-scale regime classification. Probabilities allow transitions instead of abrupt buckets.
+classifyRegime=function(seq){
+ const a12=seq.slice(-12),a30=seq.slice(-30),a60=seq.slice(-60);if(a30.length<20)return {id:'insufficient',label:'ข้อมูลยังไม่พอ',confidence:0,probabilities:{}};
+ const rate=x=>countB(x)/Math.max(1,x.length),sw=x=>switchStats(x).rate,run=x=>{let r=1,m=1;for(let i=1;i<x.length;i++){r=x[i]===x[i-1]?r+1:1;m=Math.max(m,r);}return m/Math.max(1,x.length);};
+ const b12=rate(a12),b30=rate(a30),b60=rate(a60),s12=sw(a12),s30=sw(a30),r12=run(a12),r30=run(a30);
+ const score={alternating:2.8*(s12-.5)+1.2*(s30-.5),streak:2.2*(.5-s12)+2.0*(r12-.18)+.8*(r30-.18), 'b-heavy':2.4*(b12-.5)+1.2*(b30-.5), 'p-heavy':2.4*(.5-b12)+1.2*(.5-b30),balanced:1.4-2.2*Math.abs(b30-.5)-1.5*Math.abs(s30-.5), 'transition-up':Math.max(0,b12-b30)*5+Math.max(0,b30-b60)*1.5, 'transition-down':Math.max(0,b30-b12)*5+Math.max(0,b60-b30)*1.5,volatile:1.8*Math.abs(s12-s30)+.8*Math.abs(b12-b30)};
+ const keys=Object.keys(score),temperature=1.8,exps=keys.map(k=>Math.exp(clamp(score[k]/temperature,-6,6))),sum=exps.reduce((a,b)=>a+b,0)||1,probabilities={};keys.forEach((k,i)=>probabilities[k]=exps[i]/sum);
+ const sorted=keys.slice().sort((x,y)=>probabilities[y]-probabilities[x]),id=sorted[0],top=probabilities[id],second=probabilities[sorted[1]],confidence=clamp((top-second)*1.9,0,.85);
+ const labels={alternating:'สลับ P/B สูง',streak:'ชุดต่อเนื่องเด่น','b-heavy':'B สูง','p-heavy':'P สูง',balanced:'สมดุล/ผสม','transition-up':'กำลังเปลี่ยนไปทาง B','transition-down':'กำลังเปลี่ยนไปทาง P',volatile:'ผันผวน/เปลี่ยนเร็ว'};
+ return {id,label:labels[id]||id,confidence,probabilities,bRate:b30,shortBRate:b12,longBRate:b60,switchRate:s30,shortSwitchRate:s12,maxRun:Math.round(r12*Math.max(1,a12.length)),transition:Math.abs(b12-b30),scores:score};
+};
+regimeAdaptiveWeights=function(priorEntries,regime){
+ const keys=ACTIVE_MODEL_KEYS,scores={},target=regime.probabilities||{},start=Math.max(40,priorEntries.length-900),prepared=[];
+ // Regime signatures are identical for every model; compute them once, not once per model.
+ for(let i=start;i<priorEntries.length;i++){
+  const e=priorEntries[i],past=priorEntries.slice(Math.max(0,i-60),i).map(x=>x.result),r=classifyRegime(past);if(r.id==='insufficient')continue;
+  let overlap=0;for(const k of Object.keys(target))overlap+=(target[k]||0)*(r.probabilities[k]||0);if(overlap<.035)continue;
+  const age=priorEntries.length-1-i;prepared.push({e,overlap,recency:Math.pow(.997,age)});
+ }
+ for(const key of keys){let loss=0,ws=0,ws2=0,n=0;for(const row of prepared){const e=row.e;if(!e.models||!Number.isFinite(e.models[key]))continue;if(key==='shoe'&&(!e.shoeBefore||e.shoeBefore.seen<16))continue;if(key==='shoeExact'&&(!e.shoeBefore||!e.shoeBefore.trackingComplete||!e.shoeBefore.valid))continue;if(key==='rich'&&!e.richModelValid)continue;
+  const wt=row.overlap*row.recency,y=e.result==='B'?1:0;loss+=wt*Math.pow(e.models[key]-y,2);ws+=wt;ws2+=wt*wt;n++;
+ }
+  const eff=ws2?ws*ws/ws2:0,brier=(loss+.25*12)/(ws+12);scores[key]={brier,n,effectiveN:eff};
+ }
+ const weights={};for(const key of keys){const z=scores[key];weights[key]=z.effectiveN<10?1:clamp(Math.exp((.25-z.brier)*4.5),.5,1.75);}
+ return {weights,scores};
+};
+
+const _detectShiftV5=detectShift;
+detectShift=function(history){const old=_detectShiftV5(history);if(history.length<60)return old;const r=classifyRegime(history),b12=r.shortBRate??.5,b60=r.longBRate??.5,s12=r.shortSwitchRate??.5,s30=r.switchRate??.5;const bd=b12-b60,sd=s12-s30;const transition=Math.abs(bd)>=.22||Math.abs(sd)>=.25||r.id==='transition-up'||r.id==='transition-down'||r.id==='volatile';const state=transition?(r.label+' · ตรวจพบการเปลี่ยนผ่านหลายหน้าต่าง'):old.state;const detail=old.detail+` · Multi-scale: B 12 ตา ${(b12*100).toFixed(1)}% เทียบ 60 ตา ${(b60*100).toFixed(1)}% · Δ ${(bd*100).toFixed(1)} จุด · สลับ 12/30 ตา ${(s12*100).toFixed(1)}% / ${(s30*100).toFixed(1)}%`;return {...old,state,detail,changed:old.changed||transition,multiScale:transition,regime:r};};
+
+function robustMeanCI(values,seedExtra=''){
+ const n=values.length;if(!n)return {mean:null,low:null,high:null,method:'ไม่มีข้อมูล'};const mean=values.reduce((a,b)=>a+b,0)/n;
+ const L=Math.min(12,Math.max(2,Math.floor(Math.sqrt(n)))),center=values.map(x=>x-mean);let variance=center.reduce((a,x)=>a+x*x,0)/n/n,maxLag=Math.min(L-1,n-1);
+ for(let lag=1;lag<=maxLag;lag++){let cov=0;for(let t=lag;t<n;t++)cov+=center[t]*center[t-lag];cov/=n;variance+=2*(1-lag/(maxLag+1))*cov/n;}
+ const se=Math.sqrt(Math.max(0,variance));let seed=(n*2654435761)>>>0;for(let i=0;i<seedExtra.length;i++)seed=((seed^seedExtra.charCodeAt(i))*16777619)>>>0;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+ const reps=600,boot=[];for(let r=0;r<reps;r++){let sum=0,k=0;while(k<n){const start=Math.floor(rand()*n);for(let j=0;j<L&&k<n;j++,k++)sum+=values[(start+j)%n];}boot.push(sum/n);}boot.sort((a,b)=>a-b);const q=p=>boot[Math.floor((reps-1)*p)];
+ return {mean,low:Math.min(mean-1.96*se,q(.025)),high:Math.max(mean+1.96*se,q(.975)),method:`Newey–West HAC + moving-block bootstrap · ${reps} รอบ · block ${L}`};
+}
+qualityStats=function(records){
+ const data=scored(records.slice(-1000));if(!data.length)return {n:0,brier:null,logLoss:null,improvement:null,ciLow:null,ciHigh:null,accuracy:null,directional:0,wrong:0,ece:null,baselineBrier:null,priorBrier:null,priorImprovement:null,priorCiLow:null,priorCiHigh:null,method:'—'};
+ let loss=0,ll=0,correct=0,directional=0,wrong=0;const halfDiff=[],priorDiff=[],baseLosses=[];const bins=Array.from({length:10},()=>({n:0,p:0,y:0}));
+ const offset=Math.max(0,records.length-data.length);for(let j=0;j<data.length;j++){const e=data[j],idx=offset+j,y=e.result==='B'?1:0,p=clamp(e.pB,.000001,.999999),l=(p-y)**2;loss+=l;ll+=-(y*Math.log(p)+(1-y)*Math.log(1-p));halfDiff.push(.25-l);if(e.predicted==='P'||e.predicted==='B'){directional++;if(e.predicted===e.result)correct++;else wrong++;}const k=Math.min(9,Math.floor(p*10));bins[k].n++;bins[k].p+=p;bins[k].y+=y;
+  const prior=records.slice(Math.max(0,idx-80),idx),py=prior.length?(countB(prior.map(x=>x.result))+4)/(prior.length+8):.5,bl=(py-y)**2;priorDiff.push(bl-l);baseLosses.push(bl);
+ }
+ const n=data.length,half=robustMeanCI(halfDiff,'half'+n),prior=robustMeanCI(priorDiff,'prior'+n);let ece=0;for(const b of bins)if(b.n)ece+=b.n/n*Math.abs(b.p/b.n-b.y/b.n);
+ return {n,brier:loss/n,logLoss:ll/n,improvement:half.mean,ciLow:half.low,ciHigh:half.high,accuracy:directional?correct/directional:null,directional,wrong,ece,baselineBrier:.25,priorBrier:baseLosses.reduce((a,b)=>a+b,0)/n,priorImprovement:prior.mean,priorCiLow:prior.low,priorCiHigh:prior.high,method:half.method,priorMethod:prior.method};
+};
+
+
+// Memoize expensive HAC/bootstrap summaries during the several render paths that share the same history.
+let qualityCache={records:null,length:-1,last:null,value:null};
+const uncachedQualityStats=qualityStats;
+qualityStats=function(records){
+ const last=records.length?records[records.length-1]:null;
+ if(qualityCache.records===records&&qualityCache.length===records.length&&qualityCache.last===last&&qualityCache.value)return qualityCache.value;
+ const value=uncachedQualityStats(records);qualityCache={records,length:records.length,last,value};return value;
+};
+
+function diagnoseForecast(f,history,priorEntries,actual){
+ const causes=[],p=f.pB??.5,edge=Math.abs(p-.5),reg=f.regime||classifyRegime(history),shift=detectShift(history),matches=f.bestCase?f.bestCase.matches:0,sim=f.bestCase?f.bestCase.similarity:0;
+ if(f.choice===null||edge<.025)causes.push('สัญญาณอ่อน/ใกล้ 50:50');
+ if((f.disagreement||0)>.12)causes.push('โมเดลเห็นต่างกันสูง');
+ if(shift.changed||reg.id==='volatile'||reg.id==='transition-up'||reg.id==='transition-down')causes.push('สภาวะกำลังเปลี่ยนหรือผันผวน');
+ if(matches<3||sim<.60)causes.push('กรณีคล้ายมีหลักฐานน้อย');
+ const y=actual==='B'?1:0,ensembleLoss=Math.pow(p-y,2),available=ACTIVE_MODEL_KEYS.filter(k=>k!=='base'&&Number.isFinite(f.models&&f.models[k])&&(f.weights&&f.weights[k]||0)>0&&!(k==='shoe'&&(!f.cases?.shoe||f.cases.shoe.seen<16))&&!(k==='shoeExact'&&!(f.cases?.shoeExact&&f.cases.shoeExact.valid)));
+ const evaluated=available.map(key=>({key,probability:clamp(f.models[key],0,1),loss:Math.pow(clamp(f.models[key],0,1)-y,2)})).sort((a,b)=>a.loss-b.loss);
+ const best=evaluated[0]||null,worst=evaluated.length?evaluated[evaluated.length-1]:null;
+ if(f.choice!==actual&&f.choice){
+  if(edge>.08&&(f.disagreement||0)<.07)causes.push('คำทายมั่นใจแต่ผลจริงสวนทาง · ยังระบุสาเหตุแน่ชัดไม่ได้');
+  else causes.push('ผลจริงสวนทางกับค่าประเมิน');
+  if(best&&best.loss+0.02<ensembleLoss)causes.push('มีโมเดลย่อยประเมินใกล้ผลจริงกว่าโมเดลรวม · ควรตรวจน้ำหนัก/การผสมโมเดล');
+  else if(!best||evaluated.every(x=>Math.abs(x.probability-.5)<.06))causes.push('โมเดลย่อยไม่มีสัญญาณแยกฝั่งชัด · มีโอกาสเป็นข้อมูลไร้สัญญาณ');
+  else if(best.loss>.20)causes.push('โมเดลย่อยส่วนใหญ่พลาดพร้อมกัน · ไม่ควรแก้ด้วยการกลับฝั่งอัตโนมัติ');
+ }else if(f.choice===actual&&best&&best.loss+0.08<ensembleLoss)causes.push('โมเดลย่อยบางตัวใกล้ผลจริงกว่าโมเดลรวม · บันทึกไว้ตรวจการจัดน้ำหนัก');
+ return {status:f.choice===null?'abstain':f.choice===actual?'correct':'wrong',causes,regime:reg.id,edge,disagreement:f.disagreement||0,similarMatches:matches,similarity:sim,bestModelAfterOutcome:best?best.key:null,bestModelLoss:best?best.loss:null,worstModelAfterOutcome:worst?worst.key:null,ensembleLoss,nEvaluated:evaluated.length,note:'การวินิจฉัยนี้เปรียบเทียบ Brier loss ของโมเดล P/B ที่มีข้อมูลพร้อมใช้งานหลังทราบผล เป็นข้อสังเกตเพื่อเรียนรู้ ไม่ใช่ข้อพิสูจน์สาเหตุของผลสุ่ม'};
+}
+
+function snapshotDiscovery(){if(!discoveryState||!discoveryState.approved||!discoveryState.best)return null;const b=discoveryState.best;return {approved:true,status:discoveryState.status,best:{windowKey:b.windowKey,profileId:b.profileId,power:b.power,validationBrier:b.validationBrier,validationN:b.validationN}};}
+function frozenForecast(history,trainingEntries,state,currentEntries=trainingEntries){
+ const oldDiscovery=discoveryState,oldSuppress=suppressDiscovery,oldContext=shoeContextSourceEntries,oldSnapshot=shoeContextSourceSnapshot;let f;
+ try{discoveryState=state.discovery?{...state.discovery}:null;suppressDiscovery=true;shoeContextSourceEntries=currentEntries;shoeContextSourceSnapshot=null;const got=modelProbabilities(history,trainingEntries),reg=classifyRegime(history),local=reg.id==='insufficient'?null:regimeAdaptiveWeights(trainingEntries,reg),used={},weights=state.weights||{};let num=0,den=0;
+  for(const key of ACTIVE_MODEL_KEYS){const base=Number.isFinite(weights[key])?weights[key]:0,available=key!=='shoeExact'||!!(got.cases.shoeExact&&got.cases.shoeExact.valid),w=available?base*(local?((1-clamp(reg.confidence,0,.75))+clamp(reg.confidence,0,.75)*(local.weights[key]||1)):1):0;used[key]=w;num+=(got.probs[key]??.5)*w;den+=w;}
+  const raw=den?num/den:.5,pB=clamp(.5+(raw-.5)*.88,.05,.95),pP=1-pB,spread=Math.sqrt(ACTIVE_MODEL_KEYS.reduce((a,k)=>a+used[k]*Math.pow((got.probs[k]??.5)-raw,2),0)/(den||1));
+  const choice=Math.abs(pB-.5)<.025||spread>.16?null:(pB>.5?'B':'P');const ranked=Object.keys(CASE_WINDOWS).map(k=>({key:k,...got.cases[k]})).sort((a,b)=>(b.reliability*b.similarity)-(a.reliability*a.similarity));
+  f={pB,pP,choice,models:got.probs,weights:used,cases:got.cases,bestCase:ranked[0]||null,disagreement:spread,regime:reg,regimeWeights:local};
+ }finally{discoveryState=oldDiscovery;suppressDiscovery=oldSuppress;shoeContextSourceEntries=oldContext;shoeContextSourceSnapshot=oldSnapshot;}
+ return f;
+}
+function updateHoldoutUI(){
+ const hs=holdoutState,rows=hs?entries.filter(e=>e.holdout&&e.holdout.id===hs.id):[],n=rows.length,complete=!!hs&&hs.status==='complete';
+ $('holdoutProgress').textContent=`${n}/${HOLDOUT_SIZE}`;$('cancelHoldoutBtn').disabled=!hs||hs.status!=='active';$('startHoldoutBtn').disabled=!!(hs&&hs.status==='active')||entries.length<40;
+ if(!hs){$('holdoutStatus').textContent=`ข้อมูลฝึกปัจจุบัน ${entries.length} ตา · ต้องมีอย่างน้อย 40 ตา`;$('holdoutDetail').textContent='เมื่อเริ่ม ระบบจะล็อกน้ำหนักโมเดลและคลังกฎ/กรณีฝึกไว้ โดยนับเฉพาะผลจริงที่บันทึกหลังเริ่ม';$('holdoutResult').textContent='ยังไม่มีชุดทดสอบใหม่';$('holdoutInterval').textContent='ช่วงความไม่แน่นอน: —';$('holdoutBrier').textContent='—';$('holdoutBaseBrier').textContent='—';$('holdoutCorrect').textContent='—';return;}
+ $('holdoutStatus').textContent=complete?'ชุดทดสอบนำร่อง 20 ตาเสร็จแล้ว':hs.status==='cancelled'?`ยกเลิกชุดทดสอบ · เก็บผลไว้ ${n} ตา`:`กำลังทดสอบนำร่องแบบล็อกโมเดล · ${n}/${HOLDOUT_SIZE} ตา`;
+ $('holdoutDetail').textContent=`เริ่ม ${new Date(hs.startedAt).toLocaleString('th-TH')} · ชุดฝึก ${hs.trainingCount} ตา · ใช้เฉพาะผลที่เกิดภายหลังเริ่มทดสอบ`;
+ if(!n){$('holdoutResult').textContent='รอผลจริงตาแรก';$('holdoutInterval').textContent='ช่วงความไม่แน่นอน: —';$('holdoutBrier').textContent='—';$('holdoutBaseBrier').textContent='—';$('holdoutCorrect').textContent='—';return;}
+ let modelLoss=0,baseLoss=0,correct=0,decided=0,diffs=[];const baseP=hs.baselineP;
+ for(const e of rows){const y=e.result==='B'?1:0,mp=e.holdout.pB,ml=(mp-y)**2,bl=(baseP-y)**2;modelLoss+=ml;baseLoss+=bl;diffs.push(bl-ml);if(e.holdout.choice){decided++;if(e.holdout.choice===e.result)correct++;}}
+ const mb=modelLoss/n,bb=baseLoss/n,ci=robustMeanCI(diffs,'holdout'+hs.id);
+ $('holdoutBrier').textContent=mb.toFixed(4);$('holdoutBaseBrier').textContent=bb.toFixed(4);$('holdoutCorrect').textContent=decided?`${correct}/${decided} · ${pct(correct/decided)}`:'ไม่มีคำทายเลือกฝั่ง';
+ $('holdoutResult').textContent=hs.status==='cancelled'?'ชุดทดสอบถูกยกเลิก · ไม่ใช้สรุปความได้เปรียบ':complete?(ci.low>0?'ดีกว่าฐานฝึกในชุดนี้ตามช่วงประมาณ':ci.high<0?'แย่กว่าฐานฝึกในชุดนี้ตามช่วงประมาณ':'ยังพิสูจน์ความได้เปรียบไม่ได้'):`สะสมแล้ว ${n} ตา · ยังไม่สรุปผลก่อนครบชุด`;
+ $('holdoutInterval').textContent=`ส่วนต่าง Brier (ฐานฝึก − โมเดล): ${ci.mean.toFixed(4)} · 95% ${ci.low.toFixed(4)} ถึง ${ci.high.toFixed(4)} · ${ci.method}`;
+}
+function activeShoeUI(){activeShoeId=safeShoeId($('shoeIdInput')?.value||'Shoe-1');activeDecks=validDecks($('shoeDecksInput')?.value||8);const flag=$('shoeCompleteInput');if(flag)flag.checked=isShoeTrackingComplete(activeShoeId,activeDecks);return {shoeId:activeShoeId,decks:activeDecks};}
+function readCurrentCards(){const pRaw=$('playerCardsInput').value,bRaw=$('bankerCardsInput').value;if(!pRaw.trim()&&!bRaw.trim())return null;if(!pRaw.trim()||!bRaw.trim())throw new Error('หากกรอกไพ่ ต้องกรอกทั้ง Player และ Banker');const player=parseRanks(pRaw),banker=parseRanks(bRaw);return {player,banker};}
+
+// Replace persistence with a compact v5 schema that preserves shoe/card/diagnostic data.
+persist=function(){
+ try{const rows=entries.map(e=>({r:e.result,t:e.timestamp,p:e.predicted||'',b:Number((e.pB??.5).toFixed(6)),m:MODEL_KEYS.map(k=>Number((Number.isFinite(e.models&&e.models[k])?e.models[k]:.5).toFixed(6))),c:Object.keys(CASE_WINDOWS).map(k=>e.caseFeatures&&e.caseFeatures[k]||null),s:e.strategyId||'',rf:e.richFeatures||null,fv:e.richModelValid?43:0,sh:e.shoeId||'',d:e.shoeDecks||8,cr:e.cards?[e.cards.player||[],e.cards.banker||[]]:null,sb:e.shoeBefore||null,dg:e.diagnosis||null,ho:e.holdout||null,pv:Number(e.policyVersion)||0}));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({app:'Baccarat AI Context Intelligence',version:7,updatedAt:new Date().toISOString(),entries:rows,tieEvents:shoeTieEvents,removedEvents:shoeRemovedEvents,shoeTrackingComplete}));localStorage.setItem(HOLDOUT_KEY,JSON.stringify(holdoutState));$('saveStatus').textContent='บันทึกประวัติ P/B v9 แล้ว';
+ }catch(e){$('saveStatus').textContent='บันทึกไม่สำเร็จ · โปรดส่งออก JSON สำรอง';}
+ saveMemoryDB().then(ok=>{const n=$('memoryStatus');if(n)n.textContent=ok?`สำรองประวัติ P/B ลง IndexedDB แล้ว · ${entries.length.toLocaleString()} ตา`:'ใช้ LocalStorage เป็นหลัก · แนะนำส่งออก JSON สำรอง';});
+};
+decodeStored=function(parsed){
+ if(!parsed||![5,6,7].includes(parsed.version)||!Array.isArray(parsed.entries))return null;const out=[];
+ for(const r of parsed.entries){if(!r||!(r.r==='P'||r.r==='B')||!Array.isArray(r.m)||!Number.isFinite(Number(r.b)))return null;
+  const models={};MODEL_KEYS.forEach((k,i)=>models[k]=Number.isFinite(Number(r.m[i]))?Number(r.m[i]):.5);
+  const caseFeatures={};Object.keys(CASE_WINDOWS).forEach((k,i)=>{const v=r.c&&r.c[i];caseFeatures[k]=Array.isArray(v)&&v.every(Number.isFinite)?v:null;});
+  let cards=null,trackingWasComplete=!!(r.sb&&r.sb.trackingComplete),cardDataInvalid=false;if(Array.isArray(r.cr)&&r.cr.length===2){const candidate={player:Array.isArray(r.cr[0])?r.cr[0].filter(x=>rankIndex(x)>=0):[],banker:Array.isArray(r.cr[1])?r.cr[1].filter(x=>rankIndex(x)>=0):[]};if(baccaratHandValidation(candidate,r.r).valid)cards=candidate;else{trackingWasComplete=false;cardDataInvalid=true;}}
+  if(cardDataInvalid)delete shoeTrackingComplete[shoeTrackingKey(r.sh||'LEGACY',r.d||8)];
+  out.push({result:r.r,timestamp:safeTime(r.t),predicted:r.p==='P'||r.p==='B'?r.p:null,pB:clamp(Number(r.b),0,1),pP:1-clamp(Number(r.b),0,1),models,caseFeatures,strategyId:r.s||null,richFeatures:Array.isArray(r.rf)&&r.rf.every(Number.isFinite)?r.rf:null,richModelValid:(Number(r.fv)===43)||(Array.isArray(r.rf)&&r.rf.length===43),shoeId:r.sh||'LEGACY',shoeDecks:validDecks(r.d),cards,shoeBefore:r.sb&&Array.isArray(r.sb.rankRemaining)?r.sb:null,diagnosis:r.dg||null,holdout:r.ho||null,trackingCompleteBefore:trackingWasComplete,policyVersion:Number(r.pv)||0});
+ }
+ // Recompute features using only preceding P/B outcomes so older v5 archives receive the current feature schema.
+ const tracker=createShoeTracker(),recent=[];let tieIndex=0,removedIndex=0;for(let i=0;i<out.length;i++){const e=out[i];while(tieIndex<shoeTieEvents.length&&shoeTieEvents[tieIndex].afterEntryCount<=i){const ev=shoeTieEvents[tieIndex++];tracker.add(ev.shoeId,ev.shoeDecks,ev.cards);}while(removedIndex<shoeRemovedEvents.length&&shoeRemovedEvents[removedIndex].afterEntryCount<=i){const ev=shoeRemovedEvents[removedIndex++];tracker.addRemoved(ev.shoeId,ev.shoeDecks,ev.cards);}e.richFeatures=richFeatures(recent);const rebuiltShoe=tracker.context(e.shoeId,e.shoeDecks);rebuiltShoe.trackingComplete=e.trackingCompleteBefore;e.shoeBefore=rebuiltShoe;tracker.add(e.shoeId,e.shoeDecks,e.cards);recent.push(e.result);if(recent.length>32)recent.shift();}
+ return out;
+};
+rawResultsFrom=function(parsed){const list=Array.isArray(parsed)?parsed:parsed&&Array.isArray(parsed.entries)?parsed.entries:null;if(!list)throw new Error('ไม่พบรายการประวัติ');if(list.length>MAX_ENTRIES)throw new Error('รองรับสูงสุด '+MAX_ENTRIES+' ตาต่อชุดข้อมูล');return list.map(x=>{const r=Array.isArray(x)?x[0]:x.result??x.r;if(r!=='P'&&r!=='B')throw new Error('พบผลที่ไม่ใช่ P หรือ B');let cards=null;const rawCards=Array.isArray(x)?null:x.cards;if(rawCards){const player=(rawCards.player||[]).map(z=>String(z).toUpperCase()),banker=(rawCards.banker||[]).map(z=>String(z).toUpperCase());if(player.concat(banker).some(z=>rankIndex(z)<0))throw new Error('พบอันดับไพ่ไม่ถูกต้องในไฟล์');const legal=baccaratHandValidation({player,banker},r);if(!legal.valid)throw new Error('ข้อมูลไพ่ในไฟล์ไม่ตรงกติกา: '+legal.reason);cards={player,banker};}
+ return {result:r,timestamp:safeTime(Array.isArray(x)?x[1]:x.timestamp??x.t),shoeId:Array.isArray(x)?'LEGACY':safeShoeId(x.shoeId||x.sh||'LEGACY'),shoeDecks:Array.isArray(x)?8:validDecks(x.shoeDecks||x.d||8),cards,trackingCompleteBefore:!Array.isArray(x)&&typeof x.trackingCompleteBefore==='boolean'?x.trackingCompleteBefore:undefined};});};
+getStored=function(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);shoeTrackingComplete=sanitizeTrackingFlags(parsed.shoeTrackingComplete);shoeTieEvents=sanitizeTieEvents(parsed.tieEvents);shoeRemovedEvents=sanitizeRemovedEvents(parsed.removedEvents);shoeTieRevision++;const decoded=decodeStored(parsed);if(decoded){try{const h=JSON.parse(localStorage.getItem(HOLDOUT_KEY)||'null');holdoutState=h&&h.id&&Number(h.policyVersion)===9?h:null;}catch(_){holdoutState=null;}return decoded;}}}catch(e){try{$('saveStatus').textContent='อ่านข้อมูลเดิมไม่สำเร็จ';}catch(_){}}
+ shoeTieEvents=[];shoeTieRevision++;for(const oldKey of LEGACY_KEYS){try{const raw=localStorage.getItem(oldKey);if(raw){const parsed=JSON.parse(raw),legacy=rawResultsFrom(parsed);return replay(legacy);}}catch(e){}}
+ holdoutState=null;return [];
+};
+
+// Prequential replay: every historical forecast sees only earlier observations and retains card context.
+replay=function(raw){
+ const rebuilt=[],tracker=createShoeTracker(),recent=[];let tieIndex=0,removedIndex=0;suppressDiscovery=true;discoveryState=null;lastDiscoveryLength=-1;const prevShoe=activeShoeId,prevDecks=activeDecks,prevSnapshot=shoeContextSourceSnapshot;
+ const originalTrackingFlags=shoeTrackingComplete;shoeTrackingComplete={...shoeTrackingComplete};
+ try{for(let i=0;i<raw.length;i++){while(tieIndex<shoeTieEvents.length&&shoeTieEvents[tieIndex].afterEntryCount<=i){const ev=shoeTieEvents[tieIndex++];tracker.add(ev.shoeId,ev.shoeDecks,ev.cards);}while(removedIndex<shoeRemovedEvents.length&&shoeRemovedEvents[removedIndex].afterEntryCount<=i){const ev=shoeRemovedEvents[removedIndex++];tracker.addRemoved(ev.shoeId,ev.shoeDecks,ev.cards);}const item=raw[i];activeShoeId=safeShoeId(item.shoeId||'LEGACY');activeDecks=validDecks(item.shoeDecks||8);const trackKey=shoeTrackingKey(activeShoeId,activeDecks);if(typeof item.trackingCompleteBefore==='boolean'){if(item.trackingCompleteBefore)shoeTrackingComplete[trackKey]=true;else delete shoeTrackingComplete[trackKey];}const history=recent.slice(),before=tracker.context(activeShoeId,activeDecks);before.trackingComplete=isShoeTrackingComplete(activeShoeId,activeDecks);shoeContextSourceSnapshot=before;const f=makeForecast(history,rebuilt),cards=item.cards||null;
+  const row={result:item.result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,caseFeatures:buildCaseFeatureSet(history),richFeatures:richFeatures(history),richModelValid:history.length>=24,strategyId:f.strategyId||null,timestamp:safeTime(item.timestamp),version:8,policyVersion:9,shoeId:activeShoeId,shoeDecks:activeDecks,cards,shoeBefore:before,diagnosis:diagnoseForecast(f,history,rebuilt,item.result)};rebuilt.push(row);tracker.add(activeShoeId,activeDecks,cards);if(before.trackingComplete&&!cards)delete shoeTrackingComplete[trackKey];recent.push(item.result);if(recent.length>60)recent.shift();
+ }}finally{shoeTrackingComplete=originalTrackingFlags;suppressDiscovery=false;discoveryState=null;lastDiscoveryLength=-1;activeShoeId=prevShoe;activeDecks=prevDecks;shoeContextSourceSnapshot=prevSnapshot;}
+ return rebuilt;
+};
+
+addResult=function(result){
+ if(entries.length>=MAX_ENTRIES){alert('ถึงขีดจำกัด '+MAX_ENTRIES+' ตาแล้ว กรุณาสำรองข้อมูลก่อนเริ่มชุดใหม่');return;}
+ const shoe=activeShoeUI();let cards;try{cards=readCurrentCards();}catch(e){alert(e.message);return;}
+ const prior=entries.slice(),history=prior.map(e=>e.result),f=makeForecast(history,prior),shoeBefore=deriveShoeContext(prior,shoe.shoeId,shoe.decks);
+ if(cards){const legal=baccaratHandValidation(cards,result);if(!legal.valid){alert('บันทึกไพ่ไม่ได้: '+legal.reason);return;}const test=deriveShoeContext(prior.concat([{shoeId:shoe.shoeId,shoeDecks:shoe.decks,cards}]),shoe.shoeId,shoe.decks);if(!test.valid){alert(test.deckMismatch?'รหัส Shoe นี้เคยใช้จำนวนสำรับไม่ตรงกัน กรุณาใช้รหัสใหม่สำหรับ Shoe ใหม่หรือแก้จำนวนสำรับ':'ไพ่ที่ป้อนทำให้จำนวนไพ่เกินจำนวนสำรับที่เหลือ ตรวจสอบรหัส Shoe หรืออันดับไพ่');return;}}
+ let ho=null;if(holdoutState&&holdoutState.status==='active'&&holdoutState.completed<HOLDOUT_SIZE){const train=entries.slice(0,holdoutState.trainingCount),ff=frozenForecast(history,train,holdoutState.snapshot,prior);ho={id:holdoutState.id,pB:ff.pB,choice:ff.choice,disagreement:ff.disagreement,regime:ff.regime&&ff.regime.id,trainingCount:holdoutState.trainingCount};}
+ const diagnosis=diagnoseForecast(f,history,prior,result),trackingKey=shoeTrackingKey(shoe.shoeId,shoe.decks),wasTrackingComplete=isShoeTrackingComplete(shoe.shoeId,shoe.decks);
+ const row={result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,caseFeatures:buildCaseFeatureSet(history),richFeatures:richFeatures(history),richModelValid:history.length>=24,strategyId:f.strategyId||null,timestamp:new Date().toISOString(),version:8,policyVersion:9,shoeId:shoe.shoeId,shoeDecks:shoe.decks,cards,shoeBefore,diagnosis,holdout:ho};
+ entries.push(row);if(wasTrackingComplete&&!cards){delete shoeTrackingComplete[trackingKey];shoeTieRevision++;}if(ho&&holdoutState){holdoutState.completed++;if(holdoutState.completed>=HOLDOUT_SIZE){holdoutState.status='complete';lastDiscoveryLength=entries.length;}}
+ if(cards){$('playerCardsInput').value='';$('bankerCardsInput').value='';}
+ persist();render();
+};
+undo=function(){const lastEntry=entries[entries.length-1]||null,lastTie=shoeTieEvents[shoeTieEvents.length-1]||null,lastRemoved=shoeRemovedEvents[shoeRemovedEvents.length-1]||null;const latestEvent=[{type:'tie',value:lastTie},{type:'removed',value:lastRemoved}].filter(x=>x.value).sort((a,b)=>String(b.value.timestamp).localeCompare(String(a.value.timestamp)))[0]||null;if(latestEvent&&(!lastEntry||String(latestEvent.value.timestamp)>String(lastEntry.timestamp))){if(latestEvent.type==='tie')shoeTieEvents.pop();else shoeRemovedEvents.pop();delete shoeTrackingComplete[shoeTrackingKey(latestEvent.value.shoeId,latestEvent.value.shoeDecks)];shoeTieRevision++;persist();render(true);return;}if(!lastEntry)return;const removed=entries.pop();if(holdoutState&&entries.length<holdoutState.trainingCount){holdoutState=null;localStorage.removeItem(HOLDOUT_KEY);}else if(removed.holdout&&holdoutState&&removed.holdout.id===holdoutState.id){holdoutState.completed=Math.max(0,holdoutState.completed-1);holdoutState.status='active';}delete shoeTrackingComplete[shoeTrackingKey(removed.shoeId||'LEGACY',removed.shoeDecks||8)];shoeTieEvents=shoeTieEvents.map(ev=>({...ev,afterEntryCount:Math.min(ev.afterEntryCount,entries.length)}));shoeRemovedEvents=shoeRemovedEvents.map(ev=>({...ev,afterEntryCount:Math.min(ev.afterEntryCount,entries.length)}));shoeTieRevision++;persist();render(true);};
+reset=function(){if(!entries.length&&!holdoutState&&!shoeTieEvents.length&&!shoeRemovedEvents.length&&!Object.keys(shoeTrackingComplete).length)return;if(!confirm('ต้องการลบประวัติ P/B และสถานะชุดทดสอบทั้งหมดหรือไม่? แนะนำให้สำรองข้อมูลก่อน'))return;entries=[];shoeTieEvents=[];shoeRemovedEvents=[];shoeTrackingComplete={};shoeTieRevision++;holdoutState=null;localStorage.removeItem(HOLDOUT_KEY);persist();render(true);};
+
+// Add frozen block tests using only post-start outcomes and a fixed training snapshot.
+$('startHoldoutBtn').addEventListener('click',()=>{
+ if(holdoutState&&holdoutState.status==='active'){alert('มีชุดทดสอบกำลังทำงานอยู่');return;}if(entries.length<40){alert('ต้องมีข้อมูลฝึกอย่างน้อย 40 ตาก่อนเริ่มชุดทดสอบใหม่');return;}
+ activeShoeUI();ensureDiscovery(entries,true);const weights=modelWeights(entries),id='H'+Date.now().toString(36)+'-'+entries.length;
+ holdoutState={id,policyVersion:9,status:'active',total:HOLDOUT_SIZE,completed:0,trainingCount:entries.length,startedAt:new Date().toISOString(),baselineP:(countB(entries.map(e=>e.result))+4)/(entries.length+8),snapshot:{weights,discovery:snapshotDiscovery()}};
+ persist();updateHoldoutUI();alert('เริ่มทดสอบนำร่องแล้ว: ผล P/B ที่บันทึกจากนี้อีก 20 ตาจะถูกประเมินด้วยโมเดลที่ล็อกไว้');
+});
+$('cancelHoldoutBtn').addEventListener('click',()=>{if(!holdoutState||holdoutState.status!=='active')return;if(!confirm('ยกเลิกชุดทดสอบที่กำลังทำอยู่หรือไม่? ผลที่บันทึกไว้จะยังอยู่ในประวัติ แต่จะไม่นำมาคิดเป็นชุดทดสอบที่สมบูรณ์'))return;holdoutState.status='cancelled';persist();updateHoldoutUI();});
+$('shoeIdInput').addEventListener('change',()=>{activeShoeUI();const c=deriveShoeContext(entries,activeShoeId,activeDecks);$('shoeStatus').textContent=`Shoe ${activeShoeId} · เห็นไพ่แล้ว ${c.seen} ใบ · คงเหลือประมาณ ${c.remaining} ใบตามไพ่ที่บันทึก${c.seen<16?' · ต้องมีไพ่จริงอย่างน้อย 16 ใบก่อนใช้โมเดล Shoe':''}`;});
+$('shoeDecksInput').addEventListener('change',()=>{$('shoeIdInput').dispatchEvent(new Event('change'));});
+
+// Error-aware explanation appears alongside analysis; it never rewrites actual results.
+const _renderAnalysisV5=renderAnalysis;
+renderAnalysis=function(history,f){_renderAnalysisV5(history,f);const last=entries[entries.length-1];if(!last||!last.diagnosis)return;const d=last.diagnosis,causes=Array.isArray(d.causes)?d.causes:[];const msg=`วินิจฉัยตาล่าสุด: ${d.status==='correct'?'ทายถูก':d.status==='wrong'?'ทายผิด':d.status==='abstain'?'งดเลือกฝั่ง':'ยังไม่มีข้อมูลวินิจฉัย'} · ${causes.join(' / ')||'ไม่พบปัจจัยผิดปกติชัดเจน'} · ${d.note||'บันทึกจากรุ่นก่อนหน้า'}`;const box=el('p','muted-note',msg);$('analysisList').appendChild(box);};
+
+let errorDiagCache={records:null,length:-1,last:null};
+function renderErrorDiagnostics(records){
+ const holder=$('errorDiagnosisRows'),summary=$('errorDiagnosisSummary');if(!holder||!summary)return;const last=records.length?records[records.length-1]:null;if(errorDiagCache.records===records&&errorDiagCache.length===records.length&&errorDiagCache.last===last)return;
+ const labels={alternating:'สลับสูง',streak:'ต่อเนื่อง','b-heavy':'B สูง','p-heavy':'P สูง',balanced:'สมดุล','transition-up':'เปลี่ยนไป B','transition-down':'เปลี่ยนไป P',volatile:'ผันผวน',insufficient:'ข้อมูลไม่พอ'};
+ const groups={};for(const e of records.slice(-1200)){const key=e.diagnosis&&e.diagnosis.regime||'insufficient';(groups[key]||(groups[key]=[])).push(e);}
+ holder.replaceChildren();let assessed=0,mismatch=0,noEvidence=0;
+ for(const [key,rows] of Object.entries(groups).sort((a,b)=>b[1].length-a[1].length)){
+  const n=rows.length;if(n<20)continue;assessed++;
+  const ensembleLoss=[],baseDiff=[],modelLoss={},modelRows={};for(const k of ACTIVE_MODEL_KEYS){modelLoss[k]=[];modelRows[k]=[];}
+  for(const e of rows){const y=e.result==='B'?1:0,p=clamp(e.pB??.5,0,1);ensembleLoss.push((p-y)**2);baseDiff.push(.25-(p-y)**2);for(const k of ACTIVE_MODEL_KEYS){const valid=k!=='rich'||e.richModelValid;const cardValid=k!=='shoe'||(e.shoeBefore&&e.shoeBefore.seen>=16);const exactValid=k!=='shoeExact'||(e.shoeBefore&&e.shoeBefore.trackingComplete&&e.shoeBefore.valid);if(valid&&cardValid&&exactValid&&Number.isFinite(e.models&&e.models[k])){modelLoss[k].push((e.models[k]-y)**2);modelRows[k].push(e);}}}
+  const brier=ensembleLoss.reduce((a,b)=>a+b,0)/n,bestKey=ACTIVE_MODEL_KEYS.filter(k=>k!=='base'&&modelLoss[k].length>=20).sort((a,b)=>modelLoss[a].reduce((x,y)=>x+y,0)/modelLoss[a].length-modelLoss[b].reduce((x,y)=>x+y,0)/modelLoss[b].length)[0]||null;
+  let note='ข้อมูลยังไม่พอแยกสาเหตุ';
+  if(n>=30){const signal=robustMeanCI(baseDiff,'regime-'+key+'-'+n);if(signal.low>0.002)note='มีหลักฐานเชิงสถิติในกลุ่มนี้ดีกว่า 50/50';else if(signal.high<=0) {note='ยังไม่พบสัญญาณเหนือ 50/50';noEvidence++;}else note='ยังสรุปไม่ได้ · ช่วงความไม่แน่นอนคร่อมศูนย์';
+   if(bestKey){const paired=modelRows[bestKey].map(e=>{const y=e.result==='B'?1:0;return (clamp(e.pB??.5,0,1)-y)**2-(e.models[bestKey]-y)**2;}),ci=robustMeanCI(paired,'mismatch-'+key+'-'+n);if(ci.low>0.002){note='น้ำหนักโมเดลรวมอาจไม่เหมาะ · '+MODEL_NAMES[bestKey]+' ดีกว่าใน '+paired.length+' ตัวอย่าง';mismatch++;}}
+  }
+  const tr=document.createElement('tr');[labels[key]||key,String(n),brier.toFixed(4),bestKey?MODEL_NAMES[bestKey]+' · '+(modelLoss[bestKey].reduce((a,b)=>a+b,0)/modelLoss[bestKey].length).toFixed(4)+' ('+modelLoss[bestKey].length+')':'—',note].forEach(v=>tr.appendChild(el('td','',v)));holder.appendChild(tr);
+ }
+ if(!holder.children.length)holder.appendChild((()=>{const tr=document.createElement('tr');tr.appendChild(el('td','','แต่ละสภาวะต้องมีอย่างน้อย 20 ตัวอย่าง'));return tr;})());
+ const wrong=records.slice(-1200).filter(e=>e.diagnosis&&e.diagnosis.status==='wrong').length;
+ summary.textContent=`ตรวจ ${assessed} กลุ่มสภาวะจากประวัติล่าสุด · คำทายที่เลือกฝั่งแล้วผิด ${wrong} ตา · พบกลุ่มที่ควรตรวจน้ำหนักโมเดล ${mismatch} กลุ่ม · ยังไม่พบสัญญาณเหนือฐานชัด ${noEvidence} กลุ่ม · การแบ่งสาเหตุเป็นข้อสังเกต ไม่ใช่ข้อสรุปเชิงเหตุและผล`;errorDiagCache={records,length:records.length,last};
+}
+
+const _renderAuditV5=renderAudit;
+renderAudit=function(){_renderAuditV5();renderErrorDiagnostics(entries);const q=qualityStats(entries);if(q.n){$('qualityStatus').textContent+=` · Brier ${q.brier.toFixed(4)} เทียบฐาน 50/50 ${q.improvement>=0?'+':''}${q.improvement.toFixed(4)} · เทียบฐานสัดส่วนย้อนหลัง ${q.priorImprovement>=0?'+':''}${q.priorImprovement.toFixed(4)}`;$('qualityInterval').textContent+=` · เทียบฐานย้อนหลัง 95% ${q.priorCiLow.toFixed(4)} ถึง ${q.priorCiHigh.toFixed(4)}`;}};
+const _renderV5=render;
+render=function(forceHistory=false){_renderV5(forceHistory);updateHoldoutUI();};
+
+const _renderV5Details=render;
+render=function(forceHistory=false){_renderV5Details(forceHistory);const h=entries.map(e=>e.result),r=classifyRegime(h),top=Object.entries(r.probabilities||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);if($('regimeDetail')&&r.id!=='insufficient')$('regimeDetail').textContent+=` · ความน่าจะเป็นสภาวะ: ${top.map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(' / ')} · ต่างระยะสั้น-ยาว ${(r.transition*100).toFixed(1)} จุด`;$('featureLearningDetail').textContent='ฟีเจอร์ลำดับ P/B 43 มิติ + เรียนรู้น้ำหนักจากข้อมูลก่อนหน้า: entropy, run dispersion, directional transitions, motifs, block volatility และ n-gram novelty · ใช้เฉพาะประวัติผล P/B ไม่ใช้ข้อมูลไพ่จริงหรือ Shoe';};
+perModelStats=function(records,key){const activeId=key==='discovered'&&discoveryState&&discoveryState.approved?discoveryState.best.windowKey+':'+discoveryState.best.profileId+':'+discoveryState.best.power:null;const subset=records.slice(-1000).filter(e=>e.models&&Number.isFinite(e.models[key])&&(key!=='discovered'||(activeId&&e.strategyId===activeId))&&(key!=='shoe'||(e.shoeBefore&&e.shoeBefore.seen>=16))&&(key!=='shoeExact'||(e.shoeBefore&&e.shoeBefore.trackingComplete&&e.shoeBefore.valid))&&(key!=='rich'||e.richModelValid));if(!subset.length)return {n:0,brier:null};let sum=0;for(const e of subset){const y=e.result==='B'?1:0;sum+=(e.models[key]-y)**2;}return {n:subset.length,brier:sum/subset.length};};
+
+// Store full shoe history in IndexedDB, not only P/B letters.
+let memorySavePending=false,memorySavePromise=null;
+saveMemoryDB=function(){
+ memorySavePending=true;if(memorySavePromise)return memorySavePromise;
+ memorySavePromise=(async()=>{let ok=true;while(memorySavePending){memorySavePending=false;const snapshot=entries.map(e=>({result:e.result,timestamp:e.timestamp,shoeId:e.shoeId||'LEGACY',shoeDecks:e.shoeDecks||8,cards:e.cards||null,trackingCompleteBefore:!!(e.shoeBefore&&e.shoeBefore.trackingComplete)}));
+  try{const db=await openMemoryDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put({id:'main',updatedAt:new Date().toISOString(),results:snapshot,tieEvents:shoeTieEvents,removedEvents:shoeRemovedEvents,shoeTrackingComplete});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();ok=true;}catch(e){ok=false;}
+ }return ok;})().finally(()=>{memorySavePromise=null;});return memorySavePromise;
+};
+restoreMemoryDB=async function(){try{const db=await openMemoryDB();const row=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly');const req=tx.objectStore(DB_STORE).get('main');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(row&&Array.isArray(row.results)&&(row.results.length>entries.length||(Array.isArray(row.tieEvents)&&row.tieEvents.length>shoeTieEvents.length)||(Array.isArray(row.removedEvents)&&row.removedEvents.length>shoeRemovedEvents.length)||Object.entries(sanitizeTrackingFlags(row.shoeTrackingComplete)).some(([key,value])=>value&&shoeTrackingComplete[key]!==true))){shoeTrackingComplete=sanitizeTrackingFlags(row.shoeTrackingComplete);shoeTieEvents=sanitizeTieEvents(row.tieEvents);shoeRemovedEvents=sanitizeRemovedEvents(row.removedEvents);shoeTieRevision++;entries=replay(rawResultsFrom(row.results));activeRoomId=safeRoomId(row.activeRoomId||(row.results.length?row.results[row.results.length-1].roomId:'ROOM-1'));holdoutState=null;persist();render(true);$('memoryStatus').textContent=`กู้คืนประวัติ P/B ${entries.length.toLocaleString()} ตาจาก IndexedDB แล้ว`;return true;}return false;}catch(e){return false;}};
+
+// Update existing migration/import/rebuild handlers to invalidate frozen tests after dataset replacement.
+
+
+$('shoeCompleteInput').addEventListener('change',()=>{activeShoeId=safeShoeId($('shoeIdInput').value||'Shoe-1');activeDecks=validDecks($('shoeDecksInput').value||8);const key=shoeTrackingKey();if($('shoeCompleteInput').checked){if(deriveShoeContext(entries,activeShoeId,activeDecks).seen<4){alert('ยังยืนยันไม่ได้: กรุณาบันทึกไพ่จริงอย่างน้อย 4 ใบก่อน');$('shoeCompleteInput').checked=false;return;}shoeTrackingComplete[key]=true;}else delete shoeTrackingComplete[key];shoeTieRevision++;persist();render();});
+$('shoeIdInput').addEventListener('change',()=>render());$('shoeDecksInput').addEventListener('change',()=>render());
+$('addRemovedCardsBtn').addEventListener('click',()=>{const shoe=activeShoeUI();let cards;try{cards=parseSingleOrMoreRanks($('removedCardsInput').value);}catch(e){alert(e.message);return;}if(!cards.length){alert('กรุณากรอกอันดับไพ่ที่เปิดเผย/ถอนออกอย่างน้อย 1 ใบ');return;}const probe=deriveShoeContext(entries,shoe.shoeId,shoe.decks);if(!probe.valid){alert('บริบท Shoe นี้มีจำนวนสำรับหรือจำนวนไพ่ไม่ถูกต้อง กรุณาตรวจสอบรหัส Shoe');return;}const used=probe.remainingCounts.map(n=>shoe.decks*4-n);for(const r of cards)used[rankIndex(r)]++;if(used.some(n=>n>shoe.decks*4)){alert('ไพ่ที่บันทึกเกินจำนวนไพ่ที่ยังเหลือใน Shoe');return;}shoeRemovedEvents.push({shoeId:shoe.shoeId,shoeDecks:shoe.decks,cards,timestamp:new Date().toISOString(),afterEntryCount:entries.length});shoeTieRevision++;$('removedCardsInput').value='';persist();render();});
+
+$('addTieCardsBtn').addEventListener('click',()=>{
+ const shoe=activeShoeUI();let cards;try{cards=readCurrentCards();}catch(e){alert(e.message);return;}if(!cards){alert('กรุณากรอกไพ่ Player และ Banker ของตา Tie ให้ครบก่อน');return;}const legal=baccaratHandValidation(cards,'T');if(!legal.valid){alert('บันทึกไพ่ Tie ไม่ได้: '+legal.reason);return;}
+ const probe=deriveShoeContext(entries.concat([{shoeId:shoe.shoeId,shoeDecks:shoe.decks,cards}]),shoe.shoeId,shoe.decks);if(!probe.valid){alert(probe.deckMismatch?'รหัส Shoe นี้มีจำนวนสำรับไม่ตรงกัน กรุณาใช้รหัสใหม่':'ไพ่ที่บันทึกเกินจำนวนสำรับที่เหลือ ตรวจสอบไพ่และรหัส Shoe');return;}
+ shoeTieEvents.push({shoeId:shoe.shoeId,shoeDecks:shoe.decks,cards,timestamp:new Date().toISOString(),afterEntryCount:entries.length});shoeTieRevision++;$('playerCardsInput').value='';$('bankerCardsInput').value='';persist();render();
+});
+$('addP').addEventListener('click',()=>addResult('P'));$('addB').addEventListener('click',()=>addResult('B'));$('undoBtn').addEventListener('click',undo);$('resetBtn').addEventListener('click',reset);
+$('exportBtn').addEventListener('click',()=>{const backup={app:'Baccarat AI Context Intelligence',version:7,exportedAt:new Date().toISOString(),activeRoomId,entries:entries.map(e=>({result:e.result,timestamp:e.timestamp,roomId:e.roomId||'ROOM-1'})),tieEvents:shoeTieEvents,removedEvents:shoeRemovedEvents,shoeTrackingComplete};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='baccarat-ai-advanced-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);});
+$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async ev=>{const file=ev.target.files&&ev.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const raw=rawResultsFrom(parsed);if(!confirm(`นำเข้าประวัติ ${raw.length} ตาแทนข้อมูลปัจจุบัน และคำนวณคำทายย้อนหลังใหม่ด้วยระบบค้นหาเหตุการณ์คล้ายกันตามลำดับเวลาหรือไม่?`))return;shoeTrackingComplete=sanitizeTrackingFlags(parsed.shoeTrackingComplete);shoeTieEvents=sanitizeTieEvents(parsed.tieEvents);shoeRemovedEvents=sanitizeRemovedEvents(parsed.removedEvents);shoeTieRevision++;entries=replay(raw);activeRoomId=safeRoomId(parsed.activeRoomId||(raw.length?raw[raw.length-1].roomId:'ROOM-1'));holdoutState=null;persist();render(true);alert('นำเข้าข้อมูลและประมวลผลย้อนหลังสำเร็จ');}catch(e){alert('นำเข้าข้อมูลไม่สำเร็จ: '+e.message);}finally{ev.target.value='';}});
+$('copyBtn').addEventListener('click',async()=>{const text=roomEntries().map(e=>e.result).join('');try{await navigator.clipboard.writeText(text);$('saveStatus').textContent='คัดลอกประวัติแล้ว';}catch(e){prompt('คัดลอกลำดับ P/B นี้',text||'(ยังไม่มีข้อมูล)');}});
+$('rebuildBtn').addEventListener('click',()=>{if(!entries.length)return;const raw=entries.map(e=>({result:e.result,timestamp:e.timestamp,roomId:e.roomId||'ROOM-1'}));if(!confirm('ประมวลผลคำคาดการณ์และคะแนนย้อนหลังใหม่ด้วยระบบเปรียบเทียบเหตุการณ์ โดยให้แต่ละตาเห็นเฉพาะข้อมูลก่อนหน้านั้นหรือไม่?'))return;entries=replay(raw);holdoutState=null;persist();render(true);});
+$('discoverBtn').addEventListener('click',()=>{ensureDiscovery(entries,true);render(true);});
+
+
+// Validate recorded hands against standard Punto Banco draw rules before they
+// enter the finite-shoe ledger. A correct rank count alone is not sufficient.
+function baccaratRankPoint(rank){if(rank==='A')return 1;if(rank==='2')return 2;if(rank==='3')return 3;if(rank==='4')return 4;if(rank==='5')return 5;if(rank==='6')return 6;if(rank==='7')return 7;if(rank==='8')return 8;if(rank==='9')return 9;return 0;}
+function baccaratHandValidation(cards,result){
+ if(!cards||!Array.isArray(cards.player)||!Array.isArray(cards.banker))return {valid:false,reason:'ไม่พบไพ่ของทั้งสองฝั่ง'};
+ const p=cards.player,b=cards.banker;if(p.length<2||p.length>3||b.length<2||b.length>3)return {valid:false,reason:'แต่ละฝั่งต้องมีไพ่ 2 หรือ 3 ใบ'};
+ if(p.concat(b).some(r=>rankIndex(r)<0))return {valid:false,reason:'พบอันดับไพ่ที่ไม่ถูกต้อง'};
+ const total=a=>a.reduce((sum,r)=>sum+baccaratRankPoint(r),0)%10;
+ const p0=total(p.slice(0,2)),b0=total(b.slice(0,2)),pFinal=total(p),bFinal=total(b),pDrew=p.length===3,bDrew=b.length===3;
+ const natural=p0>=8||b0>=8;
+ if(natural&&(pDrew||bDrew))return {valid:false,reason:'มีแต้ม Natural 8/9 แล้ว จึงห้ามมีไพ่ใบที่สาม'};
+ let pShouldDraw=false,bShouldDraw=false;
+ if(!natural){pShouldDraw=p0<=5;
+  if(!pShouldDraw)bShouldDraw=b0<=5;
+  else if(b0<=2)bShouldDraw=true;
+  else if(b0===3)bShouldDraw=baccaratRankPoint(p[2])!==8;
+  else if(b0===4)bShouldDraw=baccaratRankPoint(p[2])>=2&&baccaratRankPoint(p[2])<=7;
+  else if(b0===5)bShouldDraw=baccaratRankPoint(p[2])>=4&&baccaratRankPoint(p[2])<=7;
+  else if(b0===6)bShouldDraw=[6,7].includes(baccaratRankPoint(p[2]));
+  else bShouldDraw=false;
+ }
+ if(pDrew!==pShouldDraw)return {valid:false,reason:pShouldDraw?'Player ต้องจั่วไพ่ใบที่สามตามแต้มเริ่มต้น':'Player ไม่ควรมีไพ่ใบที่สามตามกติกา'};
+ if(bDrew!==bShouldDraw)return {valid:false,reason:bShouldDraw?'Banker ต้องจั่วไพ่ใบที่สามตามกติกา':'Banker ไม่ควรมีไพ่ใบที่สามตามกติกา'};
+ const winner=pFinal===bFinal?'T':pFinal>bFinal?'P':'B';
+ if(result&&winner!==result)return {valid:false,reason:`แต้มสุดท้ายคือ Player ${pFinal} / Banker ${bFinal} จึงเป็นผล ${winner} ไม่ตรงกับผลที่บันทึก ${result}`};
+ return {valid:true,playerTotal:pFinal,bankerTotal:bFinal,winner};
+}
+
+// === v9 P/B-only Adaptive Recovery Policy ===
+// This layer uses only already-observed, prequential predictions. It does not
+// invert a forecast after one miss; it learns calibration and contextual bias
+// from repeated, comparable outcomes and abstains when evidence is weak.
+const ADAPTIVE_POLICY_VERSION=9;
+const PREQUENTIAL_META_MIN=30;
+let v9LastForecastCache=null;
+
+function policyLogit(p){const x=clamp(p,0.0001,0.9999);return Math.log(x/(1-x));}
+function policySigmoid(x){if(x>=0){const z=Math.exp(-Math.min(35,x));return 1/(1+z);}const z=Math.exp(Math.max(-35,x));return z/(1+z);}
+function policyRows(priorEntries){return priorEntries.filter(e=>e&&e.policyVersion===ADAPTIVE_POLICY_VERSION&&Number.isFinite(e.pB));}
+
+// Regularized logistic calibration, shrunk strongly toward identity for small samples.
+function fitPolicyCalibration(priorEntries){
+ const rows=policyRows(priorEntries).slice(-360),n=rows.length;
+ if(n<PREQUENTIAL_META_MIN)return {ready:false,n,intercept:0,slope:1,detail:`รอผลภายใต้นโยบาย v9 อย่างน้อย ${PREQUENTIAL_META_MIN} ตา (${n}/${PREQUENTIAL_META_MIN})`};
+ const nB=rows.filter(e=>e.result==='B').length,nP=n-nB;
+ if(nB<12||nP<12)return {ready:false,n,intercept:0,slope:1,detail:'ข้อมูลผล P/B ยังไม่สมดุลพอสำหรับปรับเทียบ'};
+ const xs=rows.map(e=>policyLogit(e.pB)),ys=rows.map(e=>e.result==='B'?1:0);
+ const xMean=xs.reduce((a,b)=>a+b,0)/n,xVar=xs.reduce((a,x)=>a+(x-xMean)**2,0)/n;
+ if(xVar<0.002)return {ready:false,n,intercept:0,slope:1,detail:'คำทายย้อนหลังมีช่วงความน่าจะเป็นแคบเกินไป'};
+ let a=0,b=1,weightSum=0;const weights=rows.map((e,i)=>{const w=Math.pow(.995,n-1-i);weightSum+=w;return w;});
+ const lambdaA=weightSum/28,lambdaB=weightSum/48;
+ for(let iter=0;iter<18;iter++){
+  let gA=-lambdaA*a,gB=-lambdaB*(b-1),hAA=lambdaA,hAB=0,hBB=lambdaB;
+  for(let i=0;i<n;i++){
+   const w=weights[i],x=xs[i],y=ys[i],q=policySigmoid(a+b*x),v=w*q*(1-q),r=w*(y-q);
+   gA+=r;gB+=r*x;hAA+=v;hAB+=v*x;hBB+=v*x*x;
+  }
+  const det=hAA*hBB-hAB*hAB;if(!(det>1e-10))break;
+  const da=(gA*hBB-gB*hAB)/det,db=(gB*hAA-gA*hAB)/det;
+  a=clamp(a+clamp(da,-.35,.35),-.65,.65);b=clamp(b+clamp(db,-.18,.18),.65,1.35);
+  if(Math.abs(da)+Math.abs(db)<1e-5)break;
+ }
+ const shrink=n/(n+100);a*=shrink;b=1+(b-1)*shrink;
+ return {ready:true,n,intercept:a,slope:b,detail:`ปรับเทียบจาก ${n} ตา · offset ${a.toFixed(3)} · slope ${b.toFixed(3)} · regularized`};
+}
+
+// Learn only repeated residuals from similar 43D contexts; the correction is capped.
+function contextualResidualCorrection(history,priorEntries,regime){
+ const current=richFeatures(history);if(!current)return {bias:0,effectiveN:0,matches:0,similarity:0,detail:'บริบทยังสั้นเกินไป'};
+ const pool=policyRows(priorEntries).slice(-700),ranked=[];
+ for(let i=0;i<pool.length;i++){
+  const e=pool[i],f=e.richFeatures;if(!Array.isArray(f)||f.length!==current.length)continue;
+  let distance=0;for(let j=0;j<f.length;j++)distance+=Math.abs(f[j]-current[j]);distance/=current.length;
+  const similarity=1-clamp(distance/.40,0,1);if(similarity<.56)continue;
+  const oldRegime=e.diagnosis&&e.diagnosis.regime;
+  const regimeFactor=(!oldRegime||!regime||regime.id==='insufficient')?.72:(oldRegime===regime.id?1:.58);
+  const age=pool.length-1-i,recency=Math.pow(.997,age),weight=Math.pow(similarity,5)*regimeFactor*recency;
+  if(weight>0)ranked.push({index:i,e,similarity,weight});
+ }
+ ranked.sort((a,b)=>b.weight-a.weight);const selected=[];
+ for(const item of ranked){if(selected.every(x=>Math.abs(x.index-item.index)>=4)){selected.push(item);if(selected.length>=24)break;}}
+ let sw=0,sw2=0,residual=0,sim=0;for(const x of selected){const y=x.e.result==='B'?1:0;sw+=x.weight;sw2+=x.weight*x.weight;residual+=x.weight*(y-x.e.pB);sim+=x.weight*x.similarity;}
+ const effectiveN=sw2?sw*sw/sw2:0,avgSim=sw?sim/sw:0;
+ if(effectiveN<7||avgSim<.62)return {bias:0,effectiveN,matches:selected.length,similarity:avgSim,detail:`กรณีใกล้เคียงยังไม่พอ (${effectiveN.toFixed(1)} effective)`};
+ const shrink=Math.min(.58,effectiveN/(effectiveN+12))*clamp((avgSim-.58)/.32,0,1);
+ const bias=clamp((residual/(sw||1))*shrink,-.045,.045);
+ return {bias,effectiveN,matches:selected.length,similarity:avgSim,detail:`ปรับค่าจาก ${selected.length} กรณีคล้าย · n_eff ${effectiveN.toFixed(1)} · ${(bias*100).toFixed(2)} จุด`};
+}
+
+// Monitor sustained deterioration, not one-off misses. This only reduces confidence.
+function monitorPolicyHealth(priorEntries){
+ const rows=policyRows(priorEntries).slice(-160);
+ if(rows.length<75)return {status:'warming',recentBrier:null,priorBrier:null,damping:1,n:rows.length,detail:`กำลังสะสมผลทดสอบใหม่ ${rows.length}/75`};
+ const recent=rows.slice(-30),prior=rows.slice(-105,-30);
+ const loss=e=>(e.pB-(e.result==='B'?1:0))**2;
+ const rb=recent.reduce((a,e)=>a+loss(e),0)/recent.length,pb=prior.reduce((a,e)=>a+loss(e),0)/prior.length,d=rb-pb;
+ if(rb>.31&&d>.055)return {status:'degraded',recentBrier:rb,priorBrier:pb,damping:.58,n:rows.length,detail:`ผลงาน 30 ตาล่าสุดแย่ลงจากช่วงก่อน · Brier ${rb.toFixed(3)} เทียบ ${pb.toFixed(3)} · ลดความกล้าของคำทาย`};
+ if(rb>.275&&d>.025)return {status:'warning',recentBrier:rb,priorBrier:pb,damping:.78,n:rows.length,detail:`เริ่มเห็นผลงานอ่อนลง · Brier ${rb.toFixed(3)} เทียบ ${pb.toFixed(3)} · เฝ้าดูต่อ`};
+ return {status:'stable',recentBrier:rb,priorBrier:pb,damping:1,n:rows.length,detail:`ผลงานระยะสั้น Brier ${rb.toFixed(3)} · ช่วงก่อน ${pb.toFixed(3)} · ยังไม่พบการเสื่อมที่ถึงเกณฑ์`};
+}
+
+function policyEvidenceFactor(key,f,history,priorEntries){
+ const c=f.cases&&f.cases[key]||{};
+ if(key==='base')return .10;
+ if(key==='case6'||key==='case10'||key==='case16'){
+  const min=key==='case6'?14:key==='case10'?18:24;if(history.length<min||c.matches<2)return 0;
+  return clamp((c.reliability||0)/.22,0,1)*clamp(((c.similarity||0)-.52)/.38,0,1);
+ }
+ if(key==='rich'){
+  if(history.length<24||c.matches<2)return 0;
+  return clamp((c.reliability||0)/.16,0,1)*clamp(((c.similarity||0)-.52)/.38,0,1);
+ }
+ if(key==='shoe'){
+  const ctx=activeShoeContext(priorEntries);if(!ctx.valid||ctx.seen<16||c.matches<2)return 0;
+  return clamp((c.reliability||0)/.13,0,1)*clamp(((c.similarity||0)-.55)/.35,0,1);
+ }
+ if(key==='shoeExact')return c.valid&&c.trackingComplete?1:0;
+ if(key==='discovered'){
+  if(!(discoveryState&&discoveryState.approved)||c.matches<2)return 0;
+  return clamp((c.reliability||0)/.20,0,1)*clamp(((c.similarity||0)-.52)/.38,0,1);
+ }
+ return 0;
+}
+
+const previousPolicyForecast=makeForecast;
+makeForecast=function(history,priorEntries){
+ const f=previousPolicyForecast(history,priorEntries),regime=f.regime||classifyRegime(history);
+ const calibration=fitPolicyCalibration(priorEntries),local=contextualResidualCorrection(history,priorEntries,regime),health=monitorPolicyHealth(priorEntries);
+ const used={},active=[];let num=0,den=0,nonBase=0;
+ for(const key of ACTIVE_MODEL_KEYS){
+  const factor=policyEvidenceFactor(key,f,history,priorEntries),baseWeight=Number.isFinite(f.weights&&f.weights[key])?f.weights[key]:0;
+  let weight=Math.max(0,baseWeight)*factor;
+  if(key==='base')weight=Math.max(.025,baseWeight*factor);
+  used[key]=weight;if(weight>0){num+=clamp(f.models[key]??.5,0,1)*weight;den+=weight;if(key!=='base'){nonBase+=weight;active.push(key);}}
+ }
+ const raw=den?num/den:.5;
+ let calibrated=raw;if(calibration.ready)calibrated=policySigmoid(calibration.intercept+calibration.slope*policyLogit(raw));
+ const beforeContext=clamp(calibrated+local.bias,.05,.95);
+ let disagreement=0;if(den){for(const key of ACTIVE_MODEL_KEYS)if(used[key]>0)disagreement+=used[key]*((f.models[key]??.5)-raw)**2;disagreement=Math.sqrt(disagreement/den);}
+ const evidenceShare=den?nonBase/den:0;
+ const uncertaintyDamping=clamp(1-Math.max(0,disagreement-.055)*1.45,.67,1);
+ const sparseDamping=evidenceShare<.25?.72:evidenceShare<.45?.88:1;
+ const pB=clamp(.5+(beforeContext-.5)*health.damping*uncertaintyDamping*sparseDamping,.05,.95),pP=1-pB,edge=Math.abs(pB-.5);
+ const threshold=.025+Math.min(.018,disagreement*.07)+(health.status==='degraded'?.025:health.status==='warning'?.012:0)+(evidenceShare<.45?.012:0);
+ const enough=history.length>=40&&active.length>0&&evidenceShare>=.18&&edge>=threshold&&disagreement<=.20&&den>0;
+ const choice=enough?(pB>.5?'B':'P'):null;
+ const factors=ACTIVE_MODEL_KEYS.filter(k=>used[k]>0).map(k=>({key:k,weight:used[k]}));
+ const output={...f,pB,pP,choice,weights:used,disagreement,policy:{version:ADAPTIVE_POLICY_VERSION,calibration,localCorrection:local,health,activeModels:active,evidenceShare,threshold,edge,available:factors.map(x=>x.key),decision:choice?'เลือก '+choice:'งดเลือก · หลักฐาน/ความมั่นใจไม่ถึงเกณฑ์'}};
+ v9LastForecastCache={length:priorEntries.length,last:priorEntries.length?priorEntries[priorEntries.length-1]:null,output};return output;
+};
+
+// Freeze the same v8 decision policy for the full unseen block. Historical test
+// outcomes never enter the training/calibration/error-correction memories.
+frozenForecast=function(history,trainingEntries,state,currentEntries=trainingEntries){
+ const oldDiscovery=discoveryState,oldSuppress=suppressDiscovery,oldContext=shoeContextSourceEntries,oldSnapshot=shoeContextSourceSnapshot;
+ try{
+  discoveryState=state&&state.discovery?{approved:true,status:'approved',best:state.discovery.best}:null;
+  suppressDiscovery=true;shoeContextSourceEntries=currentEntries;shoeContextSourceSnapshot=null;
+  const f=makeForecast(history,trainingEntries);return f;
+ }finally{discoveryState=oldDiscovery;suppressDiscovery=oldSuppress;shoeContextSourceEntries=oldContext;shoeContextSourceSnapshot=oldSnapshot;}
+};
+
+// Make the post-miss explanation explicit, but never force a reverse-side pick.
+const previousDiagnosisV9=diagnoseForecast;
+diagnoseForecast=function(f,history,priorEntries,actual){
+ const d=previousDiagnosisV9(f,history,priorEntries,actual),p=f.policy;if(!p)return d;
+ const causes=d.causes.slice();if(p.health.status==='degraded'||p.health.status==='warning')causes.push(p.health.detail);
+ if(p.localCorrection&&Math.abs(p.localCorrection.bias)>.008)causes.push('ปรับ residual จากกรณีคล้ายซ้ำ ๆ '+p.localCorrection.detail);
+ if(p.calibration&&p.calibration.ready)causes.push('ผ่านการปรับเทียบความน่าจะเป็นจากผลทดสอบก่อนหน้า');
+ if(!p.activeModels.length)causes.push('ไม่มีโมเดลบริบทที่มีหลักฐานพร้อมใช้งาน · งดเลือก');
+ return {...d,causes,policyVersion:p.version,policyDecision:p.decision,policyHealth:p.health.status,policyCorrection:p.localCorrection&&p.localCorrection.bias||0};
+};
+
+// Add a user-readable audit trail beside the live forecast.
+const previousRenderV8=render;
+render=function(forceHistory=false){
+ previousRenderV8(forceHistory);
+ const holder=$('adaptiveDecisionDetail');if(!holder)return;
+ const last=entries.length?entries[entries.length-1]:null;const cached=v9LastForecastCache&&v9LastForecastCache.length===entries.length&&v9LastForecastCache.last===last?v9LastForecastCache.output:null;const f=cached||makeForecast(entries.map(e=>e.result),entries),p=f.policy;
+ if(!p){holder.textContent='นโยบาย v9 กำลังเริ่มสะสมข้อมูล';return;}
+ const cal=p.calibration.ready?`calibration ${p.calibration.n} ตา`:`ยังไม่ปรับเทียบ (${p.calibration.n}/${PREQUENTIAL_META_MIN})`;
+ const corr=Math.abs(p.localCorrection.bias)>.001?`แก้ค่าจากบริบทคล้าย ${p.localCorrection.bias>0?'+':''}${(p.localCorrection.bias*100).toFixed(2)} จุด`:'ยังไม่มีการแก้ค่าจากบริบทคล้าย';
+ holder.textContent=`นโยบาย v9 · โมเดลที่ใช้ ${p.activeModels.length? p.activeModels.join(', '):'ยังไม่มีโมเดลที่มีหลักฐาน'} · ${cal} · ${corr} · ${p.health.detail} · ${p.decision}`;
+ if(p.health.status==='degraded'||p.health.status==='warning'){$('signalTag').textContent='● ระบบลดความมั่นใจ เพราะผลงานคำทายระยะล่าสุดอ่อนลง';$('signalTag').className='signal warn';}
+};
+
+// Explicit model-lineage persistence and prequential replay under v9 P/B-only policy.
+const previousReplayV9=replay;
+replay=function(raw){
+ const out=previousReplayV9(raw);for(const e of out)e.policyVersion=ADAPTIVE_POLICY_VERSION;return out;
+};
+
+// Keep v9 quality and per-model reports strictly prequential and P/B-only.
+const qualityStatsBeforeV9=qualityStats;
+qualityStats=function(records){return qualityStatsBeforeV9(records.filter(e=>e&&e.policyVersion===ADAPTIVE_POLICY_VERSION));};
+const perModelStatsBeforeV9=perModelStats;
+perModelStats=function(records,key){return perModelStatsBeforeV9(records.filter(e=>e&&e.policyVersion===ADAPTIVE_POLICY_VERSION),key);};
+
+
+// === v10 Room-aware analysis for 50-60 outcomes per room ===
+// Each room is an independent sequence. Past rooms remain available as a case
+// library and for prequential model evaluation; sequence features never cross rooms.
+const ROOM_META_KEY='baccarat-ai-active-room-v10';
+let activeRoomId='ROOM-1';
+const roomIdOf=e=>String(e&&e.roomId||'ROOM-1');
+const safeRoomId=v=>{const x=String(v||'ROOM-1').trim().replace(/[^A-Za-z0-9ก-๙_-]/g,'').slice(0,40);return x||'ROOM-1';};
+const roomEntries=(records=entries,id=activeRoomId)=>records.filter(e=>roomIdOf(e)===id);
+const roomHistory=(records=entries,id=activeRoomId)=>roomEntries(records,id).map(e=>e.result);
+const roomSequenceBefore=(records,index)=>{const id=roomIdOf(records[index]);let start=index;while(start>0&&roomIdOf(records[start-1])===id)start--;return records.slice(Math.max(start,index-60),index).map(e=>e.result);};
+function nextRoomId(){
+ const nums=entries.map(e=>{const m=roomIdOf(e).match(/^ROOM-(\d+)$/);return m?Number(m[1]):0;});
+ let storedRoom='';try{storedRoom=localStorage.getItem(ROOM_META_KEY)||'';}catch(_){}const fromStored=storedRoom.match(/^ROOM-(\d+)$/);
+ return 'ROOM-'+(Math.max(0,...nums,fromStored?Number(fromStored[1]):0)+1);
+}
+function roomStage(n){
+ if(n<6)return 'กำลังเริ่มเก็บข้อมูล · ต้องมีลำดับอย่างน้อย 6 ตา';
+ if(n<20)return 'วิเคราะห์ลำดับระยะสั้น · ยังไม่จำแนกสภาวะ';
+ if(n<40)return 'เริ่มจำแนกสภาวะและเทียบกรณี · ความมั่นใจยังจำกัด';
+ if(n<=60)return 'พร้อมวิเคราะห์ห้องเต็มช่วง 40–60 ตา · ใช้ข้อมูลห้องก่อนหน้าช่วยเทียบกรณี';
+ return 'เกินช่วงห้องปกติ · ระบบใช้หน้าต่างล่าสุด 60 ตา พร้อมเก็บประวัติทั้งห้อง';
+}
+
+// Preserve room IDs in legacy-compatible local storage rows (column 8).
+const decodeStoredBeforeRooms=decodeStored;
+decodeStored=function(parsed){
+ const rows=parsed&&Array.isArray(parsed.entries)?parsed.entries:null;
+ const decoded=decodeStoredBeforeRooms(parsed);
+ if(decoded&&rows){const histories=new Map();for(let i=0;i<decoded.length;i++){const source=rows[i],id=safeRoomId(source&&source.rm||'ROOM-1'),history=histories.get(id)||[];decoded[i].roomId=id;decoded[i].caseFeatures=buildCaseFeatureSet(history);decoded[i].caseContext=history.slice(-16).join('');decoded[i].richFeatures=richFeatures(history);decoded[i].richModelValid=history.length>=24;decoded[i].regimeAtPrediction=classifyRegime(history).id;history.push(decoded[i].result);histories.set(id,history);}}
+ return decoded;
+};
+rawResultsFrom=function(parsed){
+ const list=Array.isArray(parsed)?parsed:parsed&&Array.isArray(parsed.entries)?parsed.entries:null;
+ if(!list)throw new Error('ไม่พบรายการประวัติ');
+ if(list.length>MAX_ENTRIES)throw new Error('รองรับสูงสุด '+MAX_ENTRIES+' ตาต่อชุดข้อมูล');
+ if(!list.every(x=>x&&((x.result==='P'||x.result==='B')||(Array.isArray(x)&&(x[0]==='P'||x[0]==='B')))))throw new Error('พบผลที่ไม่ใช่ P หรือ B');
+ return list.map(x=>({result:Array.isArray(x)?x[0]:(x.result||x.r),timestamp:safeTime(Array.isArray(x)?x[1]:(x.timestamp||x.t)),roomId:safeRoomId(Array.isArray(x)?x[7]:(x.roomId||x.rm))}));
+};
+
+// Every row stores the context that preceded its outcome inside that room.
+replay=function(raw){
+ const rebuilt=[],histories=new Map();suppressDiscovery=true;discoveryState=null;lastDiscoveryLength=-1;
+ try{
+  for(const item of raw){
+   const id=safeRoomId(item.roomId),history=histories.get(id)||[],f=makeForecast(history,rebuilt,id),reg=classifyRegime(history);
+   const row={result:item.result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,
+    caseFeatures:buildCaseFeatureSet(history),caseContext:history.slice(-16).join(''),richFeatures:richFeatures(history),richModelValid:history.length>=24,
+    strategyId:f.strategyId||null,timestamp:safeTime(item.timestamp),version:10,policyVersion:9,roomId:id,regimeAtPrediction:reg.id,
+    diagnosis:diagnoseForecast(f,history,rebuilt,item.result)};
+   rebuilt.push(row);history.push(item.result);histories.set(id,history);
+  }
+ }finally{suppressDiscovery=false;discoveryState=null;lastDiscoveryLength=-1;}
+ return rebuilt;
+};
+
+// Keep all room IDs in IndexedDB and LocalStorage snapshots.
+saveMemoryDB=async function(){
+ try{const db=await openMemoryDB();const snapshot=entries.map(e=>({result:e.result,timestamp:e.timestamp,roomId:roomIdOf(e)}));
+  await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put({id:'main',updatedAt:new Date().toISOString(),results:snapshot,activeRoomId});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return true;
+ }catch(e){return false;}
+};
+const persistBeforeRooms=persist;
+persist=function(){
+ persistBeforeRooms();
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);if(raw){const obj=JSON.parse(raw);obj.version=7;obj.entries=(obj.entries||[]).map((row,i)=>({...row,rm:roomIdOf(entries[i])}));localStorage.setItem(STORAGE_KEY,JSON.stringify(obj));}
+  localStorage.setItem(ROOM_META_KEY,activeRoomId);
+ }catch(e){$('saveStatus').textContent='บันทึกสถานะห้องไม่สำเร็จ · โปรดส่งออก JSON สำรอง';}
+};
+
+// Regime adaptation must compare a record only with the preceding outcomes from its own room.
+regimeAdaptiveWeights=function(priorEntries,regime){
+ const target=regime&&regime.probabilities||{},keys=ACTIVE_MODEL_KEYS,prepared=[];
+ const start=Math.max(0,priorEntries.length-1200);
+ for(let i=start;i<priorEntries.length;i++){
+  const e=priorEntries[i];if(!e.models)continue;
+  const past=roomSequenceBefore(priorEntries,i),r=classifyRegime(past);if(r.id==='insufficient')continue;
+  let overlap=0;for(const k of Object.keys(target))overlap+=(target[k]||0)*(r.probabilities&&r.probabilities[k]||0);
+  if(!Object.keys(target).length)overlap=r.id===regime.id?1:0;
+  if(overlap<.035)continue;
+  prepared.push({e,overlap,recency:Math.pow(.997,priorEntries.length-1-i)});
+ }
+ const scores={},weights={};
+ for(const key of keys){let loss=0,ws=0,ws2=0,n=0;for(const row of prepared){const val=row.e.models[key];if(!Number.isFinite(val))continue;const wt=row.overlap*row.recency,y=row.e.result==='B'?1:0;loss+=wt*(val-y)**2;ws+=wt;ws2+=wt*wt;n++;}
+  const effectiveN=ws2?ws*ws/ws2:0,brier=(loss+.25*10)/(ws+10);scores[key]={brier,n,effectiveN};weights[key]=effectiveN<6?1:clamp(Math.exp((.25-brier)*4),.60,1.60);
+ }
+ return {weights,scores};
+};
+
+// Room-sample guard: with only 50-60 hands, show analysis but shrink confidence.
+// Stronger directional calls require prior-room observations, not the current room alone.
+const makeForecastBeforeRoomGuard=makeForecast;
+makeForecast=function(history,priorEntries,roomId=activeRoomId){
+ const f=makeForecastBeforeRoomGuard(history,priorEntries),externalN=priorEntries.filter(e=>roomIdOf(e)!==roomId).length;
+ const roomCoverage=clamp(history.length/40,0,1),librarySupport=clamp(externalN/60,0,1);
+ const damping=roomCoverage*(.45+.55*librarySupport),rawPB=clamp(.5+(f.pB-.5)*damping,.40,.60),rawPP=1-rawPB;
+ const minimumEdge=.05+.035*(1-librarySupport),choice=history.length>=40&&Math.abs(rawPB-.5)>=minimumEdge&&f.disagreement<=.20?(rawPB>.5?'B':'P'):null;
+ const roomGuard={roomHands:history.length,priorRoomHands:externalN,librarySupport,damping,minimumEdge,detail:history.length<40?'รอผลในห้องนี้ให้ครบอย่างน้อย 40 ตา':choice&&librarySupport<=0?'พบแนวโน้มเด่นในห้องนี้ แต่ยังไม่มีข้อมูลยืนยันจากห้องก่อนหน้า':!choice&&librarySupport<=0?'ยังไม่มีคลังข้อมูลจากห้องก่อนหน้า · แสดงผลวิเคราะห์แต่ไม่ฝืนเลือกฝั่ง':choice?'ผ่านเกณฑ์เบื้องต้นจากข้อมูลข้ามห้อง':'งดเลือก · สัญญาณยังไม่ผ่านเกณฑ์สำหรับข้อมูล 50–60 ตา'};
+ const policy=f.policy?{...f.policy,decision:choice?'เลือก '+choice:roomGuard.detail,roomGuard}:f.policy;
+ return {...f,pB:rawPB,pP:rawPP,choice,roomGuard,policy};
+};
+
+// Room-local forward learning; old rooms remain the training library.
+addResult=function(result){
+ if(entries.length>=MAX_ENTRIES){alert('ถึงขีดจำกัด '+MAX_ENTRIES+' ตาแล้ว กรุณาสำรองข้อมูลก่อนเริ่มชุดใหม่');return;}
+ const prior=entries.slice(),history=roomHistory(prior),f=makeForecast(history,prior,activeRoomId),reg=classifyRegime(history);
+ let ho=null;if(holdoutState&&holdoutState.status==='active'&&holdoutState.completed<HOLDOUT_SIZE){const train=entries.slice(0,holdoutState.trainingCount),ff=frozenForecast(history,train,holdoutState.snapshot,prior);ho={id:holdoutState.id,pB:ff.pB,choice:ff.choice,disagreement:ff.disagreement,regime:ff.regime&&ff.regime.id,trainingCount:holdoutState.trainingCount};}
+ const row={result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,
+  caseFeatures:buildCaseFeatureSet(history),caseContext:history.slice(-16).join(''),richFeatures:richFeatures(history),richModelValid:history.length>=24,
+  strategyId:f.strategyId||null,timestamp:new Date().toISOString(),version:10,policyVersion:9,roomId:activeRoomId,regimeAtPrediction:reg.id,
+  diagnosis:diagnoseForecast(f,history,prior,result),holdout:ho};
+ entries.push(row);
+ if(ho&&holdoutState){holdoutState.completed++;if(holdoutState.completed>=HOLDOUT_SIZE){holdoutState.status='complete';lastDiscoveryLength=entries.length;}}
+ persist();render(true);
+};
+undo=function(){const room=roomEntries();if(!room.length)return;const last=room[room.length-1];const index=entries.lastIndexOf(last);if(index!==entries.length-1){alert('ย้อนกลับได้เฉพาะผลล่าสุดของคลังข้อมูล กรุณาเลือกห้องล่าสุดเพื่อย้อนกลับ');return;}const removed=entries.pop();if(holdoutState&&entries.length<holdoutState.trainingCount){holdoutState=null;localStorage.removeItem(HOLDOUT_KEY);}else if(removed.holdout&&holdoutState&&removed.holdout.id===holdoutState.id){holdoutState.completed=Math.max(0,holdoutState.completed-1);holdoutState.status='active';}persist();render(true);};
+reset=function(){if(!entries.length&&!holdoutState)return;if(!confirm('ต้องการล้างประวัติ P/B ทุกห้องและสถานะชุดทดสอบทั้งหมดหรือไม่? แนะนำให้สำรองข้อมูลก่อน'))return;entries=[];activeRoomId='ROOM-1';holdoutState=null;localStorage.removeItem(HOLDOUT_KEY);persist();render(true);};
+
+// A room is normally 50-60 hands. Starting a new room never deletes previous rooms.
+$('newRoomBtn').addEventListener('click',()=>{
+ const n=roomEntries().length;
+ if(n>0&&!confirm(`เริ่มห้องใหม่หรือไม่? ห้อง ${activeRoomId} มี ${n} ตาแล้ว ระบบจะเก็บห้องนี้ไว้เป็นคลังเรียนรู้และเริ่มลำดับใหม่`))return;
+ activeRoomId=nextRoomId();try{localStorage.setItem(ROOM_META_KEY,activeRoomId);}catch(_){}persist();render(true);
+});
+
+// History and live analysis are room-local; learning and audit panels continue to aggregate all rooms.
+renderHistory=function(force=false){
+ const records=roomEntries(),holder=$('historyColumns');if(!force&&historyRenderedCount===records.length&&$('roomStatus').dataset.room===activeRoomId)return;
+ holder.replaceChildren();const cols=Math.max(1,Math.ceil(records.length/6));
+ for(let c=0;c<cols;c++){const col=makeHistoryColumn(c);for(let r=0;r<6;r++){const index=c*6+r;fillHistoryCell(col.children[r],records[index],index);}holder.appendChild(col);}
+ historyRenderedCount=records.length;$('roomStatus').dataset.room=activeRoomId;$('roomStatus').textContent=`ห้อง ${activeRoomId} · ${records.length}/60 ตา`;
+ $('columnLabel').textContent=cols+' คอลัมน์ · 6 ผลต่อคอลัมน์';$('historyScroll').scrollLeft=$('historyScroll').scrollWidth;
+ $('roomAnalysisStatus').textContent=roomStage(records.length)+' · เก็บห้องก่อนหน้า '+new Set(entries.map(roomIdOf)).size+' ห้องไว้เป็นคลังเรียนรู้';
+};
+const renderAnalysisBeforeRooms=renderAnalysis;
+renderAnalysis=function(history,f){
+ renderAnalysisBeforeRooms(history,f);
+ const records=roomEntries(),last=records[records.length-1];
+ const rows=$('analysisList').querySelectorAll('.analysis-row');
+ if(rows.length){const lastRow=rows[rows.length-1];lastRow.lastElementChild.textContent=last?(last.predicted?`${last.predicted===last.result?'ถูก':'ผิด'} · คาด ${last.predicted} / จริง ${last.result}`:'คำทายเป็นกลาง'):'ยังไม่มีผลในห้องนี้';}
+ const stale=$('analysisList').querySelector('p.muted-note');if(stale)stale.remove();
+ if(last&&last.diagnosis){const d=last.diagnosis,causes=Array.isArray(d.causes)?d.causes:[];$('analysisList').appendChild(el('p','muted-note',`วินิจฉัยตาล่าสุดของห้องนี้: ${d.status==='correct'?'ทายถูก':d.status==='wrong'?'ทายผิด':d.status==='abstain'?'งดเลือกฝั่ง':'ยังไม่มีข้อมูลวินิจฉัย'} · ${causes.join(' / ')||'ไม่พบปัจจัยผิดปกติชัดเจน'}`));}
+};
+const renderBeforeRooms=render;
+render=function(forceHistory=false){
+ ensureDiscovery(entries,false);
+ const records=roomEntries(),history=records.map(e=>e.result),f=makeForecast(history,entries,activeRoomId),n=records.length,p=countB(history),q=qualityStats(records);
+ $('sampleLabel').textContent=`ห้อง ${activeRoomId} · ${n}/60 ตา`;
+ $('totalCount').textContent=n;$('pCount').textContent=n-p;$('bCount').textContent=p;
+ $('accuracy').textContent=q.accuracy===null?'—':pct(q.accuracy);$('evaluatedCount').textContent=q.n;$('wrongCount').textContent=q.wrong;
+ $('currentStreak').textContent=currentRun(history);$('brierScore').textContent=q.brier===null?'—':q.brier.toFixed(3);$('vsBaseline').textContent=q.improvement===null?'—':(q.improvement>=0?'+':'')+q.improvement.toFixed(3);
+ $('undoBtn').disabled=!records.length||entries[entries.length-1]!==records[records.length-1];
+ $('pPercent').textContent=pct(f.pP);$('bPercent').textContent=pct(f.pB);$('pBar').style.width=(f.pP*100)+'%';$('bBar').style.width=(f.pB*100)+'%';
+ const token=$('forecastToken');token.className='forecast-token '+(f.choice==='P'?'p':f.choice==='B'?'b':'none');token.textContent=f.choice||'—';
+ if(!n){$('forecastTitle').textContent='เริ่มห้องใหม่ · รอผลแรก';$('forecastSubtitle').textContent='ห้องเก่าถูกเก็บไว้เป็นประสบการณ์ แต่จะไม่ต่อชุดลำดับข้ามห้อง';$('signalTag').textContent='● รอข้อมูลของห้องนี้';$('signalTag').className='signal warn';}
+ else{
+  $('forecastTitle').textContent=f.choice==='B'?'เอนเอียงตามโมเดลไปทาง Banker':f.choice==='P'?'เอนเอียงตามโมเดลไปทาง Player':'ยังไม่เลือกฝั่ง · หลักฐานไม่พอ';
+  const best=f.bestCase&&f.bestCase.matches?`กรณีคล้าย ${f.bestCase.matches} ตัวอย่าง · ความคล้าย ${pct(f.bestCase.similarity)}`:'ยังไม่พบกรณีคล้ายที่น่าเชื่อถือ';
+  $('forecastSubtitle').textContent=`วิเคราะห์จาก ${n} ตาในห้องนี้ · ${best} · ความเห็นต่าง ${pct(f.disagreement)} · ไม่ใช่การรับประกันผล`;
+  const priorRoomN=entries.filter(e=>roomIdOf(e)!==activeRoomId).length,allQ=qualityStats(entries);const qualified=priorRoomN>=60&&allQ.n>=100&&allQ.ciLow!==null&&allQ.ciLow>0.002&&Math.abs(f.pB-.5)>=.04&&f.disagreement<.08;
+  $('signalTag').textContent=qualified?'● ผลทดสอบรวมหลายห้องเป็นบวก · ยังไม่รับประกัน':n<20?'● เก็บข้อมูลระยะสั้น · ยังไม่ใช้คำทำนายเป็นข้อสรุป':n<40?'● เริ่มวิเคราะห์บริบทได้ · รอข้อมูลเพิ่มก่อนเลือกฝั่ง':'● วิเคราะห์ครบช่วง 40–60 ตา · ยังต้องมีผลทดสอบหลายห้องเพื่อยืนยัน';
+  $('signalTag').className='signal '+(qualified?'good':'warn');
+ }
+ renderHistory(forceHistory);renderAnalysis(history,f);renderWeights(f);renderAudit();updateHoldoutUI();
+ const r=classifyRegime(history),top=Object.entries(r.probabilities||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('regimeStatus').textContent=r.label+(r.id==='insufficient'?'':' · '+r.id);
+ $('regimeDetail').textContent=r.id==='insufficient'?'เริ่มระบุสภาวะได้เมื่อห้องนี้มีอย่างน้อย 20 ตา':`สภาวะจากห้องนี้ · B ${(r.bRate*100).toFixed(1)}% · สลับ ${(r.switchRate*100).toFixed(1)}% · ${top.map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(' / ')}`;
+ $('featureLearningStatus').textContent=`ห้องนี้ ${n} ตา · ประวัติสะสมทุกห้อง ${entries.length} ตา`;
+ $('featureLearningDetail').textContent='คุณลักษณะ 43 มิติ · คำนวณจากประวัติในห้องปัจจุบันเท่านั้น ส่วนการเรียนรู้น้ำหนัก/กรณีคล้ายใช้ห้องเก่าที่บันทึกไว้';
+ const ms=$('memoryStatus');if(ms)ms.textContent=`เก็บ ${new Set(entries.map(roomIdOf)).size} ห้อง · รวม ${entries.length.toLocaleString()} ตา · ห้องปัจจุบัน ${n}/60 ตา`;
+ const pol=f.policy,holder=$('adaptiveDecisionDetail');if(pol){const cal=pol.calibration.ready?`ปรับเทียบจาก ${pol.calibration.n} ตา`:`รอปรับเทียบ ${pol.calibration.n}/${PREQUENTIAL_META_MIN}`;holder.textContent=`นโยบาย v10 · โมเดลที่ใช้ ${pol.activeModels.length?pol.activeModels.join(', '):'ยังไม่มีโมเดลบริบทที่มีหลักฐาน'} · ${cal} · ${pol.localCorrection.detail} · ${pol.roomGuard?pol.roomGuard.detail:''} · ${pol.health.detail} · ${pol.decision}`;}
+};
+
+// Keep the active room after reload and show room count in the archive audit.
+const renderAuditBeforeRoomShift=renderAudit;
+renderAudit=function(){renderAuditBeforeRoomShift();const shift=detectShift(roomHistory());$('shiftStatus').textContent=shift.state;$('shiftDetail').textContent=shift.detail+' · วิเคราะห์เฉพาะลำดับของห้องนี้ ไม่เชื่อมข้ามห้อง';};
+const previousExportClick=$('exportBtn');
+
+// === v11: explicit cross-room knowledge, mistake memory, context change,
+// chronological strategy challenge, and inspectable learning audit. ===
+const V11_STORAGE_VERSION=8;
+const V11_AUDIT_KEY='baccarat-ai-v11-learning-audit';
+let v11ReplayMode=false;
+let v11BankCache={records:null,length:-1,last:null,roomId:null,historyKey:'',value:null};
+let v11ChallengeCache={records:null,length:-1,last:null,holdoutStatus:null,value:null};
+
+function v11RoomIndex(records){
+ const counts=new Map();
+ for(let i=0;i<records.length;i++){const id=roomIdOf(records[i]);counts.set(id,(counts.get(id)||0)+1);}
+ return counts;
+}
+function v11RoomStats(records,targetRoomId){
+ const map=new Map();
+ for(const e of records){const id=roomIdOf(e);let r=map.get(id);if(!r){r={id,n:0,b:0,wrong:0,decided:0};map.set(id,r);}r.n++;if(e.result==='B')r.b++;if(e.predicted==='P'||e.predicted==='B'){r.decided++;if(e.predicted!==e.result)r.wrong++;}}
+ const all=[...map.values()];const closed=all.filter(r=>r.id!==targetRoomId);
+ return {rooms:all.length,closedRooms:closed.length,total:records.length,closedHands:closed.reduce((a,r)=>a+r.n,0),closed:closed.sort((a,b)=>b.n-a.n),current:map.get(targetRoomId)||{id:targetRoomId,n:0,b:0,wrong:0,decided:0}};
+}
+function v11CrossRoomKnowledge(history,priorEntries,roomId=activeRoomId){
+ const current=richFeatures(history);const roomStats=v11RoomStats(priorEntries,roomId);
+ if(!current)return {ready:false,totalRooms:roomStats.closedRooms,totalHands:roomStats.closedHands,matches:0,matchRooms:0,effectiveN:0,similarity:0,maxSimilarity:0,bias:0,detail:`บริบทห้องนี้ยังไม่ครบ 24 ตา · มีคลังเดิม ${roomStats.closedRooms} ห้อง` ,neighbors:[]};
+ const dimension=current.length,featureWeights=learnedRichFeatureWeights(priorEntries,dimension),weightSum=featureWeights.reduce((a,b)=>a+b,0)||dimension;
+ const ranked=[],perRoomScan=new Map();let maxSimilarity=0,eligible=0;
+ // Scan the whole archive newest-first, sampling up to eight eligible contexts
+ // per room. Older rooms therefore remain represented even after hundreds of rooms.
+ for(let i=priorEntries.length-1;i>=0&&eligible<3600;i--){
+  const e=priorEntries[i],id=roomIdOf(e);if(id===roomId||e.holdout||!Array.isArray(e.richFeatures)||e.richFeatures.length!==dimension)continue;
+  const scanned=perRoomScan.get(id)||0;if(scanned>=8)continue;perRoomScan.set(id,scanned+1);eligible++;
+  let dist=0;for(let d=0;d<dimension;d++)dist+=featureWeights[d]*Math.abs(current[d]-e.richFeatures[d]);dist/=weightSum;
+  const sim=1-clamp(dist/.34,0,1);if(sim>maxSimilarity)maxSimilarity=sim;if(sim<.56)continue;
+  const recency=.72+.28*Math.exp(-(priorEntries.length-1-i)/2200),weight=Math.pow(sim,6)*recency;
+  if(weight>0)ranked.push({index:i,e,sim,weight});
+ }
+ ranked.sort((a,b)=>b.weight-a.weight);
+ // Limit each source room to four cases so one long room cannot dominate the library.
+ const selected=[],perRoom=new Map();
+ for(const x of ranked){const id=roomIdOf(x.e),n=perRoom.get(id)||0;if(n>=4)continue;selected.push(x);perRoom.set(id,n+1);if(selected.length>=24)break;}
+ let sw=0,sw2=0,residual=0,simSum=0;
+ for(const x of selected){sw+=x.weight;sw2+=x.weight*x.weight;residual+=x.weight*((x.e.result==='B'?1:0)-clamp(x.e.pB??.5,0,1));simSum+=x.weight*x.sim;}
+ const effectiveN=sw2?sw*sw/sw2:0,similarity=sw?simSum/sw:0,matchRooms=perRoom.size;
+ let bias=0;
+ if(effectiveN>=6&&similarity>=.62&&matchRooms>=2){const shrink=Math.min(.50,effectiveN/(effectiveN+12))*clamp((similarity-.58)/.34,0,1);bias=clamp((residual/(sw||1))*shrink*.38,-.022,.022);}
+ const toNeighbor=x=>({index:x.index,roomId:roomIdOf(x.e),result:x.e.result,predicted:x.e.predicted||null,pB:x.e.pB,similarity:x.sim,wrong:x.e.predicted==='P'||x.e.predicted==='B'?x.e.predicted!==x.e.result:false,hand:x.e.roomHand||null});
+ const neighbors=selected.slice(0,8).map(toNeighbor);
+ // Mistakes have their own retrieval lane; a relevant miss is not discarded merely
+ // because several non-mistake cases ranked slightly higher in the general bank.
+ const mistakeRanked=ranked.filter(x=>(x.e.predicted==='P'||x.e.predicted==='B')&&x.e.predicted!==x.e.result),mistakeSelected=[],mistakePerRoom=new Map();
+ for(const x of mistakeRanked){const id=roomIdOf(x.e),n=mistakePerRoom.get(id)||0;if(n>=3)continue;mistakeSelected.push(x);mistakePerRoom.set(id,n+1);if(mistakeSelected.length>=16)break;}
+ const mistakeNeighbors=mistakeSelected.map(toNeighbor);
+ return {ready:true,totalRooms:roomStats.closedRooms,totalHands:roomStats.closedHands,eligible,matches:selected.length,matchRooms,effectiveN,similarity,maxSimilarity,bias,neighbors,mistakeNeighbors,detail:selected.length?`พบ ${selected.length} กรณีจาก ${matchRooms} ห้อง · n_eff ${effectiveN.toFixed(1)} · คล้ายเฉลี่ย ${(similarity*100).toFixed(1)}%`:`ยังไม่พบกรณีที่ผ่านเกณฑ์ · ตัวอย่างข้ามห้องที่ตรวจ ${eligible} ตา · ความคล้ายสูงสุด ${(maxSimilarity*100).toFixed(1)}%`};
+}
+function v11MistakeMemory(bank,priorEntries){
+ const mistakes=priorEntries.filter(e=>!e.holdout&&(e.predicted==='P'||e.predicted==='B')&&e.predicted!==e.result);
+ const neighbors=bank.mistakeNeighbors||[];
+ let sw=0,sw2=0,res=0,sim=0;
+ for(const n of neighbors){const e=priorEntries[n.index];if(!e)continue;const w=Math.pow(n.similarity,5);sw+=w;sw2+=w*w;res+=w*((e.result==='B'?1:0)-clamp(e.pB??.5,0,1));sim+=w*n.similarity;}
+ const eff=sw2?sw*sw/sw2:0,avg=sw?sim/sw:0;let bias=0;
+ if(eff>=2.5&&avg>=.67){const shrink=Math.min(.30,eff/(eff+8))*clamp((avg-.62)/.30,0,1);bias=clamp((res/(sw||1))*shrink*.24,-.012,.012);}
+ const latest=mistakes.slice(-5).reverse().map(e=>({roomId:roomIdOf(e),predicted:e.predicted,result:e.result,pB:e.pB,causes:e.diagnosis&&e.diagnosis.causes||[]}));
+ return {totalMistakes:mistakes.length,similarMistakes:neighbors.length,effectiveN:eff,similarity:avg,bias,latest,detail:neighbors.length?`พบความผิดพลาดคล้าย ${neighbors.length} กรณี · ผลปรับอย่างระมัดระวัง ${(bias*100).toFixed(2)} จุด`:`มีความผิดพลาดที่บันทึก ${mistakes.length} ตา · ยังไม่มีกรณีคล้ายพอให้ปรับ`};
+}
+function v11SwitchRate(seq){if(seq.length<2)return 0;let n=0;for(let i=1;i<seq.length;i++)if(seq[i]!==seq[i-1])n++;return n/(seq.length-1);}
+function v11ContextChange(history,bank){
+ if(history.length<24)return {state:'รอข้อมูลในห้องอย่างน้อย 24 ตา',level:'warming',penalty:1,frequencyDelta:0,switchDelta:0,novel:false,detail:`มี ${history.length}/24 ตา · ยังไม่ลดน้ำหนักความรู้ข้ามห้อง`};
+ const recent=history.slice(-12),older=history.slice(-Math.min(36,history.length-12),-12);
+ const bRate=x=>countB(x)/Math.max(1,x.length),freqDelta=bRate(recent)-bRate(older),switchDelta=v11SwitchRate(recent)-v11SwitchRate(older);
+ const score=Math.abs(freqDelta)*1.55+Math.abs(switchDelta)*1.25;
+ const novel=bank&&bank.eligible>=30&&bank.maxSimilarity<.58;
+ let state='ยังไม่พบการเปลี่ยนบริบทชัดเจน',level='stable',penalty=1;
+ if(score>=.66){state='เปลี่ยนบริบทชัดเจน';level='high';penalty=.62;}
+ else if(score>=.42){state='มีสัญญาณบริบทเปลี่ยน';level='moderate';penalty=.80;}
+ if(novel){state=level==='stable'?'บริบทใหม่ · ไม่คล้ายคลังเดิม':state+' · และไม่คล้ายคลังเดิม';if(level==='stable'){level='novel';penalty=.78;}else penalty=Math.min(penalty,.68);}
+ return {state,level,penalty,frequencyDelta:freqDelta,switchDelta,score,novel,detail:`B ล่าสุด ${pct(bRate(recent))} เทียบก่อนหน้า ${pct(bRate(older))} · ต่าง ${(freqDelta*100).toFixed(1)} จุด · อัตราสลับต่าง ${(switchDelta*100).toFixed(1)} จุด · ${novel?'ความคล้ายสูงสุดกับคลังเดิม '+pct(bank.maxSimilarity):'ยังพบกรณีคล้ายในคลังเดิม'}`};
+}
+function v11ReliabilityWeights(priorEntries){
+ const eligible=priorEntries.filter(e=>!e.holdout&&e.models).slice(-420),weights={},counts={};let total=0;
+ for(const key of ACTIVE_MODEL_KEYS){let loss=0,n=0;for(const e of eligible){const p=e.models[key];if(!Number.isFinite(p))continue;const y=e.result==='B'?1:0;loss+=(p-y)**2;n++;}counts[key]=n;const brier=(loss+.25*28)/(n+28),support=clamp(n/45,0,1);weights[key]=n<12?0:Math.exp(clamp((.25-brier)*3.4,-1.5,1.5))*(.30+.70*support);total+=weights[key];}
+ if(total>0)for(const key of ACTIVE_MODEL_KEYS)weights[key]/=total;
+ return {weights,counts,n:eligible.length};
+}
+function v11CandidateProbability(models,priorEntries){
+ if(!models||priorEntries.filter(e=>!e.holdout&&e.models).length<40)return null;
+ const fit=v11ReliabilityWeights(priorEntries);let p=0,w=0;
+ for(const key of ACTIVE_MODEL_KEYS){const x=models[key],weight=fit.weights[key]||0;if(Number.isFinite(x)&&weight>0){p+=x*weight;w+=weight;}}
+ if(!w)return null;return {p:clamp(.5+(p/w-.5)*.92,.05,.95),weights:fit.weights,counts:fit.counts};
+}
+function v11StrategyChallenge(records){
+ const last=records.length?records[records.length-1]:null,holdoutStatus=holdoutState&&holdoutState.status==='active'?'active':'inactive';
+ if(v11ChallengeCache.records===records&&v11ChallengeCache.length===records.length&&v11ChallengeCache.last===last&&v11ChallengeCache.holdoutStatus===holdoutStatus)return v11ChallengeCache.value;
+ if(holdoutStatus==='active'){const blocked={status:'paused',approved:false,n:0,rooms:0,incumbentBrier:null,candidateBrier:null,improvement:null,ci:null,detail:'พักการแข่งขันระหว่าง Frozen Holdout เพื่อไม่ให้ผลทดสอบไหลกลับไปฝึกโมเดล'};v11ChallengeCache={records,length:records.length,last,holdoutStatus,value:blocked};return blocked;}
+ const diffs=[],incLoss=[],candLoss=[],usedRooms=new Set(),start=Math.max(40,records.length-280);
+ for(let i=start;i<records.length;i++){
+  const e=records[i];if(e.holdout||!e.models||!Number.isFinite(e.pB))continue;
+  const prior=records.slice(0,i);if(prior.length<40)continue;
+  const candidate=v11CandidateProbability(e.models,prior);if(!candidate)continue;
+  const y=e.result==='B'?1:0,li=(clamp(e.pB,0,1)-y)**2,lc=(candidate.p-y)**2;
+  diffs.push(li-lc);incLoss.push(li);candLoss.push(lc);usedRooms.add(roomIdOf(e));
+ }
+ const n=diffs.length,improvement=n?diffs.reduce((a,b)=>a+b,0)/n:0,ci=n>=20?robustMeanCI(diffs,'v11-strategy-challenge-'+n):null;
+ const incumbentBrier=n?incLoss.reduce((a,b)=>a+b,0)/n:null,candidateBrier=n?candLoss.reduce((a,b)=>a+b,0)/n:null;
+ const approved=n>=80&&usedRooms.size>=2&&ci&&ci.low>.002;
+ const status=approved?'promoted':n<80?'warming':usedRooms.size<2?'one-room-only':ci&&ci.high<0?'underperforming':ci&&ci.low<=0&&ci.high>=0?'inconclusive':'candidate-only';
+ const labels={promoted:'ผ่านเกณฑ์แข่งขัน · อนุญาตทดลองผสม 22%',warming:'กำลังสะสมผลทดสอบนอกตัวอย่าง', 'one-room-only':'มีข้อมูลเพียงห้องเดียว · ยังไม่เลื่อนใช้','underperforming':'ผู้ท้าชิงทำผลงานแย่กว่าโมเดลเดิม','inconclusive':'ผลแข่งขันยังไม่ชัดเจน','candidate-only':'มีผู้สมัคร แต่ยังไม่ผ่านเกณฑ์เข้มงวด'};
+ const out={status,approved,n,rooms:usedRooms.size,incumbentBrier,candidateBrier,improvement,ci,detail:n?`${labels[status]} · ${n} ตาที่ทดสอบแบบ prequential จาก ${usedRooms.size} ห้อง · Brier เดิม ${incumbentBrier.toFixed(4)} / ผู้ท้าชิง ${candidateBrier.toFixed(4)} · ส่วนต่าง ${(improvement*100).toFixed(2)} จุด${ci?` · 95% ${ci.low.toFixed(4)} ถึง ${ci.high.toFixed(4)}`:''}`:`ยังไม่มีผลทดสอบเพียงพอ · ต้องฝึกอย่างน้อย 40 ตาก่อนเริ่มวัด`};
+ v11ChallengeCache={records,length:records.length,last,holdoutStatus,value:out};return out;
+}
+function v11LearningSnapshot(f){
+ const b=f.v11Bank||{},m=f.v11Mistake||{},c=f.v11Context||{},ch=f.v11Challenge||{};
+ return {version:11,source:'live-prequential',bankMatches:b.matches||0,bankRooms:b.matchRooms||0,bankBias:b.bias||0,mistakeMatches:m.similarMistakes||0,mistakeBias:m.bias||0,contextState:c.level||'warming',contextPenalty:c.penalty??1,contextDetail:c.state||'',challengeStatus:ch.status||'warming',challengeApproved:!!ch.approved,challengeMix:f.v11ChallengeMix||0,finalPB:f.pB,basePB:f.v11BasePB??f.pB,decision:f.choice||null,activeModels:f.policy&&f.policy.activeModels||[],calibrationN:f.policy&&f.policy.calibration&&f.policy.calibration.n||0,recordedAt:new Date().toISOString()};
+}
+const v10MakeForecastForV11=makeForecast;
+makeForecast=function(history,priorEntries,roomId=activeRoomId){
+ const f=v10MakeForecastForV11(history,priorEntries,roomId);
+ if(v11ReplayMode)return f;
+ const bank=v11CrossRoomKnowledge(history,priorEntries,roomId),mistake=v11MistakeMemory(bank,priorEntries),context=v11ContextChange(history,bank),challenge=v11StrategyChallenge(priorEntries);
+ const basePB=clamp(f.pB??.5,0,1);let pB=basePB;
+ pB+=bank.bias||0;pB+=mistake.bias||0;
+ pB=.5+(pB-.5)*context.penalty;
+ let challengeMix=0;
+ if(challenge.approved){const candidate=v11CandidateProbability(f.models,priorEntries);if(candidate){challengeMix=.22*Math.max(.40,context.penalty);pB=pB*(1-challengeMix)+candidate.p*challengeMix;}}
+ pB=clamp(pB,.05,.95);const pP=1-pB;
+ let choice=f.choice;
+ // Learning layers may damp an existing decision, but never create or reverse a pick.
+ if(choice&&((choice==='B'&&pB<=.5)||(choice==='P'&&pB>=.5)))choice=null;
+ const policy=f.policy?{...f.policy,decision:choice?'เลือก '+choice:'งดเลือก · หลังปรับความรู้ข้ามห้อง/ตรวจบริบท ยังไม่ผ่านเกณฑ์'}:f.policy;
+ const out={...f,pB,pP,choice,policy,v11BasePB:basePB,v11Bank:bank,v11Mistake:mistake,v11Context:context,v11Challenge:challenge,v11ChallengeMix:challengeMix};
+ return out;
+};
+
+// Correct a legacy edge case: imported logs may interleave room IDs. Build the
+// prior sequence by room identity rather than stopping at an interleaved row.
+function v11RoomSequenceBefore(records,index){
+ const id=roomIdOf(records[index]),out=[];for(let i=index-1;i>=0&&out.length<60;i--)if(roomIdOf(records[i])===id)out.push(records[i].result);return out.reverse();
+}
+regimeAdaptiveWeights=function(priorEntries,regime){
+ const target=regime&&regime.probabilities||{},keys=ACTIVE_MODEL_KEYS,prepared=[];
+ const start=Math.max(0,priorEntries.length-1200);
+ for(let i=start;i<priorEntries.length;i++){
+  const e=priorEntries[i];if(!e.models)continue;const past=v11RoomSequenceBefore(priorEntries,i),r=classifyRegime(past);if(r.id==='insufficient')continue;
+  let overlap=0;for(const k of Object.keys(target))overlap+=(target[k]||0)*(r.probabilities&&r.probabilities[k]||0);
+  if(!Object.keys(target).length)overlap=r.id===regime.id?1:0;if(overlap<.035)continue;
+  prepared.push({e,overlap,recency:Math.pow(.997,priorEntries.length-1-i)});
+ }
+ const scores={},weights={};
+ for(const key of keys){let loss=0,ws=0,ws2=0,n=0;for(const row of prepared){const val=row.e.models[key];if(!Number.isFinite(val))continue;const wt=row.overlap*row.recency,y=row.e.result==='B'?1:0;loss+=wt*(val-y)**2;ws+=wt;ws2+=wt*wt;n++;}
+  const effectiveN=ws2?ws*ws/ws2:0,brier=(loss+.25*10)/(ws+10);scores[key]={brier,n,effectiveN};weights[key]=effectiveN<6?1:clamp(Math.exp((.25-brier)*4),.60,1.60);
+ }
+ return {weights,scores};
+};
+
+// Preserve full audit snapshots when a v11 JSON backup or IndexedDB snapshot is imported.
+const v10RawResultsForV11=rawResultsFrom;
+rawResultsFrom=function(parsed){
+ const raw=v10RawResultsForV11(parsed);const list=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.entries)?parsed.entries:[]);
+ return raw.map((item,i)=>{const src=list[i],snapshot=src&&!Array.isArray(src)?(src.learningSnapshot||null):null;return {...item,learningSnapshot:snapshot&&snapshot.version===11?snapshot:null};});
+};
+
+// Rebuild imported histories chronologically without pretending old v10 forecasts
+// were generated by v11. New hands receive full live snapshots from this point onward.
+const v10ReplayForV11=replay;
+replay=function(raw){
+ v11ReplayMode=true;let rebuilt;
+ try{rebuilt=v10ReplayForV11(raw);}finally{v11ReplayMode=false;}
+ const roomHands=new Map();for(let i=0;i<rebuilt.length;i++){const row=rebuilt[i],id=roomIdOf(row),hand=(roomHands.get(id)||0)+1;roomHands.set(id,hand);row.roomHand=hand;const imported=raw[i]&&raw[i].learningSnapshot;row.learningSnapshot=imported&&imported.version===11?imported:{version:11,source:'chronological-rebuild',bankMatches:0,bankRooms:0,bankBias:0,mistakeMatches:0,mistakeBias:0,contextState:'ย้อนหลังจาก P/B ตามลำดับห้อง',contextPenalty:1,challengeStatus:'รอข้อมูลแข่งขันใหม่',challengeApproved:false,challengeMix:0,finalPB:row.pB,basePB:row.pB,decision:row.predicted,activeModels:[],calibrationN:0,note:'เป็นการคำนวณย้อนหลังตามข้อมูลที่มี ไม่ได้อ้างว่าเป็นการทดสอบสดของรุ่น v11'};}
+ return rebuilt;
+};
+
+// Retain v11 learning evidence in the existing compact local backup schema.
+function v11PackSnapshot(s){
+ if(!s||s.version!==11)return null;
+ return [11,s.source==='live-prequential'?1:0,s.bankMatches||0,s.bankRooms||0,Number((s.bankBias||0).toFixed(5)),s.mistakeMatches||0,Number((s.mistakeBias||0).toFixed(5)),s.contextState||'warming',Number((s.contextPenalty??1).toFixed(3)),s.challengeStatus||'warming',s.challengeApproved?1:0,Number((s.challengeMix||0).toFixed(3)),Number((s.finalPB??.5).toFixed(5)),Number((s.basePB??.5).toFixed(5)),s.decision||'',Array.isArray(s.activeModels)?s.activeModels.join(','):'',s.calibrationN||0];
+}
+function v11ExpandSnapshot(v){
+ if(v&& !Array.isArray(v)&&v.version===11)return v;
+ if(!Array.isArray(v)||v[0]!==11)return null;
+ const live=v[1]===1;return {version:11,source:live?'live-prequential':'chronological-rebuild',bankMatches:Number(v[2])||0,bankRooms:Number(v[3])||0,bankBias:Number(v[4])||0,mistakeMatches:Number(v[5])||0,mistakeBias:Number(v[6])||0,contextState:String(v[7]||'warming'),contextPenalty:Number(v[8])||1,challengeStatus:String(v[9]||'warming'),challengeApproved:!!v[10],challengeMix:Number(v[11])||0,finalPB:Number(v[12])||.5,basePB:Number(v[13])||.5,decision:v[14]||null,activeModels:String(v[15]||'').split(',').filter(Boolean),calibrationN:Number(v[16])||0,note:live?'':'คำนวณย้อนหลังจากผล P/B ตามลำดับห้อง ไม่ใช่ผลทดสอบสด v11'};
+}
+const v10PersistForV11=persist;
+persist=function(){
+ v10PersistForV11();
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;const obj=JSON.parse(raw);obj.version=V11_STORAGE_VERSION;obj.entries=(obj.entries||[]).map((r,i)=>({...r,v11:v11PackSnapshot(entries[i]&&entries[i].learningSnapshot)}));localStorage.setItem(STORAGE_KEY,JSON.stringify(obj));localStorage.setItem(V11_AUDIT_KEY,JSON.stringify({version:11,updatedAt:new Date().toISOString(),activeRoomId,rooms:v11RoomStats(entries,activeRoomId).rooms,total:entries.length}));}catch(e){$('saveStatus').textContent='บันทึก v11 ไม่สำเร็จ · โปรดส่งออก JSON สำรอง';}
+};
+const v10DecodeForV11=decodeStored;
+decodeStored=function(parsed){
+ const compatible=parsed&&parsed.version===V11_STORAGE_VERSION?{...parsed,version:7}:parsed;
+ const decoded=v10DecodeForV11(compatible);
+ if(decoded&&parsed&&Array.isArray(parsed.entries)){const roomHands=new Map();for(let i=0;i<decoded.length;i++){const v=parsed.entries[i]&&parsed.entries[i].v11;decoded[i].learningSnapshot=v11ExpandSnapshot(v);const id=roomIdOf(decoded[i]);const hand=(roomHands.get(id)||0)+1;roomHands.set(id,hand);decoded[i].roomHand=hand;}}
+ return decoded;
+};
+
+// IndexedDB also retains the v11 audit snapshots, so browser storage recovery
+// does not silently strip the learning trail from otherwise intact rooms.
+saveMemoryDB=async function(){
+ try{const db=await openMemoryDB();const snapshot=entries.map(e=>({result:e.result,timestamp:e.timestamp,roomId:roomIdOf(e),learningSnapshot:e.learningSnapshot||null}));
+  await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put({id:'main',updatedAt:new Date().toISOString(),results:snapshot,activeRoomId});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return true;
+ }catch(e){return false;}
+};
+restoreMemoryDB=async function(){
+ try{const db=await openMemoryDB();const row=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly');const req=tx.objectStore(DB_STORE).get('main');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();
+  if(row&&Array.isArray(row.results)&&row.results.length>entries.length){entries=replay(rawResultsFrom(row.results));for(let i=0;i<entries.length;i++){const snap=row.results[i]&&row.results[i].learningSnapshot;if(snap&&snap.version===11)entries[i].learningSnapshot=snap;}activeRoomId=safeRoomId(row.activeRoomId||(entries.length?roomIdOf(entries[entries.length-1]):'ROOM-1'));persist();render(true);$('memoryStatus').textContent=`กู้คืนประวัติ ${entries.length.toLocaleString()} ตาพร้อม audit จาก IndexedDB แล้ว`;return true;}
+  return false;
+ }catch(e){return false;}
+};
+
+// New records carry a compact audit snapshot made before their result is appended.
+addResult=function(result){
+ if(result!=='P'&&result!=='B')return;
+ if(entries.length>=MAX_ENTRIES){alert('ถึงขีดจำกัด '+MAX_ENTRIES+' ตาแล้ว กรุณาสำรองข้อมูลก่อนเริ่มชุดใหม่');return;}
+ const prior=entries.slice(),history=roomHistory(prior),f=makeForecast(history,prior,activeRoomId),reg=classifyRegime(history);
+ let ho=null;if(holdoutState&&holdoutState.status==='active'&&holdoutState.completed<HOLDOUT_SIZE){const train=entries.slice(0,holdoutState.trainingCount),ff=frozenForecast(history,train,holdoutState.snapshot,prior);ho={id:holdoutState.id,pB:ff.pB,choice:ff.choice,disagreement:ff.disagreement,regime:ff.regime&&ff.regime.id,trainingCount:holdoutState.trainingCount};}
+ const row={result,predicted:f.choice,pB:f.pB,pP:f.pP,models:f.models,weights:f.weights,disagreement:f.disagreement,
+  caseFeatures:buildCaseFeatureSet(history),caseContext:history.slice(-16).join(''),richFeatures:richFeatures(history),richModelValid:history.length>=24,
+  strategyId:f.strategyId||null,timestamp:new Date().toISOString(),version:11,policyVersion:ADAPTIVE_POLICY_VERSION,roomId:activeRoomId,regimeAtPrediction:reg.id,
+  diagnosis:diagnoseForecast(f,history,prior,result),holdout:ho,learningSnapshot:v11LearningSnapshot(f)};
+ const sameRoomCount=roomEntries(prior,activeRoomId).length;row.roomHand=sameRoomCount+1;
+ entries.push(row);
+ if(ho&&holdoutState){holdoutState.completed++;if(holdoutState.completed>=HOLDOUT_SIZE){holdoutState.status='complete';lastDiscoveryLength=entries.length;}}
+ v11ChallengeCache.records=null;v11BankCache.records=null;persist();render(true);
+};
+
+function v11RenderPanel(){
+ const panel=$('v11LearningPanel');if(!panel)return;
+ const history=roomHistory(entries,activeRoomId),bank=v11CrossRoomKnowledge(history,entries,activeRoomId),mistakes=v11MistakeMemory(bank,entries),context=v11ContextChange(history,bank),challenge=v11StrategyChallenge(entries),stats=v11RoomStats(entries,activeRoomId);
+ $('v11BankHeadline').textContent=`${stats.closedRooms} ห้อง · ${stats.closedHands.toLocaleString()} ตาในคลังเดิม`;
+ $('v11BankDetail').textContent=`ค้นบริบทข้ามห้อง ${bank.eligible||0} จุด · พบกรณีคล้าย ${bank.matches||0} จาก ${bank.matchRooms||0} ห้อง · ${bank.detail} · ปรับ ${((bank.bias||0)*100).toFixed(2)} จุด`;
+ $('v11MistakeHeadline').textContent=`จดจำคำทายผิด ${mistakes.totalMistakes} ตา`;
+ $('v11MistakeDetail').textContent=`พบความผิดพลาดคล้ายบริบทปัจจุบัน ${mistakes.similarMistakes} กรณี · ${mistakes.detail} · ใช้เป็น residual แบบจำกัด ไม่กลับฝั่งอัตโนมัติ`;
+ $('v11ContextHeadline').textContent=context.state;
+ $('v11ContextDetail').textContent=`ระดับ ${context.level} · ลดน้ำหนักบริบทเก่าเหลือ ${(context.penalty*100).toFixed(0)}% · ${context.detail}`;
+ const chClass=challenge.approved?'good':challenge.status==='underperforming'?'bad':'warn';
+ $('v11ChallengeHeadline').textContent=challenge.approved?'ผ่านเกณฑ์ · ผู้ท้าชิงได้สิทธิ์ผสม 22%':challenge.status==='paused'?'พักระหว่าง Frozen Holdout':challenge.status==='underperforming'?'ผู้ท้าชิงแพ้':'ยังไม่ผ่านเกณฑ์';
+ $('v11ChallengeDetail').textContent=challenge.detail;
+ $('v11AuditSummary').textContent=`ระบบเก็บ ${stats.rooms} ห้อง รวม ${entries.length.toLocaleString()} ตา · ห้องปัจจุบัน ${history.length}/60 ตา · ความผิดพลาดที่บันทึก ${mistakes.totalMistakes} ตา · สถานะผู้ท้าชิง: ${challenge.status} · ข้อมูลเก่าจากก่อน v11 จะถูกระบุว่าเป็นการคำนวณย้อนหลัง ไม่ปะปนกับหลักฐานทดสอบสด`;
+ const holder=$('v11AuditRows');holder.replaceChildren();
+ const recent=entries.slice(-12).reverse();const handCounts=new Map();
+ for(let i=entries.length-1;i>=0;i--){const id=roomIdOf(entries[i]);const n=handCounts.get(id)||0;handCounts.set(id,n+1);}
+ for(const e of recent){const s=e.learningSnapshot||{},tr=document.createElement('tr');
+  const room=roomIdOf(e),hand=e.roomHand||handCounts.get(room)||'—';
+  const forecast=e.predicted?`${e.predicted} (${pct(e.pB??.5)}) → ${e.result}`:`งดเลือก (${pct(e.pB??.5)}) → ${e.result}`;
+  const outcome=e.predicted?(e.predicted===e.result?'ถูก':'ผิด'):'งดเลือก';
+  const tag=el('span','v11-state '+(outcome==='ถูก'?'good':outcome==='ผิด'?'bad':'warn'),outcome);
+  const note=s.source==='live-prequential'?`คลังคล้าย ${s.bankMatches||0} จาก ${s.bankRooms||0} ห้อง (ปรับ ${(Number(s.bankBias||0)*100).toFixed(2)} จุด) · ความผิดพลาดคล้าย ${s.mistakeMatches||0} (ปรับ ${(Number(s.mistakeBias||0)*100).toFixed(2)} จุด) · บริบท ${s.contextState||'—'} ${(Number(s.contextPenalty??1)*100).toFixed(0)}% · Challenge ${s.challengeStatus||'—'}${s.challengeMix?` ผสม ${(s.challengeMix*100).toFixed(0)}%`:''}`:s.note||'ข้อมูลคำนวณย้อนหลังจากรุ่นก่อน · ไม่ใช่หลักฐานทดสอบสด v11';
+  [el('td','',`${room} / ${hand}`),el('td','',forecast),(()=>{const td=el('td','');td.appendChild(tag);return td;})(),el('td','',note)].forEach(td=>tr.appendChild(td));holder.appendChild(tr);
+ }
+ if(!holder.children.length){const tr=document.createElement('tr');tr.appendChild(el('td','','ยังไม่มีผลในประวัติ'));holder.appendChild(tr);}
+}
+const v10RenderForV11=render;
+render=function(forceHistory=false){v10RenderForV11(forceHistory);v11RenderPanel();};
+
+// Replace the old export handler without creating a second download on each click.
+const oldExport=$('exportBtn');if(oldExport){const newExport=oldExport.cloneNode(true);oldExport.replaceWith(newExport);newExport.addEventListener('click',()=>{
+ const backup={app:'Baccarat AI Context Intelligence',version:11,exportedAt:new Date().toISOString(),activeRoomId,
+  entries:entries.map(e=>({result:e.result,timestamp:e.timestamp,roomId:roomIdOf(e),predicted:e.predicted||null,pB:e.pB??.5,learningSnapshot:e.learningSnapshot||null})),
+  learningAudit:{rooms:v11RoomStats(entries,activeRoomId),challenge:v11StrategyChallenge(entries)}};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='baccarat-ai-v11-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ });}
+
+// Keep a direct audit status when the user re-runs learning or rebuilds history.
+$('relearnBtn')?.addEventListener('click',()=>{v11ChallengeCache.records=null;v11BankCache.records=null;v11RenderPanel();});
+
+
+entries=getStored();
+let savedRoom='';try{savedRoom=localStorage.getItem(ROOM_META_KEY)||'';}catch(_){}activeRoomId=safeRoomId(savedRoom||(entries.length?roomIdOf(entries[entries.length-1]):'ROOM-1'));
+render(true);
+})();
+</script>
+</body>
+</html>

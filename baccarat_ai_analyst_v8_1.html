@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Baccarat AI Analyst V8.1 — Historical Event Replay & Instant Pattern Learning</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9fb0c8;--blue:#2784ef;--red:#e34d5b;--gold:#e6bd62;--green:#6ed6a0;--line:#293a54;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172641 0,#0b1220 55%);color:var(--text);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 16px 54px}h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px;letter-spacing:.2px}.sub{color:var(--muted);margin:0 0 20px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:800}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}.panel{background:linear-gradient(145deg,#142139,#101a2b);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003;min-width:0}.panel h2{font-size:18px;margin:0 0 14px}.panel h3{font-size:15px;margin:15px 0 8px}.prediction{display:flex;align-items:center;gap:16px;min-height:106px}.pick{font-size:44px;font-weight:900;width:86px;height:86px;flex:0 0 86px;border-radius:18px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}.pick.p{color:#65aaff}.pick.b{color:#ff7b84}.pick.none{color:var(--muted);font-size:18px}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{padding:5px 9px;border-radius:99px;background:var(--panel2);color:#cbd8eb;font-size:12px;border:1px solid #273b59}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:11px;padding:11px 18px;font-weight:800;font-size:16px;cursor:pointer;color:white;transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}.pbtn{background:#176bc7}.bbtn{background:#c73545}.neutral{background:#34445d;font-size:13px;padding:9px 13px}.danger{background:#71313a;font-size:13px;padding:9px 13px}.greenbtn{background:#176b54;font-size:13px;padding:9px 13px}.room-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.room-tools .select{min-width:130px;max-width:190px}.select{background:#0e192a;color:var(--text);border:1px solid #3a4d69;border-radius:9px;padding:9px 11px;min-width:150px;font:inherit}
+.prob-wrap{margin-top:13px}.prob-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.probbar{height:10px;border-radius:20px;overflow:hidden;display:flex;background:#0b1423;margin-top:7px}.probbar span{height:100%;display:block;transition:width .2s}.bar-p{background:#2784ef}.bar-b{background:#e34d5b}.prob-labels{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}td:last-child{text-align:right}.good{color:var(--green)}.bad{color:#ff8790}.section{margin-top:16px}.notice{background:#302a1b;border:1px solid #68552b;color:#f0dba9;padding:13px 14px;border-radius:12px;font-size:12px;margin-top:16px}.info{background:#14283b;border:1px solid #28506e;color:#c7e6ff;padding:11px 13px;border-radius:11px;font-size:12px;margin-top:12px}.history-wrap{overflow-x:auto;padding-bottom:8px}.columns{display:flex;gap:10px;align-items:flex-start;min-height:86px}.column{display:grid;grid-template-rows:repeat(6,42px);gap:6px;min-width:48px;padding:7px;background:var(--panel2);border-radius:10px}.cell{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px}.cell.P{background:#176bc7}.cell.B{background:#c73545}.empty{color:#71839e;font-size:12px;text-align:center;padding:20px}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}.metric{background:#0f1a2b;border:1px solid #283b57;padding:11px;border-radius:11px;min-width:0}.metric .v{font-size:21px;font-weight:850}.metric .k{font-size:11px;color:var(--muted)}.weight-row{display:grid;grid-template-columns:105px 1fr 45px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.weight-line{height:8px;background:#0a1422;border-radius:10px;overflow:hidden}.weight-line span{height:100%;display:block;background:var(--purple);border-radius:10px}.foot{color:#8294ad;font-size:11px;margin-top:10px}.pill{display:inline-block;border-radius:30px;padding:3px 8px;background:#1d3655;color:#b9d8ff;font-size:11px}.table-wrap{overflow-x:auto}.table-wrap table{min-width:620px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1a2d46;border:1px solid #416080;color:#eaf4ff;padding:10px 15px;border-radius:10px;box-shadow:0 8px 30px #0007;z-index:10;max-width:90vw;font-size:13px;display:none}.file-hidden{display:none}.road-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.road-chip{padding:5px 8px;border-radius:8px;background:#0d192a;border:1px solid #293a54;font-size:12px}.road-red{color:#ff818b}.road-blue{color:#71b7ff}.road-neutral{color:#c6d3e5}.audit-note{font-size:12px;color:var(--muted);margin:7px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:15px 11px 38px}.panel{padding:15px}.model-grid{grid-template-columns:repeat(2,1fr)}.prediction{gap:12px}.pick{width:72px;height:72px;flex-basis:72px;font-size:38px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">HISTORICAL EVENT REPLAY · INSTANT PATTERN LEARNING · THREE-MISS SAFETY GUARD · V8.1</div>
+  <h1>BACCARAT AI ANALYST V8.1</h1>
+  <p class="sub">อ่านบริบททั่วไป · นับเหตุการณ์ไม่ซ้ำ · ปรับตัวจากความผิดพลาด · ตรวจการรั่วไหลและความน่าเชื่อถือ</p>
+
+  <div class="grid" style="grid-template-columns:1fr">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+        <h2 style="margin:0">ผลคาดการณ์รอบถัดไป</h2>
+        <div class="room-tools"><select id="roomSelect" class="select" aria-label="เลือกห้อง" onchange="switchRoom(this.value)"></select><button class="btn neutral" onclick="newRoom()">＋ ห้องใหม่</button><span class="pill" id="activeRoomLabel">ห้อง 1</span></div>
+      </div>
+      <div class="prediction">
+        <div id="pick" class="pick none">รอข้อมูล</div>
+        <div style="min-width:0">
+          <div id="decision" style="font-size:20px;font-weight:850">NO PREDICTION</div>
+          <div id="reason" class="muted">บันทึกผลอย่างน้อย 4 ตา และต้องมีข้อมูลรวมเพียงพอ</div>
+        </div>
+      </div>
+      <div class="prob-wrap">
+        <div class="prob-head"><span>ความน่าจะเป็นจากเหตุการณ์ย้อนหลัง</span><span id="probTotal">P / B</span></div>
+        <div class="probbar"><span id="barP" class="bar-p" style="width:50%"></span><span id="barB" class="bar-b" style="width:50%"></span></div>
+        <div class="prob-labels"><span id="probP">P —</span><span id="probB">B —</span></div>
+      </div>
+      <div class="stats">
+        <span class="tag" id="confidence">ความได้เปรียบ: —</span>
+        <span class="tag" id="sample">ข้อมูลฝึก: —</span>
+        <span class="tag" id="pattern">รูปแบบ: —</span>
+        <span class="tag" id="correctionStatus">Anti-Repeat: —</span>
+        <span class="tag" id="adaptiveStatus">Adaptive State: —</span>
+      </div>
+      <div class="controls">
+        <button class="btn pbtn" onclick="addResult('P')">P · Player</button>
+        <button class="btn bbtn" onclick="addResult('B')">B · Banker</button>
+      </div>
+      <div class="controls">
+        <button class="btn neutral" onclick="undo()" id="undoBtn">↶ ย้อนกลับ</button>
+        <button class="btn danger" onclick="resetAll()">รีเซ็ตข้อมูลทั้งหมด</button>
+        <button class="btn neutral" onclick="exportData()">ส่งออก JSON</button>
+        <button class="btn neutral" onclick="document.getElementById('importFile').click()">นำเข้า JSON</button>
+        <input class="file-hidden" id="importFile" type="file" accept="application/json,.json" onchange="importData(event)">
+      </div>
+      <div class="info"><b>กฎการเลือกฝั่ง V8.1:</b> ไม่ใช้จำนวน P/B สะสมหรือผลล่าสุดเพียงตาเดียวเป็นเหตุผลเลือกฝั่ง ใช้ผู้เชี่ยวชาญ 10 โมเดล: Multi-Scale Markov, Online Logistic, Situation Memory, Structural Pattern Grammar, Regime Transition, Decision Rule Ensemble, Universal Event Ledger, Error Replay, Open-World Coverage และ Historical Event Replay ที่ค้นบริบทก่อนผลจริงและผลถัดไปจากทุกห้องโดยตรง พร้อมปรับน้ำหนักตาม Log Loss และสภาวะปัจจุบัน ลดอิทธิพลของตัวอย่างซ้ำในห้องเดียว และค่อย ๆ คลายความจำของน้ำหนักเดิมเพื่อให้ปรับตามการเปลี่ยนสถานะได้ · เมื่อตรวจพบเหตุการณ์จะวิเคราะห์ทันที แต่จะเลือกฝั่งเมื่อผ่านความน่าเชื่อถือและความเห็นร่วมของกลุ่มโมเดล · ผิดติดกัน 2 ครั้งจะเพิ่มเกณฑ์ และเมื่อผิด 3 ครั้งจะพัก 1 รอบ · เมื่อบริบทคล้ายเคยทำให้เลือกฝั่งเดิมผิดซ้ำจากหลายคลัสเตอร์ ระบบจะงดฝั่งนั้นแทนการกลับฝั่งอัตโนมัติ · ไม่มีการแก้คำทำนายย้อนหลัง</div>
+      <div class="info">หลักการบันทึก: ระบบคำนวณคำทำนายจากข้อมูลที่มีอยู่ก่อน จากนั้นเมื่อคุณกดผลจริง ระบบจึงประเมินคำทำนายและอัปเดตโมเดล ไม่มีการนำผลปัจจุบันไปใช้ทำนายย้อนหลัง</div>
+    </section>
+
+  </div>
+
+
+  <section class="panel section">
+    <h2>ประวัติผล — <span id="historyTitle">ห้อง 1</span> (เรียงบนลงล่าง · ครบ 6 ผลขึ้นคอลัมน์ใหม่)</h2>
+    <div id="history" class="history-wrap"><div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div></div>
+  </section>
+
+  <section class="panel section">
+    <h2>Universal Event Intelligence · Causal Roadmap & Pattern Audit</h2>
+    <div class="model-grid">
+      <div class="metric"><div class="v" id="uniqueEventCount">0</div><div class="k">เหตุการณ์ที่จับคู่ได้แบบไม่ซ้ำ</div></div>
+      <div class="metric"><div class="v" id="overlapEventCount">0</div><div class="k">เหตุการณ์ที่หลายวิธีอ่านซ้อนกัน</div></div>
+      <div class="metric"><div class="v" id="contextClusterCount">0</div><div class="k">คลัสเตอร์บริบท 40 ตา</div></div>
+      <div class="metric"><div class="v" id="effectiveEventN">0.00</div><div class="k">Block-adjusted Effective N (โดยประมาณ)</div></div>
+    </div>
+    <div id="roadAnalysis" class="small"></div>
+    <h3>จำนวนครั้งที่รูปแบบเดียวกันเคยเกิด และผลจริงที่ตามมา (Bayesian-smoothed)</h3>
+    <div id="patternAudit" class="table-wrap"><div class="empty">กำลังสะสมตัวอย่างจากเหตุการณ์ย้อนหลัง</div></div>
+    <div class="info">Bayesian posterior ใช้ prior แบบ Beta(1,1) เพื่อหดสัดส่วนเมื่อข้อมูลน้อย และตารางรูปแบบใช้ Benjamini–Yekutieli FDR เพื่อควบคุมการค้นพบลวงจากการทดสอบหลายรูปแบบ เกณฑ์ FDR เป็นเพียงการคัดกรองเชิงสำรวจ ไม่ใช่โอกาสแท้จริงของตาถัดไป เหตุการณ์ซ้อนหลายวิธีจะนับครั้งเดียว ส่วน Effective N ใช้การรวมบล็อก 40 ตาเป็นค่าปรับการพึ่งพากันโดยประมาณ ไม่ใช่จำนวนตัวอย่างอิสระที่พิสูจน์แล้ว; การทดสอบรูปแบบใช้จุดตัวอย่างทุก 40 ตาโดยบริบท 40 ตาไม่ซ้อนกัน ครอบคลุม n-gram 23 ช่วงและ grammar tags ที่กำหนดไว้ทั้งหมด และปรับ FDR แบบ Benjamini–Yekutieli ที่อนุรักษ์นิยม Big Eye Boy, Small Road และ Cockroach Road เป็นมุมมองที่คำนวณจาก Big Road ไม่ใช่หลักฐานอิสระอีกชุดหนึ่ง</div>
+    <div class="info">การนับไพ่จากองค์ประกอบ Shoe ต้องมีข้อมูลหน้าไพ่และจำนวนสำรับที่เหลือ ซึ่งระบบรับเพียง P/B จึงยังคำนวณไม่ได้ ส่วน Martingale/Fibonacci และวิธีเพิ่มเงินเป็นการจัดการเงิน ไม่ใช่วิธีเพิ่มโอกาสที่ผลถัดไปจะชนะ จึงไม่ถูกใช้เป็นสัญญาณทำนาย</div>
+  </section>
+
+  <section class="panel section">
+      <h2>สถิติการทดสอบจริงแบบเดินหน้า</h2>
+      <table><tbody>
+        <tr><th>จำนวนผลที่บันทึก</th><td id="total">0</td></tr>
+        <tr><th>คำทำนายถูก (เฉพาะที่เลือกฝั่ง)</th><td id="correct" class="good">0</td></tr>
+        <tr><th>คำทำนายผิด</th><td id="wrong" class="bad">0</td></tr>
+        <tr><th>อัตราถูกเมื่อมีคำทำนาย</th><td id="rate">—</td></tr>
+        <tr><th>ความครอบคลุมการทำนาย</th><td id="coverage">—</td></tr>
+        <tr><th>ครั้งที่งดทำนาย (NO PREDICTION)</th><td id="abstain">0</td></tr>
+        <tr><th>ความแม่นยำแบบเลือกคลาส (P/B)</th><td id="topAccuracy">—</td></tr>
+        <tr><th>Log Loss (ยิ่งต่ำยิ่งดี)</th><td id="logLoss">—</td></tr>
+        <tr><th>Log Loss Skill เทียบฐานคงที่</th><td id="logLossSkill">—</td></tr>
+        <tr><th>Brier Score (ยิ่งต่ำยิ่งดี)</th><td id="brierScore">—</td></tr>
+        <tr><th>Brier Skill เทียบฐานคงที่</th><td id="brierSkill">—</td></tr>
+      </tbody></table>
+      <div class="model-grid">
+        <div class="metric"><div class="v" id="trained">0</div><div class="k">รอบที่ AI เรียนรู้</div></div>
+        <div class="metric"><div class="v" id="roomCount">1</div><div class="k">จำนวนห้อง</div></div>
+        <div class="metric"><div class="v" id="forecastCount">0</div><div class="k">รอบที่ประเมินโมเดล</div></div>
+      </div>
+      <p class="muted small" id="metricNote">Walk-forward: ประเมินความน่าจะเป็นที่บันทึกก่อนเห็นผลจริงหลังช่วงเริ่มต้นแปดผล; Accuracy คิดเฉพาะการเลือก P/B ส่วน Log Loss และ Brier ใช้ทุกผลที่มีคะแนน</p>
+  </section>
+
+  <div class="grid section">
+    <section class="panel">
+      <h2>น้ำหนักของ AI แต่ละโมเดล</h2>
+      <div id="expertWeights" class="muted small">ยังไม่มีข้อมูลการเรียนรู้</div>
+      <div class="foot">น้ำหนักเปลี่ยนตาม Log Loss ที่เกิดขึ้นจริง ทั้งระดับภาพรวมและสภาวะย่อย พร้อมหดน้ำหนักสภาวะย่อยเมื่อข้อมูลยังน้อย</div>
+    </section>
+    <section class="panel">
+      <h2>รูปแบบย้อนหลังที่ใช้ประกอบ</h2>
+      <div id="details" class="muted small">ยังไม่มีข้อมูลเพียงพอ</div>
+    </section>
+  </div>
+
+  <section class="panel section">
+    <h2>บันทึกการเรียนรู้ล่าสุด — <span id="recentTitle">ห้อง 1</span></h2>
+    <div id="recent" class="table-wrap"><div class="empty">ยังไม่มีรอบที่ผ่านการประเมิน</div></div>
+  </section>
+
+  <section class="panel section">
+    <h2>Situation Memory · Error Recovery · Trap Detection · Turning Point</h2>
+    <div class="model-grid">
+      <div class="metric"><div class="v" id="adaptiveModeMetric">NORMAL</div><div class="k">สถานะการปรับตัว</div></div>
+      <div class="metric"><div class="v" id="recentErrorMetric">0 / 8</div><div class="k">คำทำนายผิดใน 8 รอบล่าสุด</div></div>
+      <div class="metric"><div class="v" id="temperatureMetric">1.00×</div><div class="k">ตัวปรับความมั่นใจ (Temperature)</div></div>
+    </div>
+    <div id="errorLearning" class="small"></div>
+    <div class="model-grid">
+      <div class="metric"><div class="v" id="memoryCount">0</div><div class="k">สถานการณ์ย้อนหลังที่ค้นพบ</div></div>
+      <div class="metric"><div class="v" id="crossRoomCount">0</div><div class="k">ตัวอย่างจากห้องอื่น</div></div>
+      <div class="metric"><div class="v" id="trapMetric">ยังไม่พบ</div><div class="k">ความเสี่ยงสถานการณ์หลอก</div></div>
+    </div>
+    <div id="intelligence" class="small"><div class="empty">ระบบจะค้นหาบริบทหลายระยะ รูปแบบ run-length ทั่วไป ตรวจการรั่วไหลของถนนอนุพันธ์ และประเมินความน่าเชื่อถือแบบ walk-forward</div></div>
+    <div class="info">ตัวชี้วัด Log Loss / Brier Score ใช้วัดคุณภาพความน่าจะเป็นแบบเดินหน้า ส่วน Skill เทียบ prior จะเทียบเฉพาะรอบที่มีทั้งคะแนน AI และคะแนนฐาน ไม่ใช่อัตราชนะหรือการรับประกันผลในอนาคต</div>
+    <div class="info">การระบุ Trap และสาเหตุที่ทำนายพลาดเป็นการประเมินจากรูปแบบข้อมูลย้อนหลังและความน่าจะเป็นของโมเดล ไม่ใช่ข้อพิสูจน์เชิงเหตุและผล หรือการรับประกันผลตาถัดไป</div>
+  </section>
+
+  <div class="notice"><b>ข้อจำกัดที่ต้องเข้าใจ:</b> ระบบ V8.1 วิเคราะห์เฉพาะ P/B และไม่มีผลเสมอในระบบนี้ ประวัติแต่ละห้องแยกจากกัน แต่โมเดลเรียนรู้ข้ามห้องได้โดยไม่เชื่อมผลท้ายห้องหนึ่งกับต้นอีกห้องเป็นลำดับเดียว เพิ่ม Error Replay เพื่อเทียบคำทำนายเก่าและผลจริงจากบริบทคล้ายกัน พร้อม Open-World State Coverage ที่ตรวจความไม่คุ้นเคยของสถานการณ์ผ่านหลายสเกล และ Historical Event Replay ที่ค้นบริบทก่อนผลจริงจากทุกห้องทันทีเมื่อมีการอัปเดต ลดน้ำหนักตัวอย่างซ้ำในคลัสเตอร์เดียว และใช้การ decay น้ำหนักผู้เชี่ยวชาญเพื่อปรับตัวเมื่อบริบทเปลี่ยน ระบบยังอ่าน suffix/motif, multi-scale run grammar, cycle, alternation, Transition, Big Road และ Derived Roads แต่ไม่สามารถแจกแจงหรือรับประกันการตรวจพบทุกลำดับที่เป็นไปได้; Open-World Coverage ช่วยระบุบริบทที่ไม่คุ้นเคยและเพิ่มเกณฑ์หลักฐาน ไม่ได้ทำให้ทราบผลของสถานการณ์ใหม่แน่นอน ไม่ใช้ยอดสะสมหรือความถี่รวมของ P/B เป็นกฎเลือกฝั่ง ทุกคำทำนายถูกบันทึกก่อนเห็นผลจริงและไม่แก้ย้อนหลัง; เมื่อผิดติดกัน 3 ครั้งจะพักการเลือก 1 รอบ แต่ไม่อาจรับประกันว่าจะไม่ผิดสามครั้งหรือเพิ่มความน่าจะเป็นจริงของเกมสุ่มได้; การเรียนรู้ซ้ำในบริบทเดิมช่วยลดการทำผิดแบบเดิมแต่ไม่ยืนยันว่าบริบทจะเกิดซ้ำหรือคาดผลได้ Derived Roads ผ่าน prefix-invariance regression test; Walk-forward, ECE, Log Loss, Brier, block-bootstrap และ FDR ใช้ตรวจคุณภาพจากผลที่บันทึก ไม่ใช่การรับประกันหรือหลักฐานว่ารุ่นนี้แม่นกว่าโดยไม่มีข้อมูลทดสอบใหม่ · ข้อมูลเก็บในเบราว์เซอร์นี้ กรุณาส่งออก JSON สำรองเป็นระยะ · รองรับการนำเข้าไฟล์สำรอง V8.0, V7.9, V7.8, V7.7, V7.6, V7.5, V7.4, V7.3, V7.2 และ V6.2 โดยรักษาที่มาเวอร์ชันเดิม</div>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const STORAGE_KEY='baccarat_room_ai_v7';
+const LEGACY_KEYS=['baccarat_ai_analyst_online_v2','baccarat_ai_analyst_v1'];
+const CLASSES=['P','B'];
+const BASE_PRIOR=[0.5,0.5];
+const EXPERTS=[
+  {id:'markov',label:'Multi-Scale Markov · Event-Deduplicated N-gram'},
+  {id:'logistic',label:'Online Logistic · Event Features'},
+  {id:'context',label:'Situation Memory · Cross-Room'},
+  {id:'structure',label:'Structural Pattern Grammar · Cycle / Run'},
+  {id:'transition',label:'Regime Transition · State + Run'},
+  {id:'rule',label:'Decision Rule Ensemble · Interpretable Stumps'},
+  {id:'universal',label:'Universal Event Ledger · De-duplicated Multi-View'},
+  {id:'errorMemory',label:'Error Replay · Similar-Context Prediction Outcomes'},
+  {id:'coverage',label:'Open-World Coverage · Multi-Scale State & Novelty'},
+  {id:'historyReplay',label:'Historical Event Replay · Exact / Near Pre-Outcome Contexts'}
+];
+const EXPERT_FAMILIES={sequence:['markov'],linear:['logistic'],memory:['context','structure','transition','rule','universal','errorMemory','coverage','historyReplay']};
+let state,undoStack=[],toastTimer=null,persistentStorageAvailable=true,v81SelfTestCache=null;
+function makeId(){return 'room_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function freshState(){const id=makeId();return {version:16,rooms:[{id,name:'ห้อง 1',history:[],predictions:[],events:[],createdAt:Date.now()}],activeRoomId:id,model:{weights:{},trained:0,expertLogWeights:{markov:0,logistic:0,context:0,structure:0,transition:0,rule:0,universal:0,errorMemory:0,coverage:0,historyReplay:0},regimeLogWeights:{},regimeUpdates:{},familyLogWeights:{sequence:0,linear:0,memory:0},regimeFamilyLogWeights:{},regimeFamilyUpdates:{},calibrationLogTemp:0,updates:0},legacyNote:null};}
+function getActiveRoom(){return state.rooms.find(r=>r.id===state.activeRoomId)||state.rooms[0]}
+function allRounds(){return state.rooms.reduce((n,r)=>n+r.history.length,0)}
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600)}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function snapshot(){undoStack.push(JSON.stringify(state));if(undoStack.length>100)undoStack.shift()}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistentStorageAvailable=true;return true}catch(e){persistentStorageAvailable=false;showToast('ไม่สามารถเก็บข้อมูลถาวรได้ กรุณาส่งออก JSON ก่อนปิดหน้า');return false}}
+function validResult(x){return x==='P'||x==='B'}
+function normaliseBinaryProb(p){if(!Array.isArray(p))return null;if(p.length===2){const s=(+p[0]||0)+(+p[1]||0);return s>0?[p[0]/s,p[1]/s]:[.5,.5]}if(p.length>=3){const a=Math.max(0,+p[0]||0),b=Math.max(0,+p[1]||0),s=a+b;return s>0?[a/s,b/s]:[.5,.5]}return null}
+function migrateOldState(old){
+  const sources=Array.isArray(old.rooms)?old.rooms:(Array.isArray(old.shoes)?old.shoes:[]);
+  const next=freshState();next.rooms=[];
+  sources.forEach((src,ri)=>{
+    const oldHistory=Array.isArray(src.history)?src.history:[];
+    const oldEvents=Array.isArray(src.events)?src.events:[];
+    const predByRound=new Map((Array.isArray(src.predictions)?src.predictions:[]).map(p=>[Number(p.round),p]));
+    const room={id:String(src.id||makeId()),name:String(src.name||`ห้อง ${ri+1}`).replace(/Shoe/gi,'ห้อง'),history:[],predictions:[],events:[],createdAt:Number(src.createdAt)||Date.now()+ri};
+    oldHistory.forEach((actual,idx)=>{
+      if(!validResult(actual))return; // T and unsupported values are intentionally excluded.
+      const oldEvent=oldEvents[idx]||{},pred=predByRound.get(idx+1)||oldEvent;
+      const round=room.history.length+1;
+      const event={...clone(oldEvent),round,actual,engineVersion:oldEvent.engineVersion||pred.engineVersion||'legacy',context:featuresFor(room.history),sequenceContext:room.history.slice(-40).join(''),pick:validResult(pred.pick)?pred.pick:null,
+        correct:validResult(pred.pick)?pred.pick===actual:null,probabilities:normaliseBinaryProb(pred.probabilities||oldEvent.probabilities),
+        expertProbs:pred.expertProbs||oldEvent.expertProbs||null,time:pred.time||oldEvent.time||room.createdAt+idx};
+      if(event.memoryAudit){event.memoryAudit={...event.memoryAudit,probs:normaliseBinaryProb(event.memoryAudit.probs)||[.5,.5],baseProb:[.5,.5]};}
+      room.history.push(actual);room.events.push(event);
+      if(predByRound.has(idx+1)||pred.pick||pred.abstained){room.predictions.push({...clone(pred),round,actual,engineVersion:pred.engineVersion||'legacy',pick:validResult(pred.pick)?pred.pick:null,correct:validResult(pred.pick)?pred.pick===actual:false,probabilities:normaliseBinaryProb(pred.probabilities)||[.5,.5],baseProb:[.5,.5],abstained:!validResult(pred.pick),topClass:validResult(pred.topClass)?pred.topClass:(validResult(pred.pick)?pred.pick:null)});}
+    });
+    next.rooms.push(room);
+  });
+  if(!next.rooms.length)next.rooms=[{id:makeId(),name:'ห้อง 1',history:[],predictions:[],events:[],createdAt:Date.now()}];
+  const originalActive=String(old.activeRoomId||old.activeShoeId||'');
+  next.activeRoomId=next.rooms.some(r=>r.id===originalActive)?originalActive:next.rooms[0].id;
+  // The V6.x three-class model cannot be reused for a binary learner. Refit chronologically on P/B only.
+  next.model={weights:{},trained:0,expertLogWeights:{markov:0,logistic:0,context:0,structure:0,transition:0,rule:0,universal:0,errorMemory:0},regimeLogWeights:{},regimeUpdates:{},familyLogWeights:{sequence:0,linear:0,memory:0},regimeFamilyLogWeights:{},regimeFamilyUpdates:{},calibrationLogTemp:0,updates:0};
+  for(const room of next.rooms){
+    const hist=[];
+    for(const actual of room.history){trainLogistic(next.model,featuresFor(hist),actual);hist.push(actual);}
+  }
+  next.legacyNote=`นำเข้าจากรุ่นเดิม ${old.version||'ไม่ระบุ'} · เก็บ ${next.rooms.reduce((n,r)=>n+r.history.length,0)} ผล P/B · ตัด T ออก · แยกประวัติเป็น ${next.rooms.length} ห้อง`;
+  return next;
+}
+function normaliseState(x){
+  if(!x||typeof x!=='object')throw new Error('ไฟล์ข้อมูลไม่ถูกต้อง');
+  if(Number(x.version)>=8&&Array.isArray(x.rooms)&&x.rooms.length){
+    const sourceVersion=Number(x.version)||0,sourceEngine=sourceVersion>=16?'8.1':sourceVersion>=15?'8.0':sourceVersion>=14?'7.9':sourceVersion>=13?'7.8':sourceVersion>=12?'7.7':sourceVersion>=11?'7.6':sourceVersion>=10?'7.5':sourceVersion>=9?'7.4':sourceVersion>=8?'7.3':'legacy';
+    const clean=clone(x);clean.version=16;clean.rooms=clean.rooms.map((r,i)=>({id:String(r.id||makeId()),name:String(r.name||`ห้อง ${i+1}`),history:(r.history||[]).filter(validResult),predictions:Array.isArray(r.predictions)?r.predictions.filter(p=>validResult(p.actual)).map(p=>({...p,engineVersion:p.engineVersion||sourceEngine,pick:validResult(p.pick)?p.pick:null,abstained:!validResult(p.pick),probabilities:normaliseBinaryProb(p.probabilities)||[.5,.5],baseProb:[.5,.5]})):[],events:Array.isArray(r.events)?r.events:[],createdAt:r.createdAt||Date.now()}));
+    clean.rooms.forEach(r=>{r.events=r.history.map((actual,i)=>{const old=r.events[i]||{};return {...old,round:i+1,actual,engineVersion:old.engineVersion||sourceEngine,context:old.context&&Object.keys(old.context).length?old.context:featuresFor(r.history.slice(0,i)),sequenceContext:old.sequenceContext||r.history.slice(Math.max(0,i-40),i).join(''),pick:validResult(old.pick)?old.pick:null,correct:validResult(old.pick)?old.pick===actual:null,probabilities:normaliseBinaryProb(old.probabilities),memoryAudit:old.memoryAudit?{...old.memoryAudit,probs:normaliseBinaryProb(old.memoryAudit.probs)||[.5,.5],baseProb:[.5,.5]}:null};});});
+    if(sourceEngine!=='8.1')clean.legacyNote=`เก็บประวัติและคำทำนายเดิมจาก V${sourceEngine} ไว้เป็นบริบทเรียนรู้ แต่แยกออกจากตัวชี้วัดประสิทธิภาพ V8.1`;
+    else clean.legacyNote=clean.legacyNote||null;
+    if(!clean.rooms.some(r=>r.id===clean.activeRoomId))clean.activeRoomId=clean.rooms[0].id;
+    clean.model=clean.model||{};clean.model.weights=clean.model.weights||{};clean.model.expertLogWeights=clean.model.expertLogWeights||{};clean.model.regimeLogWeights=clean.model.regimeLogWeights||{};clean.model.regimeUpdates=clean.model.regimeUpdates||{};clean.model.familyLogWeights=clean.model.familyLogWeights||{};clean.model.regimeFamilyLogWeights=clean.model.regimeFamilyLogWeights||{};clean.model.regimeFamilyUpdates=clean.model.regimeFamilyUpdates||{};for(const e of EXPERTS)if(!Number.isFinite(+clean.model.expertLogWeights[e.id]))clean.model.expertLogWeights[e.id]=0;for(const f of Object.keys(EXPERT_FAMILIES))if(!Number.isFinite(+clean.model.familyLogWeights[f]))clean.model.familyLogWeights[f]=0;clean.model.calibrationLogTemp=Number.isFinite(+clean.model.calibrationLogTemp)?Math.max(Math.log(.65),Math.min(Math.log(2.5),+clean.model.calibrationLogTemp)):0;clean.model.trained=Number(clean.model.trained)||0;clean.model.updates=Number(clean.model.updates)||0;return clean;
+  }
+  return migrateOldState(x);
+}
+function load(){
+  const raw=localStorage.getItem(STORAGE_KEY);if(raw){state=normaliseState(JSON.parse(raw));save();return;}
+  for(const key of LEGACY_KEYS){const oldRaw=localStorage.getItem(key);if(oldRaw){state=migrateOldState(JSON.parse(oldRaw));save();showToast(state.legacyNote||'ย้ายข้อมูลเดิมเป็นระบบห้องและ P/B แล้ว');return;}}
+  // The previous app stored its current state under a stable v2 key. Migrate it once, then keep V7 isolated.
+  state=freshState();save();
+}
+function situationDescriptor(history){
+  if(!history.length)return {family:'cold_start',label:'ข้อมูลเริ่มต้น',shape:'short',run:0,switchRate:0,entropy:0};
+  const w=history.slice(-8),n=w.length,last=w[n-1];let run=0;for(let i=history.length-1;i>=0&&history[i]===last;i--)run++;
+  let changes=0;for(let i=1;i<n;i++)if(w[i]!==w[i-1])changes++;const switchRate=n>1?changes/(n-1):0;
+  const share=w.filter(v=>v==='P').length/n;const entropy=(share===0||share===1)?0:-(share*Math.log(share)+(1-share)*Math.log(1-share))/Math.log(2);
+  const last4=history.slice(-4);let shape='mixed';if(last4.length<4)shape='short';else if(last4.every(v=>v===last4[0]))shape='four_run';else if(last4[0]===last4[2]&&last4[1]===last4[3]&&last4[0]!==last4[1])shape='alternating4';else if(last4[0]===last4[1]&&last4[2]===last4[3]&&last4[0]!==last4[2])shape='paired4';else if(switchRate>=.72)shape='high_switch';
+  let family='mixed_transition';if(n<4)family='cold_start';else if(run>=4)family='streak';else if(shape==='alternating4'||switchRate>=.82)family='alternating';else if(shape==='paired4')family='paired_runs';else if(switchRate<=.28)family='low_switch';else if(switchRate>=.62)family='volatile_mixed';
+  const labels={cold_start:'ข้อมูลเริ่มต้น',streak:`ไหลต่อเนื่อง ${last} (${run})`,alternating:'สลับ P/B ถี่',paired_runs:'รูปแบบจับคู่สองผล',low_switch:'ช่วงเปลี่ยนผลต่ำ',volatile_mixed:'ช่วงผันผวน / สลับสูง',mixed_transition:'ช่วงเปลี่ยนผ่าน / ผสม'};
+  return {family,label:labels[family]||'ช่วงผสม',shape,run,switchRate,entropy};
+}
+function featuresFor(history){
+  const x={bias:1};for(let lag=1;lag<=12;lag++){const v=history[history.length-lag];if(v)x[`lag${lag}_${v}`]=1;}
+  if(history.length>=2)x[`lastPair_${history.slice(-2).join('')}`]=1;if(history.length>=3)x[`lastTriple_${history.slice(-3).join('')}`]=1;
+  for(let n=2;n<=8;n++)if(history.length>=n)x[`suffix${n}_${history.slice(-n).join('')}`]=1;
+  const d=situationDescriptor(history);x[`state_${d.family}`]=1;x[`shape_${d.shape}`]=1;x.streakLength=Math.min(d.run,12)/12;
+  const last=history.at(-1);if(last)x[`runSide_${last}`]=1;x[`runBucket_${d.run<=1?1:d.run===2?2:d.run===3?3:d.run<=5?4:5}`]=1;
+  x.switchRate8=d.switchRate;x.entropy8=d.entropy;
+  for(const n of [4,6,8,10,12,16])if(history.length>=n)x[`motif${n}_${history.slice(-n).join('')}`]=1;
+  const w16=history.slice(-16);if(w16.length){
+    const runs=[];for(const v of w16){const q=runs.at(-1);if(q&&q.side===v)q.len++;else runs.push({side:v,len:1});}
+    const runCode=runs.slice(-6).map(q=>`${q.side}${Math.min(q.len,9)}`).join('_');x[`runGrammar_${runCode}`]=1;x.runCount16=runs.length/Math.max(1,w16.length);x.maxRun16=Math.max(...runs.map(q=>q.len))/Math.max(1,w16.length);
+    let bestPeriod=0,bestFit=0;for(let period=2;period<=6;period++){let m=0;for(let i=period;i<w16.length;i++)if(w16[i]===w16[i-period])m++;const fit=(w16.length>period)?m/(w16.length-period):0;if(fit>bestFit){bestFit=fit;bestPeriod=period;}}
+    x.periodicityStrength=bestFit;if(bestPeriod)x[`period_${bestPeriod}`]=1;
+  }
+  for(const size of [5,8,10,12,16,20,32,40]){const seq=history.slice(-size);if(seq.length>1){x[`switch${size}`]=seq.slice(1).filter((v,i)=>v!==seq[i]).length/(seq.length-1);const p=seq.filter(v=>v==='P').length/seq.length;x[`entropy${size}`]=(p===0||p===1)?0:-(p*Math.log(p)+(1-p)*Math.log(1-p))/Math.log(2);}}
+  for(const size of [8,10,16,20,32]){const seq=history.slice(-size);if(seq.length>1){const trans={PP:0,PB:0,BP:0,BB:0};for(let i=1;i<seq.length;i++)trans[seq[i-1]+seq[i]]++;const den=seq.length-1;for(const [k,v] of Object.entries(trans))x[`tr${size}_${k}`]=v/den;}}
+  return x;
+}
+function softmax(logits){const max=Math.max(...logits),ex=logits.map(v=>Math.exp(Math.max(-30,Math.min(30,v-max)))),sum=ex.reduce((a,b)=>a+b,0)||1;return ex.map(v=>v/sum)}
+function logisticPredict(model,x){const logits=[0,0];for(const [f,val] of Object.entries(x)){const w=model.weights[f];if(!w)continue;for(let c=0;c<2;c++)logits[c]+=w[c]*val;}return softmax(logits)}
+function trainLogistic(model,x,actual){const y=CLASSES.indexOf(actual);if(y<0)return;const probs=logisticPredict(model,x),lr=.045,l2=.0008;for(const [f,val] of Object.entries(x)){if(!model.weights[f])model.weights[f]=[0,0];const w=model.weights[f];for(let c=0;c<2;c++){const err=probs[c]-(c===y?1:0);w[c]-=lr*(err*val+l2*w[c]);w[c]=Math.max(-6,Math.min(6,w[c]));}}model.trained++;}
+function baseProb(){return BASE_PRIOR.slice()}
+function markovExpert(active,base){
+  const prior=[base[0]*3.2,base[1]*3.2],rows=[],byK=new Map();let sumW=0,sumW2=0,weightedSim=0,maxSimilarity=0,crossRoom=0;
+  const current=active.history.slice(-40).join('');
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+    const past=extractSequence(ev);if(!past)continue;let bestK=0;
+    for(let k=1;k<=Math.min(40,current.length,past.length);k++)if(current.slice(-k)===past.slice(-k))bestK=k;
+    if(!bestK)continue;
+    const age=Math.max(0,room.history.length-ev.round),recency=Math.exp(-age/180),roomFactor=room.id===active.id?1.08:.92;
+    const similarity=.70+.0075*bestK,weight=roomFactor*recency*(.58+.012*bestK);
+    const idx=CLASSES.indexOf(ev.actual);if(idx<0)continue;
+    prior[idx]+=weight;sumW+=weight;sumW2+=weight*weight;weightedSim+=weight*similarity;maxSimilarity=Math.max(maxSimilarity,similarity);if(room.id!==active.id)crossRoom++;
+    const clusterId=contextClusterKey(room.id,ev.round),row={k:bestK,pattern:current.slice(-bestK),actual:ev.actual,room:room.name,roomId:room.id,round:ev.round,clusterId,weight,support:weight,similarity};rows.push(row);
+    if(!byK.has(bestK))byK.set(bestK,{k:bestK,pattern:current.slice(-bestK),counts:[0,0],support:0,rawMatches:0});const q=byK.get(bestK);q.counts[idx]+=weight;q.support+=weight;q.rawMatches++;
+  }}
+  const total=prior[0]+prior[1],effectiveN=sumW2?sumW*sumW/sumW2:0,probs=prior.map(v=>v/total),patternRows=[...byK.values()].sort((a,b)=>b.k-a.k);
+  for(const r of patternRows){const den=r.counts[0]+r.counts[1]+2.4;r.probs=[(r.counts[0]+1.2)/den,(r.counts[1]+1.2)/den];r.reliability=r.support/(r.support+2.4);}
+  rows.sort((a,b)=>b.weight-a.weight);const clusterAudit=clusterWeightAudit(rows);
+  return {probs,rows:patternRows,support:sumW,effectiveN,independentEffectiveN:Math.min(effectiveN,clusterAudit.clusterEffectiveN),contextClusters:clusterAudit.clusterCount,rawMatches:rows.length,crossRoom,maxSimilarity,meanSimilarity:sumW?weightedSim/sumW:0,occurrences:rows.slice(0,12)};
+}
+function transitionExpert(active,base,currentFeatures,currentProfile){
+  const prior=[base[0]*2.8,base[1]*2.8],rows=[],roomTotals=new Map();let sumW=0,sumW2=0,maxSimilarity=0,crossRoom=0;
+  const key=(features,prefix)=>Object.keys(features||{}).find(k=>k.startsWith(prefix))||'';
+  const curLast=key(currentFeatures,'lag1_'),curRun=key(currentFeatures,'runBucket_'),curState=key(currentFeatures,'state_'),curShape=key(currentFeatures,'shape_');
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+    const f=ev.context||{},last=key(f,'lag1_');if(!last||!curLast)continue;
+    const run=key(f,'runBucket_'),st=key(f,'state_'),sh=key(f,'shape_');
+    let score=.40*(last===curLast?1:0)+.24*(run===curRun?1:0)+.22*(st===curState?1:0)+.14*(sh===curShape?1:0);
+    if(last!==curLast)score*=.45;
+    if(score<.58)continue;
+    const age=Math.max(0,room.history.length-ev.round),recency=.70+.30*Math.exp(-age/170),raw=Math.pow(score,5.2)*recency*(room.id===active.id?1.06:.94);
+    if(raw<.018)continue;
+    rows.push({roomId:room.id,room:room.name,round:ev.round,actual:ev.actual,pick:ev.pick||'—',score,raw,age});roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);
+  }}
+  for(const row of rows){const w=row.raw*Math.min(1,2.0/(roomTotals.get(row.roomId)||1));const idx=CLASSES.indexOf(row.actual);if(idx<0)continue;prior[idx]+=w;sumW+=w;sumW2+=w*w;maxSimilarity=Math.max(maxSimilarity,row.score);row.weight=w;if(row.roomId!==active.id)crossRoom++;}
+  const den=prior[0]+prior[1],effectiveN=sumW2?sumW*sumW/sumW2:0;rows.sort((a,b)=>b.weight-a.weight);
+  return {probs:prior.map(v=>v/den),support:sumW,effectiveN,rawMatches:rows.length,crossRoom,maxSimilarity,meanSimilarity:sumW?rows.reduce((z,r)=>z+r.weight*r.score,0)/sumW:0,neighbors:rows.slice(0,8)};
+}
+function vectorCosine(a,b,prefixes){const keys=new Set([...Object.keys(a),...Object.keys(b)].filter(k=>prefixes.some(p=>k.startsWith(p))));let dot=0,na=0,nb=0;for(const k of keys){const av=+a[k]||0,bv=+b[k]||0;dot+=av*bv;na+=av*av;nb+=bv*bv;}return na&&nb?Math.max(0,dot/(Math.sqrt(na)*Math.sqrt(nb))):null;}
+function oneHotMatch(a,b,prefix){const ak=Object.keys(a||{}).find(k=>k.startsWith(prefix)),bk=Object.keys(b||{}).find(k=>k.startsWith(prefix));if(!ak&&!bk)return null;return ak===bk?1:0}
+function addPart(parts,v,w){if(v!==null&&Number.isFinite(v))parts.push([Math.max(0,Math.min(1,v)),w]);}
+function motifSimilarity(a,b){const ak=Object.keys(a||{}).find(k=>k.startsWith('motif8_')),bk=Object.keys(b||{}).find(k=>k.startsWith('motif8_'));if(!ak||!bk)return null;const x=ak.slice(7),y=bk.slice(7),m=x.length,n=y.length;if(!m||!n)return null;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[n]/Math.max(m,n));}
+function contextSimilarityDetailed(a,b){
+  const parts=[],lagW=[.13,.11,.09,.07,.05,.04,.03,.02];for(let lag=1;lag<=8;lag++){const ak=Object.keys(a||{}).find(k=>k.startsWith(`lag${lag}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`lag${lag}_`));if(ak||bk)parts.push([ak===bk?1:0,lagW[lag-1]]);}
+  for(const [n,w] of [[2,.035],[3,.045],[4,.055],[5,.07],[6,.08]]){const ak=Object.keys(a||{}).find(k=>k.startsWith(`suffix${n}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`suffix${n}_`));if(ak||bk)parts.push([ak===bk?1:0,w]);}
+  for(const [prefix,w] of [['state_',.045],['shape_',.04],['runSide_',.04],['runBucket_',.025]]){const v=oneHotMatch(a,b,prefix);if(v!==null)parts.push([v,w]);}
+  const scalar=(key,scale)=>Number.isFinite(+a?.[key])&&Number.isFinite(+b?.[key])?Math.max(0,1-Math.abs(+a[key]-+b[key])/scale):null;
+  addPart(parts,motifSimilarity(a,b),.09);for(const n of [4,6,10,12,16]){const ak=Object.keys(a||{}).find(k=>k.startsWith(`motif${n}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`motif${n}_`));if(ak&&bk)addPart(parts,stringSimilarity(ak.slice(`motif${n}_`.length),bk.slice(`motif${n}_`.length)),n>=10?.035:.025);}
+  addPart(parts,oneHotMatch(a,b,'runGrammar_'),.045);addPart(parts,oneHotMatch(a,b,'period_'),.035);addPart(parts,scalar('periodicityStrength',.6),.035);addPart(parts,scalar('runCount16',.35),.025);addPart(parts,scalar('maxRun16',.5),.025);addPart(parts,scalar('streakLength',.5),.04);addPart(parts,scalar('switchRate8',.65),.045);addPart(parts,scalar('entropy8',.55),.03);addPart(parts,scalar('alternation8',.65),.04);addPart(parts,vectorCosine(a,b,['tr10_']),.04);addPart(parts,vectorCosine(a,b,['tr16_']),.04);addPart(parts,vectorCosine(a,b,['tr20_']),.025);addPart(parts,vectorCosine(a,b,['tr32_']),.025);
+  const total=parts.reduce((n,p)=>n+p[1],0),score=total?parts.reduce((n,p)=>n+p[0]*p[1],0)/total:0;return {score:Math.max(0,Math.min(1,score)),coverage:total,components:parts.length};
+}
+function extractSequence(features){
+  if(!features)return '';
+  if(typeof features==='string')return features.split('').filter(validResult).slice(-40).join('');
+  const saved=typeof features.sequenceContext==='string'?features.sequenceContext:(typeof features.rawSequence==='string'?features.rawSequence:'');
+  if(saved)return saved.split('').filter(validResult).slice(-40).join('');
+  let best='',bestLen=0;
+  for(const key of Object.keys(features)){const m=key.match(/^motif(\d+)_([PB]+)$/);if(m&&Number(m[1])>bestLen){bestLen=Number(m[1]);best=m[2];}}
+  if(best)return best;
+  for(const n of [8,6,4,3,2]){const key=Object.keys(features).find(k=>k.startsWith(`suffix${n}_`));if(key)return key.slice(`suffix${n}_`.length);}
+  return '';
+}
+function invertSequence(seq){return seq.replace(/[PB]/g,c=>c==='P'?'B':'P')}
+function stringSimilarity(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;if(!m||!n)return 0;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[n]/Math.max(m,n));}
+function runLengthCode(seq){const out=[];for(const c of seq){const q=out.at(-1);if(q&&q.side===c)q.len++;else out.push({side:c,len:1});}return out.map(q=>q.len);}
+
+function runShapeSimilarity(a,b){
+  const x=runLengthCode((a||'').slice(-40)),y=runLengthCode((b||'').slice(-40));
+  if(!x.length||!y.length)return 0;
+  let prev=Array.from({length:y.length+1},(_,i)=>i);
+  for(let i=1;i<=x.length;i++){const cur=[i];for(let j=1;j<=y.length;j++){const sub=Math.min(1,Math.abs(x[i-1]-y[j-1])/5);cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+sub);}prev=cur;}
+  return Math.max(0,1-prev[y.length]/Math.max(x.length,y.length));
+}
+function contextClusterKey(roomId,round){return `${roomId}:block${Math.floor((Math.max(1,Number(round)||1)-1)/40)}`;}
+function clusterWeightAudit(rows){
+  const byCluster=new Map();for(const row of rows||[]){const key=row.clusterId||contextClusterKey(row.roomId||row.room||'unknown',row.round);byCluster.set(key,(byCluster.get(key)||0)+(Number(row.weight)||0));}
+  const vals=[...byCluster.values()],sum=vals.reduce((a,b)=>a+b,0),sq=vals.reduce((a,b)=>a+b*b,0);
+  return {clusterCount:vals.length,clusterEffectiveN:sq?sum*sum/sq:0,clusterWeight:sum};
+}
+function logGamma(z){
+  const c=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(z<0.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-logGamma(1-z);
+  z-=1;let x=0.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);const t=z+c.length-.5;return .9189385332046727+(z+.5)*Math.log(t)-t+Math.log(x);
+}
+function binomialTwoSidedP(k,n){
+  if(!n)return 1;const m=Math.min(k,n-k),ln2=Math.log(2),lgN=logGamma(n+1);let logs=[];for(let i=0;i<=m;i++)logs.push(lgN-logGamma(i+1)-logGamma(n-i+1)-n*ln2);
+  const mx=Math.max(...logs),tail=Math.exp(mx)*logs.reduce((a,v)=>a+Math.exp(v-mx),0);return Math.min(1,2*tail);
+}
+function applyBenjaminiYekutieli(rows){
+  // BY is more conservative than BH and controls FDR under arbitrary dependence
+  // between tested pattern hypotheses, provided each individual p-value is valid.
+  const sorted=(rows||[]).filter(r=>Number.isFinite(r.pValue)).sort((a,b)=>a.pValue-b.pValue),m=sorted.length;
+  if(!m)return rows;
+  let harmonic=0;for(let i=1;i<=m;i++)harmonic+=1/i;
+  let q=1;for(let i=m-1;i>=0;i--){q=Math.min(q,sorted[i].pValue*m*harmonic/(i+1));sorted[i].qValue=Math.min(1,q);}
+  return rows;
+}
+
+function numericShapeSimilarity(a,b){const x=runLengthCode(a),y=runLengthCode(b);if(!x.length||!y.length)return 0;let prev=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){const cur=[i];for(let j=1;j<=y.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[y.length]/Math.max(x.length,y.length));}
+function structuralSimilarity(a,b){
+  if(!a||!b||Math.min(a.length,b.length)<4)return {score:0,orientation:0,window:0,exact:0,inverse:0,runShape:0};
+  let best={score:0,orientation:0,window:0,exact:0,inverse:0,runShape:0};
+  for(const k of [4,6,8,10,12,16,20,24,32,40]){if(Math.min(a.length,b.length)<k)continue;
+    const x=a.slice(-k),y=b.slice(-k),inv=invertSequence(y),exact=stringSimilarity(x,y),inverse=stringSimilarity(x,inv),shape=numericShapeSimilarity(x,y),runShape=runShapeSimilarity(x,y),e=.70*exact+.14*shape+.16*runShape,i=.70*inverse+.14*shape+.16*runShape,margin=Math.abs(e-i),orientation=margin<.035?0:(e>i?1:-1),score=Math.max(e,i)*(.94+.0015*k);
+    if(score>best.score)best={score:Math.min(1,score),orientation,window:k,exact,inverse,runShape};
+  }
+  return best;
+}
+function structuralPatternExpert(active,base){
+  const current=active.history.slice(-40).join(''),prior=[base[0]*3.6,base[1]*3.6],rows=[];let sumW=0,sumW2=0,weightedSim=0,maxSim=0,crossRoom=0;
+  for(const room of state.rooms){const events=eventsForRoom(room);for(const ev of events){if(!ev.context)continue;const past=extractSequence(ev),match=structuralSimilarity(current,past);if(match.score<.62||!match.orientation)continue;
+      const age=Math.max(0,room.history.length-ev.round),recency=.76+.24*Math.exp(-age/210),w=Math.pow(match.score,4.8)*recency*(room.id===active.id?1.08:.92)*(match.window>=10?1.08:1);if(w<.014)continue;
+      const outcome=match.orientation===1?ev.actual:(ev.actual==='P'?'B':'P'),idx=CLASSES.indexOf(outcome);if(idx<0)continue;prior[idx]+=w;sumW+=w;sumW2+=w*w;weightedSim+=w*match.score;maxSim=Math.max(maxSim,match.score);if(room.id!==active.id)crossRoom++;
+      rows.push({room:room.name,round:ev.round,actual:ev.actual,alignedActual:outcome,similarity:match.score,window:match.window,orientation:match.orientation,weight:w,pick:ev.pick||'—'});
+  }}
+  const total=prior[0]+prior[1],eff=sumW2?sumW*sumW/sumW2:0;rows.sort((a,b)=>b.weight-a.weight);
+  return {probs:prior.map(v=>v/total),support:sumW,effectiveN:eff,rawMatches:rows.length,crossRoom,maxSimilarity:maxSim,meanSimilarity:sumW?weightedSim/sumW:0,neighbors:rows.slice(0,8),currentSequence:current};
+}
+
+function roadColumns(sequence){
+  const seq=typeof sequence==='string'?sequence.split(''):Array.isArray(sequence)?sequence:[];const cols=[];for(const side of seq){const last=cols[cols.length-1];if(last&&last.side===side)last.length++;else cols.push({side,length:1});}return cols;
+}
+function buildRoadAnalysis(sequence){
+  const rawSeq=typeof sequence==='string'?sequence.split(''):Array.isArray(sequence)?sequence:[];
+  const seq=rawSeq.filter(validResult),columns=[],derived={bigEye:[],small:[],cockroach:[]},derivedRounds={bigEye:[],small:[],cockroach:[]},offsets=[['bigEye',1],['small',2],['cockroach',3]];
+  let colIndex=-1,row=0,last=null;
+  for(let i=0;i<seq.length;i++){
+    const side=seq[i],newCol=side!==last;
+    if(newCol){colIndex++;row=0;columns.push({side,length:1});}
+    else {row++;columns[colIndex].length++;}
+    // Critical V7.6 rule: only columns that exist at this hand are visible here.
+    // Never pre-build the final road from the complete sequence; that leaks future column heights.
+    for(const [name,offset] of offsets){
+      let mark=null;
+      if(newCol&&colIndex>=offset+1){
+        const left=columns[colIndex-1]?.length||0,compare=columns[colIndex-offset-1]?.length||0;
+        mark=left===compare?'R':'B';
+      } else if(!newCol&&colIndex>=offset){
+        const target=columns[colIndex-offset]?.length||0;
+        const atRow=target>row,aboveRow=target>(row-1);
+        mark=atRow===aboveRow?'R':'B';
+      }
+      if(mark){derived[name].push(mark);derivedRounds[name].push(i+1);}
+    }
+    last=side;
+  }
+  const summarize=(arr,rounds)=>({red:arr.filter(v=>v==='R').length,blue:arr.filter(v=>v==='B').length,last:arr.slice(-8).join(''),count:arr.length,lastHand:rounds.at(-1)||0,redRate:arr.length?arr.filter(v=>v==='R').length/arr.length:null});
+  const derivedSummary={bigEye:summarize(derived.bigEye,derivedRounds.bigEye),small:summarize(derived.small,derivedRounds.small),cockroach:summarize(derived.cockroach,derivedRounds.cockroach)};
+  const latest=[derivedSummary.bigEye,derivedSummary.small,derivedSummary.cockroach].filter(v=>v.lastHand===seq.length&&v.last),redLatest=latest.filter(v=>v.last.slice(-1)==='R').length,blueLatest=latest.filter(v=>v.last.slice(-1)==='B').length;
+  const heights=columns.map(c=>c.length),tailHeights=heights.slice(-8),maxHeight=heights.length?Math.max(...heights):0;
+  const agreement={hand:seq.length,count:latest.length,red:redLatest,blue:blueLatest,aligned:latest.length>=2&&(redLatest===latest.length||blueLatest===latest.length),divergent:redLatest>0&&blueLatest>0};
+  return {bead:seq.slice(-24),columns,runLengths:heights,columnStats:{maxHeight,meanHeight:heights.length?heights.reduce((a,b)=>a+b,0)/heights.length:0,last:tailHeights,dragonTail:maxHeight>6},derived:derivedSummary,agreement,derivedRaw:derived,derivedRounds,auditMode:'causal-prefix-only'};
+}
+function classifyPattern(sequence){
+  const rawSeq=typeof sequence==='string'?sequence.split(''):Array.isArray(sequence)?sequence:[];const seq=rawSeq.filter(validResult),window=seq.slice(-40),runs=runLengthCode(window),tail=runs.slice(-12),tags=[];
+  if(!seq.length)return {tags:['cold-start'],label:'ข้อมูลเริ่มต้น',runs:[]};
+  if(tail.length&&tail[tail.length-1]>=3)tags.push('streak');if(tail.length&&tail[tail.length-1]>=2&&tail[tail.length-1]<=3)tags.push('short-streak');if(tail.length&&tail[tail.length-1]>=6)tags.push('long-streak');
+  if(tail.length>=4&&tail.slice(-4).every(v=>v===1))tags.push('single-chop');
+  if(tail.length>=4&&tail.slice(-4).every(v=>v===2))tags.push('double-chop');
+  if(tail.length>=4&&tail.slice(-4).every(v=>v===3))tags.push('triple-chop');
+  const isCycle=(arr,pat)=>arr.length>=pat.length*2&&arr.slice(-pat.length*2).every((v,i)=>v===pat[i%pat.length]);
+  if(isCycle(tail,[1,2]))tags.push('1-2-cycle');if(isCycle(tail,[2,1]))tags.push('2-1-cycle');if(isCycle(tail,[2,2]))tags.push('2-2-cycle');if(isCycle(tail,[3,3]))tags.push('3-3-cycle');
+  if(tail.length>=3&&tail.slice(-3).every((v,i,a)=>i===0||v>a[i-1]+0)&&tail.slice(-3)[0]<tail.slice(-3)[1]&&tail.slice(-3)[1]<tail.slice(-3)[2])tags.push('staircase-up');
+  if(tail.length>=3&&tail.slice(-3)[0]>tail.slice(-3)[1]&&tail.slice(-3)[1]>tail.slice(-3)[2])tags.push('staircase-down');
+  if(tail.length>=3&&tail.slice(-3).join(',')==='1,2,1')tags.push('1-2-1');if(tail.length>=3&&tail.slice(-3).join(',')==='1,2,3')tags.push('1-2-3');
+  if(tail.length>=2&&tail[tail.length-1]===1&&tail[tail.length-2]>=3)tags.push('broken-streak');
+  let repeatedBlock=0;for(let k=2;k<=12&&window.length>=k*2;k++)if(window.slice(-k).join('')===window.slice(-2*k,-k).join(''))repeatedBlock=k;if(repeatedBlock)tags.push(`repeat-block-${repeatedBlock}`);
+  const changes=window.length>1?window.slice(1).filter((v,i)=>v!==window[i]).length/(window.length-1):0;if(changes>=.78)tags.push('high-alternation');
+  let periodic=false,period=0;for(let k=2;k<=12&&window.length>=k*2;k++){let hit=0;for(let i=k;i<window.length;i++)if(window[i]===window[i-k])hit++;const fit=hit/(window.length-k);if(fit>=.82){periodic=true;period=k;break;}}if(periodic)tags.push(`period-${period}`);
+  if(!tags.length)tags.push('mixed-transition');
+  const label=tags.map(t=>({'streak':'วิ่งต่อเนื่อง','short-streak':'Streak สั้น','long-streak':'Streak ยาว','single-chop':'สลับทีละ 1','double-chop':'สลับชุดละ 2','triple-chop':'สลับชุดละ 3','1-2-cycle':'วงจร 1-2','2-1-cycle':'วงจร 2-1','2-2-cycle':'วงจร 2-2','3-3-cycle':'วงจร 3-3','staircase-up':'ขั้นบันไดเพิ่ม','staircase-down':'ขั้นบันไดลด','1-2-1':'โครงสร้าง 1-2-1','1-2-3':'โครงสร้าง 1-2-3','broken-streak':'Streak ถูกตัด','high-alternation':'สลับสูง', 'mixed-transition':'รูปแบบผสม'}[t]||t)).join(' · ');
+  return {tags,label,runs:tail,runCode:tail.join('-')};
+}
+function numericArraySimilarity(a,b){const x=(a||[]).slice(-8),y=(b||[]).slice(-8);if(!x.length||!y.length)return 0;let prev=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){const cur=[i];for(let j=1;j<=y.length;j++){const sub=Math.min(1,Math.abs(x[i-1]-y[j-1])/4);cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+sub);}prev=cur;}return Math.max(0,1-prev[y.length]/Math.max(x.length,y.length));}
+function roadPatternSimilarity(a,b){
+  const ra=buildRoadAnalysis(a),rb=buildRoadAnalysis(b),parts=[];
+  const runSim=numericArraySimilarity(ra.runLengths,rb.runLengths);if(ra.runLengths.length>=2&&rb.runLengths.length>=2)parts.push([runSim,.48]);
+  for(const key of ['bigEye','small','cockroach']){const x=ra.derivedRaw[key].slice(-8).join(''),y=rb.derivedRaw[key].slice(-8).join('');if(x.length>=2&&y.length>=2)parts.push([stringSimilarity(x,y),key==='bigEye'?.22:.15]);}
+  const total=parts.reduce((n,p)=>n+p[1],0);return total?parts.reduce((n,p)=>n+p[0]*p[1],0)/total:0;
+}
+function patternFrequencyAudit(active,currentFeatures){
+  const sequence=active.history.slice(-40).join(''),counts=Array.from({length:23},(_,i)=>({k:i+2,pattern:sequence.slice(-(i+2)),matches:0,p:0,b:0,crossRoom:0,clusterSet:new Set(),clusterOutcomes:new Map()}));
+  const currentTags=classifyPattern(active.history).tags,tagUniverse=[ 'streak','short-streak','long-streak','single-chop','double-chop','triple-chop','1-2-cycle','2-1-cycle','2-2-cycle','3-3-cycle','staircase-up','staircase-down','1-2-1','1-2-3','broken-streak','high-alternation','mixed-transition',...Array.from({length:11},(_,i)=>`repeat-block-${i+2}`),...Array.from({length:11},(_,i)=>`period-${i+2}`)],familyStats=Object.fromEntries(tagUniverse.map(t=>[t,{matches:0,p:0,b:0,crossRoom:0,clusterSet:new Set(),clusterOutcomes:new Map()}]));
+  const seen=new Set(),seenFdrContexts=new Set();
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+    const id=`${room.id}:${ev.round}`;if(seen.has(id))continue;seen.add(id);const past=extractSequence(ev);if(!past)continue;
+    const clusterId=contextClusterKey(room.id,ev.round),past40=past.slice(-40);
+    // One anchor every 40 hands: the 40-result context windows do not overlap
+    // within a room. Exact duplicate contexts across rooms are counted once.
+    const isAnchor=ev.round>=41&&(ev.round-1)%40===0&&past40.length===40;
+    const fdrKey=isAnchor?past40:null,uniqueAnchor=!!fdrKey&&!seenFdrContexts.has(fdrKey);
+    if(uniqueAnchor)seenFdrContexts.add(fdrKey);
+    for(const row of counts){if(sequence.length>=row.k&&past.length>=row.k&&sequence.slice(-row.k)===past.slice(-row.k)){
+      row.matches++;if(ev.actual==='P')row.p++;else row.b++;if(room.id!==active.id)row.crossRoom++;
+      if(uniqueAnchor){row.clusterSet.add(fdrKey);row.clusterOutcomes.set(fdrKey,ev.actual);}
+    }}
+    const pastTags=classifyPattern(past).tags;for(const tag of currentTags)if(pastTags.includes(tag)){const q=familyStats[tag];q.matches++;if(ev.actual==='P')q.p++;else q.b++;if(room.id!==active.id)q.crossRoom++;
+      if(uniqueAnchor){q.clusterSet.add(fdrKey);q.clusterOutcomes.set(fdrKey,ev.actual);}
+    }
+  }}
+  const decorate=q=>{
+    q.posteriorP=(q.p+1)/(q.matches+2);q.posteriorB=(q.b+1)/(q.matches+2);
+    q.informationGainBits=1-(-(q.posteriorP*Math.log2(q.posteriorP)+(1-q.posteriorP)*Math.log2(1-q.posteriorP)));
+    q.clusters=q.clusterSet.size;q.fdrSampleP=[...q.clusterOutcomes.values()].filter(v=>v==='P').length;q.fdrSampleB=[...q.clusterOutcomes.values()].filter(v=>v==='B').length;
+    q.pValue=binomialTwoSidedP(q.fdrSampleP,q.clusters);q.pValueN=q.clusters;delete q.clusterSet;delete q.clusterOutcomes;return q;
+  };
+  // Keep zero-hit hypotheses in the correction family; dropping them would
+  // make the multiple-testing adjustment anti-conservative.
+  counts.forEach(decorate);Object.values(familyStats).forEach(decorate);
+  const tests=[...counts,...Object.values(familyStats)];applyBenjaminiYekutieli(tests);
+  for(const q of tests)q.discoverable=q.matches>=8&&q.clusters>=8&&q.qValue<=.10;
+  const matchedCounts=counts.filter(x=>x.matches>0).sort((a,b)=>b.k-a.k);
+  return {counts:matchedCounts,familyStats,currentTags,sequence,uniquePriorEvents:seen.size,testCount:tests.length,discoveries:tests.filter(q=>q.discoverable).length,fdr:'Benjamini-Yekutieli q ≤ 0.10; 40-hand-spaced anchor samples; exploratory only'};
+}
+function universalEventExpert(active,base,currentFeatures){
+  const current=active.history.slice(-40).join(''),currentTags=classifyPattern(active.history).tags,prior=[base[0]*4.2,base[1]*4.2],rows=[],roomTotals=new Map(),tagHitTotals={};
+  let sumW=0,sumW2=0,weightedSim=0,maxSimilarity=0,crossRoom=0,overlapEvents=0,exactEvents=0,roadEvents=0,structureEvents=0,grammarEvents=0;
+  const seen=new Set();
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+    const id=`${room.id}:${ev.round}`;if(seen.has(id))continue;seen.add(id);const past=extractSequence(ev);if(!past)continue;
+    const contextScore=contextSimilarityDetailed(currentFeatures,ev.context||{}).score;
+    const structural=structuralSimilarity(current,past),roadScore=roadPatternSimilarity(current.slice(-16),past.slice(-16)),grammarScore=runShapeSimilarity(current,past);
+    let exactK=0;for(let k=2;k<=Math.min(32,current.length,past.length);k++)if(current.slice(-k)===past.slice(-k))exactK=k;
+    const pastTags=classifyPattern(past).tags,matchedTags=currentTags.filter(t=>pastTags.includes(t));
+    const tagScore=matchedTags.length/Math.max(1,new Set([...currentTags,...pastTags]).size);
+    const exactScore=exactK>=4?Math.min(.97,.66+(exactK-4)*.018):0;
+    // Every historical round contributes at most once; the strongest view wins.
+    const score=Math.max(contextScore*.95,structural.score,roadScore*.94,grammarScore*.96,tagScore*.80,exactScore);
+    const families=[contextScore>=.70?'context':null,structural.score>=.68?'structure':null,roadScore>=.68?'roadmap':null,grammarScore>=.72?'run-grammar':null,exactK>=4?'exact-ngram':null,matchedTags.length?'pattern-family':null].filter(Boolean);
+    if(score<.53)continue;
+    const age=Math.max(0,room.history.length-ev.round),recency=.72+.28*Math.exp(-age/240),raw=Math.pow(score,5.0)*recency*(room.id===active.id?1.04:.96)*(exactK>=8?1.05:1);
+    if(raw<.012)continue;const clusterId=contextClusterKey(room.id,ev.round);
+    rows.push({id,roomId:room.id,room:room.name,round:ev.round,clusterId,actual:ev.actual,pick:ev.pick||'—',score,raw,age,exactK,contextScore,structureScore:structural.score,roadScore,grammarScore,matchedTags,families});
+    roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);
+  }}
+  for(const row of rows){const weight=row.raw*Math.min(1,2.0/(roomTotals.get(row.roomId)||1)),idx=CLASSES.indexOf(row.actual);if(idx<0)continue;row.weight=weight;prior[idx]+=weight;sumW+=weight;sumW2+=weight*weight;weightedSim+=weight*row.score;maxSimilarity=Math.max(maxSimilarity,row.score);if(row.roomId!==active.id)crossRoom++;if(row.families.length>1)overlapEvents++;if(row.exactK>=4)exactEvents++;if(row.roadScore>=.68)roadEvents++;if(row.structureScore>=.68)structureEvents++;if(row.grammarScore>=.72)grammarEvents++;for(const t of row.matchedTags)tagHitTotals[t]=(tagHitTotals[t]||0)+1;}
+  const den=prior[0]+prior[1],effectiveN=sumW2?sumW*sumW/sumW2:0;rows.sort((a,b)=>b.weight-a.weight);const clusterAudit=clusterWeightAudit(rows);
+  return {probs:prior.map(v=>v/den),rawMatches:rows.length,uniqueEvents:rows.length,overlapEvents,exactEvents,roadEvents,structureEvents,grammarEvents,crossRoom,support:sumW,effectiveN,independentEffectiveN:Math.min(effectiveN,clusterAudit.clusterEffectiveN),contextClusters:clusterAudit.clusterCount,maxSimilarity,meanSimilarity:sumW?weightedSim/sumW:0,outcomes:{P:rows.filter(r=>r.actual==='P').length,B:rows.filter(r=>r.actual==='B').length},tagHitTotals,neighbors:rows.slice(0,10),rows};
+}
+function decisionRuleExpert(active,base,currentFeatures){
+  const ruleKeys=Object.keys(currentFeatures||{}).filter(k=>/^(motif\d+_|suffix\d+_|lastPair_|lastTriple_|runGrammar_|period_|state_|shape_|runBucket_)/.test(k));
+  const priority=k=>{let m;if((m=k.match(/^motif(\d+)_/)))return .62+Math.min(16,Number(m[1]))*.018;if((m=k.match(/^suffix(\d+)_/)))return .58+Math.min(8,Number(m[1]))*.028;if(k.startsWith('lastTriple_'))return .82;if(k.startsWith('lastPair_'))return .75;if(k.startsWith('runGrammar_'))return .80;if(k.startsWith('period_'))return .68;if(k.startsWith('runBucket_'))return .61;if(k.startsWith('shape_'))return .57;if(k.startsWith('state_'))return .55;return 0;};
+  const prior=[base[0]*3.8,base[1]*3.8],rows=[],roomTotals=new Map();let sumW=0,sumW2=0,maxSimilarity=0,crossRoom=0;const ruleStats={};
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;const f=ev.context||{},shared=ruleKeys.filter(k=>f[k]===1);if(!shared.length)continue;shared.sort((a,b)=>priority(b)-priority(a));const key=shared[0],score=priority(key);if(score<.62)continue;const age=Math.max(0,room.history.length-ev.round),raw=Math.pow(score,4.6)*Math.exp(-age/230)*(room.id===active.id?1.04:.96);if(raw<.02)continue;rows.push({roomId:room.id,room:room.name,round:ev.round,actual:ev.actual,key,score,raw});roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);}}
+  for(const row of rows){const w=row.raw*Math.min(1,2.0/(roomTotals.get(row.roomId)||1)),idx=CLASSES.indexOf(row.actual);if(idx<0)continue;row.weight=w;prior[idx]+=w;sumW+=w;sumW2+=w*w;maxSimilarity=Math.max(maxSimilarity,row.score);if(row.roomId!==active.id)crossRoom++;ruleStats[row.key]=(ruleStats[row.key]||0)+1;}
+  const den=prior[0]+prior[1],effectiveN=sumW2?sumW*sumW/sumW2:0;rows.sort((a,b)=>b.weight-a.weight);return {probs:prior.map(v=>v/den),rawMatches:rows.length,effectiveN,support:sumW,maxSimilarity,crossRoom,ruleStats,neighbors:rows.slice(0,8)};
+}
+function randomnessBaselineAudit(sequence,trials=320){
+  const seq=(Array.isArray(sequence)?sequence:typeof sequence==='string'?sequence.split(''):[]).filter(validResult),n=Math.min(40,seq.length);if(n<8)return {n,trials:0,runP:null,switchP:null,label:'ข้อมูลสั้น'};
+  const sample=seq.slice(-n);let observedRun=0,run=0,last=null,changes=0;for(const v of sample){if(v===last)run++;else{last=v;run=1;}observedRun=Math.max(observedRun,run);}for(let i=1;i<sample.length;i++)if(sample[i]!==sample[i-1])changes++;const observedSwitch=changes/(n-1);
+  let seed=2166136261;for(const c of sample.join(''))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;let extremeRun=0,extremeSwitch=0;
+  for(let t=0;t<trials;t++){let r=0,maxR=0,prev=-1,sw=0;for(let i=0;i<n;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=seed>>>31;if(v===prev)r++;else{r=1;prev=v;}maxR=Math.max(maxR,r);}
+    // Re-simulate switch count using a separate deterministic stream.
+    let lastV=-1,s=0;for(let i=0;i<n;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=seed>>>31;if(i&&v!==lastV)s++;lastV=v;}const swRate=s/(n-1);
+    if(maxR>=observedRun)extremeRun++;if(Math.abs(swRate-.5)>=Math.abs(observedSwitch-.5))extremeSwitch++;
+  }
+  const runP=(extremeRun+1)/(trials+1),switchP=(extremeSwitch+1)/(trials+1);return {n,trials,observedRun,observedSwitch,runP,switchP,label:'เทียบรูปแบบย้อนหลังกับลำดับสุ่ม P/B 50:50 เท่านั้น ไม่ใช่ความน่าจะเป็นตาถัดไป'};
+}
+function simulateRoadOutlook(history){
+  const before=buildRoadAnalysis(history),result={};for(const side of CLASSES){const road=buildRoadAnalysis([...history,side]);const marker=(key)=>road.derived[key].count>before.derived[key].count?road.derived[key].last.slice(-1):'—';result[side]={bigEye:marker('bigEye'),small:marker('small'),cockroach:marker('cockroach')};}
+  return result;
+}
+
+function similarityBand(v){return v>=.88?'สูงมาก':v>=.76?'สูง':v>=.62?'ปานกลาง':'ต่ำ'}
+function isUsableHistoricalEvent(ev){
+  const raw=ev?.time;
+  if(raw===undefined||raw===null||raw==='')return true;
+  const numeric=Number(raw);if(Number.isFinite(numeric))return numeric<=Date.now();
+  const parsed=Date.parse(raw);return Number.isFinite(parsed)?parsed<=Date.now():true;
+}
+function eventsForRoom(room){
+  const byRound=new Map((room.predictions||[]).map(p=>[Number(p.round),p]));
+  return room.history.map((actual,i)=>{
+    const old=room.events[i]||{},pred=byRound.get(i+1)||{};
+    const prefix=room.history.slice(Math.max(0,i-40),i).join('');
+    return {...pred,...old,round:i+1,actual,engineVersion:old.engineVersion||pred.engineVersion||'legacy',
+      context:old.context&&Object.keys(old.context).length?old.context:featuresFor(room.history.slice(0,i)),
+      sequenceContext:typeof old.sequenceContext==='string'?old.sequenceContext:prefix,
+      pick:validResult(old.pick)?old.pick:(validResult(pred.pick)?pred.pick:null),
+      correct:validResult(old.pick)?old.pick===actual:(validResult(pred.pick)?pred.pick===actual:null),
+      probabilities:normaliseBinaryProb(old.probabilities||pred.probabilities)};
+  });
+}
+function memoryCalibration(band){const rows=[];for(const room of state.rooms)for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;const a=ev.memoryAudit;if(!a||a.band!==band||!Array.isArray(a.probs))continue;const p=normaliseBinaryProb(a.probs);if(!p)continue;rows.push({p,y:ev.actual==='P'?0:1});}if(!rows.length)return {count:0,logLoss:null,skill:null,factor:1};const ll=rows.reduce((z,r)=>z-Math.log(Math.max(.0001,r.p[r.y])),0)/rows.length,base=Math.log(2),skill=1-ll/base,factor=rows.length>=8?Math.max(.78,Math.min(1.25,Math.exp(skill*.8))):1;return {count:rows.length,logLoss:ll,skill,factor};}
+function exactSituationKey(features){
+  if(!features)return '';
+  const motif=Object.keys(features).find(k=>k.startsWith('motif8_'))||Object.keys(features).find(k=>k.startsWith('suffix6_'))||Object.keys(features).find(k=>k.startsWith('suffix4_'));
+  const state=Object.keys(features).find(k=>k.startsWith('state_'))||'state_unknown';
+  const shape=Object.keys(features).find(k=>k.startsWith('shape_'))||'shape_unknown';
+  const run=Object.keys(features).find(k=>k.startsWith('runBucket_'))||'run_unknown';
+  return motif?`${motif}|${state}|${shape}|${run}`:'';
+}
+function situationMemoryExpert(active,base,currentFeatures){
+  const currentExactKey=exactSituationKey(currentFeatures),exactErrors={P:{count:0,actualP:0,actualB:0,rounds:[]},B:{count:0,actualP:0,actualB:0,rounds:[]}};
+  const candidates=[],neighbors=[],prior=[base[0]*4,base[1]*4],pickStats={P:{decisions:0,wrong:0,wrongSq:0,wrongCount:0,decisionSq:0,maxWrongSim:0,oppositeWeight:0,correctWeight:0,correctCount:0,wrongClusters:new Set()},B:{decisions:0,wrong:0,wrongSq:0,wrongCount:0,decisionSq:0,maxWrongSim:0,oppositeWeight:0,correctWeight:0,correctCount:0,wrongClusters:new Set()}};
+  let sumW=0,sumW2=0,weightedSim=0,maxSim=0;const roomTotals=new Map(),local=Object.fromEntries(EXPERTS.map(e=>[e.id,0])),localSq=Object.fromEntries(EXPERTS.map(e=>[e.id,0])),localLoss=Object.fromEntries(EXPERTS.map(e=>[e.id,0]));
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+    if(!ev.context||!Object.keys(ev.context).length)continue;
+    const sig=exactSituationKey(ev.context);
+    if(currentExactKey&&sig===currentExactKey&&validResult(ev.pick)&&ev.correct===false){const q=exactErrors[ev.pick];q.count++;if(ev.actual==='P')q.actualP++;else q.actualB++;q.rounds.push({room:room.name,roomId:room.id,round:ev.round,clusterId:contextClusterKey(room.id,ev.round),actual:ev.actual});}
+    const sim=contextSimilarityDetailed(currentFeatures,ev.context).score;if(sim<.48)continue;
+    const age=Math.max(0,room.history.length-ev.round),recency=.78+.22*Math.exp(-age/220),raw=Math.pow(sim,5.1)*recency*(room.id===active.id?1.05:.95);if(raw<.012)continue;const row={room,event:ev,sim,raw,age};candidates.push(row);roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);
+  }}
+  for(const row of candidates)row.weight=row.raw*Math.min(1,2.2/(roomTotals.get(row.room.id)||1));
+  for(const row of candidates){const {room,event:ev,sim,weight:w}=row,idx=CLASSES.indexOf(ev.actual);if(idx<0)continue;prior[idx]+=w;sumW+=w;sumW2+=w*w;weightedSim+=w*sim;maxSim=Math.max(maxSim,sim);
+    if(validResult(ev.pick)&&typeof ev.correct==='boolean'){
+      const st=pickStats[ev.pick];st.decisions+=w;st.decisionSq+=w*w;
+      if(!ev.correct){st.wrong+=w;st.wrongSq+=w*w;st.wrongCount++;st.maxWrongSim=Math.max(st.maxWrongSim,sim);st.wrongClusters.add(contextClusterKey(room.id,ev.round));if(ev.actual===(ev.pick==='P'?'B':'P'))st.oppositeWeight+=w;}else{st.correctWeight+=w;st.correctCount++;}
+    }
+    if(ev.expertProbs){for(const ex of EXPERTS){const p=normaliseBinaryProb(ev.expertProbs[ex.id]);if(!p)continue;local[ex.id]+=w;localSq[ex.id]+=w*w;localLoss[ex.id]+=w*-Math.log(Math.max(.0001,p[idx]));}}
+    neighbors.push({room:room.name,round:ev.round,actual:ev.actual,pick:ev.pick||'—',correct:ev.correct,correction:ev.correction||null,similarity:sim,weight:w,diagnosis:ev.diagnosis||[]});
+  }
+  const errorSummary={};for(const side of CLASSES){const q=pickStats[side],effective=q.decisionSq?q.decisions*q.decisions/q.decisionSq:0,wrongEffective=q.wrongSq?q.wrong*q.wrong/q.wrongSq:0,wrongRate=q.decisions?q.wrong/q.decisions:0,oppositeShare=q.wrong?q.oppositeWeight/q.wrong:0;
+    const independentWrongClusters=q.wrongClusters.size;
+    const reverseReady=false;
+    const repeatedRisk=q.wrongCount>=4&&wrongEffective>=1.8&&independentWrongClusters>=2&&q.maxWrongSim>=.76&&wrongRate>=.62;
+    const posteriorError=(q.wrong+0.7)/(q.decisions+1.4),riskScore=Math.max(0,Math.min(1,(posteriorError-.5)*2))*Math.sqrt(effective/(effective+1.5))*q.maxWrongSim;errorSummary[side]={decisionCount:q.decisions,wrongCount:q.wrongCount,correctCount:q.correctCount,wrongWeight:q.wrong,correctWeight:q.correctWeight,wrongEffectiveN:wrongEffective,effectiveN:effective,wrongRate,posteriorError,riskScore,oppositeShare,maxWrongSimilarity:q.maxWrongSim,independentWrongClusters,reverseReady,repeatedRisk};}
+  const eff=sumW2?sumW*sumW/sumW2:0,means=EXPERTS.filter(e=>local[e.id]>0).map(e=>localLoss[e.id]/local[e.id]),avg=means.length?means.reduce((a,b)=>a+b,0)/means.length:0,localTrust={};
+  for(const e of EXPERTS){const mean=local[e.id]?localLoss[e.id]/local[e.id]:null,n=local[e.id];localTrust[e.id]=n>=.8&&means.length>=2?Math.exp(Math.max(-.7,Math.min(.7,(avg-mean)*Math.min(.6,n/(n+4))*1.4))):1;}
+  const band=similarityBand(maxSim),calibration=memoryCalibration(band),neigh=neighbors.sort((a,b)=>b.weight-a.weight).slice(0,10),sum=prior[0]+prior[1];
+  const wrongTotal=Object.values(errorSummary).reduce((v,q)=>v+q.wrongWeight,0),decTotal=Object.values(errorSummary).reduce((v,q)=>v+q.decisionCount,0),wrongRate=decTotal?wrongTotal/decTotal:0;
+  const crossRoom=candidates.filter(r=>r.room.id!==active.id).length;
+  return {probs:prior.map(v=>v/sum),support:sumW,rawMatches:candidates.length,neighbors:neigh,crossRoom,exactKey:currentExactKey,exactErrors,exactErrorClusterCounts:Object.fromEntries(CLASSES.map(side=>[side,new Set((exactErrors[side].rounds||[]).map(r=>r.clusterId)).size])),maxSimilarity:maxSim,meanSimilarity:sumW?weightedSim/sumW:0,effectiveN:eff,similarityEffectiveN:eff,wrongRate,trapDetected:Object.values(errorSummary).some(q=>q.repeatedRisk),trapReasons:Object.entries(errorSummary).filter(([,q])=>q.repeatedRisk).map(([side,q])=>`บริบทคล้ายกันเคยเลือก ${side} ผิด ${q.wrongCount} ครั้ง · อัตราผิด ${(q.wrongRate*100).toFixed(0)}%`),pickErrorSummary:errorSummary,localTrust,localScores:Object.fromEntries(EXPERTS.map(e=>[e.id,{logLoss:local[e.id]?localLoss[e.id]/local[e.id]:null,effectiveWeight:local[e.id]}])),calibration,bestSimilarityBand:band};
+}
+function errorMemoryExpert(active,base,currentFeatures,currentProfile){
+  // Replay only genuinely prior forecasts. Their saved context is the information
+  // available BEFORE their actual result, so this expert cannot inspect the future.
+  const currentSequence=active.history.slice(-40).join(''),prior=[base[0]*3.1,base[1]*3.1],rows=[],roomTotals=new Map();
+  const pickStats={P:{decisionWeight:0,wrongWeight:0,wrongSq:0,wrongCount:0,maxWrongSimilarity:0,wrongClusters:new Set()},B:{decisionWeight:0,wrongWeight:0,wrongSq:0,wrongCount:0,maxWrongSimilarity:0,wrongClusters:new Set()}};
+  let sumW=0,sumW2=0,weightedSim=0,maxSimilarity=0,crossRoom=0,forecastWeight=0,missWeight=0,missSq=0,missCount=0;
+  for(const room of state.rooms){
+    for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+      if(!['7.7','7.8','7.9','8.0','8.1'].includes(ev.engineVersion)||!validResult(ev.pick)||!ev.context||!Object.keys(ev.context).length)continue;
+      const past=extractSequence(ev);if(currentSequence.length<4||past.length<4)continue;
+      const contextScore=contextSimilarityDetailed(currentFeatures,ev.context).score;
+      const exactScore=stringSimilarity(currentSequence,past);
+      const runScore=runShapeSimilarity(currentSequence,past);
+      const score=.62*contextScore+.23*exactScore+.15*runScore;
+      if(score<.54)continue;
+      const age=Math.max(0,room.history.length-ev.round),recency=.72+.28*Math.exp(-age/190);
+      const regimeFactor=ev.regime&&currentProfile?.family===ev.regime?1.08:.94;
+      const raw=Math.pow(score,4.4)*recency*regimeFactor*(room.id===active.id?1.04:.96);
+      if(raw<.009)continue;
+      const clusterId=contextClusterKey(room.id,ev.round);
+      rows.push({roomId:room.id,room:room.name,round:ev.round,actual:ev.actual,pick:ev.pick,correct:ev.pick===ev.actual,score,raw,clusterId,age,regime:ev.regime||'unknown',errorType:ev.errorAudit?.errorType||'unknown'});
+      roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);
+    }
+  }
+  for(const row of rows){
+    // Bound each room's total influence so one long/overlapping shoe cannot dominate.
+    const weight=row.raw*Math.min(1,1.7/(roomTotals.get(row.roomId)||1)),idx=CLASSES.indexOf(row.actual);
+    if(idx<0)continue;row.weight=weight;prior[idx]+=weight;sumW+=weight;sumW2+=weight*weight;
+    weightedSim+=weight*row.score;maxSimilarity=Math.max(maxSimilarity,row.score);if(row.roomId!==active.id)crossRoom++;
+    forecastWeight+=weight;const q=pickStats[row.pick];q.decisionWeight+=weight;
+    if(!row.correct){q.wrongWeight+=weight;q.wrongSq+=weight*weight;q.wrongCount++;q.maxWrongSimilarity=Math.max(q.maxWrongSimilarity,row.score);q.wrongClusters.add(row.clusterId);missWeight+=weight;missSq+=weight*weight;missCount++;}
+  }
+  const clusterAudit=clusterWeightAudit(rows),effectiveN=sumW2?sumW*sumW/sumW2:0,pickErrorSummary={};
+  for(const side of CLASSES){const q=pickStats[side],wrongEffective=q.wrongSq?q.wrongWeight*q.wrongWeight/q.wrongSq:0,wrongRate=q.decisionWeight?q.wrongWeight/q.decisionWeight:0;
+    pickErrorSummary[side]={decisionWeight:q.decisionWeight,wrongWeight:q.wrongWeight,wrongCount:q.wrongCount,wrongEffectiveN:wrongEffective,wrongRate,maxWrongSimilarity:q.maxWrongSimilarity,independentWrongClusters:q.wrongClusters.size,
+      repeatedRisk:q.wrongCount>=3&&wrongEffective>=1.45&&q.wrongClusters.size>=2&&wrongRate>=.68&&q.maxWrongSimilarity>=.72};
+  }
+  const den=prior[0]+prior[1],independentEffectiveN=Math.min(effectiveN,clusterAudit.clusterEffectiveN),missRate=forecastWeight?missWeight/forecastWeight:0;
+  return {probs:prior.map(v=>v/den),rawMatches:rows.length,support:sumW,effectiveN,independentEffectiveN,contextClusters:clusterAudit.clusterCount,
+    crossRoom,maxSimilarity,meanSimilarity:sumW?weightedSim/sumW:0,forecastWeight,missWeight,missCount,missRate,missEffectiveN:missSq?missWeight*missWeight/missSq:0,
+    missClusters:new Set(rows.filter(r=>!r.correct).map(r=>r.clusterId)).size,pickErrorSummary,neighbors:rows.sort((a,b)=>b.weight-a.weight).slice(0,8)};
+}
+
+
+function transitionProfileSimilarity(a,b){
+  if(!a||!b||Math.min(a.length,b.length)<5)return null;
+  const profile=s=>{const keys=['PP','PB','BP','BB'],counts=Object.fromEntries(keys.map(k=>[k,.5]));for(let i=1;i<s.length;i++)counts[s[i-1]+s[i]]++;const den=Object.values(counts).reduce((x,y)=>x+y,0);return keys.map(k=>counts[k]/den);};
+  const x=profile(a),y=profile(b);let dot=0,nx=0,ny=0;for(let i=0;i<4;i++){dot+=x[i]*y[i];nx+=x[i]*x[i];ny+=y[i]*y[i];}return nx&&ny?Math.max(0,Math.min(1,dot/Math.sqrt(nx*ny))):null;
+}
+function multiScaleStateMatch(current,past,currentFeatures,pastFeatures){
+  const windows=[4,6,8,10,12,16,20,24,32,40].filter(k=>current.length>=k&&past.length>=k);
+  let directional={score:0,orientation:0,window:0,direct:0,inverse:0,runShape:0};
+  for(const k of windows){
+    const a=current.slice(-k),b=past.slice(-k),direct=stringSimilarity(a,b),inverse=stringSimilarity(a,invertSequence(b));
+    const margin=direct-inverse,orientation=Math.abs(margin)<.035?0:(margin>0?1:-1),shape=numericShapeSimilarity(a,b),run=runShapeSimilarity(a,b);
+    const score=.68*Math.max(direct,inverse)+.18*shape+.14*run;
+    if(score>directional.score)directional={score,orientation,window:k,direct,inverse,runShape:run};
+  }
+  const ctx= currentFeatures&&pastFeatures ? contextSimilarityDetailed(currentFeatures,pastFeatures).score : null;
+  const transition=transitionProfileSimilarity(current.slice(-20),past.slice(-20));
+  const run=runShapeSimilarity(current,past),road=roadPatternSimilarity(current.slice(-16),past.slice(-16));
+  const parts=[[directional.score,.42],[ctx,.22],[run,.16],[transition,.12],[road,.08]].filter(([v])=>v!==null&&Number.isFinite(v));
+  const total=parts.reduce((z,p)=>z+p[1],0),score=total?parts.reduce((z,p)=>z+p[0]*p[1],0)/total:0;
+  return {...directional,score:Math.max(0,Math.min(1,score)),viewCount:parts.length,contextScore:ctx,transitionScore:transition,roadScore:road};
+}
+function historicalReplayExpert(active,base,currentFeatures,currentProfile){
+  // Retrieve historical pre-outcome contexts. Each event's saved sequenceContext is
+  // the sequence BEFORE ev.actual, so the retrieved actual is the next observed result.
+  // Only direct, side-aware matches make directional contributions; inverted motifs
+  // are intentionally not treated as equivalent predictions.
+  const current=active.history.slice(-40).join(''),prior=[base[0]*3.6,base[1]*3.6],rows=[],roomTotals=new Map(),blockTotals=new Map(),seen=new Set();
+  let sumW=0,sumW2=0,weightedSimilarity=0,maxSimilarity=0,crossRoom=0,exactMatches=0,nearMatches=0;
+  const windows=[3,4,5,6,7,8,10,12,16,20,24,32,40],nearWindows=[6,8,12,16,24,32,40];
+  if(current.length<3)return {probs:prior.map(v=>v/(prior[0]+prior[1])),rawMatches:0,exactMatches:0,nearMatches:0,support:0,effectiveN:0,independentEffectiveN:0,clusters:0,distinctRooms:0,maxSimilarity:0,meanSimilarity:0,novelty:1,outcomes:{P:0,B:0},neighbors:[],currentTags:classifyPattern(active.history).tags};
+  const currentTags=classifyPattern(active.history).tags;
+  for(const room of state.rooms){
+    for(const ev of eventsForRoom(room)){
+      const id=`${room.id}:${ev.round}`;if(seen.has(id))continue;seen.add(id);
+      if(!isUsableHistoricalEvent(ev)||!validResult(ev.actual))continue;
+      const past=extractSequence(ev);if(past.length<3)continue;
+      let exactK=0;
+      for(const k of windows){if(k<=current.length&&k<=past.length&&current.slice(-k)===past.slice(-k))exactK=k;}
+      let nearScore=0,nearK=0,nearSeq=0,nearContext=0,nearRun=0;
+      const ctx=exactK>=6?0:contextSimilarityDetailed(currentFeatures,ev.context||{}).score;
+      if(exactK<6)for(const k of nearWindows){
+        if(k>current.length||k>past.length)continue;
+        const a=current.slice(-k),b=past.slice(-k),seq=stringSimilarity(a,b);
+        if(seq<.82)continue;
+        const run=runShapeSimilarity(a,b);
+        const score=.66*seq+.22*ctx+.12*run;
+        if(score>nearScore){nearScore=score;nearK=k;nearSeq=seq;nearContext=ctx;nearRun=run;}
+      }
+      const exactScore=exactK>=3?Math.min(.985,.58+.405*(exactK-3)/37):0;
+      // Near-match retrieval is deliberately discounted relative to exact history replay.
+      const useNear=nearK>=6&&nearScore>=.765&&nearScore>exactScore;
+      if(!exactK&&!useNear)continue;
+      const matchType=useNear?'near':'exact',score=useNear?nearScore:exactScore,k=useNear?nearK:exactK;
+      const age=Math.max(0,room.history.length-ev.round),recency=.80+.20*Math.exp(-age/300),roomFactor=room.id===active.id?1.02:.98;
+      const specificity=useNear?.48:1;
+      const raw=Math.pow(score,4.4)*recency*roomFactor*specificity;
+      if(raw<.008)continue;
+      const clusterId=contextClusterKey(room.id,ev.round),pastTags=classifyPattern(past).tags,sharedTags=currentTags.filter(t=>pastTags.includes(t));
+      rows.push({id,roomId:room.id,room:room.name,round:ev.round,actual:ev.actual,pick:validResult(ev.pick)?ev.pick:'—',correct:typeof ev.correct==='boolean'?ev.correct:null,matchType,k,pattern:past.slice(-k),score,exactK,nearSeq,nearContext,nearRun,sharedTags,raw,clusterId,age,regime:ev.regime||'unknown'});
+      roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);blockTotals.set(clusterId,(blockTotals.get(clusterId)||0)+raw);
+    }
+  }
+  for(const row of rows){
+    const roomCap=Math.min(1,1.55/(roomTotals.get(row.roomId)||1));
+    const blockCap=Math.min(1,.72/(blockTotals.get(row.clusterId)||1));
+    row.weight=row.raw*roomCap*blockCap;
+    const idx=CLASSES.indexOf(row.actual);if(idx<0)continue;
+    prior[idx]+=row.weight;sumW+=row.weight;sumW2+=row.weight*row.weight;weightedSimilarity+=row.weight*row.score;maxSimilarity=Math.max(maxSimilarity,row.score);
+    if(row.matchType==='exact')exactMatches++;else nearMatches++;
+    if(row.roomId!==active.id)crossRoom++;
+  }
+  const den=prior[0]+prior[1],probs=prior.map(v=>v/den),clusterAudit=clusterWeightAudit(rows),effectiveN=sumW2?sumW*sumW/sumW2:0,independentEffectiveN=Math.min(effectiveN,clusterAudit.clusterEffectiveN);
+  const outcomes={P:rows.filter(r=>r.actual==='P').reduce((z,r)=>z+r.weight,0),B:rows.filter(r=>r.actual==='B').reduce((z,r)=>z+r.weight,0)};
+  rows.sort((a,b)=>b.weight-a.weight);
+  return {probs,rawMatches:rows.length,exactMatches,nearMatches,support:sumW,effectiveN,independentEffectiveN,clusters:clusterAudit.clusterCount,distinctRooms:new Set(rows.map(r=>r.roomId)).size,crossRoom,maxSimilarity,meanSimilarity:sumW?weightedSimilarity/sumW:0,novelty:rows.length?Math.max(0,1-maxSimilarity):1,outcomes,neighbors:rows.slice(0,8),currentTags};
+}
+
+function stateCoverageExpert(active,base,currentFeatures,currentProfile){
+  // Open-world retrieval: compare several sequence scales and orthogonal state views.
+  // Only prior outcomes (their saved pre-outcome contexts) can contribute.
+  const current=active.history.slice(-40).join(''),prior=[base[0]*3.2,base[1]*3.2],rows=[],roomTotals=new Map(),blockTotals=new Map();
+  let sumW=0,sumW2=0,maxSimilarity=0,weightedSimilarity=0,crossRoom=0,sameRegime=0;
+  for(const room of state.rooms){
+    for(const ev of eventsForRoom(room)){
+      if(!isUsableHistoricalEvent(ev)||!validResult(ev.actual))continue;
+      const past=extractSequence(ev);if(current.length<4||past.length<4)continue;
+      const match=multiScaleStateMatch(current,past,currentFeatures,ev.context||{});
+      // A similarity without a stable P/B orientation is descriptive only, not predictive evidence.
+      if(match.orientation===0||match.score<.56||match.window<4)continue;
+      const age=Math.max(0,room.history.length-ev.round),recency=.78+.22*Math.exp(-age/240);
+      const regimeMatch=ev.regime&&currentProfile?.family===ev.regime;
+      const regimeFactor=regimeMatch?1.06:.96;
+      const raw=Math.pow(match.score,4.6)*recency*regimeFactor*(room.id===active.id?1.04:.96);
+      if(raw<.012)continue;
+      const clusterId=contextClusterKey(room.id,ev.round);
+      rows.push({roomId:room.id,room:room.name,round:ev.round,actual:ev.actual,alignedActual:match.orientation===1?ev.actual:invertSequence(ev.actual),orientation:match.orientation,window:match.window,score:match.score,views:match.viewCount,raw,clusterId,regime:ev.regime||'unknown'});
+      roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);blockTotals.set(clusterId,(blockTotals.get(clusterId)||0)+raw);
+      if(regimeMatch)sameRegime++;
+    }
+  }
+  for(const row of rows){
+    const roomCap=Math.min(1,1.25/(roomTotals.get(row.roomId)||1));
+    const blockCap=Math.min(1,.62/(blockTotals.get(row.clusterId)||1));
+    row.weight=row.raw*roomCap*blockCap;
+    const idx=CLASSES.indexOf(row.alignedActual);if(idx<0)continue;
+    prior[idx]+=row.weight;sumW+=row.weight;sumW2+=row.weight*row.weight;weightedSimilarity+=row.weight*row.score;
+    maxSimilarity=Math.max(maxSimilarity,row.score);if(row.roomId!==active.id)crossRoom++;
+  }
+  const clusterAudit=clusterWeightAudit(rows),effectiveN=sumW2?sumW*sumW/sumW2:0,independentEffectiveN=Math.min(effectiveN,clusterAudit.clusterEffectiveN);
+  const den=prior[0]+prior[1],probs=prior.map(v=>v/den),currentTags=classifyPattern(active.history).tags;
+  const distinctRooms=new Set(rows.map(r=>r.roomId)).size,meanSimilarity=sumW?weightedSimilarity/sumW:0;
+  const novelty=rows.length?Math.max(0,Math.min(1,1-maxSimilarity)):1;
+  return {probs,rawMatches:rows.length,support:sumW,effectiveN,independentEffectiveN,clusters:clusterAudit.clusterCount,crossRoom,distinctRooms,sameRegime,maxSimilarity,meanSimilarity,novelty,currentTags,nearest:rows.sort((a,b)=>b.weight-a.weight).slice(0,8)};
+}
+function assessStateCoverage(history,coverage,turning,familyProbs,bestClass){
+  const n=history.length,novelty=coverage?.novelty??1,independent=coverage?.independentEffectiveN||0;
+  const familyRows=Object.values(familyProbs||{}).map(p=>normaliseBinaryProb(p)).filter(Boolean);
+  const idx=CLASSES.indexOf(bestClass);let opposing=0;
+  for(const p of familyRows){if(idx>=0&&p[1-idx]>.54)opposing++;}
+  const unseen=n>=8&&(novelty>=.48&&independent<1.25);
+  const sparse=n>=4&&independent<.65&&novelty>.30;
+  const disagreement=opposing>=2;
+  const transition=!!turning?.detected&&turning.severity>=.50;
+  let penalty=0;if(unseen)penalty+=.052;else if(novelty>=.40)penalty+=.028;if(sparse)penalty+=.018;if(disagreement)penalty+=.018;if(transition)penalty+=.012;
+  penalty=Math.min(.085,penalty);
+  const state=unseen?'สถานการณ์ใหม่ / ยังไม่คุ้นเคย':transition?'กำลังเปลี่ยนสภาวะ':independent>=2.5&&novelty<.30?'มีบริบทเทียบเคียงค่อนข้างมาก':'บริบทเทียบเคียงจำกัด';
+  return {unseen,sparse,disagreement,transition,novelty,independentEffectiveN:independent,penalty,state,opposingFamilies:opposing};
+}
+
+function contextualExpertAudit(active,currentFeatures,currentProfile){
+  // Score every specialist only on outcomes that were already recorded before this forecast.
+  // Similarity and block caps reduce dependence from overlapping windows in a single room.
+  const currentSequence=active.history.slice(-40).join(''),rows=[],roomTotals=new Map(),clusterTotals=new Map();
+  const supportedVersions=new Set(['7.7','7.8','7.9','8.0','8.1']);
+  for(const room of state.rooms){
+    for(const ev of eventsForRoom(room)){if(!isUsableHistoricalEvent(ev))continue;
+      if(!supportedVersions.has(ev.engineVersion)||ev.round<5||!validResult(ev.actual)||!ev.context||!ev.expertProbs)continue;
+      if(Number.isFinite(+ev.time)&&+ev.time>Date.now())continue;
+      const past=extractSequence(ev);if(currentSequence.length<4||past.length<4)continue;
+      const contextScore=contextSimilarityDetailed(currentFeatures,ev.context).score;
+      const sequenceScore=stringSimilarity(currentSequence,past);
+      const shapeScore=runShapeSimilarity(currentSequence,past);
+      const score=.57*contextScore+.27*sequenceScore+.16*shapeScore;
+      if(score<.50)continue;
+      const age=Math.max(0,room.history.length-ev.round);
+      const recency=.82+.18*Math.exp(-age/150);
+      const regimeFactor=ev.regime&&currentProfile?.family===ev.regime?1.06:.97;
+      const raw=Math.pow(score,5.2)*recency*regimeFactor*(room.id===active.id?1.03:.97);
+      if(raw<.012)continue;
+      const clusterId=contextClusterKey(room.id,ev.round);
+      const row={roomId:room.id,round:ev.round,actual:ev.actual,context:ev.context,expertProbs:ev.expertProbs,score,raw,clusterId,age};
+      rows.push(row);roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);clusterTotals.set(clusterId,(clusterTotals.get(clusterId)||0)+raw);
+    }
+  }
+  for(const row of rows){
+    const roomCap=Math.min(1,1.35/(roomTotals.get(row.roomId)||1));
+    const blockCap=Math.min(1,.58/(clusterTotals.get(row.clusterId)||1));
+    row.weight=row.raw*roomCap*blockCap;
+  }
+  const clusterAudit=clusterWeightAudit(rows),allWeight=rows.reduce((a,r)=>a+r.weight,0),allSq=rows.reduce((a,r)=>a+r.weight*r.weight,0);
+  const experts={};
+  for(const ex of EXPERTS){
+    let weight=0,weightSq=0,loss=0,brier=0,count=0;const clusters=new Set();
+    for(const row of rows){
+      const p=normaliseBinaryProb(row.expertProbs?.[ex.id]);if(!p)continue;
+      const y=CLASSES.indexOf(row.actual);if(y<0)continue;
+      weight+=row.weight;weightSq+=row.weight*row.weight;loss+=row.weight*-Math.log(Math.max(.0001,p[y]));
+      brier+=row.weight*((p[0]-(y===0?1:0))**2+(p[1]-(y===1?1:0))**2);count++;clusters.add(row.clusterId);
+    }
+    const effectiveN=weightSq?weight*weight/weightSq:0,independentEffectiveN=Math.min(effectiveN,clusters.size);
+    const logLoss=weight?loss/weight:null,brierScore=weight?brier/weight:null;
+    const shrink=independentEffectiveN/(independentEffectiveN+4.5);
+    const delta=logLoss===null?0:Math.log(2)-logLoss;
+    const trust=Math.exp(Math.max(-.60,Math.min(.34,delta*shrink*1.12)));
+    experts[ex.id]={count,weight,effectiveN,independentEffectiveN,clusters:clusters.size,logLoss,brier:brierScore,
+      logLossSkill:logLoss===null?null:1-logLoss/Math.log(2),brierSkill:brierScore===null?null:1-brierScore/.5,trust};
+  }
+  return {rawMatches:rows.length,rooms:new Set(rows.map(r=>r.roomId)).size,clusters:clusterAudit.clusterCount,
+    effectiveN:allSq?allWeight*allWeight/allSq:0,independentEffectiveN:Math.min(allSq?allWeight*allWeight/allSq:0,clusterAudit.clusterEffectiveN),
+    maxSimilarity:rows.reduce((m,r)=>Math.max(m,r.score),0),experts,neighbors:rows.sort((a,b)=>b.weight-a.weight).slice(0,6).map(r=>({roomId:r.roomId,round:r.round,score:r.score,weight:r.weight,actual:r.actual}))};
+}
+function familyVoteAudit(familyProbs,familyWeights,bestClass){
+  const idx=CLASSES.indexOf(bestClass),entries=Object.keys(familyProbs||{});let agreementWeight=0,totalWeight=0,votes=0,oppositionWeight=0;
+  for(const family of entries){const w=Math.max(0,Number(familyWeights?.[family])||0),p=normaliseBinaryProb(familyProbs[family]);if(!p)continue;totalWeight+=w;
+    const top=p.indexOf(Math.max(...p)),lead=p[top];if(lead<.52)continue;
+    if(top===idx){agreementWeight+=w;votes++;}else oppositionWeight+=w;
+  }
+  return {agreement:totalWeight?agreementWeight/totalWeight:0,agreementWeight,totalWeight,votes,oppositionWeight};
+}
+function forecastQualification(detectedEvent,sideLead,bestSimilarity,eventEvidence,familyAgreement,familyVotes,minLead){
+  const familyConsensus=familyAgreement>=.55&&familyVotes>=2;
+  const eventQualified=!!detectedEvent&&sideLead>=Math.max(.56,minLead)&&bestSimilarity>=.62&&
+    (familyConsensus||(eventEvidence>=1.05&&sideLead>=.63&&familyAgreement>=.40));
+  const standardQualified=eventEvidence>=.52&&bestSimilarity>=.48&&sideLead>=minLead&&familyConsensus;
+  return {eventQualified,standardQualified,qualified:eventQualified||standardQualified,familyConsensus};
+}
+
+function detectTurningPoint(history){
+  const n=history.length;if(n<12)return {detected:false,severity:0,label:'ข้อมูลยังสั้นเกินไป (ต้องมี 12 ผล)',reasons:[],components:{}};
+  const w=Math.min(12,Math.max(6,Math.floor(n/3))),prev=history.slice(-2*w,-w),recent=history.slice(-w),share=s=>s.filter(v=>v==='P').length/s.length;
+  const jsBern=(p,q)=>{const m=(p+q)/2,kl=(a,b)=>a*Math.log2((a+.001)/(b+.001))+(1-a)*Math.log2((1-a+.001)/(1-b+.001));return .5*(kl(p,m)+kl(q,m));};
+  const sw=s=>s.length>1?s.slice(1).filter((v,i)=>v!==s[i]).length/(s.length-1):0;
+  const trans=s=>{const v={PP:0,PB:0,BP:0,BB:0};for(let i=1;i<s.length;i++)v[s[i-1]+s[i]]++;const d=Math.max(1,s.length-1);return Object.values(v).map(x=>x/d);};
+  const p=share(prev),q=share(recent),js=jsBern(p,q),swShift=Math.abs(sw(prev)-sw(recent)),a=trans(prev),b=trans(recent),transShift=a.reduce((z,v,i)=>z+Math.abs(v-b[i]),0)/2;
+  const last=history.at(-1),prior=history.at(-2);let run=0,priorRun=0;for(let i=n-1;i>=0&&history[i]===last;i--)run++;for(let i=n-2;i>=0&&history[i]===prior;i--)priorRun++;
+  const reasons=[];let severity=0;if(js>.22){severity+=.30;reasons.push('สัดส่วน P/B ของสองช่วงเปลี่ยนชัด');}if(swShift>.28){severity+=.23;reasons.push('อัตราสลับผลเปลี่ยนจากช่วงก่อน');}if(transShift>.30){severity+=.25;reasons.push('โครงสร้าง Transition PP/PB/BP/BB เปลี่ยน');}if(last!==prior&&priorRun>=3){severity+=.14;reasons.push(`Streak ${prior} ยาว ${priorRun} ตาเพิ่งสิ้นสุด`);}if(run>=3&&last!==prior){severity+=.08;reasons.push(`เริ่ม Streak ${last} ใหม่ ${run} ตา`);}severity=Math.min(1,severity);
+  return {detected:severity>=.38,severity,label:severity>=.65?'พบจุดเปลี่ยนเด่น':severity>=.38?'พบสัญญาณเปลี่ยนผ่าน':'ยังไม่พบจุดเปลี่ยนเด่น',reasons,components:{js,switchShift:swShift,transitionShift:transShift,priorRun,run,windowSize:w}};
+}
+function currentTemperature(){return Math.max(.65,Math.min(2.5,Math.exp(Number(state.model.calibrationLogTemp)||0)));}
+function applyTemperature(probabilities){const t=currentTemperature(),z=probabilities.map(v=>Math.log(Math.max(.0001,Math.min(.9999,v)))/t);return softmax(z);}
+function updateTemperature(forecast,actual){
+  const p=forecast.preCalibratedProbs;if(!Array.isArray(p)||p.length!==2)return;
+  const z=p.map(v=>Math.log(Math.max(.0001,Math.min(.9999,v)))),t=currentTemperature(),q=softmax(z.map(v=>v/t)),y=CLASSES.indexOf(actual);if(y<0)return;
+  const grad=(z[y]-(q[0]*z[0]+q[1]*z[1]))/t,lr=.035;
+  state.model.calibrationLogTemp=Math.max(Math.log(.65),Math.min(Math.log(2.5),(Number(state.model.calibrationLogTemp)||0)-lr*grad));
+}
+function consecutivePredictionMisses(room){
+  // Guard the whole analyst, not just the active room: switching rooms must not bypass the safety brake.
+  const rooms=[...(state?.rooms||[]).filter(r=>r.id!==room?.id),...(room?[room]:[])];
+  const events=rooms.flatMap(r=>eventsForRoom(r).filter(ev=>isUsableHistoricalEvent(ev)&&['7.7','7.8','7.9','8.0','8.1'].includes(ev.engineVersion)).map(ev=>({...ev,_roomId:r.id,_sortTime:Number(ev.time)||((Number(r.createdAt)||0)+Number(ev.round||0))})));
+  events.sort((a,b)=>a._sortTime-b._sortTime||String(a._roomId).localeCompare(String(b._roomId))||a.round-b.round);
+  let streak=0;
+  for(let i=events.length-1;i>=0;i--){const ev=events[i];
+    // An abstention/cooldown round deliberately breaks a run of consecutive forecasts.
+    if(!validResult(ev.pick))break;
+    if(!validResult(ev.actual))break;
+    if(ev.pick!==ev.actual)streak++;else break;
+  }
+  return streak;
+}
+function detectEventSignals(mk,context,structure,transition,universal,patternAudit,errorMemory,coverage,historyReplay){
+  const sources=[];
+  if((mk?.rawMatches||0)>0&&(mk?.maxSimilarity||0)>=.73)sources.push('Markov suffix ≥4');
+  if((context?.rawMatches||0)>0&&(context?.maxSimilarity||0)>=.65)sources.push('Situation Memory');
+  if((structure?.rawMatches||0)>0&&(structure?.maxSimilarity||0)>=.62)sources.push('Structural Pattern');
+  if((transition?.rawMatches||0)>0&&(transition?.maxSimilarity||0)>=.58)sources.push('Regime Transition');
+  if((universal?.uniqueEvents||0)>0&&(universal?.maxSimilarity||0)>=.62)sources.push('Universal Event');
+  if((errorMemory?.rawMatches||0)>0&&(errorMemory?.maxSimilarity||0)>=.68&&(errorMemory?.independentEffectiveN||0)>=.75)sources.push('Error Replay');
+  if((coverage?.rawMatches||0)>=2&&(coverage?.maxSimilarity||0)>=.68&&(coverage?.independentEffectiveN||0)>=.80)sources.push('Open-World Coverage');
+  if((historyReplay?.rawMatches||0)>0&&(historyReplay?.maxSimilarity||0)>=.60&&(historyReplay?.independentEffectiveN||0)>=.60)sources.push('Historical Event Replay');
+  if((patternAudit?.discoveries||0)>0)sources.push('FDR Pattern');
+  return sources;
+}
+function predictionSafetyGuard(room,detectedEvent,sideLead,eventEvidence,bestSimilarity){
+  const missStreak=consecutivePredictionMisses(room),hardPause=missStreak>=3;
+  const strongAfterTwo=!!detectedEvent&&sideLead>=.60&&eventEvidence>=.80&&bestSimilarity>=.65;
+  const blocked=hardPause||(missStreak>=2&&!strongAfterTwo);
+  return {missStreak,hardPause,strongAfterTwo,blocked,cooldownRounds:hardPause?1:0};
+}
+function adaptiveRecoveryState(room,profile,errorMemory){
+  const all=(room.predictions||[]).filter(r=>validResult(r.actual)&&validResult(r.pick));
+  const inRegime=all.filter(r=>r.regime===profile.family),source=inRegime.length>=3?inRegime:all,tail=source.slice(-8),last=tail.slice(-2);
+  let lossStreak=0;for(let i=tail.length-1;i>=0&&!tail[i].correct;i--)lossStreak++;
+  const wrong=tail.filter(r=>!r.correct).length,n=tail.length;
+  let mode='normal',leadPenalty=0,label='ปกติ';
+  if(lossStreak>=2||(n>=5&&wrong>=4)){mode='recovery';leadPenalty=.055;label='ฟื้นตัวหลังพลาด';}
+  else if(n>=4&&wrong>=2){mode='watch';leadPenalty=.028;label='เฝ้าระวัง';}
+  else if(n>=5&&wrong<=1){mode='stable';leadPenalty=0;label='เสถียร';}
+  if((errorMemory?.independentEffectiveN||0)>=1.4&&(errorMemory?.missRate||0)>=.64&&(errorMemory?.missClusters||0)>=2){mode='pattern-recovery';leadPenalty=Math.max(leadPenalty,.04);label='เรียนรู้จากความผิดพลาดในบริบทคล้าย';}
+  return {mode,label,lossStreak,wrong,count:n,leadPenalty,source:inRegime.length>=3?'regime':'room',analogueMissRate:errorMemory?.missRate||0,analogueMissClusters:errorMemory?.missClusters||0};
+}
+function buildErrorAudit(f,actual,diagnosis){
+  const wrong=!!f.pick&&f.pick!==actual,confidence=f.probs[CLASSES.indexOf(f.pick||f.bestClass)]||.5;
+  const contributors=EXPERTS.map(e=>({id:e.id,prob:f.expertProbs[e.id]?.[CLASSES.indexOf(f.pick||f.bestClass)]||.5,loss:-Math.log(Math.max(.0001,f.expertProbs[e.id]?.[CLASSES.indexOf(actual)]||.5))})).sort((a,b)=>b.loss-a.loss);
+  let errorType='no-error';
+  if(wrong){
+    if(f.turning.detected)errorType='regime-shift';
+    else if(confidence>=.68)errorType='overconfident-miss';
+    else if(f.context.rawMatches<2&&f.structure.rawMatches<2)errorType='low-analogue-support';
+    else if(f.context.trapDetected||f.antiRepeat.action==='reverse')errorType='repeat-pattern-miss';
+    else errorType='model-disagreement-or-noise';
+  }
+  return {wrong,errorType,chosen:f.pick||null,actual,confidence:+confidence.toFixed(4),regime:f.profile.family,temperature:currentTemperature(),worstExpert:contributors[0]?.id||null,expertLoss:Object.fromEntries(contributors.map(x=>[x.id,+x.loss.toFixed(4)])),notes:diagnosis.slice()};
+}
+function expertWeights(model,family){const global=model.expertLogWeights||{},bucket=model.regimeLogWeights?.[family]||{},count=+model.regimeUpdates?.[family]||0,shrink=.65*count/(count+14),logs=EXPERTS.map(e=>(+global[e.id]||0)+shrink*(+bucket[e.id]||0)),m=Math.max(...logs),ex=logs.map(v=>Math.exp(v-m)),sum=ex.reduce((a,b)=>a+b,0)||1;return Object.fromEntries(EXPERTS.map((e,i)=>[e.id,ex[i]/sum]));}
+function adaptiveFamilyWeights(model,regime){const global=model.familyLogWeights||{},bucket=model.regimeFamilyLogWeights?.[regime]||{},n=Number(model.regimeFamilyUpdates?.[regime])||0,shrink=.65*n/(n+12),keys=Object.keys(EXPERT_FAMILIES),logs=keys.map(k=>(Number(global[k])||0)+shrink*(Number(bucket[k])||0)),m=Math.max(...logs),values=logs.map(v=>Math.exp(Math.max(-24,Math.min(24,v-m)))),sum=values.reduce((a,b)=>a+b,0)||1;return Object.fromEntries(keys.map((k,i)=>[k,values[i]/sum]));}
+function antiRepeatCorrection(context,candidate,errorMemory){
+  const exact=context.exactErrors||{},clusterCounts=context.exactErrorClusterCounts||{};
+  if(validResult(candidate)){
+    const exactCount=exact[candidate]?.count||0,exactClusters=clusterCounts[candidate]||0,stats=context.pickErrorSummary?.[candidate];
+    // A single exact failure (or several failures in one dependent block) is not evidence to reverse.
+    if(exactCount>=4&&exactClusters>=2)return {action:'abstain',candidate,exact:true,stats:exact[candidate],reason:`บริบทตรงกันเคยทำให้เลือก ${candidate} ผิด ${exactCount} ครั้ง จาก ${exactClusters} คลัสเตอร์อิสระโดยประมาณ จึงพักการเลือกฝั่งเดิมแทนการกลับฝั่งแบบเดาสุ่ม`};
+    if(stats?.repeatedRisk)return {action:'abstain',candidate,exact:false,stats,reason:`บริบทคล้ายเคยทำให้เลือก ${candidate} ผิดซ้ำ ${stats.wrongCount} ครั้ง จาก ${stats.independentWrongClusters} คลัสเตอร์ จึงลดความเสี่ยงด้วยการงดทำนาย ไม่ใช่กลับฝั่งอัตโนมัติ`};
+    const replayRisk=errorMemory?.pickErrorSummary?.[candidate];
+    if(replayRisk?.repeatedRisk)return {action:'abstain',candidate,exact:false,stats:replayRisk,reason:`Error Replay พบว่าคำทำนายฝั่ง ${candidate} เคยพลาดในบริบทใกล้เคียง ${replayRisk.wrongCount} ครั้ง จาก ${replayRisk.independentWrongClusters} คลัสเตอร์ (อัตราพลาด ${(replayRisk.wrongRate*100).toFixed(0)}%) จึงพักฝั่งนี้แทนการกลับฝั่งอัตโนมัติ`};
+    return {action:'none',candidate,stats:stats||null,warning:exactCount?`มีประวัติผิดตรงกัน ${exactCount} ครั้ง แต่ยังไม่พอพิสูจน์ว่าฝั่งตรงข้ามดีกว่า`:null};
+  }
+  return {action:'none',candidate:null};
+}
+function buildForecast(room){
+  const total=allRounds(),base=baseProb(),x=featuresFor(room.history),profile=situationDescriptor(room.history),mk=markovExpert(room,base),logi=logisticPredict(state.model,x),context=situationMemoryExpert(room,base,x),structure=structuralPatternExpert(room,base),transition=transitionExpert(room,base,x,profile),rule=decisionRuleExpert(room,base,x),universal=universalEventExpert(room,base,x),errorMemory=errorMemoryExpert(room,base,x,profile),coverage=stateCoverageExpert(room,base,x,profile),historyReplay=historicalReplayExpert(room,base,x,profile),turning=detectTurningPoint(room.history),recovery=adaptiveRecoveryState(room,profile,errorMemory),road=buildRoadAnalysis(room.history),patternAudit=patternFrequencyAudit(room,x),patterns=classifyPattern(room.history),roadOutlook=simulateRoadOutlook(room.history),randomness=randomnessBaselineAudit(room.history);
+  const expertProbs={markov:mk.probs,logistic:logi,context:context.probs,structure:structure.probs,transition:transition.probs,rule:rule.probs,universal:universal.probs,errorMemory:errorMemory.probs,coverage:coverage.probs,historyReplay:historyReplay.probs};
+  const globalWeights=expertWeights(state.model,profile.family),contextualAudit=contextualExpertAudit(room,x,profile),redundancyAudit=expertRedundancyAudit();
+  const memoryIds=EXPERT_FAMILIES.memory,subRaw={};
+  for(const id of memoryIds){
+    const support=id==='context'?context.effectiveN:id==='structure'?structure.effectiveN:id==='transition'?transition.effectiveN:id==='rule'?rule.effectiveN:id==='errorMemory'?errorMemory.independentEffectiveN:id==='coverage'?coverage.independentEffectiveN:id==='historyReplay'?historyReplay.independentEffectiveN:universal.effectiveN;
+    const trust=contextualAudit.experts[id]?.trust||1;
+    const redundancyPenalty=redundancyAudit.n>=12?Math.max(.72,1-.28*(redundancyAudit.redundancy[id]||0)):1;
+    subRaw[id]=(globalWeights[id]||0)*trust*redundancyPenalty*(.68+Math.min(1.0,support/4));
+  }
+  const subSum=Object.values(subRaw).reduce((a,b)=>a+b,0)||1,memorySubWeights=Object.fromEntries(memoryIds.map(id=>[id,subRaw[id]/subSum]));
+  const memoryProb=[0,0];for(const id of memoryIds)for(let i=0;i<2;i++)memoryProb[i]+=memorySubWeights[id]*expertProbs[id][i];
+  const familyProbs={sequence:mk.probs.slice(),linear:logi.slice(),memory:memoryProb};
+  const baseFamilyWeights=adaptiveFamilyWeights(state.model,profile.family);
+  const memoryTrust=memoryIds.reduce((z,id)=>z+memorySubWeights[id]*(contextualAudit.experts[id]?.trust||1),0);
+  const familyRaw={sequence:baseFamilyWeights.sequence*(contextualAudit.experts.markov?.trust||1),linear:baseFamilyWeights.linear*(contextualAudit.experts.logistic?.trust||1),memory:baseFamilyWeights.memory*memoryTrust};
+  const familyTotal=Object.values(familyRaw).reduce((a,b)=>a+b,0)||1;
+  const familyWeights=Object.fromEntries(Object.keys(familyRaw).map(k=>[k,familyRaw[k]/familyTotal]));
+  const probs=[0,0];for(const family of Object.keys(EXPERT_FAMILIES))for(let i=0;i<2;i++)probs[i]+=familyWeights[family]*familyProbs[family][i];
+  const effectiveWeights={markov:familyWeights.sequence,logistic:familyWeights.linear};for(const id of memoryIds)effectiveWeights[id]=familyWeights.memory*memorySubWeights[id];
+  let sum=probs[0]+probs[1]||1;for(let i=0;i<2;i++)probs[i]/=sum;
+  let bestIndex=probs.indexOf(Math.max(...probs)),bestClass=CLASSES[bestIndex];
+  const localRisk=context.pickErrorSummary[bestClass]?.riskScore||0;if(localRisk>=.12){const factor=1-Math.min(.24,localRisk*.30);probs[bestIndex]*=factor;sum=probs[0]+probs[1];probs[0]/=sum;probs[1]/=sum;}
+  const preCalibratedProbs=probs.slice();probs.splice(0,2,...applyTemperature(preCalibratedProbs));
+  bestIndex=probs.indexOf(Math.max(...probs));bestClass=CLASSES[bestIndex];const sideLead=probs[bestIndex],rawProbabilities=probs.slice(),rawBestClass=bestClass;
+  const eventEvidence=Math.min(3.0,Math.max(universal.independentEffectiveN*universal.meanSimilarity,mk.independentEffectiveN*mk.meanSimilarity,errorMemory.independentEffectiveN*errorMemory.meanSimilarity,historyReplay.independentEffectiveN*historyReplay.meanSimilarity)*.92);
+  const bestSimilarity=Math.max(context.maxSimilarity,structure.maxSimilarity,transition.maxSimilarity,universal.maxSimilarity,mk.maxSimilarity,errorMemory.maxSimilarity,historyReplay.maxSimilarity);
+  const detectedSources=detectEventSignals(mk,context,structure,transition,universal,patternAudit,errorMemory,coverage,historyReplay);
+  const detectedEvent=detectedSources.length>0,evaluated=room.history.length>=4&&(total>=8||detectedEvent);
+  const localRiskNow=context.pickErrorSummary[bestClass]?.riskScore||0;
+  const minLead=Math.min(.78,(context.trapDetected?.63:(turning.detected?.62:.56))+recovery.leadPenalty+(localRiskNow>=.28?.018:0));
+  const familyAgreementAudit=familyVoteAudit(familyProbs,familyWeights,bestClass);
+  const coverageAudit=assessStateCoverage(room.history,coverage,turning,familyProbs,bestClass);
+  const adaptiveMinLead=Math.min(.86,minLead+coverageAudit.penalty);
+  const qualification=forecastQualification(detectedEvent,sideLead,bestSimilarity,eventEvidence,familyAgreementAudit.agreement,familyAgreementAudit.votes,adaptiveMinLead);
+  const candidate=(detectedEvent||(eventEvidence>=.52&&bestSimilarity>=.48&&sideLead>=.54))?bestClass:null;
+  const antiRepeat=antiRepeatCorrection(context,candidate,errorMemory),safety=predictionSafetyGuard(room,detectedEvent,sideLead,eventEvidence,bestSimilarity);
+  let pick=null,reason='';
+  if(room.history.length<4)reason='ห้องนี้ต้องมีประวัติอย่างน้อย 4 ผลก่อนเริ่มวิเคราะห์';
+  else if(!evaluated)reason=`ยังไม่พบรูปแบบที่เข้าเกณฑ์ และข้อมูลรวมยังไม่ถึง 8 ผล (ปัจจุบัน ${total})`;
+  else if(safety.hardPause)reason='พักคำทำนาย 1 รอบหลังผิดติดกัน 3 ครั้ง เพื่อหยุดการไล่ตามผล';
+  else if(safety.blocked)reason=`ผิดติดกัน ${safety.missStreak} ครั้ง: เข้าสู่โหมดป้องกัน ต้องพบรูปแบบใหม่ที่มีหลักฐานแข็งแรงกว่านี้ก่อนทำนาย`;
+  else if(antiRepeat.action==='abstain')reason=`ANTI-REPEAT: ${antiRepeat.reason}`;
+  else if(detectedEvent&&!qualification.eventQualified)reason=`ตรวจพบเหตุการณ์จาก ${detectedSources.join(', ')} และวิเคราะห์ทันทีแล้ว แต่ยังไม่ผ่านเกณฑ์ความน่าเชื่อถือ: ฝั่งนำ ${pct(sideLead)} · ความเห็นร่วมของกลุ่มโมเดล ${(familyAgreementAudit.agreement*100).toFixed(0)}% (${familyAgreementAudit.votes}/3 กลุ่ม) · จึงยังไม่เลือกฝั่ง`;
+  else if(qualification.eventQualified){pick=bestClass;const level=sideLead>=.65&&eventEvidence>=.8?'หลักฐานค่อนข้างแข็งแรง':sideLead>=.56?'หลักฐานปานกลาง':'หลักฐานเบื้องต้น';reason=`ตรวจพบเหตุการณ์จาก ${detectedSources.join(', ')} · ผ่านการตรวจสอบบริบทและความเห็นร่วม ${familyAgreementAudit.votes}/3 กลุ่ม · คาดการณ์ทันทีหลังผ่านเกณฑ์: ${bestClass} · ${level} (${pct(sideLead)}) · ไม่ใช่การรับประกันผล`;}
+  else if(qualification.standardQualified){pick=bestClass;reason=`ผ่านเกณฑ์ walk-forward, similarity และความเห็นร่วม ${familyAgreementAudit.votes}/3 กลุ่ม · ฝั่งนำ ${pct(sideLead)} · ไม่ใช่การรับประกันผล`;}
+  else if(eventEvidence<.52||bestSimilarity<.48)reason='ยังไม่มีเหตุการณ์ย้อนหลังที่คล้ายกันและมี Effective N เพียงพอ';
+  else if(familyAgreementAudit.votes<2||familyAgreementAudit.agreement<.55)reason=`โมเดลยังเห็นไม่ตรงกันพอ (${familyAgreementAudit.votes}/3 กลุ่มสนับสนุน; ${(familyAgreementAudit.agreement*100).toFixed(0)}%) จึงงดเลือกฝั่ง`;
+  else if(sideLead<adaptiveMinLead)reason=coverageAudit.unseen?`สถานการณ์นี้ยังไม่คุ้นเคย (Novelty ${(coverageAudit.novelty*100).toFixed(0)}%) จึงเพิ่มเกณฑ์หลักฐาน`:recovery.mode!=='normal'?`ระบบอยู่ในสถานะ ${recovery.label} จึงเพิ่มเกณฑ์ความมั่นใจก่อนเลือกฝั่ง`:turning.detected?'พบสัญญาณเปลี่ยนสถานะ ต้องการหลักฐานสูงขึ้น':'ความต่างระหว่าง P/B ยังไม่ชัดเจน';
+  else reason='หลักฐานไม่ผ่านเงื่อนไขการตัดสินใจทั้งหมด จึงงดทำนาย';
+  return {pick,probs,preCalibratedProbs,temperature:currentTemperature(),redundancyAudit,contextualAudit,errorMemory,historyReplay,expertProbs,weights:effectiveWeights,globalWeights,baseFamilyWeights,familyWeights,familyProbs,memorySubWeights,rows:mk.rows,markovSupport:mk.support,markov:mk,context,structure,transition,rule,universal,coverage,coverageAudit,road,patternAudit,patterns,roadOutlook,randomness,turning,recovery,profile,stateLabel:profile.label,sideLead,bestClass,rawBestClass,rawProbabilities,antiRepeat,reason,evaluated,total,eventEvidence,bestSimilarity,detectedEvent,detectedSources,safety,base,x,familyAgreementAudit,qualification};
+}
+function decayAdaptiveWeights(model,regime,globalRate=.998,regimeRate=.985){
+  model.expertLogWeights=model.expertLogWeights||{};model.regimeLogWeights=model.regimeLogWeights||{};
+  model.familyLogWeights=model.familyLogWeights||{};model.regimeFamilyLogWeights=model.regimeFamilyLogWeights||{};
+  for(const key of Object.keys(model.expertLogWeights))model.expertLogWeights[key]=(+model.expertLogWeights[key]||0)*globalRate;
+  for(const key of Object.keys(model.familyLogWeights))model.familyLogWeights[key]=(+model.familyLogWeights[key]||0)*globalRate;
+  if(model.regimeLogWeights[regime])for(const key of Object.keys(model.regimeLogWeights[regime]))model.regimeLogWeights[regime][key]=(+model.regimeLogWeights[regime][key]||0)*regimeRate;
+  if(model.regimeFamilyLogWeights[regime])for(const key of Object.keys(model.regimeFamilyLogWeights[regime]))model.regimeFamilyLogWeights[regime][key]=(+model.regimeFamilyLogWeights[regime][key]||0)*regimeRate;
+}
+function settleExperts(forecast,actual){
+  const idx=CLASSES.indexOf(actual);if(idx<0)return;const eta=.085,regimeEta=.105,familyEta=.085,regimeFamilyEta=.095,family=forecast.profile?.family||'mixed_transition';
+  decayAdaptiveWeights(state.model,family);
+  state.model.regimeLogWeights=state.model.regimeLogWeights||{};state.model.regimeUpdates=state.model.regimeUpdates||{};if(!state.model.regimeLogWeights[family])state.model.regimeLogWeights[family]={};
+  const rewards={};for(const e of EXPERTS){const p=Math.max(.0001,Math.min(.9999,forecast.expertProbs[e.id][idx])),reward=Math.log(p);rewards[e.id]=reward;state.model.expertLogWeights[e.id]=Math.max(-24,Math.min(24,(+state.model.expertLogWeights[e.id]||0)+eta*reward));const bucket=state.model.regimeLogWeights[family];bucket[e.id]=Math.max(-16,Math.min(16,(+bucket[e.id]||0)+regimeEta*reward));}
+  state.model.familyLogWeights=state.model.familyLogWeights||{};state.model.regimeFamilyLogWeights=state.model.regimeFamilyLogWeights||{};state.model.regimeFamilyUpdates=state.model.regimeFamilyUpdates||{};if(!state.model.regimeFamilyLogWeights[family])state.model.regimeFamilyLogWeights[family]={};
+  const memoryP=[0,0];for(const id of EXPERT_FAMILIES.memory)for(let i=0;i<2;i++)memoryP[i]+=(forecast.memorySubWeights[id]||0)*forecast.expertProbs[id][i];
+  const groupPreds={sequence:forecast.expertProbs.markov,linear:forecast.expertProbs.logistic,memory:memoryP};
+  for(const [key,p] of Object.entries(groupPreds)){const reward=Math.log(Math.max(.0001,Math.min(.9999,p[idx])));state.model.familyLogWeights[key]=Math.max(-20,Math.min(20,(Number(state.model.familyLogWeights[key])||0)+familyEta*reward));const bucket=state.model.regimeFamilyLogWeights[family];bucket[key]=Math.max(-16,Math.min(16,(Number(bucket[key])||0)+regimeFamilyEta*reward));}
+  state.model.regimeUpdates[family]=(Number(state.model.regimeUpdates[family])||0)+1;state.model.regimeFamilyUpdates[family]=(Number(state.model.regimeFamilyUpdates[family])||0)+1;state.model.updates++;updateTemperature(forecast,actual);
+  return {expertRewards:rewards,familyRewards:Object.fromEntries(Object.entries(groupPreds).map(([k,p])=>[k,Math.log(Math.max(.0001,p[idx]))]))};
+}
+
+function expertRedundancyAudit(){
+  const rows=state.rooms.flatMap(room=>(room.predictions||[]).filter(r=>r.engineVersion==='8.1'&&r.expertProbs&&Array.isArray(r.expertProbs.markov)));
+  const ids=EXPERT_FAMILIES.memory,avg=a=>a.length?a.reduce((z,v)=>z+v,0)/a.length:0,redundancy={},pairs=[];
+  for(let i=0;i<ids.length;i++){
+    const id=ids[i],cs=[];
+    for(let j=0;j<ids.length;j++){
+      if(i===j)continue;const other=ids[j],aligned=[];
+      for(const row of rows){const a=normaliseBinaryProb(row.expertProbs?.[id]),b=normaliseBinaryProb(row.expertProbs?.[other]);if(a&&b)aligned.push([a[0],b[0]]);}
+      if(aligned.length<8)continue;
+      const aa=aligned.map(v=>v[0]),bb=aligned.map(v=>v[1]),ma=avg(aa),mb=avg(bb);let cov=0,va=0,vb=0;
+      for(let k=0;k<aligned.length;k++){const x=aa[k]-ma,y=bb[k]-mb;cov+=x*y;va+=x*x;vb+=y*y;}
+      if(va&&vb){const c=cov/Math.sqrt(va*vb);cs.push(Math.abs(c));if(i<j)pairs.push({a:id,b:other,correlation:c,n:aligned.length});}
+    }
+    redundancy[id]=cs.length?avg(cs):0;
+  }
+  return {n:rows.length,redundancy,pairs};
+}
+function walkForwardAudit(){
+  const records=state.rooms.flatMap(room=>(room.predictions||[]).filter(r=>r.engineVersion==='8.1'&&validResult(r.actual)&&Array.isArray(r.probabilities)&&Array.isArray(r.baseProb)).map(r=>({...r,_roomId:room.id})));
+  const bins=Array.from({length:5},(_,i)=>({from:i*.2,to:(i+1)*.2,n:0,forecast:0,observed:0}));
+  const blocks=new Map();let ece=0,logLossAI=0,logLossBase=0,brier=0;
+  for(const r of records){const y=r.actual==='P'?0:1,p=normaliseBinaryProb(r.probabilities)||[.5,.5],base=normaliseBinaryProb(r.baseProb)||[.5,.5],pP=p[0],idx=Math.min(4,Math.floor(Math.min(.999999,pP)*5)),bin=bins[idx];bin.n++;bin.forecast+=pP;bin.observed+=y;logLossAI-=Math.log(Math.max(.0001,p[y]));logLossBase-=Math.log(Math.max(.0001,base[y]));brier+=(p[0]-(y===0?1:0))**2+(p[1]-(y===1?1:0))**2;
+    const key=contextClusterKey(r._roomId,r.round),q=blocks.get(key)||{n:0,delta:0};q.n++;q.delta+=-Math.log(Math.max(.0001,p[y]))+Math.log(Math.max(.0001,base[y]));blocks.set(key,q);
+  }
+  for(const b of bins){if(b.n){b.forecast/=b.n;b.observed/=b.n;ece+=b.n/Math.max(1,records.length)*Math.abs(b.forecast-b.observed);}}
+  const blockMeans=[...blocks.values()].filter(b=>b.n).map(b=>b.delta/b.n),delta=records.length?(logLossAI-logLossBase)/records.length:null;let ci=null;
+  if(blockMeans.length>=10){let seed=0x6d2b79f5;const samples=[];for(let t=0;t<400;t++){let total=0;for(let j=0;j<blockMeans.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;total+=blockMeans[seed%blockMeans.length];}samples.push(total/blockMeans.length);}samples.sort((a,b)=>a-b);ci=[samples[Math.floor(.025*(samples.length-1))],samples[Math.floor(.975*(samples.length-1))]];}
+  return {n:records.length,ece,logLossAI:records.length?logLossAI/records.length:null,logLossBase:records.length?logLossBase/records.length:null,brier:records.length?brier/records.length:null,deltaLogLoss:delta,blocks:blockMeans.length,deltaCI:ci,bins};
+}
+
+function diagnoseOutcome(f,actual){const notes=[];if(f.antiRepeat.action==='reverse')notes.push(`Anti-Repeat เปลี่ยน ${f.antiRepeat.from}→${f.antiRepeat.to}; ${f.pick===actual?'การแก้ทางถูก':'การแก้ทางยังผิด จะเก็บเป็นบทเรียนใหม่'}`);if(f.pick&&f.pick!==actual){notes.push('คำทำนายผิดในบริบทนี้');const side=f.pick,driver=EXPERTS.map(e=>({name:e.label,gap:f.expertProbs[e.id][side==='P'?0:1]-f.expertProbs[e.id][actual==='P'?0:1]})).sort((a,b)=>b.gap-a.gap)[0];if(driver&&driver.gap>.05)notes.push(`โมเดลที่หนุนฝั่งผิดมากที่สุด: ${driver.name}`);if(f.probs[CLASSES.indexOf(f.pick)]>=.68)notes.push('ความมั่นใจสูงเกินผลจริง: ส่งเข้า Probability Calibration');if(f.recovery.mode!=='normal')notes.push(`อยู่ในโหมด ${f.recovery.label}: เพิ่มเกณฑ์ก่อนกลับไปเลือก`);}if(f.context.rawMatches<2&&f.historyReplay.rawMatches<2)notes.push('บริบทนี้ยังมีตัวอย่างเก่าน้อย');if(f.historyReplay.rawMatches)notes.push(`Historical Replay เทียบเหตุการณ์ย้อนหลัง ${f.historyReplay.rawMatches} ครั้ง (ตรง ${f.historyReplay.exactMatches}, ใกล้เคียง ${f.historyReplay.nearMatches})`);if(f.turning.detected)notes.push('เกิดร่วมกับสัญญาณเปลี่ยนสถานะ');if(f.coverageAudit?.unseen)notes.push('สถานการณ์ใหม่: ลดความมั่นใจและยกระดับเกณฑ์ก่อนเลือกฝั่ง');return notes.length?notes:['ไม่มีสาเหตุเด่นจากตัวชี้วัดที่เก็บไว้'];}
+function addResult(result){
+  if(!validResult(result))return; snapshot();const room=getActiveRoom(),f=buildForecast(room),round=room.history.length+1,actual=result,correct=!!f.pick&&f.pick===actual,diagnosis=diagnoseOutcome(f,actual);
+  const audit={band:similarityBand(f.context.maxSimilarity),probs:f.context.probs.slice(),baseProb:BASE_PRIOR.slice(),effectiveN:f.context.effectiveN,maxSimilarity:f.context.maxSimilarity};
+  const errorAudit=buildErrorAudit(f,actual,diagnosis);
+  const record={round,engineVersion:'8.1',pick:f.pick,actual,correct,abstained:!f.pick,detectedEvent:f.detectedEvent,detectedSources:f.detectedSources.slice(),missStreakBefore:f.safety.missStreak,safetyAction:f.safety.hardPause?'cooldown':f.safety.blocked?'guarded':f.detectedEvent?'event-trigger':'standard',topClass:f.bestClass,topCorrect:f.bestClass===actual,probabilities:f.probs.slice(),baseProb:f.base.slice(),preCalibratedProbs:f.preCalibratedProbs.slice(),temperature:f.temperature,expertProbs:clone(f.expertProbs),familyProbs:clone(f.familyProbs),familyWeights:clone(f.familyWeights),weights:clone(f.weights),contextualAudit:clone(f.contextualAudit.experts),familyAgreement:clone(f.familyAgreementAudit),qualification:clone(f.qualification),regime:f.profile.family,adaptiveMode:f.recovery.mode,errorAudit,correction:clone(f.antiRepeat),universalAudit:{uniqueMatches:f.universal.uniqueEvents,overlapMatches:f.universal.overlapEvents,effectiveN:f.universal.effectiveN,exactMatches:f.universal.exactEvents,roadMatches:f.universal.roadEvents},errorMemoryAudit:{matches:f.errorMemory.rawMatches,effectiveN:f.errorMemory.effectiveN,independentEffectiveN:f.errorMemory.independentEffectiveN,maxSimilarity:f.errorMemory.maxSimilarity,missRate:f.errorMemory.missRate,missClusters:f.errorMemory.missClusters},coverageAudit:{matches:f.coverage.rawMatches,independentEffectiveN:f.coverage.independentEffectiveN,maxSimilarity:f.coverage.maxSimilarity,novelty:f.coverageAudit.novelty,state:f.coverageAudit.state,penalty:f.coverageAudit.penalty},historyReplayAudit:{matches:f.historyReplay.rawMatches,exactMatches:f.historyReplay.exactMatches,nearMatches:f.historyReplay.nearMatches,independentEffectiveN:f.historyReplay.independentEffectiveN,maxSimilarity:f.historyReplay.maxSimilarity,probs:f.historyReplay.probs.slice(),neighbors:f.historyReplay.neighbors.slice(0,5).map(n=>({room:n.room,round:n.round,actual:n.actual,matchType:n.matchType,k:n.k,similarity:n.score,weight:n.weight}))},roadAudit:clone(f.road.derived),reason:f.reason,diagnosis,time:Date.now()};
+  room.events=eventsForRoom(room);room.events.push({round,engineVersion:'8.1',context:clone(f.x),detectedEvent:f.detectedEvent,detectedSources:f.detectedSources.slice(),missStreakBefore:f.safety.missStreak,safetyAction:f.safety.hardPause?'cooldown':f.safety.blocked?'guarded':f.detectedEvent?'event-trigger':'standard',sequenceContext:room.history.slice(-40).join(''),memoryAudit:clone(audit),actual,pick:f.pick,correct:!!f.pick?correct:null,probabilities:f.probs.slice(),expertProbs:clone(f.expertProbs),familyProbs:clone(f.familyProbs),familyWeights:clone(f.familyWeights),contextualAudit:clone(f.contextualAudit.experts),familyAgreement:clone(f.familyAgreementAudit),qualification:clone(f.qualification),regime:f.profile.family,adaptiveMode:f.recovery.mode,temperature:f.temperature,errorAudit:clone(errorAudit),structureSummary:{matches:f.structure.rawMatches,effectiveN:f.structure.effectiveN,maxSimilarity:f.structure.maxSimilarity},transitionSummary:{matches:f.transition.rawMatches,effectiveN:f.transition.effectiveN,maxSimilarity:f.transition.maxSimilarity},universalSummary:{uniqueMatches:f.universal.uniqueEvents,overlapMatches:f.universal.overlapEvents,effectiveN:f.universal.effectiveN,exactMatches:f.universal.exactEvents,roadMatches:f.universal.roadEvents},errorMemorySummary:{matches:f.errorMemory.rawMatches,effectiveN:f.errorMemory.effectiveN,independentEffectiveN:f.errorMemory.independentEffectiveN,maxSimilarity:f.errorMemory.maxSimilarity,missRate:f.errorMemory.missRate,missClusters:f.errorMemory.missClusters},coverageSummary:{matches:f.coverage.rawMatches,independentEffectiveN:f.coverage.independentEffectiveN,maxSimilarity:f.coverage.maxSimilarity,novelty:f.coverageAudit.novelty,state:f.coverageAudit.state},historyReplaySummary:{matches:f.historyReplay.rawMatches,exactMatches:f.historyReplay.exactMatches,nearMatches:f.historyReplay.nearMatches,independentEffectiveN:f.historyReplay.independentEffectiveN,maxSimilarity:f.historyReplay.maxSimilarity,probs:f.historyReplay.probs.slice(),neighbors:f.historyReplay.neighbors.slice(0,5).map(n=>({room:n.room,round:n.round,actual:n.actual,matchType:n.matchType,k:n.k,similarity:n.score,weight:n.weight}))},roadSummary:clone(f.road.derived),correction:clone(f.antiRepeat),diagnosis:clone(diagnosis),time:record.time});
+  if(f.evaluated)room.predictions.push(record);if(room.history.length>=4)settleExperts(f,actual);trainLogistic(state.model,f.x,actual);room.history.push(actual);save();render();
+}
+function undo(){if(!undoStack.length)return;state=normaliseState(JSON.parse(undoStack.pop()));save();render();showToast('ย้อนกลับข้อมูลและการเรียนรู้แล้ว')}
+function resetAll(){if(!confirm('ต้องการลบทุกห้อง ประวัติ และความทรงจำ AI ทั้งหมดหรือไม่?'))return;snapshot();state=freshState();save();render();showToast('รีเซ็ตข้อมูลทั้งหมดแล้ว')}
+function newRoom(){snapshot();const n=state.rooms.length+1,id=makeId();state.rooms.push({id,name:`ห้อง ${n}`,history:[],predictions:[],events:[],createdAt:Date.now()});state.activeRoomId=id;save();render();showToast(`เริ่มห้อง ${n} แล้ว · สมอง AI ยังจำบทเรียนจากห้องก่อนหน้า`)}
+function switchRoom(id){if(!state.rooms.some(r=>r.id===id))return;state.activeRoomId=id;save();render()}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`baccarat-room-ai-v8-1-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast('ส่งออกข้อมูลสำรองแล้ว')}
+function importData(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const imported=normaliseState(JSON.parse(reader.result));if(!confirm(`นำเข้าข้อมูล ${imported.rooms.length} ห้อง และแทนที่ข้อมูลปัจจุบันหรือไม่?`))return;snapshot();state=imported;undoStack=[];save();render();showToast('นำเข้าข้อมูลสำเร็จ · ใช้โครงสร้าง P/B แบบห้องแล้ว');}catch(e){alert('นำเข้าข้อมูลไม่สำเร็จ: '+e.message)}finally{event.target.value=''}};reader.onerror=()=>{alert('อ่านไฟล์ไม่สำเร็จ');event.target.value=''};reader.readAsText(file)}
+function pct(v){return `${(v*100).toFixed(1)}%`}function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value}
+function renderRoomSelector(room){const sel=document.getElementById('roomSelect');if(!sel)return;sel.innerHTML='';state.rooms.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=`${r.name} · ${r.history.length} ผล`;o.selected=r.id===room.id;sel.appendChild(o);});}
+function renderHistory(room){const host=document.getElementById('history');host.innerHTML='';if(!room.history.length){host.innerHTML='<div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div>';return;}const wrap=document.createElement('div');wrap.className='columns';for(let start=0;start<room.history.length;start+=6){const col=document.createElement('div');col.className='column';room.history.slice(start,start+6).forEach(v=>{const cell=document.createElement('div');cell.className='cell '+v;cell.textContent=v;col.appendChild(cell)});for(let i=room.history.slice(start,start+6).length;i<6;i++){const cell=document.createElement('div');cell.className='cell';cell.style.opacity='.12';cell.textContent='·';col.appendChild(cell)}wrap.appendChild(col)}host.appendChild(wrap)}
+function renderDetails(f){const host=document.getElementById('details');host.innerHTML='';if(!f.rows.length){host.textContent='ยังไม่พบรูปแบบย้อนหลังที่ตรงกัน';return;}const table=document.createElement('table');table.innerHTML='<thead><tr><th>รูปแบบย้อนหลัง</th><th>ตัวอย่างถ่วงน้ำหนัก</th><th>ผลถัดไป P/B</th><th>ความเชื่อถือ</th></tr></thead>';const body=document.createElement('tbody');f.rows.slice(0,6).forEach(r=>{const tr=document.createElement('tr'),cells=[`${r.k} ตา · ${r.pattern}`,r.support.toFixed(2),`${pct(r.probs[0])} / ${pct(r.probs[1])}`,pct(r.reliability)];cells.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);host.appendChild(table)}
+function renderExperts(f){const host=document.getElementById('expertWeights');host.innerHTML='';for(const e of EXPERTS){const row=document.createElement('div');row.className='weight-row';const label=document.createElement('span');label.textContent=e.id;const line=document.createElement('div');line.className='weight-line';const bar=document.createElement('span');bar.style.width=`${(f.weights[e.id]||0)*100}%`;line.appendChild(bar);const val=document.createElement('b');val.textContent=pct(f.weights[e.id]||0);row.append(label,line,val);host.appendChild(row)}}
+function renderRecent(room){const host=document.getElementById('recent');host.innerHTML='';const rows=room.predictions.slice(-12).reverse();if(!rows.length){host.innerHTML='<div class="empty">ยังไม่มีรอบที่ผ่านเกณฑ์ประเมิน</div>';return;}const table=document.createElement('table');table.innerHTML='<thead><tr><th>ตาที่</th><th>AI เลือก</th><th>แก้ทาง</th><th>ผลจริง</th><th>สถานะ</th><th>ความน่าจะเป็น P/B</th><th>บทเรียนจากความผิดพลาด</th></tr></thead>';const body=document.createElement('tbody');rows.forEach(r=>{const tr=document.createElement('tr'),cor=r.correction?.action==='reverse'?`${r.correction.from}→${r.correction.to}`:'—',cells=[r.round,(r.pick?`${r.pick} · V${r.engineVersion||'legacy'}`:`NO PREDICTION · V${r.engineVersion||'legacy'}`),cor,r.actual,r.abstained?'งดทำนาย':(r.correct?'ถูก':'ผิด'),(r.probabilities||[.5,.5]).map(p=>Math.round(p*100)+'%').join(' / '),(r.errorAudit?.errorType&&r.errorAudit.errorType!=='no-error'?r.errorAudit.errorType:(r.diagnosis||[]).slice(0,1).join('')||'—')];cells.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4)td.className=r.abstained?'muted':(r.correct?'good':'bad');tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);host.appendChild(table)}
+function renderIntelligence(f){setText('memoryCount',f.context.rawMatches);setText('crossRoomCount',f.context.crossRoom);setText('trapMetric',f.context.trapDetected?'ตรวจพบ':'ยังไม่พบ');const host=document.getElementById('intelligence');host.innerHTML='';const line=(title,body)=>{const d=document.createElement('div');d.style.cssText='padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#0f1a2b';const b=document.createElement('b');b.textContent=title;const x=document.createElement('div');x.className='muted';x.textContent=body;d.append(b,x);host.appendChild(d)};
+  line('Situation Recognition',`${f.profile.label} · รูปทรง ${f.profile.shape} · Streak ${f.profile.run} · Switch ${(f.profile.switchRate*100).toFixed(0)}%`);
+  line('Cross-Room Memory',`พบเหตุการณ์ใกล้เคียง ${f.context.rawMatches} รายการ · จากห้องอื่น ${f.context.crossRoom} รายการ · Effective N ${f.context.effectiveN.toFixed(2)}`);
+  line('Open-World State Coverage · ตรวจสถานการณ์นอกชุดเรียนรู้',`${f.coverageAudit.state} · Novelty ${(f.coverageAudit.novelty*100).toFixed(0)}% · multi-scale matches ${f.coverage.rawMatches} · independent N ${f.coverage.independentEffectiveN.toFixed(2)} · ห้องที่พบ ${f.coverage.distinctRooms} · ปรับเกณฑ์เพิ่ม ${(f.coverageAudit.penalty*100).toFixed(1)} จุด`);
+  line('Error Replay · Similar-Context Learning',`เทียบคำทำนายเก่าที่มีผลจริง ${f.errorMemory.rawMatches} เหตุการณ์ · ความคล้ายสูงสุด ${(f.errorMemory.maxSimilarity*100).toFixed(0)}% · Effective N อิสระโดยประมาณ ${f.errorMemory.independentEffectiveN.toFixed(2)} · อัตราพลาดในบริบทคล้าย ${(f.errorMemory.missRate*100).toFixed(0)}% · คลัสเตอร์ที่พลาด ${f.errorMemory.missClusters} · ไม่กลับฝั่งอัตโนมัติ`);
+  line('Contextual Meta-Learning · Specialist Reliability',`เทียบผู้เชี่ยวชาญจาก ${f.contextualAudit.rawMatches} เหตุการณ์ · ${f.contextualAudit.rooms} ห้อง · ${f.contextualAudit.clusters} คลัสเตอร์ · independent N ${f.contextualAudit.independentEffectiveN.toFixed(2)} · trust: ${EXPERTS.map(e=>`${e.id} ×${(f.contextualAudit.experts[e.id]?.trust||1).toFixed(2)}`).join(' / ')}`);
+  line('Multi-Scale Pattern Grammar',`พบรูปแบบโครงสร้าง ${f.structure.rawMatches} เหตุการณ์ · จากห้องอื่น ${f.structure.crossRoom} · similarity สูงสุด ${(f.structure.maxSimilarity*100).toFixed(0)}% · Effective N ${f.structure.effectiveN.toFixed(2)} · รองรับลำดับซ้ำ/กลับด้าน/ช่วงวิ่ง`);
+  line('Universal Event Ledger · No Double Count',`เหตุการณ์ไม่ซ้ำ ${f.universal.uniqueEvents} · มุมมองซ้อน ${f.universal.overlapEvents} (รวมคะแนนหนึ่งครั้ง) · exact ${f.universal.exactEvents} · roadmap ${f.universal.roadEvents} · run grammar ${f.universal.grammarEvents} · คลัสเตอร์ ${f.universal.contextClusters} · block-adjusted Effective N ${f.universal.independentEffectiveN.toFixed(2)}`);
+  line('Aggregation Families · Not Independent by Default',`ลำดับ Markov ${(f.familyWeights.sequence*100).toFixed(1)}% · Logistic ${(f.familyWeights.linear*100).toFixed(1)}% · Historical Event Family ${(f.familyWeights.memory*100).toFixed(1)}% · ภายในกลุ่มประวัติ: ${EXPERT_FAMILIES.memory.map(id=>`${id} ${(f.memorySubWeights[id]*100).toFixed(0)}%`).join(' / ')}`);
+  line('Cross-Model Agreement Gate',`เห็นพ้อง ${(f.familyAgreementAudit.agreement*100).toFixed(0)}% · สนับสนุน ${f.familyAgreementAudit.votes}/3 กลุ่ม · ${f.qualification.qualified?'ผ่านเกณฑ์คัดกรองคำทำนาย':'พบรูปแบบได้ แต่ยังไม่ผ่านเกณฑ์เลือกฝั่ง'}`);
+  line('Regime Transition Expert',`พบเหตุการณ์เทียบเคียง ${f.transition.rawMatches} · ข้ามห้อง ${f.transition.crossRoom} · similarity ${(f.transition.maxSimilarity*100).toFixed(0)}% · Effective N ${f.transition.effectiveN.toFixed(2)}`);
+  line('Adaptive Error Recovery',`${f.recovery.label} · ผิดติดกัน ${f.recovery.lossStreak} ครั้ง · ผิด ${f.recovery.wrong}/${f.recovery.count} รอบที่ใช้ตรวจ · เกณฑ์เพิ่ม ${(f.recovery.leadPenalty*100).toFixed(1)} จุด`);
+  line('Probability Calibration',`Temperature ${f.temperature.toFixed(2)}× · ปรับแบบออนไลน์จากผลที่เกิดก่อนหน้า · ช่วงปลอดภัย 0.65–2.50×`);
+  line('Model Redundancy Audit',f.redundancyAudit.n>=12?`เปรียบเทียบ forecast V8.1 ${f.redundancyAudit.n} รอบ · ความสัมพันธ์เฉลี่ยแบบค่าสัมบูรณ์ในกลุ่ม memory: ${EXPERT_FAMILIES.memory.map(id=>`${id} ${(100*(f.redundancyAudit.redundancy[id]||0)).toFixed(0)}%`).join(' / ')} · ลดน้ำหนักโมเดลที่ให้สัญญาณซ้ำเล็กน้อย`:'ข้อมูล forecast ร่วมกันยังไม่ถึง 12 รอบ จึงยังไม่ปรับน้ำหนักจากความสัมพันธ์ระหว่างโมเดล');
+  const regimeN=Number(state.model.regimeUpdates?.[f.profile.family])||0;line('Regime-Adaptive Learning',`สภาวะ ${f.profile.family} · เคยประเมินสภาวะนี้ ${regimeN} รอบ · shrinkage ${((.65*regimeN/(regimeN+14))*100).toFixed(0)}% · น้ำหนัก ${EXPERTS.map(e=>`${e.id} ${(f.globalWeights[e.id]*100).toFixed(0)}%`).join(' / ')}`);
+  line('Historical Match Quality',`ความคล้ายสูงสุด ${(f.context.maxSimilarity*100).toFixed(0)}% · เฉลี่ย ${(f.context.meanSimilarity*100).toFixed(0)}% · ระดับ ${f.context.bestSimilarityBand}`);
+  line('Memory Calibration',f.context.calibration.count?`${f.context.calibration.count} เหตุการณ์ · Log Loss ${f.context.calibration.logLoss.toFixed(3)} · Skill ${(f.context.calibration.skill*100).toFixed(1)}% · trust ×${f.context.calibration.factor.toFixed(2)}`:'กำลังสะสมผล walk-forward เพื่อประเมินความน่าเชื่อถือของความจำ');
+  line('Trap Detection',f.context.trapDetected?f.context.trapReasons.join(' · '):'ยังไม่มีหลักฐานความผิดพลาดซ้ำที่ผ่านเกณฑ์');
+  const a=f.antiRepeat,q=a.stats;line('Anti-Repeat Brain',a.action==='abstain'?a.reason:q?`บริบทของ ${a.candidate}: ผิด ${q.wrongCount} ครั้ง · คลัสเตอร์ผิด ${q.independentWrongClusters||0} · effective error ${q.wrongEffectiveN.toFixed(2)} · ความคล้ายผิดสูงสุด ${(q.maxWrongSimilarity*100).toFixed(0)}%${a.warning?' · '+a.warning:''}`:(a.warning||'ไม่กลับฝั่งอัตโนมัติ; ความผิดพลาดครั้งเดียวเป็นเพียงสัญญาณให้ติดตาม'));
+  line('Turning Point',f.turning.reasons.length?`${f.turning.label} · ${(f.turning.severity*100).toFixed(0)}% · ${f.turning.reasons.join(' · ')}`:f.turning.label);
+  line('Self-Correction · Similar-Event Log Loss',EXPERTS.map(e=>{const q=f.context.localScores[e.id];return `${e.id}: ${q.logLoss===null?'ข้อมูลไม่พอ':`LL ${q.logLoss.toFixed(3)} · wN ${q.effectiveWeight.toFixed(2)}`}`}).join(' | '));
+  if(f.context.neighbors.length){const t=document.createElement('table');t.innerHTML='<thead><tr><th>ห้อง / ตา</th><th>ผลจริง</th><th>คำทำนายเดิม</th><th>ความคล้าย</th><th>บทเรียน</th></tr></thead>';const body=document.createElement('tbody');f.context.neighbors.slice(0,6).forEach(n=>{const tr=document.createElement('tr'),status=n.pick==='—'?'ไม่มีคำทำนาย':(n.correct?'ถูก':'ผิด'),vals=[`${n.room} / ${n.round}`,n.actual,n.pick,`${(n.similarity*100).toFixed(0)}%`,n.diagnosis?.join(' / ')||status];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});t.appendChild(body);host.appendChild(t)}else{const e=document.createElement('div');e.className='empty';e.textContent='ยังไม่มีบริบทเก่าที่ใกล้เคียงเพียงพอ';host.appendChild(e)}
+}
+function renderRoadAnalysis(f){
+  setText('uniqueEventCount',f.universal.uniqueEvents);setText('overlapEventCount',f.universal.overlapEvents);setText('contextClusterCount',f.universal.contextClusters);setText('effectiveEventN',f.universal.independentEffectiveN.toFixed(2));
+  const host=document.getElementById('roadAnalysis');host.innerHTML='';
+  const line=(title,body)=>{const d=document.createElement('div');d.style.cssText='padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#0f1a2b';const b=document.createElement('b');b.textContent=title;const x=document.createElement('div');x.className='muted';x.textContent=body;d.append(b,x);host.appendChild(d)};
+  const cols=f.road.columns.slice(-10).map(c=>`${c.side}${c.length}`).join(' · ')||'ยังไม่มี';line('Bead Plate / Big Road',`ผลล่าสุด ${f.road.bead.join(' ')} · Big Road run columns: ${cols} · รูปแบบปัจจุบัน: ${f.patterns.label}`);
+  line('Column Height / Dragon Pattern',`ความสูงคอลัมน์ล่าสุด ${f.road.columnStats.last.join(' / ')||'—'} · ค่าเฉลี่ย ${f.road.columnStats.meanHeight.toFixed(2)} · สูงสุด ${f.road.columnStats.maxHeight} · ${f.road.columnStats.dragonTail?'พบ Streak ยาวเกิน 6 (Dragon Tail)':'ยังไม่พบ Dragon Tail'}`);
+  line('Road Agreement / Divergence',`สัญญาณที่เกิดจากผลตาเดียวกัน (ตา ${f.road.agreement.hand}): แดง ${f.road.agreement.red} / น้ำเงิน ${f.road.agreement.blue} จาก ${f.road.agreement.count} ถนน · ${f.road.agreement.aligned?'เห็นทิศทางสีสอดคล้องกัน':f.road.agreement.divergent?'สัญญาณถนนไม่ตรงกัน (Divergence)':'มีถนนที่ให้สัญญาณพร้อมกันไม่พอ'} · ใช้วัดรูปแบบ ไม่ใช่ทิศทาง Banker/Player`);
+  for(const [key,label] of [['bigEye','Big Eye Boy'],['small','Small Road'],['cockroach','Cockroach Road']]){const r=f.road.derived[key],outP=f.roadOutlook.P[key],outB=f.roadOutlook.B[key];line(label,`ตัวบ่งชี้ย้อนหลัง R ${r.red} / สีฟ้า ${r.blue} · ล่าสุด ${r.last||'—'} (R=แดง, B=น้ำเงิน; ไม่ใช่ Banker/Player) · เมื่อผลถัดไปเป็น P → ${outP||'ยังคำนวณไม่ได้'} | B → ${outB||'ยังคำนวณไม่ได้'}`);}
+  line('Ask Road · Simulated Next Marker',`จำลองผล P กับ B แยกกันเพื่อดูว่าสัญลักษณ์ของถนนอนุพันธ์จะเปลี่ยนอย่างไรเท่านั้น ไม่ใช่การทำนายผลไพ่: P [${f.roadOutlook.P.bigEye||'—'} / ${f.roadOutlook.P.small||'—'} / ${f.roadOutlook.P.cockroach||'—'}] · B [${f.roadOutlook.B.bigEye||'—'} / ${f.roadOutlook.B.small||'—'} / ${f.roadOutlook.B.cockroach||'—'}]`);
+  line('Monte Carlo · Randomness Baseline',f.randomness.trials?`จำลอง ${f.randomness.trials} ชุด × ${f.randomness.n} ผล · โอกาสพบ Max Streak ≥ ปัจจุบัน ${(f.randomness.runP*100).toFixed(1)}% · ความสุดโต่งของ Switch Rate ${(f.randomness.switchP*100).toFixed(1)}% · ใช้ตรวจว่ารูปแบบอาจเกิดจากความสุ่ม ไม่ใช้เลือก P/B`:f.randomness.label);
+  line('Universal Event Ledger',`เหตุการณ์ไม่ซ้ำ ${f.universal.uniqueEvents} · มุมมองซ้อน ${f.universal.overlapEvents} · N-gram ${f.universal.exactEvents} · road ${f.universal.roadEvents} · structure ${f.universal.structureEvents} · run grammar ${f.universal.grammarEvents} · คลัสเตอร์ ${f.universal.contextClusters} · block-adjusted Effective N ${f.universal.independentEffectiveN.toFixed(2)} · P ${f.universal.outcomes.P} / B ${f.universal.outcomes.B}`);
+  line('Historical Event Replay · ค้นเหตุการณ์ก่อนผลจริงจากอดีต',`พบตัวอย่างตรง ${f.historyReplay.exactMatches} · ใกล้เคียง ${f.historyReplay.nearMatches} · รวม ${f.historyReplay.rawMatches} เหตุการณ์ · ${f.historyReplay.distinctRooms} ห้อง · ${f.historyReplay.clusters} คลัสเตอร์ · independent N ${f.historyReplay.independentEffectiveN.toFixed(2)} · similarity สูงสุด ${(f.historyReplay.maxSimilarity*100).toFixed(1)}% · ผลถัดไปในอดีต P ${f.historyReplay.outcomes.P.toFixed(2)} / B ${f.historyReplay.outcomes.B.toFixed(2)} · เทียบเฉพาะลำดับตรงที่คงความหมาย P/B ไม่กลับฝั่งจากรูปแบบกลับด้านอัตโนมัติ`);
+  line('ตัวอย่างเหตุการณ์ย้อนหลังที่ใกล้ที่สุด',f.historyReplay.neighbors.length?f.historyReplay.neighbors.slice(0,5).map(n=>`${n.room} / ตา ${n.round}: ${n.matchType==='exact'?'ตรง':'ใกล้เคียง'} ${n.k} ผล · ผลถัดไป ${n.actual} · ${pct(n.score)}`).join(' | '):'ยังไม่พบเหตุการณ์ในอดีตที่มีลำดับตรงหรือใกล้เคียงพอ');
+  const tableHost=document.getElementById('patternAudit');tableHost.innerHTML='';const rows=f.patternAudit.counts;
+  if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='ยังไม่พบรูปแบบ N-gram เดียวกันในประวัติที่บันทึกไว้';tableHost.appendChild(empty);}
+  else {const table=document.createElement('table');table.innerHTML='<thead><tr><th>รูปแบบย้อนหลัง</th><th>เหตุการณ์ / anchor 40 ตา</th><th>ผลถัดไป P/B</th><th>Posterior P/B</th><th>FDR q</th><th>ผ่านเกณฑ์ค้นพบ</th></tr></thead>';const body=document.createElement('tbody');rows.forEach(r=>{const tr=document.createElement('tr'),cells=[`${r.k} ตา · ${r.pattern}`,`${r.matches} / ${r.clusters}`,`P ${r.p} / B ${r.b}`,`${pct(r.posteriorP)} / ${pct(r.posteriorB)}`,Number.isFinite(r.qValue)?r.qValue.toFixed(3):'—',r.discoverable?'ผ่าน':'สำรวจเท่านั้น'];cells.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);tableHost.appendChild(table);}
+  const familyRows=Object.entries(f.patternAudit.familyStats).filter(([,v])=>v.matches).sort((a,b)=>b[1].matches-a[1].matches);if(familyRows.length){const d=document.createElement('div');d.className='audit-note';d.textContent='Pattern grammar: '+familyRows.map(([k,v])=>`${k}: ${v.matches} เหตุการณ์/${v.clusters} anchor · q=${v.qValue.toFixed(3)}${v.discoverable?' [ผ่าน FDR]':''}`).join(' · ');tableHost.appendChild(d);}const note=document.createElement('div');note.className='audit-note';note.textContent=`ทดสอบทั้งหมด ${f.patternAudit.testCount} สมมติฐาน (รวมรูปแบบที่ไม่พบ) · ผ่าน FDR ${f.patternAudit.discoveries} รายการ · เกณฑ์: อย่างน้อย 8 เหตุการณ์, 8 จุดตัวอย่างแบบเว้นช่วง 40 ตา และ BY q ≤ 0.10; p-value ใช้ผลจากจุดตัวอย่างเว้นช่วง ไม่ใช้หน้าต่างซ้อน · p-value อ้างอิง null 50:50 และยังขึ้นกับข้อสมมติของลำดับผล · เป็นการค้นพบเชิงสำรวจ ไม่ใช่หลักฐานว่าผลถัดไปจะเกิดตามนั้น` ;tableHost.appendChild(note);
+}
+function renderErrorLearning(f,room){
+  const predictions=(room.predictions||[]).slice(-8),wrong=predictions.filter(r=>!r.correct).length;
+  setText('adaptiveModeMetric',f.recovery.mode.toUpperCase());setText('recentErrorMetric',`${wrong} / ${predictions.length} · ติดกัน ${f.safety.missStreak}/3`);setText('temperatureMetric',`${f.temperature.toFixed(2)}×`);
+  setText('adaptiveStatus',`ปรับตัว: ${f.recovery.label} · ผิดติดกัน ${f.safety.missStreak}/3 · Error Replay ${f.errorMemory.rawMatches} เหตุการณ์`);
+  const host=document.getElementById('errorLearning');host.innerHTML='';
+  const line=(title,body)=>{const d=document.createElement('div');d.style.cssText='padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#0f1a2b';const b=document.createElement('b');b.textContent=title;const x=document.createElement('div');x.className='muted';x.textContent=body;d.append(b,x);host.appendChild(d)};
+  const events=eventsForRoom(room).filter(e=>e.engineVersion==='8.1'&&e.expertProbs).slice(-20),stats=EXPERTS.map(ex=>{let ll=0,brier=0,n=0;for(const ev of events){const p=normaliseBinaryProb(ev.expertProbs?.[ex.id]);if(!p)continue;const y=CLASSES.indexOf(ev.actual);ll-=Math.log(Math.max(.0001,p[y]));brier+=(p[0]-(y===0?1:0))**2+(p[1]-(y===1?1:0))**2;n++;}return {id:ex.id,n,ll:n?ll/n:null,brier:n?brier/n:null};});
+  line('วงจรแก้ไขข้อผิดพลาด',`เก็บผล ${events.length} รอบล่าสุดในห้องนี้ · ผิด ${wrong} จาก ${predictions.length} คำทำนายล่าสุด · โหมด ${f.recovery.label} · Error Replay พบคลัสเตอร์พลาด ${f.errorMemory.missClusters} · ${f.recovery.source==='regime'?'เทียบเฉพาะสภาวะเดียวกัน':'ใช้ข้อมูลทั้งห้องเพราะสภาวะปัจจุบันมีตัวอย่างน้อย'}`);
+  line('Scorecard รายโมเดล (ห้องนี้)',stats.map(q=>`${q.id}: ${q.n?`Log Loss ${q.ll.toFixed(3)} · Brier ${q.brier.toFixed(3)}`:'ยังไม่มีข้อมูล'}`).join(' | '));
+  const wf=walkForwardAudit();const testSummary=v81SelfTestCache||(v81SelfTestCache=runV81SelfTests());line('V8.1 Regression Suite',`${testSummary.passed}/${testSummary.total} ผ่าน · ${testSummary.tests.filter(t=>!t.ok).map(t=>t.name+': '+t.detail).join(' | ')||'ผ่านชุดทดสอบที่ฝังในระบบ รวม prefix-invariance ของถนนอนุพันธ์'}`);line('Walk-forward · Calibration & Block Validation',wf.n?`ประเมิน ${wf.n} คำทำนาย · ECE ${(wf.ece*100).toFixed(2)} จุดเปอร์เซ็นต์ · Log Loss AI ${wf.logLossAI.toFixed(4)} เทียบฐาน ${wf.logLossBase.toFixed(4)} · ΔLL ${wf.deltaLogLoss>=0?'+':''}${wf.deltaLogLoss.toFixed(4)} (ค่าติดลบดีกว่า) · ${wf.blocks} คลัสเตอร์ 40 ตา${wf.deltaCI?` · ช่วง bootstrap 95% [${wf.deltaCI[0].toFixed(4)}, ${wf.deltaCI[1].toFixed(4)}]`: ' · ต้องมีอย่างน้อย 10 บล็อก 40 ตาเพื่อสร้างช่วง bootstrap'}`:'ยังไม่มีคำทำนายที่ผ่านเกณฑ์ walk-forward');
+  const latest=predictions.slice().reverse().find(r=>r.errorAudit?.wrong);line('ความผิดพลาดล่าสุด',latest?`${latest.errorAudit.errorType} · เลือก ${latest.errorAudit.chosen||'งดทำนาย'} แต่ผลจริง ${latest.errorAudit.actual} · ความมั่นใจ ${(latest.errorAudit.confidence*100).toFixed(1)}% · โมเดลที่เสียคะแนนมากสุด ${latest.errorAudit.worstExpert||'ไม่ระบุ'}`:'ยังไม่พบคำทำนายผิดใน 8 รอบล่าสุด');
+}
+
+function runV81SelfTests(){
+  const tests=[];const check=(name,ok,detail='')=>tests.push({name,ok:!!ok,detail});
+  try{
+    const seedSeqs=['PPPPBBBBPBPBPPBBBPBPPBPBB','PBPBPBPBPBPBPBPB','PPBBPPBBPPBBPPBB','BBBBBBPPPPPPBBBBPPBBPBPB'];
+    let seed=0x12345678,random='';for(let i=0;i<72;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;random+=(seed>>>31)?'B':'P';}seedSeqs.push(random);
+    let prefixSafe=true;for(const seq of seedSeqs){const full=buildRoadAnalysis(seq);for(let k=1;k<=seq.length;k++){const pre=buildRoadAnalysis(seq.slice(0,k));for(const key of ['bigEye','small','cockroach']){const rounds=full.derivedRounds[key].filter(r=>r<=k),marks=full.derivedRaw[key].filter((_,i)=>full.derivedRounds[key][i]<=k);if(JSON.stringify(rounds)!==JSON.stringify(pre.derivedRounds[key])||JSON.stringify(marks)!==JSON.stringify(pre.derivedRaw[key])){prefixSafe=false;break;}}if(!prefixSafe)break;}if(!prefixSafe)break;}
+    check('Derived-road prefix invariance (no future leakage)',prefixSafe);
+    check('Run grammar is side-invariant',Math.abs(runShapeSimilarity('PPPBBP','BBBPPB')-1)<1e-9);
+    check('Exact pattern similarity',Math.abs(runShapeSimilarity('PPBBPP','PPBBPP')-1)<1e-9);
+    check('Binomial null baseline',Math.abs(binomialTwoSidedP(5,10)-1)<1e-9&&binomialTwoSidedP(10,10)<.01);
+    const sample=[{pValue:.01},{pValue:.04},{pValue:.2}];applyBenjaminiYekutieli(sample);check('BY FDR q-values are valid and conservative',sample.every(x=>x.qValue>=x.pValue-1e-12)&&sample.every(x=>x.qValue<=1));
+    const priorState=state;let auditPass=false;try{let s='',v=0x2468ace;for(let i=0;i<121;i++){v=(Math.imul(v,1664525)+1013904223)>>>0;s+=(v>>>31)?'B':'P';}const probe={id:'fdr-self-test',name:'FDR test',history:s.split(''),events:[],predictions:[]};state={rooms:[probe],activeRoomId:probe.id};const pa=patternFrequencyAudit(probe,featuresFor(probe.history));auditPass=pa.testCount>=60&&pa.counts.every(q=>q.pValueN===q.clusters&&q.clusters<=3);}finally{state=priorState;}check('FDR family includes zero-hit tests and spaced anchors',auditPass);
+    const savedForVersionTest=state;let versionIsolation=false;try{state={rooms:[{id:'legacy-score-test',predictions:[{engineVersion:'7.7',round:1,actual:'P',probabilities:[.99,.01],baseProb:[.5,.5],expertProbs:{markov:[.99,.01]}}]}]};versionIsolation=walkForwardAudit().n===0&&expertRedundancyAudit().n===0;}finally{state=savedForVersionTest;}check('V7.7 forecasts stay out of V8.1 validation',versionIsolation);
+    const stateBeforeMigration=state;let migrationIsolation=false;try{const src={version:10,activeRoomId:'legacy-room',rooms:[{id:'legacy-room',name:'Old room',history:['P','B','P','B','P'],predictions:[{round:3,actual:'P',pick:'B',probabilities:[.4,.6]}],events:[]}],model:{}};const migrated=normaliseState(src);state=migrated;migrationIsolation=migrated.rooms[0].predictions[0]?.engineVersion==='7.5'&&migrated.rooms[0].events.every(e=>e.engineVersion==='7.5')&&walkForwardAudit().n===0;}finally{state=stateBeforeMigration;}check('V7.5 migration preserves legacy provenance',migrationIsolation);
+    const stateBeforeV76=state;let migrationV76=false;try{const src={version:11,activeRoomId:'v76-room',rooms:[{id:'v76-room',name:'V7.6 room',history:['P','B','P','B'],predictions:[{round:4,actual:'P',pick:'B',engineVersion:'7.6',probabilities:[.4,.6]}],events:[]}],model:{}};const migrated=normaliseState(src);state=migrated;migrationV76=migrated.version===16&&migrated.rooms[0].predictions[0]?.engineVersion==='7.6'&&walkForwardAudit().n===0;}finally{state=stateBeforeV76;}check('V7.6 migration preserves provenance and resets V8.1 scoring',migrationV76);
+    const anti=antiRepeatCorrection({exactErrors:{P:{count:1},B:{count:0}},exactErrorClusterCounts:{P:1,B:0},pickErrorSummary:{P:{},B:{}}},'P');check('Single historical miss never forces reversal',anti.action!=='reverse'&&anti.action!=='abstain');
+    const guardRoom={id:'guard-test',history:['P','B','P'],predictions:[],createdAt:0,events:[{round:1,actual:'P',pick:'B',engineVersion:'7.7',time:1},{round:2,actual:'B',pick:'P',engineVersion:'7.7',time:2},{round:3,actual:'P',pick:'B',engineVersion:'7.7',time:3}]};
+    const guard3=predictionSafetyGuard(guardRoom,true,.9,2,.9);check('Three consecutive misses trigger one-round cooldown',guard3.hardPause&&guard3.blocked);
+    const beforeCrossGuard=state;try{state={rooms:[{id:'room-old',createdAt:0,history:['P'],predictions:[],events:[{round:1,actual:'P',pick:'B',engineVersion:'7.7',time:10}]},{id:'room-new',createdAt:0,history:['B'],predictions:[],events:[{round:1,actual:'B',pick:'P',engineVersion:'7.7',time:20}]}]};const crossGuard=predictionSafetyGuard(state.rooms[1],true,.56,.6,.7);check('Miss streak is shared across rooms',crossGuard.missStreak===2&&crossGuard.blocked);}finally{state=beforeCrossGuard;}
+    guardRoom.history.push('B');guardRoom.events.push({round:4,actual:'B',pick:null,engineVersion:'7.7',time:4});const guardReset=predictionSafetyGuard(guardRoom,true,.7,1,.8);check('Abstention cooldown breaks miss streak',guardReset.missStreak===0&&!guardReset.hardPause);
+    const guard2room={id:'guard2',history:['P','B'],predictions:[],createdAt:0,events:[{round:1,actual:'P',pick:'B',engineVersion:'7.7',time:1},{round:2,actual:'B',pick:'P',engineVersion:'7.7',time:2}]};
+    const guard2weak=predictionSafetyGuard(guard2room,true,.56,.6,.7),guard2strong=predictionSafetyGuard(guard2room,true,.66,1,.75);check('Two misses require a strong detected event',guard2weak.blocked&&!guard2strong.blocked&&guard2strong.strongAfterTwo);
+    const signals=detectEventSignals({rawMatches:2,maxSimilarity:.76},{rawMatches:1,maxSimilarity:.68},{rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{uniqueEvents:1,maxSimilarity:.7},{discoveries:0},{rawMatches:1,maxSimilarity:.7,independentEffectiveN:1});check('Recognized historical events trigger immediate forecast',signals.length===4&&signals.includes('Markov suffix ≥4')&&signals.includes('Situation Memory')&&signals.includes('Universal Event')&&signals.includes('Error Replay'));
+    const weakSignal=detectEventSignals({rawMatches:3,maxSimilarity:.71},{rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{uniqueEvents:0,maxSimilarity:0},{discoveries:0},{rawMatches:1,maxSimilarity:.64,independentEffectiveN:.5});check('Single-symbol/weak suffix does not trigger event forecast',weakSignal.length===0);
+    const coverageSignal=detectEventSignals({rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{rawMatches:0,maxSimilarity:0},{uniqueEvents:0,maxSimilarity:0},{discoveries:0},{rawMatches:0,maxSimilarity:0,independentEffectiveN:0},{rawMatches:3,maxSimilarity:.75,independentEffectiveN:1.1});check('Open-World Coverage can independently flag a recurrent multi-scale event',coverageSignal.includes('Open-World Coverage'));
+    const stateBeforeV77=state;let migrationV77=false;try{const src={version:12,activeRoomId:'v77-room',rooms:[{id:'v77-room',name:'V7.7 room',history:['P','B','P','B'],predictions:[{round:4,actual:'P',pick:'B',engineVersion:'7.7',probabilities:[.4,.6]}],events:[]}],model:{}};const migrated=normaliseState(src);state=migrated;migrationV77=migrated.version===16&&migrated.rooms[0].predictions[0]?.engineVersion==='7.7'&&walkForwardAudit().n===0;}finally{state=stateBeforeV77;}check('V7.7 migration retains history and isolates V8.1 metrics',migrationV77);
+    const migratedV78=normaliseState({version:13,activeRoomId:'m78',rooms:[{id:'m78',name:'V7.8 room',history:['P','B','P','B'],predictions:[{round:4,engineVersion:'7.8',actual:'P',pick:'B',probabilities:[.4,.6]}],events:[]}],model:{}});const beforeM78=state;let v78Isolation=false;try{state=migratedV78;v78Isolation=state.version===16&&state.rooms[0].predictions[0].engineVersion==='7.8'&&walkForwardAudit().n===0;}finally{state=beforeM78;}check('V7.8 migration retains history and keeps V8.1 metrics isolated',v78Isolation);
+    const active={id:'replay-active',name:'Active',history:'PBPBPBPB'.split(''),predictions:[],events:[],createdAt:0},cf=featuresFor(active.history),seq=active.history.join('');
+    const replayRooms=[active];for(let i=0;i<3;i++){const id='replay-miss-'+i;replayRooms.push({id,name:id,history:['P'],predictions:[],createdAt:i,events:[{round:1,engineVersion:'7.7',context:cf,sequenceContext:seq,pick:'B',actual:'P',correct:false,time:i+1,regime:situationDescriptor(active.history).family}]});}
+    const beforeReplay=state;let replayPass=false;try{state={rooms:replayRooms,activeRoomId:active.id};const replay=errorMemoryExpert(active,baseProb(),cf,situationDescriptor(active.history));replayPass=replay.rawMatches===3&&replay.pickErrorSummary.B.wrongCount===3&&replay.pickErrorSummary.B.independentWrongClusters===3&&replay.probs[0]>.5;}finally{state=beforeReplay;}check('Error Replay learns from prior similar-context misses',replayPass);
+    const antiReplay=antiRepeatCorrection({exactErrors:{P:{count:0},B:{count:0}},exactErrorClusterCounts:{P:0,B:0},pickErrorSummary:{P:{},B:{}}},'B',{pickErrorSummary:{B:{repeatedRisk:true,wrongCount:3,independentWrongClusters:2,wrongRate:.75}}});check('Repeated similar-context misses trigger abstention, not reversal',antiReplay.action==='abstain'&&antiReplay.candidate==='B');
+    const decayModel={expertLogWeights:{markov:2},familyLogWeights:{memory:2},regimeLogWeights:{streak:{markov:2}},regimeFamilyLogWeights:{streak:{memory:2}}};decayAdaptiveWeights(decayModel,'streak');check('Adaptive weights decay toward neutral between updates',decayModel.expertLogWeights.markov<2&&decayModel.expertLogWeights.markov>1.99&&decayModel.regimeLogWeights.streak.markov<decayModel.expertLogWeights.markov);
+    const dupRooms=[{id:'dup-room',name:'dup',history:['P','B','P'],predictions:[],createdAt:0,events:[1,2,3].map(i=>({round:i,engineVersion:'7.7',context:cf,sequenceContext:seq,pick:'B',actual:'P',correct:false,time:i,regime:'streak'}))}];
+    const beforeDup=state;let duplicateCap=false;try{state={rooms:dupRooms};const replay=errorMemoryExpert(active,baseProb(),cf,situationDescriptor(active.history));duplicateCap=replay.support<=1.700001&&replay.contextClusters===1&&replay.independentEffectiveN<=1.000001;}finally{state=beforeDup;}check('Error Replay caps influence from dependent same-room examples',duplicateCap);
+    const beforeForecast=state;let ensemblePass=false;try{const probeState=freshState(),probe=probeState.rooms[0];probe.history='PBPBBPPBPPBBPBPB'.split('');state=probeState;const forecast=buildForecast(probe);ensemblePass=EXPERTS.length===10&&forecast.probs.every(Number.isFinite)&&Math.abs(forecast.probs[0]+forecast.probs[1]-1)<1e-8&&EXPERTS.every(e=>normaliseBinaryProb(forecast.expertProbs[e.id]));}finally{state=beforeForecast;}check('V8.1 ten-expert ensemble returns normalized finite probabilities',ensemblePass);
+    const sourceV79=freshState();sourceV79.model.expertLogWeights.errorMemory=.42;sourceV79.rooms[0].history=['P','B','P'];sourceV79.rooms[0].predictions=[{round:1,engineVersion:'7.9',actual:'P',pick:'B',probabilities:[.4,.6]}];const restoredV79=normaliseState(JSON.parse(JSON.stringify(sourceV79)));check('V7.9 backup migrates to V8.1 and retains Error Replay weight',restoredV79.version===16&&restoredV79.rooms[0].predictions[0].engineVersion==='7.9'&&Math.abs(restoredV79.model.expertLogWeights.errorMemory-.42)<1e-9);
+    const weakGate=forecastQualification(true,.535,.78,.90,.40,1,.56),strongGate=forecastQualification(true,.64,.82,1.25,.67,2,.56),standardGate=forecastQualification(false,.61,.80,.82,.67,2,.56);
+    check('Detected event does not bypass weak probability or model disagreement',!weakGate.eventQualified&&strongGate.eventQualified&&standardGate.standardQualified);
+    const activeMeta={id:'meta-active',name:'active',history:'PBPBPBPB'.split(''),predictions:[],events:[],createdAt:0},metaFeatures=featuresFor(activeMeta.history),metaSequence=activeMeta.history.join('');
+    const metaRooms=[activeMeta];for(let i=0;i<3;i++){const rid='meta-room-'+i;metaRooms.push({id:rid,name:rid,history:['P','B','P','B','P'],predictions:[],createdAt:i,events:[{},{},{},{},{round:5,engineVersion:'7.8',time:Date.now()-10000-i,actual:'P',context:metaFeatures,sequenceContext:metaSequence,regime:situationDescriptor(activeMeta.history).family,expertProbs:{markov:[.92,.08],logistic:[.08,.92],context:[.65,.35],structure:[.65,.35],transition:[.65,.35],rule:[.65,.35],universal:[.65,.35],errorMemory:[.65,.35]}}]});}
+    const beforeMeta=state;let metaSkillPass=false;try{state={rooms:metaRooms,activeRoomId:activeMeta.id};const audit=contextualExpertAudit(activeMeta,metaFeatures,situationDescriptor(activeMeta.history));metaSkillPass=audit.rawMatches===3&&audit.experts.markov.trust>audit.experts.logistic.trust&&audit.experts.markov.independentEffectiveN>=2;}finally{state=beforeMeta;}
+    check('Contextual meta-learner rewards the historically better specialist',metaSkillPass);
+    const futureRooms=[activeMeta,{id:'future-room',name:'future',history:['P','B','P','B','P'],predictions:[],createdAt:0,events:[{},{},{},{},{round:5,engineVersion:'7.8',time:Date.now()+60000,actual:'P',context:metaFeatures,sequenceContext:metaSequence,expertProbs:{markov:[.99,.01]}}]}];
+    const beforeFuture=state;let futureExcluded=false;try{state={rooms:futureRooms};futureExcluded=contextualExpertAudit(activeMeta,metaFeatures,situationDescriptor(activeMeta.history)).rawMatches===0;}finally{state=beforeFuture;}
+    check('Contextual meta-learning excludes future-timestamp events',futureExcluded);
+    const futureReplay=errorMemoryExpert(activeMeta,baseProb(),metaFeatures,situationDescriptor(activeMeta.history));
+    check('Error Replay excludes future-timestamp outcomes',futureReplay.rawMatches===0);
+    const blockRoom={id:'meta-block',name:'same block',history:Array(12).fill('P'),predictions:[],createdAt:0,events:Array.from({length:12},(_,i)=>i>=4&&i<9?{round:i+1,engineVersion:'7.8',time:Date.now()-1000-i,actual:i%2?'B':'P',context:metaFeatures,sequenceContext:metaSequence,expertProbs:{markov:[.6,.4]}}:{})};
+    const beforeBlock=state;let blockBound=false;try{state={rooms:[activeMeta,blockRoom]};const audit=contextualExpertAudit(activeMeta,metaFeatures,situationDescriptor(activeMeta.history));blockBound=audit.clusters===1&&audit.independentEffectiveN<=1.000001;}finally{state=beforeBlock;}
+    check('Contextual meta-learning caps dependent events within one 40-hand block',blockBound);
+    const road=buildRoadAnalysis('PPBBPBPBBPP');check('Road output is bounded and valid',road.derived.bigEye.count===road.derivedRaw.bigEye.length&&road.columns.every(c=>c.length>=1));
+    check('Cluster IDs deterministic',contextClusterKey('roomA',1)===contextClusterKey('roomA',40)&&contextClusterKey('roomA',41)!==contextClusterKey('roomA',40));
+    const inv=multiScaleStateMatch('PPBBPPBB','BBPPBBPP',featuresFor('PPBBPPBB'.split('')),featuresFor('BBPPBBPP'.split('')));
+    check('Multi-scale state matcher detects side-inverted motif',inv.orientation===-1&&inv.score>.70);
+    const priorCov=state;let emptyCoverage=false;try{const probe={id:'coverage-empty',name:'empty',history:'PBPBPBPB'.split(''),events:[],predictions:[]};state={rooms:[]};const q=stateCoverageExpert(probe,baseProb(),featuresFor(probe.history),situationDescriptor(probe.history));emptyCoverage=q.rawMatches===0&&q.novelty===1&&q.independentEffectiveN===0&&q.probs.every(Number.isFinite);}finally{state=priorCov;}
+    check('Open-world coverage marks unseen states as unknown, not confident',emptyCoverage);
+    const futureHistory='PBPBPBPB'.split(''),futureProbe={id:'coverage-future',name:'future',history:futureHistory,predictions:[],createdAt:0,events:futureHistory.map((actual,i)=>({round:i+1,engineVersion:'7.9',actual,context:featuresFor(futureHistory.slice(0,i)),sequenceContext:futureHistory.slice(Math.max(0,i-40),i).join(''),time:Date.now()+60000}))};const beforeCoverageFuture=state;let coverageFutureExcluded=false;try{state={rooms:[futureProbe]};const q=stateCoverageExpert({id:'active-future',history:'PBPBPBPB'.split('')},baseProb(),featuresFor('PBPBPBPB'.split('')),situationDescriptor('PBPBPBPB'.split('')));coverageFutureExcluded=q.rawMatches===0;}finally{state=beforeCoverageFuture;}check('Open-world coverage excludes future-timestamp outcomes',coverageFutureExcluded);
+    const shiftPenalty=assessStateCoverage('PBPBPBPB'.split(''),{novelty:1,independentEffectiveN:0}, {detected:false,severity:0}, {sequence:[.7,.3],linear:[.65,.35],memory:[.68,.32]},'P');
+    const familiarPenalty=assessStateCoverage('PBPBPBPB'.split(''),{novelty:.1,independentEffectiveN:4}, {detected:false,severity:0}, {sequence:[.7,.3],linear:[.65,.35],memory:[.68,.32]},'P');
+    check('Novel contexts receive a stricter evidence threshold than familiar contexts',shiftPenalty.penalty>familiarPenalty.penalty&&shiftPenalty.unseen);
+    const sourceV79To80={version:14,activeRoomId:'migrate-79',rooms:[{id:'migrate-79',name:'legacy 7.9',history:['P','B','P','B'],predictions:[{round:4,engineVersion:'7.9',actual:'P',pick:'B',probabilities:[.4,.6]}],events:[]}],model:{expertLogWeights:{errorMemory:.2}}};
+    const migrated79=normaliseState(sourceV79To80);
+    check('V7.9 import preserves provenance and initializes V8.1 experts',migrated79.version===16&&migrated79.rooms[0].predictions[0].engineVersion==='7.9'&&Number.isFinite(migrated79.model.expertLogWeights.coverage));
+    const currentBackup=freshState();currentBackup.model.expertLogWeights.coverage=.37;currentBackup.rooms[0].history=['P','B','P'];currentBackup.rooms[0].predictions=[{round:1,engineVersion:'8.1',actual:'P',pick:'P',probabilities:[.7,.3]}];const restored80=normaliseState(JSON.parse(JSON.stringify(currentBackup)));check('V8.1 backup round-trip retains expert weight and provenance',restored80.version===16&&restored80.rooms[0].predictions[0].engineVersion==='8.1'&&Math.abs(restored80.model.expertLogWeights.coverage-.37)<1e-9);
+    const coverageState=freshState(),coverageRoom=coverageState.rooms[0];coverageRoom.history='PBPBBPPBPPBBPBPB'.split('');
+    const beforeCoverageForecast=state;let coverageForecastPass=false;try{state=coverageState;const f=buildForecast(coverageRoom);coverageForecastPass=!!f.coverage&&!!f.coverageAudit&&normaliseBinaryProb(f.expertProbs.coverage)!==null&&f.probs.every(Number.isFinite)&&Math.abs(f.probs[0]+f.probs[1]-1)<1e-8;}finally{state=beforeCoverageForecast;}
+    check('Forecast retains Open-World coverage with normalized probabilities',coverageForecastPass);
+    const knownRoom={id:'coverage-known',name:'known',history:'PPBBPPBBP'.split(''),predictions:[],createdAt:0,events:[]};
+    const knownHistory='PPBBPPBBP'.split('');const knownEvents=[];for(let i=0;i<6;i++){const prefix=knownHistory.slice(0,Math.min(8,i+4));knownEvents.push({round:i+1,engineVersion:'7.9',actual:i%2?'B':'P',context:featuresFor(prefix),sequenceContext:prefix.join(''),regime:situationDescriptor(prefix).family,time:Date.now()-5000-i});}
+    knownRoom.events=knownEvents;knownRoom.history=knownEvents.map(e=>e.actual);
+    const knownState=state;let blockEvidencePass=false;try{state={rooms:[knownRoom]};const q=stateCoverageExpert(knownRoom,baseProb(),featuresFor(knownRoom.history),situationDescriptor(knownRoom.history));blockEvidencePass=q.probs.every(Number.isFinite)&&q.clusters<=1&&q.independentEffectiveN<=1.000001;}finally{state=knownState;}
+    check('Coverage evidence caps repeated same-block historical anchors',blockEvidencePass);
+
+
+    // Historical Event Replay: exact pre-outcome context retrieves the next observed result.
+    const replayActive={id:'replay-active',name:'active',history:'BBPBPB'.split(''),predictions:[],events:[],createdAt:0};
+    const replayPast={id:'replay-past',name:'past',history:'PBPBP'.split(''),predictions:[],events:[],createdAt:0};
+    const beforeHistoricalReplay=state;let replayExactPass=false;try{state={rooms:[replayActive,replayPast]};const q=historicalReplayExpert(replayActive,baseProb(),featuresFor(replayActive.history),situationDescriptor(replayActive.history));replayExactPass=q.exactMatches>=1&&q.rawMatches>=1&&q.outcomes.P>0&&q.probs[0]>.5&&q.neighbors.some(r=>r.pattern==='PBPB'&&r.actual==='P');}finally{state=beforeHistoricalReplay;}
+    check('Historical replay retrieves actual next result for exact suffix context',replayExactPass);
+    const replayFuture={id:'replay-future',name:'future',history:'PBPBP'.split(''),predictions:[],createdAt:0,events:[{},{},{},{},{round:5,engineVersion:'8.0',actual:'P',sequenceContext:'PBPB',time:Date.now()+60000}]};
+    let replayFutureExcluded=false;try{state={rooms:[replayActive,replayFuture]};const q=historicalReplayExpert(replayActive,baseProb(),featuresFor(replayActive.history),situationDescriptor(replayActive.history));replayFutureExcluded=!q.neighbors.some(r=>r.roomId==='replay-future');}finally{state=beforeHistoricalReplay;}
+    check('Historical replay excludes future-timestamp events',replayFutureExcluded);
+    const inverseActive={id:'inverse-active',name:'all P',history:'PPPPPP'.split(''),predictions:[],events:[],createdAt:0},replayInvert={id:'replay-invert',name:'inverse only',history:'BBBBB'.split(''),predictions:[],events:[],createdAt:0};
+    let inverseNotDirectional=false;try{state={rooms:[inverseActive,replayInvert]};const q=historicalReplayExpert(inverseActive,baseProb(),featuresFor(inverseActive.history),situationDescriptor(inverseActive.history));inverseNotDirectional=!q.neighbors.some(r=>r.roomId==='replay-invert'&&r.matchType==='exact');}finally{state=beforeHistoricalReplay;}
+    check('Side-inverted pattern is not silently treated as an exact directional replay',inverseNotDirectional);
+    const manyReplay={id:'many-replay',name:'same cluster',history:Array.from({length:18},(_,i)=>i%2?'B':'P'),predictions:[],createdAt:0,events:[]};
+    let replayClusterCapped=false;try{const current='PBPBPBPB'.split('');manyReplay.history=current.concat(Array.from({length:10},(_,i)=>i%2?'B':'P'));manyReplay.events=manyReplay.history.map((actual,i)=>({round:i+1,engineVersion:'8.0',actual,sequenceContext:i>=4?current.join(''):manyReplay.history.slice(0,i).join(''),time:Date.now()-1000-i}));state={rooms:[replayActive,manyReplay]};const q=historicalReplayExpert({id:'replay-target',name:'target',history:current,predictions:[],events:[]},baseProb(),featuresFor(current),situationDescriptor(current));replayClusterCapped=q.clusters>=1&&q.independentEffectiveN<=Math.max(1.05,q.effectiveN);}finally{state=beforeHistoricalReplay;}
+    check('Historical replay caps overlapping evidence within room blocks',replayClusterCapped);
+    const replayProbeState=freshState(),replayProbe=replayProbeState.rooms[0];replayProbe.history='PBPBBPPB'.split('');
+    let replayForecastIntegrated=false;try{state=replayProbeState;const f=buildForecast(replayProbe);replayForecastIntegrated=EXPERTS.length===10&&!!f.historyReplay&&normaliseBinaryProb(f.expertProbs.historyReplay)!==null&&f.probs.every(Number.isFinite)&&Math.abs(f.probs[0]+f.probs[1]-1)<1e-8;}finally{state=beforeHistoricalReplay;}
+    check('V8.1 forecast integrates ten experts with historical replay probabilities',replayForecastIntegrated);
+    const migrated80=normaliseState({version:15,activeRoomId:'from80',rooms:[{id:'from80',name:'V8.0',history:['P','B','P','B'],predictions:[{round:4,engineVersion:'8.0',actual:'P',pick:'B',probabilities:[.4,.6]}],events:[]}],model:{expertLogWeights:{coverage:.2}}});
+    let v80MigrationPass=false;try{state=migrated80;v80MigrationPass=state.version===16&&state.rooms[0].predictions[0].engineVersion==='8.0'&&walkForwardAudit().n===0&&Number.isFinite(state.model.expertLogWeights.historyReplay);}finally{state=beforeHistoricalReplay;}
+    check('V8.0 import preserves provenance and initializes V8.1 replay weight',v80MigrationPass);
+
+  }catch(e){check('Self-test runtime',false,e?.message||String(e));}
+  return {passed:tests.filter(t=>t.ok).length,total:tests.length,tests};
+}
+
+function render(){
+  const room=getActiveRoom(),f=buildForecast(room),pick=document.getElementById('pick');pick.textContent=f.pick||'NO';pick.className='pick '+(f.pick?f.pick.toLowerCase():'none');
+  setText('decision',f.pick?`คาดการณ์: ${f.pick==='P'?'PLAYER (P)':'BANKER (B)'}`:'NO PREDICTION');setText('reason',f.reason);
+  document.getElementById('barP').style.width=`${f.probs[0]*100}%`;document.getElementById('barB').style.width=`${f.probs[1]*100}%`;setText('probP',`P ${pct(f.probs[0])}`);setText('probB',`B ${pct(f.probs[1])}`);
+  setText('confidence',`ฝั่งนำ: ${pct(f.sideLead)}`);setText('sample',`AI เรียนรู้แล้ว: ${state.model.trained} ผล`);setText('pattern',`สถานะ: ${f.stateLabel} · ${f.detectedEvent?'ตรวจพบ '+f.detectedSources.length+' สัญญาณ':'ยังไม่พบสัญญาณ'} · Historical Replay ${f.historyReplay.rawMatches} · ความเห็นร่วม ${Math.round(f.familyAgreementAudit.agreement*100)}% · รูปแบบ: ${f.topRow?f.topRow.pattern:'สำรวจรูปแบบ'}`);setText('correctionStatus',f.antiRepeat.action==='abstain'?'Anti-Repeat: พักเมื่อผิดซ้ำหลายคลัสเตอร์':f.antiRepeat.warning?'Anti-Repeat: เฝ้าระวัง':'Anti-Repeat: ไม่กลับฝั่งอัตโนมัติ');
+  setText('adaptiveStatus',`ปรับตัว: ${f.recovery.label} · ผิดติดกัน ${f.safety.missStreak}/3 · Error Replay ${f.errorMemory.rawMatches} เหตุการณ์`);
+  setText('activeRoomLabel',room.name);setText('historyTitle',room.name);setText('recentTitle',room.name);renderRoomSelector(room);renderHistory(room);renderDetails(f);renderExperts(f);renderRecent(room);renderIntelligence(f);renderRoadAnalysis(f);renderErrorLearning(f,room);
+  const allPredictions=state.rooms.flatMap(r=>r.predictions),legacyForecasts=allPredictions.filter(r=>r.engineVersion!=='8.1').length,predictions=allPredictions.filter(r=>r.engineVersion==='8.1'),decisions=predictions.filter(r=>validResult(r.pick)),correct=decisions.filter(r=>r.correct).length,wrong=decisions.length-correct,abstained=predictions.filter(r=>r.abstained).length,evaluated=predictions.length,total=allRounds(),scored=predictions.filter(r=>Array.isArray(r.probabilities)&&r.probabilities.length===2&&validResult(r.actual));
+  const ll=scored.length?scored.reduce((a,r)=>a-Math.log(Math.max(.0001,r.probabilities[CLASSES.indexOf(r.actual)])),0)/scored.length:null,br=scored.length?scored.reduce((a,r)=>a+r.probabilities.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/scored.length:null;
+  const bases=scored.filter(r=>Array.isArray(r.baseProb)&&r.baseProb.length===2),baseLL=bases.length?bases.reduce((a,r)=>a-Math.log(Math.max(.0001,r.baseProb[CLASSES.indexOf(r.actual)])),0)/bases.length:null,aiLL=bases.length?bases.reduce((a,r)=>a-Math.log(Math.max(.0001,r.probabilities[CLASSES.indexOf(r.actual)])),0)/bases.length:null,skill=baseLL>0&&aiLL!==null?1-aiLL/baseLL:null,baseBrier=bases.length?bases.reduce((a,r)=>a+r.baseProb.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/bases.length:null,aiBrier=bases.length?bases.reduce((a,r)=>a+r.probabilities.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/bases.length:null,brierSkill=baseBrier>0&&aiBrier!==null?1-aiBrier/baseBrier:null,topCorrect=scored.filter(r=>(r.topClass||CLASSES[r.probabilities.indexOf(Math.max(...r.probabilities))])===r.actual).length;
+  setText('total',total);setText('correct',correct);setText('wrong',wrong);setText('rate',decisions.length?pct(correct/decisions.length):'—');setText('coverage',evaluated?pct(decisions.length/evaluated):'—');setText('abstain',abstained);setText('topAccuracy',scored.length?pct(topCorrect/scored.length):'—');setText('logLoss',ll===null?'—':ll.toFixed(4));setText('logLossSkill',skill===null?'—':`${skill>=0?'+':''}${pct(skill)}`);setText('brierScore',br===null?'—':br.toFixed(4));setText('brierSkill',brierSkill===null?'—':`${brierSkill>=0?'+':''}${pct(brierSkill)}`);setText('trained',state.model.trained);setText('roomCount',state.rooms.length);setText('forecastCount',evaluated);
+  setText('metricNote',`Walk-forward V8.1: มีคำทำนาย ${evaluated} รอบ · Probability scores ${scored.length} รอบ · Base comparison ${bases.length} รอบ · แยกคำทำนายรุ่นก่อน ${legacyForecasts} รอบออกจากการประเมิน`+(state.legacyNote?` · ${state.legacyNote}`:''));document.getElementById('undoBtn').disabled=!undoStack.length;
+}
+try{load();render();if(!persistentStorageAvailable)showToast('โหมดความจำชั่วคราว กรุณาส่งออก JSON ก่อนปิดหน้า');}catch(err){console.error('startup failed',err);const box=document.createElement('div');box.className='notice';box.textContent='เริ่มระบบไม่สำเร็จ: '+(err?.message||'unknown error');document.querySelector('main').prepend(box)}
+window.addEventListener('error',ev=>{console.error(ev.error||ev.message);showToast('พบข้อผิดพลาด กรุณาส่งออกข้อมูลสำรอง')});
+</script>
+</body>
+</html>

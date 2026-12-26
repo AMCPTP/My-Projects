@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Baccarat AI Analyst V7.3 — Multi-Scale Adaptive Brain</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9fb0c8;--blue:#2784ef;--red:#e34d5b;--gold:#e6bd62;--green:#6ed6a0;--line:#293a54;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172641 0,#0b1220 55%);color:var(--text);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 16px 54px}h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px;letter-spacing:.2px}.sub{color:var(--muted);margin:0 0 20px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:800}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}.panel{background:linear-gradient(145deg,#142139,#101a2b);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003;min-width:0}.panel h2{font-size:18px;margin:0 0 14px}.panel h3{font-size:15px;margin:15px 0 8px}.prediction{display:flex;align-items:center;gap:16px;min-height:106px}.pick{font-size:44px;font-weight:900;width:86px;height:86px;flex:0 0 86px;border-radius:18px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}.pick.p{color:#65aaff}.pick.b{color:#ff7b84}.pick.none{color:var(--muted);font-size:18px}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{padding:5px 9px;border-radius:99px;background:var(--panel2);color:#cbd8eb;font-size:12px;border:1px solid #273b59}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:11px;padding:11px 18px;font-weight:800;font-size:16px;cursor:pointer;color:white;transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}.pbtn{background:#176bc7}.bbtn{background:#c73545}.neutral{background:#34445d;font-size:13px;padding:9px 13px}.danger{background:#71313a;font-size:13px;padding:9px 13px}.greenbtn{background:#176b54;font-size:13px;padding:9px 13px}.room-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.room-tools .select{min-width:130px;max-width:190px}.select{background:#0e192a;color:var(--text);border:1px solid #3a4d69;border-radius:9px;padding:9px 11px;min-width:150px;font:inherit}
+.prob-wrap{margin-top:13px}.prob-head{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.probbar{height:10px;border-radius:20px;overflow:hidden;display:flex;background:#0b1423;margin-top:7px}.probbar span{height:100%;display:block;transition:width .2s}.bar-p{background:#2784ef}.bar-b{background:#e34d5b}.prob-labels{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}td:last-child{text-align:right}.good{color:var(--green)}.bad{color:#ff8790}.section{margin-top:16px}.notice{background:#302a1b;border:1px solid #68552b;color:#f0dba9;padding:13px 14px;border-radius:12px;font-size:12px;margin-top:16px}.info{background:#14283b;border:1px solid #28506e;color:#c7e6ff;padding:11px 13px;border-radius:11px;font-size:12px;margin-top:12px}.history-wrap{overflow-x:auto;padding-bottom:8px}.columns{display:flex;gap:10px;align-items:flex-start;min-height:86px}.column{display:grid;grid-template-rows:repeat(6,42px);gap:6px;min-width:48px;padding:7px;background:var(--panel2);border-radius:10px}.cell{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px}.cell.P{background:#176bc7}.cell.B{background:#c73545}.empty{color:#71839e;font-size:12px;text-align:center;padding:20px}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}.metric{background:#0f1a2b;border:1px solid #283b57;padding:11px;border-radius:11px;min-width:0}.metric .v{font-size:21px;font-weight:850}.metric .k{font-size:11px;color:var(--muted)}.weight-row{display:grid;grid-template-columns:105px 1fr 45px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.weight-line{height:8px;background:#0a1422;border-radius:10px;overflow:hidden}.weight-line span{height:100%;display:block;background:var(--purple);border-radius:10px}.foot{color:#8294ad;font-size:11px;margin-top:10px}.pill{display:inline-block;border-radius:30px;padding:3px 8px;background:#1d3655;color:#b9d8ff;font-size:11px}.table-wrap{overflow-x:auto}.table-wrap table{min-width:620px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1a2d46;border:1px solid #416080;color:#eaf4ff;padding:10px 15px;border-radius:10px;box-shadow:0 8px 30px #0007;z-index:10;max-width:90vw;font-size:13px;display:none}.file-hidden{display:none}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:15px 11px 38px}.panel{padding:15px}.model-grid{grid-template-columns:repeat(2,1fr)}.prediction{gap:12px}.pick{width:72px;height:72px;flex-basis:72px;font-size:38px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">EVENT-DRIVEN LEARNING · MULTI-SCALE EVENT RECOGNITION · REGIME-ADAPTIVE LEARNING · V7.3</div>
+  <h1>BACCARAT AI ANALYST V7.3</h1>
+  <p class="sub">อ่านรูปแบบหลายระยะ · เรียนรู้แยกตามสภาวะ · จดจำและแก้ไขข้อผิดพลาดข้ามห้อง</p>
+
+  <div class="grid" style="grid-template-columns:1fr">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+        <h2 style="margin:0">ผลคาดการณ์รอบถัดไป</h2>
+        <div class="room-tools"><select id="roomSelect" class="select" aria-label="เลือกห้อง" onchange="switchRoom(this.value)"></select><button class="btn neutral" onclick="newRoom()">＋ ห้องใหม่</button><span class="pill" id="activeRoomLabel">ห้อง 1</span></div>
+      </div>
+      <div class="prediction">
+        <div id="pick" class="pick none">รอข้อมูล</div>
+        <div style="min-width:0">
+          <div id="decision" style="font-size:20px;font-weight:850">NO PREDICTION</div>
+          <div id="reason" class="muted">บันทึกผลอย่างน้อย 4 ตา และต้องมีข้อมูลรวมเพียงพอ</div>
+        </div>
+      </div>
+      <div class="prob-wrap">
+        <div class="prob-head"><span>ความน่าจะเป็นจากเหตุการณ์ย้อนหลัง</span><span id="probTotal">P / B</span></div>
+        <div class="probbar"><span id="barP" class="bar-p" style="width:50%"></span><span id="barB" class="bar-b" style="width:50%"></span></div>
+        <div class="prob-labels"><span id="probP">P —</span><span id="probB">B —</span></div>
+      </div>
+      <div class="stats">
+        <span class="tag" id="confidence">ความได้เปรียบ: —</span>
+        <span class="tag" id="sample">ข้อมูลฝึก: —</span>
+        <span class="tag" id="pattern">รูปแบบ: —</span>
+        <span class="tag" id="correctionStatus">Anti-Repeat: —</span>
+      </div>
+      <div class="controls">
+        <button class="btn pbtn" onclick="addResult('P')">P · Player</button>
+        <button class="btn bbtn" onclick="addResult('B')">B · Banker</button>
+      </div>
+      <div class="controls">
+        <button class="btn neutral" onclick="undo()" id="undoBtn">↶ ย้อนกลับ</button>
+        <button class="btn danger" onclick="resetAll()">รีเซ็ตข้อมูลทั้งหมด</button>
+        <button class="btn neutral" onclick="exportData()">ส่งออก JSON</button>
+        <button class="btn neutral" onclick="document.getElementById('importFile').click()">นำเข้า JSON</button>
+        <input class="file-hidden" id="importFile" type="file" accept="application/json,.json" onchange="importData(event)">
+      </div>
+      <div class="info"><b>กฎการเลือกฝั่ง V7.3:</b> ไม่ใช้จำนวน P/B สะสมหรือฝั่งที่ออกบ่อยกว่าเป็นเหตุผลเลือกเดิมพัน ใช้ผู้เชี่ยวชาญ 4 โมเดล: Markov หลายระยะ, Online Logistic, Situation Memory และ Structural Pattern Grammar โดยปรับน้ำหนักทั้งภาพรวมและแยกตามสภาวะที่เคยประเมินจริง หากพบเหตุการณ์ตรงรูปแบบเดิมที่เคยเลือกฝั่งหนึ่งแล้วผิด ระบบจะห้ามเลือกฝั่งเดิมซ้ำทันที: เปลี่ยนเป็นฝั่งตรงข้าม หรือ NO PREDICTION หากพบว่าทั้งสองฝั่งเคยผิดในรูปแบบเดียวกัน</div>
+      <div class="info">หลักการบันทึก: ระบบคำนวณคำทำนายจากข้อมูลที่มีอยู่ก่อน จากนั้นเมื่อคุณกดผลจริง ระบบจึงประเมินคำทำนายและอัปเดตโมเดล ไม่มีการนำผลปัจจุบันไปใช้ทำนายย้อนหลัง</div>
+    </section>
+
+  </div>
+
+
+  <section class="panel section">
+    <h2>ประวัติผล — <span id="historyTitle">ห้อง 1</span> (เรียงบนลงล่าง · ครบ 6 ผลขึ้นคอลัมน์ใหม่)</h2>
+    <div id="history" class="history-wrap"><div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div></div>
+  </section>
+
+  <section class="panel section">
+      <h2>สถิติการทดสอบจริงแบบเดินหน้า</h2>
+      <table><tbody>
+        <tr><th>จำนวนผลที่บันทึก</th><td id="total">0</td></tr>
+        <tr><th>คำทำนายถูก (เฉพาะที่เลือกฝั่ง)</th><td id="correct" class="good">0</td></tr>
+        <tr><th>คำทำนายผิด</th><td id="wrong" class="bad">0</td></tr>
+        <tr><th>อัตราถูกเมื่อมีคำทำนาย</th><td id="rate">—</td></tr>
+        <tr><th>ความครอบคลุมการทำนาย</th><td id="coverage">—</td></tr>
+        <tr><th>ครั้งที่งดทำนาย (NO PREDICTION)</th><td id="abstain">0</td></tr>
+        <tr><th>ความแม่นยำแบบเลือกคลาส (P/B)</th><td id="topAccuracy">—</td></tr>
+        <tr><th>Log Loss (ยิ่งต่ำยิ่งดี)</th><td id="logLoss">—</td></tr>
+        <tr><th>Log Loss Skill เทียบฐานคงที่</th><td id="logLossSkill">—</td></tr>
+        <tr><th>Brier Score (ยิ่งต่ำยิ่งดี)</th><td id="brierScore">—</td></tr>
+        <tr><th>Brier Skill เทียบฐานคงที่</th><td id="brierSkill">—</td></tr>
+      </tbody></table>
+      <div class="model-grid">
+        <div class="metric"><div class="v" id="trained">0</div><div class="k">รอบที่ AI เรียนรู้</div></div>
+        <div class="metric"><div class="v" id="roomCount">1</div><div class="k">จำนวนห้อง</div></div>
+        <div class="metric"><div class="v" id="forecastCount">0</div><div class="k">รอบที่ประเมินโมเดล</div></div>
+      </div>
+      <p class="muted small" id="metricNote">Walk-forward: ประเมินความน่าจะเป็นที่บันทึกก่อนเห็นผลจริงหลังช่วงเริ่มต้นแปดผล; Accuracy คิดเฉพาะการเลือก P/B ส่วน Log Loss และ Brier ใช้ทุกผลที่มีคะแนน</p>
+  </section>
+
+  <div class="grid section">
+    <section class="panel">
+      <h2>น้ำหนักของ AI แต่ละโมเดล</h2>
+      <div id="expertWeights" class="muted small">ยังไม่มีข้อมูลการเรียนรู้</div>
+      <div class="foot">น้ำหนักเปลี่ยนตาม Log Loss ที่เกิดขึ้นจริง ทั้งระดับภาพรวมและสภาวะย่อย พร้อมหดน้ำหนักสภาวะย่อยเมื่อข้อมูลยังน้อย</div>
+    </section>
+    <section class="panel">
+      <h2>รูปแบบย้อนหลังที่ใช้ประกอบ</h2>
+      <div id="details" class="muted small">ยังไม่มีข้อมูลเพียงพอ</div>
+    </section>
+  </div>
+
+  <section class="panel section">
+    <h2>บันทึกการเรียนรู้ล่าสุด — <span id="recentTitle">ห้อง 1</span></h2>
+    <div id="recent" class="table-wrap"><div class="empty">ยังไม่มีรอบที่ผ่านการประเมิน</div></div>
+  </section>
+
+  <section class="panel section">
+    <h2>Situation Memory · Trap Detection · Turning Point · Model Diagnosis</h2>
+    <div class="model-grid">
+      <div class="metric"><div class="v" id="memoryCount">0</div><div class="k">สถานการณ์ย้อนหลังที่ค้นพบ</div></div>
+      <div class="metric"><div class="v" id="crossRoomCount">0</div><div class="k">ตัวอย่างจากห้องอื่น</div></div>
+      <div class="metric"><div class="v" id="trapMetric">ยังไม่พบ</div><div class="k">ความเสี่ยงสถานการณ์หลอก</div></div>
+    </div>
+    <div id="intelligence" class="small"><div class="empty">ระบบจะเปรียบเทียบหลายระยะ ทั้งรูปแบบตรง รูปแบบเชิงโครงสร้าง และแบบกลับด้าน พร้อมติดตามคุณภาพของโมเดลตามสภาวะ</div></div>
+    <div class="info">ตัวชี้วัด Log Loss / Brier Score ใช้วัดคุณภาพความน่าจะเป็นแบบเดินหน้า ส่วน Skill เทียบ prior จะเทียบเฉพาะรอบที่มีทั้งคะแนน AI และคะแนนฐาน ไม่ใช่อัตราชนะหรือการรับประกันผลในอนาคต</div>
+    <div class="info">การระบุ Trap และสาเหตุที่ทำนายพลาดเป็นการประเมินจากรูปแบบข้อมูลย้อนหลังและความน่าจะเป็นของโมเดล ไม่ใช่ข้อพิสูจน์เชิงเหตุและผล หรือการรับประกันผลตาถัดไป</div>
+  </section>
+
+  <div class="notice"><b>ข้อจำกัดที่ต้องเข้าใจ:</b> ระบบ V7.3 วิเคราะห์เฉพาะ P/B และไม่มีผลเสมอในระบบนี้ ระบบแยกประวัติเป็นห้อง แต่เรียนรู้ร่วมกันข้ามห้อง โดยไม่เชื่อมผลท้ายห้องเก่ากับผลต้นห้องใหม่ให้เป็นลำดับเดียว ใช้ลำดับเหตุการณ์ suffix และ motif หลายระยะ 2–16 ตา, run grammar, cycle, alternation และ Transition เป็นบริบทค้นหาอดีต ไม่ใช้ยอดสะสมหรือความถี่รวมของ P/B เป็นกฎเลือกฝั่ง ทุกคำทำนายถูกบันทึกก่อนเห็นผลจริง; เมื่อพบรูปแบบตรงกันที่เคยทายผิด ระบบจะไม่อนุญาตให้เลือกฝั่งผิดเดิมซ้ำ โดยกลับฝั่งหรือหยุดทำนาย ตัวชี้วัด Walk-forward ใช้ตรวจคุณภาพจริง แต่ไม่รับประกันผลลัพธ์ เพราะบาคาร่าเป็นเกมที่มีความสุ่ม ข้อมูลเก็บในเบราว์เซอร์นี้ กรุณาส่งออก JSON สำรองเป็นระยะ · รองรับการนำเข้าไฟล์สำรอง V7.2 และ V6.2 โดยนำเข้าเฉพาะ P/B</div>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const STORAGE_KEY='baccarat_room_ai_v7';
+const LEGACY_KEYS=['baccarat_ai_analyst_online_v2','baccarat_ai_analyst_v1'];
+const CLASSES=['P','B'];
+const BASE_PRIOR=[0.5,0.5];
+const EXPERTS=[
+  {id:'markov',label:'Multi-Scale Markov · N-gram 1–12'},
+  {id:'logistic',label:'Online Logistic · Event Features'},
+  {id:'context',label:'Situation Memory · Cross-Room'},
+  {id:'structure',label:'Structural Pattern Grammar · Cycle / Run'}
+];
+let state,undoStack=[],toastTimer=null,persistentStorageAvailable=true;
+function makeId(){return 'room_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function freshState(){const id=makeId();return {version:8,rooms:[{id,name:'ห้อง 1',history:[],predictions:[],events:[],createdAt:Date.now()}],activeRoomId:id,model:{weights:{},trained:0,expertLogWeights:{markov:0,logistic:0,context:0,structure:0},regimeLogWeights:{},regimeUpdates:{},updates:0},legacyNote:null};}
+function getActiveRoom(){return state.rooms.find(r=>r.id===state.activeRoomId)||state.rooms[0]}
+function allRounds(){return state.rooms.reduce((n,r)=>n+r.history.length,0)}
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600)}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function snapshot(){undoStack.push(JSON.stringify(state));if(undoStack.length>100)undoStack.shift()}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistentStorageAvailable=true;return true}catch(e){persistentStorageAvailable=false;showToast('ไม่สามารถเก็บข้อมูลถาวรได้ กรุณาส่งออก JSON ก่อนปิดหน้า');return false}}
+function validResult(x){return x==='P'||x==='B'}
+function normaliseBinaryProb(p){if(!Array.isArray(p))return null;if(p.length===2){const s=(+p[0]||0)+(+p[1]||0);return s>0?[p[0]/s,p[1]/s]:[.5,.5]}if(p.length>=3){const a=Math.max(0,+p[0]||0),b=Math.max(0,+p[1]||0),s=a+b;return s>0?[a/s,b/s]:[.5,.5]}return null}
+function migrateOldState(old){
+  const sources=Array.isArray(old.rooms)?old.rooms:(Array.isArray(old.shoes)?old.shoes:[]);
+  const next=freshState();next.rooms=[];
+  sources.forEach((src,ri)=>{
+    const oldHistory=Array.isArray(src.history)?src.history:[];
+    const oldEvents=Array.isArray(src.events)?src.events:[];
+    const predByRound=new Map((Array.isArray(src.predictions)?src.predictions:[]).map(p=>[Number(p.round),p]));
+    const room={id:String(src.id||makeId()),name:String(src.name||`ห้อง ${ri+1}`).replace(/Shoe/gi,'ห้อง'),history:[],predictions:[],events:[],createdAt:Number(src.createdAt)||Date.now()+ri};
+    oldHistory.forEach((actual,idx)=>{
+      if(!validResult(actual))return; // T and unsupported values are intentionally excluded.
+      const oldEvent=oldEvents[idx]||{},pred=predByRound.get(idx+1)||oldEvent;
+      const round=room.history.length+1;
+      const event={...clone(oldEvent),round,actual,context:featuresFor(room.history),pick:validResult(pred.pick)?pred.pick:null,
+        correct:validResult(pred.pick)?pred.pick===actual:null,probabilities:normaliseBinaryProb(pred.probabilities||oldEvent.probabilities),
+        expertProbs:pred.expertProbs||oldEvent.expertProbs||null,time:pred.time||oldEvent.time||room.createdAt+idx};
+      if(event.memoryAudit){event.memoryAudit={...event.memoryAudit,probs:normaliseBinaryProb(event.memoryAudit.probs)||[.5,.5],baseProb:[.5,.5]};}
+      room.history.push(actual);room.events.push(event);
+      if(predByRound.has(idx+1)||pred.pick||pred.abstained){room.predictions.push({...clone(pred),round,actual,pick:validResult(pred.pick)?pred.pick:null,correct:validResult(pred.pick)?pred.pick===actual:false,probabilities:normaliseBinaryProb(pred.probabilities)||[.5,.5],baseProb:[.5,.5],abstained:!validResult(pred.pick),topClass:validResult(pred.topClass)?pred.topClass:(validResult(pred.pick)?pred.pick:null)});}
+    });
+    next.rooms.push(room);
+  });
+  if(!next.rooms.length)next.rooms=[{id:makeId(),name:'ห้อง 1',history:[],predictions:[],events:[],createdAt:Date.now()}];
+  const originalActive=String(old.activeRoomId||old.activeShoeId||'');
+  next.activeRoomId=next.rooms.some(r=>r.id===originalActive)?originalActive:next.rooms[0].id;
+  // The V6.x three-class model cannot be reused for a binary learner. Refit chronologically on P/B only.
+  next.model={weights:{},trained:0,expertLogWeights:{markov:0,logistic:0,context:0,structure:0},regimeLogWeights:{},regimeUpdates:{},updates:0};
+  for(const room of next.rooms){
+    const hist=[];
+    for(const actual of room.history){trainLogistic(next.model,featuresFor(hist),actual);hist.push(actual);}
+  }
+  next.legacyNote=`นำเข้าจากรุ่นเดิม ${old.version||'ไม่ระบุ'} · เก็บ ${next.rooms.reduce((n,r)=>n+r.history.length,0)} ผล P/B · ตัด T ออก · แยกประวัติเป็น ${next.rooms.length} ห้อง`;
+  return next;
+}
+function normaliseState(x){
+  if(!x||typeof x!=='object')throw new Error('ไฟล์ข้อมูลไม่ถูกต้อง');
+  if(Number(x.version)===8&&Array.isArray(x.rooms)&&x.rooms.length){
+    const clean=clone(x);clean.rooms=clean.rooms.map((r,i)=>({id:String(r.id||makeId()),name:String(r.name||`ห้อง ${i+1}`),history:(r.history||[]).filter(validResult),predictions:Array.isArray(r.predictions)?r.predictions.filter(p=>validResult(p.actual)).map(p=>({...p,pick:validResult(p.pick)?p.pick:null,abstained:!validResult(p.pick),probabilities:normaliseBinaryProb(p.probabilities)||[.5,.5],baseProb:[.5,.5]})):[],events:Array.isArray(r.events)?r.events:[],createdAt:r.createdAt||Date.now()}));
+    clean.rooms.forEach(r=>{r.events=r.history.map((actual,i)=>{const old=r.events[i]||{};return {...old,round:i+1,actual,context:old.context&&Object.keys(old.context).length?old.context:featuresFor(r.history.slice(0,i)),pick:validResult(old.pick)?old.pick:null,correct:validResult(old.pick)?old.pick===actual:null,probabilities:normaliseBinaryProb(old.probabilities),memoryAudit:old.memoryAudit?{...old.memoryAudit,probs:normaliseBinaryProb(old.memoryAudit.probs)||[.5,.5],baseProb:[.5,.5]}:null};});});
+    if(!clean.rooms.some(r=>r.id===clean.activeRoomId))clean.activeRoomId=clean.rooms[0].id;
+    clean.model=clean.model||{};clean.model.weights=clean.model.weights||{};clean.model.expertLogWeights=clean.model.expertLogWeights||{};clean.model.regimeLogWeights=clean.model.regimeLogWeights||{};clean.model.regimeUpdates=clean.model.regimeUpdates||{};for(const e of EXPERTS)if(!Number.isFinite(+clean.model.expertLogWeights[e.id]))clean.model.expertLogWeights[e.id]=0;clean.model.trained=Number(clean.model.trained)||0;clean.model.updates=Number(clean.model.updates)||0;return clean;
+  }
+  return migrateOldState(x);
+}
+function load(){
+  const raw=localStorage.getItem(STORAGE_KEY);if(raw){state=normaliseState(JSON.parse(raw));save();return;}
+  for(const key of LEGACY_KEYS){const oldRaw=localStorage.getItem(key);if(oldRaw){state=migrateOldState(JSON.parse(oldRaw));save();showToast(state.legacyNote||'ย้ายข้อมูลเดิมเป็นระบบห้องและ P/B แล้ว');return;}}
+  // The previous app stored its current state under a stable v2 key. Migrate it once, then keep V7 isolated.
+  state=freshState();save();
+}
+function situationDescriptor(history){
+  if(!history.length)return {family:'cold_start',label:'ข้อมูลเริ่มต้น',shape:'short',run:0,switchRate:0,entropy:0};
+  const w=history.slice(-8),n=w.length,last=w[n-1];let run=0;for(let i=history.length-1;i>=0&&history[i]===last;i--)run++;
+  let changes=0;for(let i=1;i<n;i++)if(w[i]!==w[i-1])changes++;const switchRate=n>1?changes/(n-1):0;
+  const share=w.filter(v=>v==='P').length/n;const entropy=(share===0||share===1)?0:-(share*Math.log(share)+(1-share)*Math.log(1-share))/Math.log(2);
+  const last4=history.slice(-4);let shape='mixed';if(last4.length<4)shape='short';else if(last4.every(v=>v===last4[0]))shape='four_run';else if(last4[0]===last4[2]&&last4[1]===last4[3]&&last4[0]!==last4[1])shape='alternating4';else if(last4[0]===last4[1]&&last4[2]===last4[3]&&last4[0]!==last4[2])shape='paired4';else if(switchRate>=.72)shape='high_switch';
+  let family='mixed_transition';if(n<4)family='cold_start';else if(run>=4)family='streak';else if(shape==='alternating4'||switchRate>=.82)family='alternating';else if(shape==='paired4')family='paired_runs';else if(switchRate<=.28)family='low_switch';else if(switchRate>=.62)family='volatile_mixed';
+  const labels={cold_start:'ข้อมูลเริ่มต้น',streak:`ไหลต่อเนื่อง ${last} (${run})`,alternating:'สลับ P/B ถี่',paired_runs:'รูปแบบจับคู่สองผล',low_switch:'ช่วงเปลี่ยนผลต่ำ',volatile_mixed:'ช่วงผันผวน / สลับสูง',mixed_transition:'ช่วงเปลี่ยนผ่าน / ผสม'};
+  return {family,label:labels[family]||'ช่วงผสม',shape,run,switchRate,entropy};
+}
+function featuresFor(history){
+  const x={bias:1};for(let lag=1;lag<=12;lag++){const v=history[history.length-lag];if(v)x[`lag${lag}_${v}`]=1;}
+  if(history.length>=2)x[`lastPair_${history.slice(-2).join('')}`]=1;if(history.length>=3)x[`lastTriple_${history.slice(-3).join('')}`]=1;
+  for(let n=2;n<=8;n++)if(history.length>=n)x[`suffix${n}_${history.slice(-n).join('')}`]=1;
+  const d=situationDescriptor(history);x[`state_${d.family}`]=1;x[`shape_${d.shape}`]=1;x.streakLength=Math.min(d.run,12)/12;
+  const last=history.at(-1);if(last)x[`runSide_${last}`]=1;x[`runBucket_${d.run<=1?1:d.run===2?2:d.run===3?3:d.run<=5?4:5}`]=1;
+  x.switchRate8=d.switchRate;x.entropy8=d.entropy;
+  for(const n of [4,6,8,10,12,16])if(history.length>=n)x[`motif${n}_${history.slice(-n).join('')}`]=1;
+  const w16=history.slice(-16);if(w16.length){
+    const runs=[];for(const v of w16){const q=runs.at(-1);if(q&&q.side===v)q.len++;else runs.push({side:v,len:1});}
+    const runCode=runs.slice(-6).map(q=>`${q.side}${Math.min(q.len,9)}`).join('_');x[`runGrammar_${runCode}`]=1;x.runCount16=runs.length/Math.max(1,w16.length);x.maxRun16=Math.max(...runs.map(q=>q.len))/Math.max(1,w16.length);
+    let bestPeriod=0,bestFit=0;for(let period=2;period<=6;period++){let m=0;for(let i=period;i<w16.length;i++)if(w16[i]===w16[i-period])m++;const fit=(w16.length>period)?m/(w16.length-period):0;if(fit>bestFit){bestFit=fit;bestPeriod=period;}}
+    x.periodicityStrength=bestFit;if(bestPeriod)x[`period_${bestPeriod}`]=1;
+  }
+  for(const size of [5,8,10,12,16,20,32,40]){const seq=history.slice(-size);if(seq.length>1){x[`switch${size}`]=seq.slice(1).filter((v,i)=>v!==seq[i]).length/(seq.length-1);const p=seq.filter(v=>v==='P').length/seq.length;x[`entropy${size}`]=(p===0||p===1)?0:-(p*Math.log(p)+(1-p)*Math.log(1-p))/Math.log(2);}}
+  for(const size of [8,10,16,20,32]){const seq=history.slice(-size);if(seq.length>1){const trans={PP:0,PB:0,BP:0,BB:0};for(let i=1;i<seq.length;i++)trans[seq[i-1]+seq[i]]++;const den=seq.length-1;for(const [k,v] of Object.entries(trans))x[`tr${size}_${k}`]=v/den;}}
+  return x;
+}
+function softmax(logits){const max=Math.max(...logits),ex=logits.map(v=>Math.exp(Math.max(-30,Math.min(30,v-max)))),sum=ex.reduce((a,b)=>a+b,0)||1;return ex.map(v=>v/sum)}
+function logisticPredict(model,x){const logits=[0,0];for(const [f,val] of Object.entries(x)){const w=model.weights[f];if(!w)continue;for(let c=0;c<2;c++)logits[c]+=w[c]*val;}return softmax(logits)}
+function trainLogistic(model,x,actual){const y=CLASSES.indexOf(actual);if(y<0)return;const probs=logisticPredict(model,x),lr=.045,l2=.0008;for(const [f,val] of Object.entries(x)){if(!model.weights[f])model.weights[f]=[0,0];const w=model.weights[f];for(let c=0;c<2;c++){const err=probs[c]-(c===y?1:0);w[c]-=lr*(err*val+l2*w[c]);w[c]=Math.max(-6,Math.min(6,w[c]));}}model.trained++;}
+function baseProb(){return BASE_PRIOR.slice()}
+function markovExpert(active,base){
+  const aggregate=[0,0],rows=[];let totalReliability=0;
+  for(let k=1;k<=12;k++){if(active.history.length<k)continue;const pattern=active.history.slice(-k).join(''),counts=[0,0];let support=0;
+    for(const room of state.rooms){const seq=room.history;if(seq.length<=k)continue;const sourceWeight=room.id===active.id?1.25:.9;for(let i=0;i+k<seq.length;i++)if(seq.slice(i,i+k).join('')===pattern){const gap=seq.length-(i+k),w=sourceWeight*Math.exp(-gap/120),idx=CLASSES.indexOf(seq[i+k]);if(idx>=0){counts[idx]+=w;support+=w;}}}
+    if(!support)continue;const smooth=3.2+Math.max(0,k-8)*.45,post=counts.map((v,i)=>v+smooth*base[i]),den=post[0]+post[1],probs=post.map(v=>v/den),reliability=(support/(support+smooth))*(.69+k*.026);for(let i=0;i<2;i++)aggregate[i]+=probs[i]*reliability;totalReliability+=reliability;rows.push({k,pattern,counts,support,probs,reliability});
+  }
+  const probs=totalReliability?aggregate.map(v=>v/totalReliability):base.slice();rows.sort((a,b)=>b.reliability-a.reliability||b.k-a.k);return {probs,rows,support:rows.reduce((n,r)=>n+r.support,0)};
+}
+function vectorCosine(a,b,prefixes){const keys=new Set([...Object.keys(a),...Object.keys(b)].filter(k=>prefixes.some(p=>k.startsWith(p))));let dot=0,na=0,nb=0;for(const k of keys){const av=+a[k]||0,bv=+b[k]||0;dot+=av*bv;na+=av*av;nb+=bv*bv;}return na&&nb?Math.max(0,dot/(Math.sqrt(na)*Math.sqrt(nb))):null;}
+function oneHotMatch(a,b,prefix){const ak=Object.keys(a||{}).find(k=>k.startsWith(prefix)),bk=Object.keys(b||{}).find(k=>k.startsWith(prefix));if(!ak&&!bk)return null;return ak===bk?1:0}
+function addPart(parts,v,w){if(v!==null&&Number.isFinite(v))parts.push([Math.max(0,Math.min(1,v)),w]);}
+function motifSimilarity(a,b){const ak=Object.keys(a||{}).find(k=>k.startsWith('motif8_')),bk=Object.keys(b||{}).find(k=>k.startsWith('motif8_'));if(!ak||!bk)return null;const x=ak.slice(7),y=bk.slice(7),m=x.length,n=y.length;if(!m||!n)return null;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[n]/Math.max(m,n));}
+function contextSimilarityDetailed(a,b){
+  const parts=[],lagW=[.13,.11,.09,.07,.05,.04,.03,.02];for(let lag=1;lag<=8;lag++){const ak=Object.keys(a||{}).find(k=>k.startsWith(`lag${lag}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`lag${lag}_`));if(ak||bk)parts.push([ak===bk?1:0,lagW[lag-1]]);}
+  for(const [n,w] of [[2,.035],[3,.045],[4,.055],[5,.07],[6,.08]]){const ak=Object.keys(a||{}).find(k=>k.startsWith(`suffix${n}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`suffix${n}_`));if(ak||bk)parts.push([ak===bk?1:0,w]);}
+  for(const [prefix,w] of [['state_',.045],['shape_',.04],['runSide_',.04],['runBucket_',.025]]){const v=oneHotMatch(a,b,prefix);if(v!==null)parts.push([v,w]);}
+  const scalar=(key,scale)=>Number.isFinite(+a?.[key])&&Number.isFinite(+b?.[key])?Math.max(0,1-Math.abs(+a[key]-+b[key])/scale):null;
+  addPart(parts,motifSimilarity(a,b),.09);for(const n of [4,6,10,12,16]){const ak=Object.keys(a||{}).find(k=>k.startsWith(`motif${n}_`)),bk=Object.keys(b||{}).find(k=>k.startsWith(`motif${n}_`));if(ak&&bk)addPart(parts,stringSimilarity(ak.slice(`motif${n}_`.length),bk.slice(`motif${n}_`.length)),n>=10?.035:.025);}
+  addPart(parts,oneHotMatch(a,b,'runGrammar_'),.045);addPart(parts,oneHotMatch(a,b,'period_'),.035);addPart(parts,scalar('periodicityStrength',.6),.035);addPart(parts,scalar('runCount16',.35),.025);addPart(parts,scalar('maxRun16',.5),.025);addPart(parts,scalar('streakLength',.5),.04);addPart(parts,scalar('switchRate8',.65),.045);addPart(parts,scalar('entropy8',.55),.03);addPart(parts,scalar('alternation8',.65),.04);addPart(parts,vectorCosine(a,b,['tr10_']),.04);addPart(parts,vectorCosine(a,b,['tr16_']),.04);addPart(parts,vectorCosine(a,b,['tr20_']),.025);addPart(parts,vectorCosine(a,b,['tr32_']),.025);
+  const total=parts.reduce((n,p)=>n+p[1],0),score=total?parts.reduce((n,p)=>n+p[0]*p[1],0)/total:0;return {score:Math.max(0,Math.min(1,score)),coverage:total,components:parts.length};
+}
+function extractSequence(features){
+  if(!features)return '';let best='',bestLen=0;
+  for(const key of Object.keys(features)){const m=key.match(/^motif(\d+)_([PB]+)$/);if(m&&Number(m[1])>bestLen){bestLen=Number(m[1]);best=m[2];}}
+  if(best)return best;
+  for(const n of [8,6,4,3,2]){const key=Object.keys(features).find(k=>k.startsWith(`suffix${n}_`));if(key)return key.slice(`suffix${n}_`.length);}
+  return '';
+}
+function invertSequence(seq){return seq.replace(/[PB]/g,c=>c==='P'?'B':'P')}
+function stringSimilarity(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;if(!m||!n)return 0;let prev=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[n]/Math.max(m,n));}
+function runLengthCode(seq){const out=[];for(const c of seq){const q=out.at(-1);if(q&&q.side===c)q.len++;else out.push({side:c,len:1});}return out.map(q=>q.len);}
+function numericShapeSimilarity(a,b){const x=runLengthCode(a),y=runLengthCode(b);if(!x.length||!y.length)return 0;let prev=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){const cur=[i];for(let j=1;j<=y.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=cur;}return Math.max(0,1-prev[y.length]/Math.max(x.length,y.length));}
+function structuralSimilarity(a,b){
+  if(!a||!b||Math.min(a.length,b.length)<4)return {score:0,orientation:0,window:0,exact:0,inverse:0};
+  let best={score:0,orientation:0,window:0,exact:0,inverse:0};
+  for(const k of [4,6,8,10,12,16]){if(Math.min(a.length,b.length)<k)continue;const x=a.slice(-k),y=b.slice(-k),inv=invertSequence(y),exact=stringSimilarity(x,y),inverse=stringSimilarity(x,inv),shape=numericShapeSimilarity(x,y),e=.84*exact+.16*shape,i=.84*inverse+.16*shape,margin=Math.abs(e-i),orientation=margin<.035?0:(e>i?1:-1),score=Math.max(e,i)*(.91+.0055*k);
+    if(score>best.score)best={score:Math.min(1,score),orientation,window:k,exact,inverse};
+  }
+  return best;
+}
+function structuralPatternExpert(active,base){
+  const current=active.history.slice(-16).join(''),prior=[base[0]*3.6,base[1]*3.6],rows=[];let sumW=0,sumW2=0,weightedSim=0,maxSim=0,crossRoom=0;
+  for(const room of state.rooms){const events=eventsForRoom(room);for(const ev of events){if(!ev.context)continue;const past=extractSequence(ev.context),match=structuralSimilarity(current,past);if(match.score<.62||!match.orientation)continue;
+      const age=Math.max(0,room.history.length-ev.round),recency=.76+.24*Math.exp(-age/210),w=Math.pow(match.score,4.8)*recency*(room.id===active.id?1.08:.92)*(match.window>=10?1.08:1);if(w<.014)continue;
+      const outcome=match.orientation===1?ev.actual:(ev.actual==='P'?'B':'P'),idx=CLASSES.indexOf(outcome);if(idx<0)continue;prior[idx]+=w;sumW+=w;sumW2+=w*w;weightedSim+=w*match.score;maxSim=Math.max(maxSim,match.score);if(room.id!==active.id)crossRoom++;
+      rows.push({room:room.name,round:ev.round,actual:ev.actual,alignedActual:outcome,similarity:match.score,window:match.window,orientation:match.orientation,weight:w,pick:ev.pick||'—'});
+  }}
+  const total=prior[0]+prior[1],eff=sumW2?sumW*sumW/sumW2:0;rows.sort((a,b)=>b.weight-a.weight);
+  return {probs:prior.map(v=>v/total),support:sumW,effectiveN:eff,rawMatches:rows.length,crossRoom,maxSimilarity:maxSim,meanSimilarity:sumW?weightedSim/sumW:0,neighbors:rows.slice(0,8),currentSequence:current};
+}
+
+function similarityBand(v){return v>=.88?'สูงมาก':v>=.76?'สูง':v>=.62?'ปานกลาง':'ต่ำ'}
+function eventsForRoom(room){const byRound=new Map((room.predictions||[]).map(p=>[Number(p.round),p]));return room.history.map((actual,i)=>{const old=room.events[i]||{},pred=byRound.get(i+1)||{};return {...pred,...old,round:i+1,actual,context:old.context&&Object.keys(old.context).length?old.context:featuresFor(room.history.slice(0,i)),pick:validResult(old.pick)?old.pick:(validResult(pred.pick)?pred.pick:null),correct:validResult(old.pick)?old.pick===actual:(validResult(pred.pick)?pred.pick===actual:null),probabilities:normaliseBinaryProb(old.probabilities||pred.probabilities)};});}
+function memoryCalibration(band){const rows=[];for(const room of state.rooms)for(const ev of eventsForRoom(room)){const a=ev.memoryAudit;if(!a||a.band!==band||!Array.isArray(a.probs))continue;const p=normaliseBinaryProb(a.probs);if(!p)continue;rows.push({p,y:ev.actual==='P'?0:1});}if(!rows.length)return {count:0,logLoss:null,skill:null,factor:1};const ll=rows.reduce((z,r)=>z-Math.log(Math.max(.0001,r.p[r.y])),0)/rows.length,base=Math.log(2),skill=1-ll/base,factor=rows.length>=8?Math.max(.78,Math.min(1.25,Math.exp(skill*.8))):1;return {count:rows.length,logLoss:ll,skill,factor};}
+function exactSituationKey(features){
+  if(!features)return '';
+  const motif=Object.keys(features).find(k=>k.startsWith('motif8_'))||Object.keys(features).find(k=>k.startsWith('suffix6_'))||Object.keys(features).find(k=>k.startsWith('suffix4_'));
+  const state=Object.keys(features).find(k=>k.startsWith('state_'))||'state_unknown';
+  const shape=Object.keys(features).find(k=>k.startsWith('shape_'))||'shape_unknown';
+  const run=Object.keys(features).find(k=>k.startsWith('runBucket_'))||'run_unknown';
+  return motif?`${motif}|${state}|${shape}|${run}`:'';
+}
+function situationMemoryExpert(active,base,currentFeatures){
+  const currentExactKey=exactSituationKey(currentFeatures),exactErrors={P:{count:0,actualP:0,actualB:0,rounds:[]},B:{count:0,actualP:0,actualB:0,rounds:[]}};
+  const candidates=[],neighbors=[],prior=[base[0]*4,base[1]*4],pickStats={P:{decisions:0,wrong:0,wrongSq:0,wrongCount:0,decisionSq:0,maxWrongSim:0,oppositeWeight:0},B:{decisions:0,wrong:0,wrongSq:0,wrongCount:0,decisionSq:0,maxWrongSim:0,oppositeWeight:0}};
+  let sumW=0,sumW2=0,weightedSim=0,maxSim=0;const roomTotals=new Map(),local=Object.fromEntries(EXPERTS.map(e=>[e.id,0])),localSq=Object.fromEntries(EXPERTS.map(e=>[e.id,0])),localLoss=Object.fromEntries(EXPERTS.map(e=>[e.id,0]));
+  for(const room of state.rooms){for(const ev of eventsForRoom(room)){
+    if(!ev.context||!Object.keys(ev.context).length)continue;
+    const sig=exactSituationKey(ev.context);
+    if(currentExactKey&&sig===currentExactKey&&validResult(ev.pick)&&ev.correct===false){const q=exactErrors[ev.pick];q.count++;if(ev.actual==='P')q.actualP++;else q.actualB++;q.rounds.push({room:room.name,round:ev.round,actual:ev.actual});}
+    const sim=contextSimilarityDetailed(currentFeatures,ev.context).score;if(sim<.48)continue;
+    const age=Math.max(0,room.history.length-ev.round),recency=.78+.22*Math.exp(-age/220),raw=Math.pow(sim,5.1)*recency*(room.id===active.id?1.05:.95);if(raw<.012)continue;const row={room,event:ev,sim,raw,age};candidates.push(row);roomTotals.set(room.id,(roomTotals.get(room.id)||0)+raw);
+  }}
+  for(const row of candidates)row.weight=row.raw*Math.min(1,2.2/(roomTotals.get(row.room.id)||1));
+  for(const row of candidates){const {room,event:ev,sim,weight:w}=row,idx=CLASSES.indexOf(ev.actual);if(idx<0)continue;prior[idx]+=w;sumW+=w;sumW2+=w*w;weightedSim+=w*sim;maxSim=Math.max(maxSim,sim);
+    if(validResult(ev.pick)&&typeof ev.correct==='boolean'){
+      const st=pickStats[ev.pick];st.decisions+=w;st.decisionSq+=w*w;
+      if(!ev.correct){st.wrong+=w;st.wrongSq+=w*w;st.wrongCount++;st.maxWrongSim=Math.max(st.maxWrongSim,sim);if(ev.actual===(ev.pick==='P'?'B':'P'))st.oppositeWeight+=w;}
+    }
+    if(ev.expertProbs){for(const ex of EXPERTS){const p=normaliseBinaryProb(ev.expertProbs[ex.id]);if(!p)continue;local[ex.id]+=w;localSq[ex.id]+=w*w;localLoss[ex.id]+=w*-Math.log(Math.max(.0001,p[idx]));}}
+    neighbors.push({room:room.name,round:ev.round,actual:ev.actual,pick:ev.pick||'—',correct:ev.correct,correction:ev.correction||null,similarity:sim,weight:w,diagnosis:ev.diagnosis||[]});
+  }
+  const errorSummary={};for(const side of CLASSES){const q=pickStats[side],effective=q.decisionSq?q.decisions*q.decisions/q.decisionSq:0,wrongEffective=q.wrongSq?q.wrong*q.wrong/q.wrongSq:0,wrongRate=q.decisions?q.wrong/q.decisions:0,oppositeShare=q.wrong?q.oppositeWeight/q.wrong:0;
+    const reverseReady=q.wrongCount>=1&&wrongEffective>=.58&&q.maxWrongSim>=.82&&wrongRate>=.58&&oppositeShare>=.9;
+    const repeatedRisk=q.wrongCount>=2&&wrongEffective>=1.25&&q.maxWrongSim>=.72&&wrongRate>=.58;
+    errorSummary[side]={decisionCount:q.decisions,wrongCount:q.wrongCount,wrongWeight:q.wrong,wrongEffectiveN:wrongEffective,effectiveN:effective,wrongRate,oppositeShare,maxWrongSimilarity:q.maxWrongSim,reverseReady,repeatedRisk};}
+  const eff=sumW2?sumW*sumW/sumW2:0,means=EXPERTS.filter(e=>local[e.id]>0).map(e=>localLoss[e.id]/local[e.id]),avg=means.length?means.reduce((a,b)=>a+b,0)/means.length:0,localTrust={};
+  for(const e of EXPERTS){const mean=local[e.id]?localLoss[e.id]/local[e.id]:null,n=local[e.id];localTrust[e.id]=n>=.8&&means.length>=2?Math.exp(Math.max(-.7,Math.min(.7,(avg-mean)*Math.min(.6,n/(n+4))*1.4))):1;}
+  const band=similarityBand(maxSim),calibration=memoryCalibration(band),neigh=neighbors.sort((a,b)=>b.weight-a.weight).slice(0,10),sum=prior[0]+prior[1];
+  const wrongTotal=Object.values(errorSummary).reduce((v,q)=>v+q.wrongWeight,0),decTotal=Object.values(errorSummary).reduce((v,q)=>v+q.decisionCount,0),wrongRate=decTotal?wrongTotal/decTotal:0;
+  const crossRoom=candidates.filter(r=>r.room.id!==active.id).length;
+  return {probs:prior.map(v=>v/sum),support:sumW,rawMatches:candidates.length,neighbors:neigh,crossRoom,exactKey:currentExactKey,exactErrors,maxSimilarity:maxSim,meanSimilarity:sumW?weightedSim/sumW:0,effectiveN:eff,similarityEffectiveN:eff,wrongRate,trapDetected:Object.values(errorSummary).some(q=>q.repeatedRisk),trapReasons:Object.entries(errorSummary).filter(([,q])=>q.repeatedRisk).map(([side,q])=>`บริบทคล้ายกันเคยเลือก ${side} ผิด ${q.wrongCount} ครั้ง · อัตราผิด ${(q.wrongRate*100).toFixed(0)}%`),pickErrorSummary:errorSummary,localTrust,localScores:Object.fromEntries(EXPERTS.map(e=>[e.id,{logLoss:local[e.id]?localLoss[e.id]/local[e.id]:null,effectiveWeight:local[e.id]}])),calibration,bestSimilarityBand:band};
+}
+function detectTurningPoint(history){
+  const n=history.length;if(n<12)return {detected:false,severity:0,label:'ข้อมูลยังสั้นเกินไป (ต้องมี 12 ผล)',reasons:[],components:{}};
+  const w=Math.min(12,Math.max(6,Math.floor(n/3))),prev=history.slice(-2*w,-w),recent=history.slice(-w),share=s=>s.filter(v=>v==='P').length/s.length;
+  const jsBern=(p,q)=>{const m=(p+q)/2,kl=(a,b)=>a*Math.log2((a+.001)/(b+.001))+(1-a)*Math.log2((1-a+.001)/(1-b+.001));return .5*(kl(p,m)+kl(q,m));};
+  const sw=s=>s.length>1?s.slice(1).filter((v,i)=>v!==s[i]).length/(s.length-1):0;
+  const trans=s=>{const v={PP:0,PB:0,BP:0,BB:0};for(let i=1;i<s.length;i++)v[s[i-1]+s[i]]++;const d=Math.max(1,s.length-1);return Object.values(v).map(x=>x/d);};
+  const p=share(prev),q=share(recent),js=jsBern(p,q),swShift=Math.abs(sw(prev)-sw(recent)),a=trans(prev),b=trans(recent),transShift=a.reduce((z,v,i)=>z+Math.abs(v-b[i]),0)/2;
+  const last=history.at(-1),prior=history.at(-2);let run=0,priorRun=0;for(let i=n-1;i>=0&&history[i]===last;i--)run++;for(let i=n-2;i>=0&&history[i]===prior;i--)priorRun++;
+  const reasons=[];let severity=0;if(js>.22){severity+=.30;reasons.push('สัดส่วน P/B ของสองช่วงเปลี่ยนชัด');}if(swShift>.28){severity+=.23;reasons.push('อัตราสลับผลเปลี่ยนจากช่วงก่อน');}if(transShift>.30){severity+=.25;reasons.push('โครงสร้าง Transition PP/PB/BP/BB เปลี่ยน');}if(last!==prior&&priorRun>=3){severity+=.14;reasons.push(`Streak ${prior} ยาว ${priorRun} ตาเพิ่งสิ้นสุด`);}if(run>=3&&last!==prior){severity+=.08;reasons.push(`เริ่ม Streak ${last} ใหม่ ${run} ตา`);}severity=Math.min(1,severity);
+  return {detected:severity>=.38,severity,label:severity>=.65?'พบจุดเปลี่ยนเด่น':severity>=.38?'พบสัญญาณเปลี่ยนผ่าน':'ยังไม่พบจุดเปลี่ยนเด่น',reasons,components:{js,switchShift:swShift,transitionShift:transShift,priorRun,run,windowSize:w}};
+}
+function expertWeights(model,family){const global=model.expertLogWeights||{},bucket=model.regimeLogWeights?.[family]||{},count=+model.regimeUpdates?.[family]||0,shrink=.65*count/(count+14),logs=EXPERTS.map(e=>(+global[e.id]||0)+shrink*(+bucket[e.id]||0)),m=Math.max(...logs),ex=logs.map(v=>Math.exp(v-m)),sum=ex.reduce((a,b)=>a+b,0)||1;return Object.fromEntries(EXPERTS.map((e,i)=>[e.id,ex[i]/sum]));}
+function antiRepeatCorrection(context,candidate){
+  const exact=context.exactErrors||{};
+  const exactSides=CLASSES.filter(side=>(exact[side]?.count||0)>0);
+  // Exact same event signature: never repeat a side that was previously predicted wrong.
+  // A single exact precedent is enough to block the same pick; if both sides failed, abstain.
+  if(exactSides.length===1){const from=exactSides[0],to=from==='P'?'B':'P';
+    if(!validResult(candidate)||candidate===from)return {action:'reverse',from,to,exact:true,stats:exact[from],reason:`พบเหตุการณ์ตรงรูปแบบเดิม ${exact[from].count} ครั้ง และเคยเลือก ${from} แล้วผิด จึงห้ามเลือก ${from} ซ้ำ เปลี่ยนเป็น ${to}`};
+    return {action:'avoid',from,to:candidate,exact:true,stats:exact[from],reason:`ระบบพบว่ารูปแบบตรงกันนี้เคยเลือก ${from} แล้วผิด จึงคงการเลือก ${candidate} ซึ่งเป็นฝั่งตรงข้ามไว้`};
+  }
+  if(exactSides.length>1)return {action:'abstain',from:null,to:null,exact:true,reason:'เหตุการณ์ตรงรูปแบบเดิมเคยทำนายผิดทั้ง P และ B จึงไม่มีทิศทางแก้ทางที่น่าเชื่อถือ'};
+  if(!validResult(candidate))return {action:'none',candidate:null};const stats=context.pickErrorSummary[candidate];if(!stats)return {action:'none',candidate};const other=candidate==='P'?'B':'P';
+  if(stats.reverseReady){return {action:'reverse',from:candidate,to:other,stats,reason:`พบประสบการณ์บริบทใกล้เคียงที่เคยเลือก ${candidate} แล้วผิด ${stats.wrongCount} ครั้ง (ความคล้ายสูงสุด ${(stats.maxWrongSimilarity*100).toFixed(0)}%) จึงเปลี่ยนไป ${other} ตามผลจริงที่เกิดหลังเหตุการณ์เหล่านั้น`};}
+  if(stats.repeatedRisk){return {action:'abstain',from:candidate,to:null,stats,reason:`รูปแบบคล้ายนี้เคยทำให้เลือก ${candidate} ผิดซ้ำ ${stats.wrongCount} ครั้ง แต่หลักฐานกลับฝั่งยังไม่แข็งแรงพอ จึงงดทำนายเพื่อไม่ทำซ้ำ`};}
+  return {action:'none',candidate,stats};
+}
+function buildForecast(room){
+  const total=allRounds(),base=baseProb(),x=featuresFor(room.history),profile=situationDescriptor(room.history),mk=markovExpert(room,base),logi=logisticPredict(state.model,x),context=situationMemoryExpert(room,base,x),structure=structuralPatternExpert(room,base),turning=detectTurningPoint(room.history);
+  const expertProbs={markov:mk.probs,logistic:logi,context:context.probs,structure:structure.probs},globalWeights=expertWeights(state.model,profile.family),adjusted={};let ws=0;
+  for(const e of EXPERTS)adjusted[e.id]=globalWeights[e.id]*(context.localTrust[e.id]||1);
+  adjusted.context*=1+Math.min(1.35,context.effectiveN/3);adjusted.structure*=1+Math.min(1.1,structure.effectiveN/3.5);
+  for(const e of EXPERTS)ws+=adjusted[e.id];for(const e of EXPERTS)adjusted[e.id]/=(ws||1);
+  const probs=[0,0];for(const e of EXPERTS)for(let i=0;i<2;i++)probs[i]+=adjusted[e.id]*expertProbs[e.id][i];
+  const calibration=context.calibration,baseBlend=context.trapDetected?Math.min(.42,.16+context.wrongRate*.3):Math.min(.22,context.effectiveN*.035),memBlend=Math.max(.07,Math.min(.32,baseBlend*(calibration?.factor||1)));
+  for(let i=0;i<2;i++)probs[i]=(1-memBlend)*probs[i]+memBlend*context.probs[i];
+  let sum=probs[0]+probs[1]||1;for(let i=0;i<2;i++)probs[i]/=sum;
+  let bestIndex=probs.indexOf(Math.max(...probs)),bestClass=CLASSES[bestIndex],sideLead=Math.max(...probs),rawProbabilities=probs.slice(),rawBestClass=bestClass;
+  const eventEvidence=Math.min(2.5,context.similarityEffectiveN*context.meanSimilarity)+Math.min(1.5,mk.support*.22)+Math.min(1.35,structure.effectiveN*structure.meanSimilarity*.55),bestSimilarity=Math.max(context.maxSimilarity,structure.maxSimilarity),evaluated=room.history.length>=4&&total>=8;
+  const candidate=eventEvidence>=.55&&bestSimilarity>=.48&&sideLead>=.54?bestClass:null,antiRepeat=antiRepeatCorrection(context,candidate);
+  if(antiRepeat.action==='reverse'){
+    const blend=.72,ev=antiRepeat.to==='P'?0:1;probs[0]=(1-blend)*probs[0]+blend*(ev===0?.86:.14);probs[1]=(1-blend)*probs[1]+blend*(ev===1?.86:.14);sum=probs[0]+probs[1];probs[0]/=sum;probs[1]/=sum;bestIndex=probs.indexOf(Math.max(...probs));bestClass=CLASSES[bestIndex];sideLead=probs[bestIndex];
+  }
+  let pick=null,reason='';const minLead=context.trapDetected?.63:(turning.detected?.62:.56);
+  if(room.history.length<4)reason='ห้องนี้ต้องมีประวัติอย่างน้อย 4 ผลก่อนเริ่มวิเคราะห์';
+  else if(total<8)reason=`ข้อมูลรวมทุกห้องยังไม่ถึง 8 ผล (ปัจจุบัน ${total})`;
+  else if(antiRepeat.action==='reverse'){pick=antiRepeat.to;reason=`ANTI-REPEAT: เปลี่ยนจาก ${antiRepeat.from} เป็น ${antiRepeat.to} ทันที · ${antiRepeat.reason}`;}
+  else if(antiRepeat.action==='avoid'){pick=antiRepeat.to;reason=`ANTI-REPEAT: ${antiRepeat.reason}`;}
+  else if(antiRepeat.action==='abstain')reason=`ANTI-REPEAT: ${antiRepeat.reason}`;
+  else if(eventEvidence<.55||bestSimilarity<.48)reason='ยังไม่มีตัวอย่างเหตุการณ์ย้อนหลังที่คล้ายและมีน้ำหนักเพียงพอ';
+  else if(sideLead<minLead)reason=turning.detected?'พบสัญญาณเปลี่ยนสถานะ ต้องการหลักฐานสูงขึ้น':'ความต่างระหว่าง P/B ยังไม่ชัดเจน';
+  else if(context.trapDetected&&context.pickErrorSummary[bestClass]?.repeatedRisk)reason='บริบทนี้เคยทำให้โมเดลผิดซ้ำ จึงงดใช้วิธีเดิม';
+  else {pick=bestClass;reason='ผสานหลักฐานจาก N-gram หลายระยะ, รูปทรงลำดับ, เหตุการณ์คล้าย และน้ำหนักโมเดลที่เรียนรู้แยกตามสภาวะ';}
+  return {pick,probs,expertProbs,weights:adjusted,globalWeights,rows:mk.rows,markovSupport:mk.support,context,structure,turning,profile,stateLabel:profile.label,sideLead,bestClass,rawBestClass,rawProbabilities,antiRepeat,reason,evaluated,total,eventEvidence,bestSimilarity,base,x};
+}
+function settleExperts(forecast,actual){
+  const idx=CLASSES.indexOf(actual);if(idx<0)return;const eta=.085,regimeEta=.11,family=forecast.profile?.family||'mixed_transition';state.model.regimeLogWeights=state.model.regimeLogWeights||{};state.model.regimeUpdates=state.model.regimeUpdates||{};if(!state.model.regimeLogWeights[family])state.model.regimeLogWeights[family]={};
+  for(const e of EXPERTS){const p=Math.max(.0001,Math.min(.9999,forecast.expertProbs[e.id][idx])),reward=Math.log(p);state.model.expertLogWeights[e.id]=Math.max(-24,Math.min(24,(+state.model.expertLogWeights[e.id]||0)+eta*reward));const bucket=state.model.regimeLogWeights[family];bucket[e.id]=Math.max(-16,Math.min(16,(+bucket[e.id]||0)+regimeEta*reward));}
+  state.model.regimeUpdates[family]=(Number(state.model.regimeUpdates[family])||0)+1;state.model.updates++;
+}
+function diagnoseOutcome(f,actual){const notes=[];if(f.antiRepeat.action==='reverse')notes.push(`Anti-Repeat เปลี่ยน ${f.antiRepeat.from}→${f.antiRepeat.to}; ${f.pick===actual?'การแก้ทางถูก':'การแก้ทางยังผิด จะเก็บเป็นบทเรียนใหม่'}`);if(f.pick&&f.pick!==actual){notes.push('คำทำนายผิดในบริบทนี้');const side= f.pick,driver=EXPERTS.map(e=>({name:e.label,gap:f.expertProbs[e.id][side==='P'?0:1]-f.expertProbs[e.id][actual==='P'?0:1]})).sort((a,b)=>b.gap-a.gap)[0];if(driver&&driver.gap>.05)notes.push(`โมเดลที่หนุนฝั่งผิดมากที่สุด: ${driver.name}`);}if(f.context.rawMatches<2)notes.push('บริบทนี้ยังมีตัวอย่างเก่าน้อย');if(f.turning.detected)notes.push('เกิดร่วมกับสัญญาณเปลี่ยนสถานะ');return notes.length?notes:['ไม่มีสาเหตุเด่นจากตัวชี้วัดที่เก็บไว้'];}
+function addResult(result){
+  if(!validResult(result))return; snapshot();const room=getActiveRoom(),f=buildForecast(room),round=room.history.length+1,actual=result,correct=!!f.pick&&f.pick===actual,diagnosis=diagnoseOutcome(f,actual);
+  const audit={band:similarityBand(f.context.maxSimilarity),probs:f.context.probs.slice(),baseProb:BASE_PRIOR.slice(),effectiveN:f.context.effectiveN,maxSimilarity:f.context.maxSimilarity};
+  const record={round,pick:f.pick,actual,correct,abstained:!f.pick,topClass:f.bestClass,topCorrect:f.bestClass===actual,probabilities:f.probs.slice(),baseProb:f.base.slice(),expertProbs:clone(f.expertProbs),weights:clone(f.weights),regime:f.profile.family,correction:clone(f.antiRepeat),reason:f.reason,diagnosis,time:Date.now()};
+  room.events=eventsForRoom(room);room.events.push({round,context:clone(f.x),memoryAudit:clone(audit),actual,pick:f.pick,correct:!!f.pick?correct:null,probabilities:f.probs.slice(),expertProbs:clone(f.expertProbs),regime:f.profile.family,structureSummary:{matches:f.structure.rawMatches,effectiveN:f.structure.effectiveN,maxSimilarity:f.structure.maxSimilarity},correction:clone(f.antiRepeat),diagnosis:clone(diagnosis),time:record.time});
+  if(f.evaluated){room.predictions.push(record);settleExperts(f,actual);}trainLogistic(state.model,f.x,actual);room.history.push(actual);save();render();
+}
+function undo(){if(!undoStack.length)return;state=normaliseState(JSON.parse(undoStack.pop()));save();render();showToast('ย้อนกลับข้อมูลและการเรียนรู้แล้ว')}
+function resetAll(){if(!confirm('ต้องการลบทุกห้อง ประวัติ และความทรงจำ AI ทั้งหมดหรือไม่?'))return;snapshot();state=freshState();save();render();showToast('รีเซ็ตข้อมูลทั้งหมดแล้ว')}
+function newRoom(){snapshot();const n=state.rooms.length+1,id=makeId();state.rooms.push({id,name:`ห้อง ${n}`,history:[],predictions:[],events:[],createdAt:Date.now()});state.activeRoomId=id;save();render();showToast(`เริ่มห้อง ${n} แล้ว · สมอง AI ยังจำบทเรียนจากห้องก่อนหน้า`)}
+function switchRoom(id){if(!state.rooms.some(r=>r.id===id))return;state.activeRoomId=id;save();render()}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`baccarat-room-ai-v7-3-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast('ส่งออกข้อมูลสำรองแล้ว')}
+function importData(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const imported=normaliseState(JSON.parse(reader.result));if(!confirm(`นำเข้าข้อมูล ${imported.rooms.length} ห้อง และแทนที่ข้อมูลปัจจุบันหรือไม่?`))return;snapshot();state=imported;undoStack=[];save();render();showToast('นำเข้าข้อมูลสำเร็จ · ใช้โครงสร้าง P/B แบบห้องแล้ว');}catch(e){alert('นำเข้าข้อมูลไม่สำเร็จ: '+e.message)}finally{event.target.value=''}};reader.onerror=()=>{alert('อ่านไฟล์ไม่สำเร็จ');event.target.value=''};reader.readAsText(file)}
+function pct(v){return `${(v*100).toFixed(1)}%`}function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value}
+function renderRoomSelector(room){const sel=document.getElementById('roomSelect');if(!sel)return;sel.innerHTML='';state.rooms.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=`${r.name} · ${r.history.length} ผล`;o.selected=r.id===room.id;sel.appendChild(o);});}
+function renderHistory(room){const host=document.getElementById('history');host.innerHTML='';if(!room.history.length){host.innerHTML='<div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div>';return;}const wrap=document.createElement('div');wrap.className='columns';for(let start=0;start<room.history.length;start+=6){const col=document.createElement('div');col.className='column';room.history.slice(start,start+6).forEach(v=>{const cell=document.createElement('div');cell.className='cell '+v;cell.textContent=v;col.appendChild(cell)});for(let i=room.history.slice(start,start+6).length;i<6;i++){const cell=document.createElement('div');cell.className='cell';cell.style.opacity='.12';cell.textContent='·';col.appendChild(cell)}wrap.appendChild(col)}host.appendChild(wrap)}
+function renderDetails(f){const host=document.getElementById('details');host.innerHTML='';if(!f.rows.length){host.textContent='ยังไม่พบรูปแบบย้อนหลังที่ตรงกัน';return;}const table=document.createElement('table');table.innerHTML='<thead><tr><th>รูปแบบย้อนหลัง</th><th>ตัวอย่างถ่วงน้ำหนัก</th><th>ผลถัดไป P/B</th><th>ความเชื่อถือ</th></tr></thead>';const body=document.createElement('tbody');f.rows.slice(0,6).forEach(r=>{const tr=document.createElement('tr'),cells=[`${r.k} ตา · ${r.pattern}`,r.support.toFixed(2),`${pct(r.probs[0])} / ${pct(r.probs[1])}`,pct(r.reliability)];cells.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);host.appendChild(table)}
+function renderExperts(f){const host=document.getElementById('expertWeights');host.innerHTML='';for(const e of EXPERTS){const row=document.createElement('div');row.className='weight-row';const label=document.createElement('span');label.textContent=e.id;const line=document.createElement('div');line.className='weight-line';const bar=document.createElement('span');bar.style.width=`${(f.weights[e.id]||0)*100}%`;line.appendChild(bar);const val=document.createElement('b');val.textContent=pct(f.weights[e.id]||0);row.append(label,line,val);host.appendChild(row)}}
+function renderRecent(room){const host=document.getElementById('recent');host.innerHTML='';const rows=room.predictions.slice(-12).reverse();if(!rows.length){host.innerHTML='<div class="empty">ยังไม่มีรอบที่ผ่านเกณฑ์ประเมิน</div>';return;}const table=document.createElement('table');table.innerHTML='<thead><tr><th>ตาที่</th><th>AI เลือก</th><th>แก้ทาง</th><th>ผลจริง</th><th>สถานะ</th><th>ความน่าจะเป็น P/B</th></tr></thead>';const body=document.createElement('tbody');rows.forEach(r=>{const tr=document.createElement('tr'),cor=r.correction?.action==='reverse'?`${r.correction.from}→${r.correction.to}`:'—',cells=[r.round,r.pick||'NO PREDICTION',cor,r.actual,r.abstained?'งดทำนาย':(r.correct?'ถูก':'ผิด'),(r.probabilities||[.5,.5]).map(p=>Math.round(p*100)+'%').join(' / ')];cells.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4)td.className=r.abstained?'muted':(r.correct?'good':'bad');tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);host.appendChild(table)}
+function renderIntelligence(f){setText('memoryCount',f.context.rawMatches);setText('crossRoomCount',f.context.crossRoom);setText('trapMetric',f.context.trapDetected?'ตรวจพบ':'ยังไม่พบ');const host=document.getElementById('intelligence');host.innerHTML='';const line=(title,body)=>{const d=document.createElement('div');d.style.cssText='padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#0f1a2b';const b=document.createElement('b');b.textContent=title;const x=document.createElement('div');x.className='muted';x.textContent=body;d.append(b,x);host.appendChild(d)};
+  line('Situation Recognition',`${f.profile.label} · รูปทรง ${f.profile.shape} · Streak ${f.profile.run} · Switch ${(f.profile.switchRate*100).toFixed(0)}%`);
+  line('Cross-Room Memory',`พบเหตุการณ์ใกล้เคียง ${f.context.rawMatches} รายการ · จากห้องอื่น ${f.context.crossRoom} รายการ · Effective N ${f.context.effectiveN.toFixed(2)}`);
+  line('Multi-Scale Pattern Grammar',`พบรูปแบบโครงสร้าง ${f.structure.rawMatches} เหตุการณ์ · จากห้องอื่น ${f.structure.crossRoom} · similarity สูงสุด ${(f.structure.maxSimilarity*100).toFixed(0)}% · Effective N ${f.structure.effectiveN.toFixed(2)} · รองรับลำดับซ้ำ/กลับด้าน/ช่วงวิ่ง`);
+  const regimeN=Number(state.model.regimeUpdates?.[f.profile.family])||0;line('Regime-Adaptive Learning',`สภาวะ ${f.profile.family} · เคยประเมินสภาวะนี้ ${regimeN} รอบ · shrinkage ${((.65*regimeN/(regimeN+14))*100).toFixed(0)}% · น้ำหนัก ${EXPERTS.map(e=>`${e.id} ${(f.globalWeights[e.id]*100).toFixed(0)}%`).join(' / ')}`);
+  line('Historical Match Quality',`ความคล้ายสูงสุด ${(f.context.maxSimilarity*100).toFixed(0)}% · เฉลี่ย ${(f.context.meanSimilarity*100).toFixed(0)}% · ระดับ ${f.context.bestSimilarityBand}`);
+  line('Memory Calibration',f.context.calibration.count?`${f.context.calibration.count} เหตุการณ์ · Log Loss ${f.context.calibration.logLoss.toFixed(3)} · Skill ${(f.context.calibration.skill*100).toFixed(1)}% · trust ×${f.context.calibration.factor.toFixed(2)}`:'กำลังสะสมผล walk-forward เพื่อประเมินความน่าเชื่อถือของความจำ');
+  line('Trap Detection',f.context.trapDetected?f.context.trapReasons.join(' · '):'ยังไม่มีหลักฐานความผิดพลาดซ้ำที่ผ่านเกณฑ์');
+  const a=f.antiRepeat,q=a.stats;line('Anti-Repeat Brain',a.action==='reverse'?`กลับจาก ${a.from} → ${a.to} ทันที · ${a.reason}`:a.action==='avoid'?a.reason:a.action==='abstain'?a.reason:q?`บริบทของ ${a.candidate}: ผิด ${q.wrongCount} ครั้ง · effective error ${q.wrongEffectiveN.toFixed(2)} · ความคล้ายผิดสูงสุด ${(q.maxWrongSimilarity*100).toFixed(0)}%`:'ยังไม่พบประวัติการทำนายผิดในบริบทคล้าย');
+  line('Turning Point',f.turning.reasons.length?`${f.turning.label} · ${(f.turning.severity*100).toFixed(0)}% · ${f.turning.reasons.join(' · ')}`:f.turning.label);
+  line('Self-Correction · Similar-Event Log Loss',EXPERTS.map(e=>{const q=f.context.localScores[e.id];return `${e.id}: ${q.logLoss===null?'ข้อมูลไม่พอ':`LL ${q.logLoss.toFixed(3)} · wN ${q.effectiveWeight.toFixed(2)}`}`}).join(' | '));
+  if(f.context.neighbors.length){const t=document.createElement('table');t.innerHTML='<thead><tr><th>ห้อง / ตา</th><th>ผลจริง</th><th>คำทำนายเดิม</th><th>ความคล้าย</th><th>บทเรียน</th></tr></thead>';const body=document.createElement('tbody');f.context.neighbors.slice(0,6).forEach(n=>{const tr=document.createElement('tr'),status=n.pick==='—'?'ไม่มีคำทำนาย':(n.correct?'ถูก':'ผิด'),vals=[`${n.room} / ${n.round}`,n.actual,n.pick,`${(n.similarity*100).toFixed(0)}%`,n.diagnosis?.join(' / ')||status];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});t.appendChild(body);host.appendChild(t)}else{const e=document.createElement('div');e.className='empty';e.textContent='ยังไม่มีบริบทเก่าที่ใกล้เคียงเพียงพอ';host.appendChild(e)}
+}
+function render(){
+  const room=getActiveRoom(),f=buildForecast(room),pick=document.getElementById('pick');pick.textContent=f.pick||'NO';pick.className='pick '+(f.pick?f.pick.toLowerCase():'none');
+  setText('decision',f.pick?`คาดการณ์: ${f.pick==='P'?'PLAYER (P)':'BANKER (B)'}`:'NO PREDICTION');setText('reason',f.reason);
+  document.getElementById('barP').style.width=`${f.probs[0]*100}%`;document.getElementById('barB').style.width=`${f.probs[1]*100}%`;setText('probP',`P ${pct(f.probs[0])}`);setText('probB',`B ${pct(f.probs[1])}`);
+  setText('confidence',`ฝั่งนำ: ${pct(f.sideLead)}`);setText('sample',`AI เรียนรู้แล้ว: ${state.model.trained} ผล`);setText('pattern',`สถานะ: ${f.stateLabel} · รูปแบบ: ${f.topRow?f.topRow.pattern:'ยังไม่พบ'}`);setText('correctionStatus',f.antiRepeat.action==='reverse'?`กลับฝั่ง ${f.antiRepeat.from}→${f.antiRepeat.to}`:f.antiRepeat.action==='avoid'?'Anti-Repeat: ป้องกันการผิดซ้ำ':f.antiRepeat.action==='abstain'?'Anti-Repeat: งดทำนาย':'Anti-Repeat: ปกติ');
+  setText('activeRoomLabel',room.name);setText('historyTitle',room.name);setText('recentTitle',room.name);renderRoomSelector(room);renderHistory(room);renderDetails(f);renderExperts(f);renderRecent(room);renderIntelligence(f);
+  const predictions=state.rooms.flatMap(r=>r.predictions),decisions=predictions.filter(r=>validResult(r.pick)),correct=decisions.filter(r=>r.correct).length,wrong=decisions.length-correct,abstained=predictions.filter(r=>r.abstained).length,evaluated=predictions.length,total=allRounds(),scored=predictions.filter(r=>Array.isArray(r.probabilities)&&r.probabilities.length===2&&validResult(r.actual));
+  const ll=scored.length?scored.reduce((a,r)=>a-Math.log(Math.max(.0001,r.probabilities[CLASSES.indexOf(r.actual)])),0)/scored.length:null,br=scored.length?scored.reduce((a,r)=>a+r.probabilities.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/scored.length:null;
+  const bases=scored.filter(r=>Array.isArray(r.baseProb)&&r.baseProb.length===2),baseLL=bases.length?bases.reduce((a,r)=>a-Math.log(Math.max(.0001,r.baseProb[CLASSES.indexOf(r.actual)])),0)/bases.length:null,aiLL=bases.length?bases.reduce((a,r)=>a-Math.log(Math.max(.0001,r.probabilities[CLASSES.indexOf(r.actual)])),0)/bases.length:null,skill=baseLL>0&&aiLL!==null?1-aiLL/baseLL:null,baseBrier=bases.length?bases.reduce((a,r)=>a+r.baseProb.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/bases.length:null,aiBrier=bases.length?bases.reduce((a,r)=>a+r.probabilities.reduce((z,v,i)=>z+(v-(i===CLASSES.indexOf(r.actual)?1:0))**2,0),0)/bases.length:null,brierSkill=baseBrier>0&&aiBrier!==null?1-aiBrier/baseBrier:null,topCorrect=scored.filter(r=>(r.topClass||CLASSES[r.probabilities.indexOf(Math.max(...r.probabilities))])===r.actual).length;
+  setText('total',total);setText('correct',correct);setText('wrong',wrong);setText('rate',decisions.length?pct(correct/decisions.length):'—');setText('coverage',evaluated?pct(decisions.length/evaluated):'—');setText('abstain',abstained);setText('topAccuracy',scored.length?pct(topCorrect/scored.length):'—');setText('logLoss',ll===null?'—':ll.toFixed(4));setText('logLossSkill',skill===null?'—':`${skill>=0?'+':''}${pct(skill)}`);setText('brierScore',br===null?'—':br.toFixed(4));setText('brierSkill',brierSkill===null?'—':`${brierSkill>=0?'+':''}${pct(brierSkill)}`);setText('trained',state.model.trained);setText('roomCount',state.rooms.length);setText('forecastCount',evaluated);
+  setText('metricNote',`Walk-forward: มีคำทำนาย ${evaluated} รอบ · Probability scores ${scored.length} รอบ · Base comparison ${bases.length} รอบ · ประเมินเฉพาะผล P/B`);document.getElementById('undoBtn').disabled=!undoStack.length;
+  if(state.legacyNote)setText('metricNote',state.legacyNote+' · การทดสอบ AI V7 เริ่มเก็บแยกหลังอัปเกรด');
+}
+try{load();render();if(!persistentStorageAvailable)showToast('โหมดความจำชั่วคราว กรุณาส่งออก JSON ก่อนปิดหน้า');}catch(err){console.error('startup failed',err);const box=document.createElement('div');box.className='notice';box.textContent='เริ่มระบบไม่สำเร็จ: '+(err?.message||'unknown error');document.querySelector('main').prepend(box)}
+window.addEventListener('error',ev=>{console.error(ev.error||ev.message);showToast('พบข้อผิดพลาด กรุณาส่งออกข้อมูลสำรอง')});
+</script>
+</body>
+</html>

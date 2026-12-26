@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baccarat AI Analyst</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9fb0c8;--blue:#2784ef;--red:#e34d5b;--gold:#e6bd62;--line:#293a54}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#09111e,#101d31);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0003}.panel h2{font-size:18px;margin:0 0 14px}.prediction{display:flex;align-items:center;gap:16px;min-height:110px}.pick{font-size:44px;font-weight:900;width:86px;height:86px;border-radius:18px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}.pick.p{color:#65aaff}.pick.b{color:#ff7b84}.pick.none{color:var(--muted);font-size:22px}.muted{color:var(--muted)}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{padding:5px 9px;border-radius:99px;background:var(--panel2);color:#cbd8eb;font-size:12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:12px;padding:12px 24px;font-weight:800;font-size:18px;cursor:pointer;color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.pbtn{background:#176bc7}.bbtn{background:#c73545}.neutral{background:#34445d;font-size:14px;padding:10px 16px}.danger{background:#71313a;font-size:14px;padding:10px 16px}
+.history-wrap{overflow-x:auto;padding-bottom:8px}.columns{display:flex;gap:10px;align-items:flex-start;min-height:86px}.column{display:grid;grid-template-rows:repeat(6,42px);gap:6px;min-width:48px;padding:7px;background:var(--panel2);border-radius:10px}.cell{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px}.cell.P{background:#176bc7}.cell.B{background:#c73545}.empty{color:#61728b;font-size:12px;text-align:center;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.good{color:#6ed6a0}.bad{color:#ff8790}.section{margin-top:16px}.notice{background:#302a1b;border:1px solid #68552b;color:#f0dba9;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:16px 12px}.panel{padding:15px}}
+</style>
+</head>
+<body><main>
+<h1>BAСCARAT AI ANALYST</h1><p class="sub">ระบบวิเคราะห์รูปแบบย้อนหลัง • บันทึกผล • เรียนรู้จากคำทำนายที่ผิด</p>
+<div class="grid">
+<section class="panel">
+<h2>ผลคาดการณ์รอบถัดไป</h2>
+<div class="prediction"><div id="pick" class="pick none">—</div><div><div id="decision" style="font-size:20px;font-weight:800">รอข้อมูล</div><div id="reason" class="muted">บันทึกผลอย่างน้อย 4 ตาก่อนเริ่มวิเคราะห์</div></div></div>
+<div class="stats"><span class="tag" id="confidence">ความมั่นใจ: —</span><span class="tag" id="sample">ตัวอย่าง: —</span><span class="tag" id="pattern">รูปแบบ: —</span></div>
+<div class="controls"><button class="btn pbtn" onclick="add('P')">P · Player</button><button class="btn bbtn" onclick="add('B')">B · Banker</button></div>
+<div class="controls"><button class="btn neutral" onclick="undo()" id="undoBtn">↶ ย้อนกลับ</button><button class="btn danger" onclick="resetAll()">รีเซ็ตข้อมูล</button></div>
+</section>
+<section class="panel">
+<h2>สถิติและการเรียนรู้</h2>
+<table><tbody>
+<tr><th>จำนวนผลที่บันทึก</th><td id="total">0</td></tr>
+<tr><th>คำทำนายถูก</th><td id="correct" class="good">0</td></tr>
+<tr><th>คำทำนายผิด</th><td id="wrong" class="bad">0</td></tr>
+<tr><th>อัตราถูก</th><td id="rate">—</td></tr>
+<tr><th>รูปแบบที่เคยผิด</th><td id="learned">0</td></tr>
+</tbody></table>
+<p class="muted" style="font-size:12px;margin:14px 0 0">ระบบเปรียบเทียบรูปแบบย้อนหลัง 4–8 ตา โดยใช้เฉพาะข้อมูลที่เกิดก่อนผลปัจจุบัน ปรับน้ำหนักเมื่อรูปแบบเดิมทำนายผิด</p>
+</section>
+</div>
+<section class="panel section">
+<h2>ตารางบันทึกประวัติ (บนลงล่าง · ครบ 6 ผลขึ้นคอลัมน์ใหม่)</h2>
+<div id="history" class="history-wrap"><div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div></div>
+</section>
+<section class="panel section">
+<h2>รายละเอียดรูปแบบที่ระบบตรวจพบ</h2>
+<div id="details" class="muted">ยังไม่มีข้อมูลเพียงพอ</div>
+</section>
+<div class="notice"><b>ข้อจำกัดและความถูกต้อง:</b> ระบบนี้เป็นเครื่องมือวิเคราะห์ความถี่ในอดีต ไม่ใช่ AI ที่รู้กฎหรือผลลัพธ์ล่วงหน้า และไม่สามารถเรียนรู้ให้ชนะเกมสุ่มได้อย่างสมบูรณ์ คำว่า “เรียนรู้” ในระบบหมายถึงการบันทึกผลทำนายผิดและปรับน้ำหนักทางสถิติ ข้อมูลถูกเก็บในเบราว์เซอร์เครื่องนี้ (localStorage) ควรส่งออก/สำรองข้อมูลก่อนล้างข้อมูลเว็บไซต์หรือเปลี่ยนเครื่อง</div>
+</main>
+<script>
+const KEY='baccarat_ai_analyst_v1';
+let state={history:[],predictions:[],errors:{},pending:null};
+let undoStack=[];
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.history))state={...state,...x}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function snapshot(){undoStack.push(JSON.stringify(state));if(undoStack.length>100)undoStack.shift()}
+function analyze(){
+ const h=state.history, rows=[];
+ if(h.length<4)return {pick:null,rows,reason:'ต้องมีประวัติอย่างน้อย 4 ตา'};
+ for(let k=4;k<=8;k++){
+  if(h.length<k)continue;
+  const pat=h.slice(-k).join('');let counts={P:0,B:0},occ=0;
+  for(let i=0;i+k<h.length;i++){
+   if(h.slice(i,i+k).join('')===pat){counts[h[i+k]]++;occ++}
+  }
+  if(occ){let total=counts.P+counts.B,top=counts.P>=counts.B?'P':'B';
+   let key=pat+'>'+top,penalty=state.errors[key]||0;
+   let rate=Math.max(counts.P,counts.B)/total;
+   let score=occ*(rate-.5+0.05)-penalty*0.7;
+   rows.push({k,pat,counts,occ,total,top,rate,penalty,score,key});
+  }
+ }
+ rows.sort((a,b)=>b.score-a.score||b.occ-a.occ||b.k-a.k);
+ if(!rows.length)return {pick:null,rows,reason:'ยังไม่พบรูปแบบซ้ำในประวัติที่มีผลถัดไป'};
+ const best=rows[0],total=best.total;
+ if(total<2 || best.rate<=.5)return {pick:null,rows,reason:'ข้อมูลรูปแบบซ้ำยังน้อยหรือไม่มีฝั่งที่เด่นชัด'};
+ return {pick:best.top,rows,best,reason:`พบรูปแบบ ${best.k} ตาซ้ำ ${best.occ} ครั้ง · ตามหลังเป็น P ${best.counts.P} / B ${best.counts.B}`};
+}
+function render(){
+ const h=state.history, a=analyze(),p=document.getElementById('pick');
+ p.textContent=a.pick||'—';p.className='pick '+(a.pick?a.pick.toLowerCase():'none');
+ document.getElementById('decision').textContent=a.pick?`คาดการณ์: ${a.pick==='P'?'PLAYER (P)':'BANKER (B)'}`:'NO PREDICTION';
+ document.getElementById('reason').textContent=a.reason;
+ document.getElementById('confidence').textContent='ความถี่ฝั่งนำ: '+(a.best?Math.round(a.best.rate*100)+'%':'—');
+ document.getElementById('sample').textContent='ตัวอย่าง: '+(a.best?a.best.total+' ครั้ง':'—');
+ document.getElementById('pattern').textContent='รูปแบบ: '+(a.best?a.best.pat:'—');
+ document.getElementById('total').textContent=h.length;
+ let c=state.predictions.filter(x=>x.correct).length,w=state.predictions.filter(x=>!x.correct).length;
+ document.getElementById('correct').textContent=c;document.getElementById('wrong').textContent=w;
+ document.getElementById('rate').textContent=c+w?Math.round(c/(c+w)*100)+'%':'—';
+ document.getElementById('learned').textContent=Object.keys(state.errors).length;
+ document.getElementById('undoBtn').disabled=!undoStack.length;
+ const hist=document.getElementById('history');hist.innerHTML='';
+ if(!h.length)hist.innerHTML='<div class="empty">ยังไม่มีประวัติ กดปุ่ม P หรือ B เพื่อเริ่มบันทึก</div>';
+ else {let wrap=document.createElement('div');wrap.className='columns';
+  for(let start=0;start<h.length;start+=6){let col=document.createElement('div');col.className='column';
+   h.slice(start,start+6).forEach(v=>{let cell=document.createElement('div');cell.className='cell '+v;cell.textContent=v;col.appendChild(cell)});
+   for(let n=h.slice(start,start+6).length;n<6;n++){let cell=document.createElement('div');cell.className='cell';cell.style.opacity='.12';cell.textContent='·';col.appendChild(cell)}
+   wrap.appendChild(col)}
+  hist.appendChild(wrap)}
+ const d=document.getElementById('details');
+ if(!a.rows.length)d.textContent='ไม่พบรูปแบบซ้ำที่มีผลลัพธ์ถัดไปให้เปรียบเทียบ';
+ else {d.innerHTML='<table><thead><tr><th>ช่วง</th><th>รูปแบบ</th><th>พบ</th><th>หลังรูปแบบ P/B</th><th>ฝั่งนำ</th><th>ปรับจากข้อผิดพลาด</th></tr></thead><tbody>'+
+ a.rows.map(r=>`<tr><td>${r.k} ตา</td><td><b>${r.pat}</b></td><td>${r.occ}</td><td>${r.counts.P}/${r.counts.B}</td><td>${r.top}</td><td>${r.penalty}</td></tr>`).join('')+'</tbody></table>'}
+}
+function add(v){
+ snapshot();
+ if(state.pending){let q=state.pending,ok=q.pick===v;state.predictions.push({pick:q.pick,actual:v,correct:ok,pattern:q.pattern});
+  if(!ok&&q.key)state.errors[q.key]=(state.errors[q.key]||0)+1;
+ }
+ state.history.push(v);state.pending=null;
+ const a=analyze();
+ if(a.pick)state.pending={pick:a.pick,pattern:a.best.pat,key:a.best.key};
+ save();render();
+}
+function undo(){if(!undoStack.length)return;state=JSON.parse(undoStack.pop());save();render()}
+function resetAll(){if(!confirm('ต้องการลบประวัติ คำทำนาย และข้อมูลการเรียนรู้ทั้งหมดหรือไม่?'))return;snapshot();state={history:[],predictions:[],errors:{},pending:null};save();render()}
+load();render();
+</script></body></html>

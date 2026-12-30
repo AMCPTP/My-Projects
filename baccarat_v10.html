@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Baccarat V10.0 — Historical Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2d;--panel2:#172438;--line:#29384d;--muted:#9aabc1;--text:#edf3fb;--blue:#6aa8ff;--green:#32c58a;--red:#ff727a;--gold:#f0c36a;--shadow:0 14px 35px rgba(0,0,0,.22)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#192b42 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1150px;margin:auto;padding:26px 18px 54px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.title{font-size:clamp(24px,4vw,34px);font-weight:850;letter-spacing:-.03em;margin:4px 0}.sub{color:var(--muted);max-width:720px}.version{border:1px solid var(--line);color:#c6d7ec;padding:7px 11px;border-radius:999px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px}.panel{background:linear-gradient(155deg,rgba(23,36,56,.98),rgba(15,25,40,.98));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted)}.forecast-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#22334a;color:#c1d4eb;border:1px solid #334b68}.main-pick{display:flex;align-items:center;gap:16px;margin:15px 0 18px}.pick-circle{height:76px;width:76px;display:grid;place-items:center;border-radius:50%;font-size:34px;font-weight:900;border:1px solid var(--line);background:#1d2b40}.pick-circle.p{color:var(--blue);border-color:#3b6fae;background:#152b46}.pick-circle.b{color:var(--red);border-color:#a64f59;background:#3a202b}.pick-circle.none{color:var(--gold);background:#302b20}.pick-title{font-size:22px;font-weight:850;line-height:1.2}.pick-detail{font-size:13px;color:var(--muted);margin-top:5px}.prob-row{display:grid;grid-template-columns:82px 1fr 45px;align-items:center;gap:10px;margin:11px 0;font-size:13px}.track{height:10px;border-radius:99px;background:#26364b;overflow:hidden}.fill{height:100%;border-radius:99px}.fill.p{background:var(--blue)}.fill.b{background:var(--red)}.pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:750}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,16,29,.35)}.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.btn{border:1px solid transparent;border-radius:12px;padding:13px 14px;color:white;font-weight:850;font-size:15px;cursor:pointer;transition:transform .12s,filter .12s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}.btn.p{background:#245a98;border-color:#3679bd}.btn.b{background:#8d3945;border-color:#bc5964}.btn.secondary{background:#25354b;border-color:#3b506c;color:#d9e7f7}.btn.danger{background:#39242c;border-color:#79404c;color:#ffc5ca}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.sub-controls{display:flex;gap:9px;margin-top:10px}.sub-controls .btn{flex:1;font-size:13px;padding:10px}
+.section{margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head h2{margin:0;font-size:17px}.section-head small{color:var(--muted)}.history-wrap{overflow-x:auto;padding-bottom:5px}.history-grid{display:flex;align-items:flex-start;gap:12px;min-height:150px}.history-col{width:116px;min-width:116px;border:1px solid var(--line);background:rgba(7,15,27,.35);border-radius:12px;padding:8px}.col-label{font-size:11px;color:var(--muted);margin:0 0 7px 2px}.result{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;margin:5px 0;background:#1b2a3d;border:1px solid #2a3b51}.token{height:25px;width:25px;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:900}.token.p{color:#9bc7ff;background:#183d65}.token.b{color:#ffb0b5;background:#582b35}.result .num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;width:100%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.metric{border:1px solid var(--line);background:rgba(8,16,29,.3);padding:12px;border-radius:12px}.metric b{font-size:20px;display:block;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--muted)}.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:rgba(8,16,29,.25)}.info-card h3{font-size:13px;margin:0 0 9px;color:#d8e5f5}.info-card p{margin:5px 0;font-size:13px;color:var(--muted)}.info-card strong{color:var(--text)}.badge{display:inline-block;border-radius:7px;padding:3px 7px;font-size:11px;background:#263951;color:#d2e4fb;margin:2px}.badge.warn{background:#493824;color:#ffdfa2}.badge.good{background:#183e35;color:#9ee7cb}.pattern-list{display:flex;flex-wrap:wrap;gap:6px}.notice{border-left:3px solid var(--gold);background:rgba(240,195,106,.08);padding:10px 12px;border-radius:0 9px 9px 0;color:#d8c9a8;font-size:12px;margin-top:14px}.footer-note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.65}.details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.details summary{cursor:pointer;color:#c9d9ed;font-weight:700;font-size:13px}.detail-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}.detail-table th,.detail-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}.detail-table th{color:var(--muted);font-weight:600}.empty-state{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:450px){.wrap{padding:18px 12px 38px}.panel{padding:15px}.version{display:none}.analysis-grid{grid-template-columns:1fr}.pick-circle{height:64px;width:64px;font-size:28px}.pick-title{font-size:19px}.sub-controls{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="eyebrow">Historical intelligence · Adaptive review</div><div class="title">Baccarat Analysis V10.0</div><div class="sub">วิเคราะห์รูปแบบย้อนหลัง 4–8 ตา บันทึกคำคาดการณ์ก่อนรู้ผล และตรวจสอบข้อผิดพลาดจากข้อมูลจริง</div></div>
+    <div class="version">LOCAL · AUTO SAVE</div>
+  </header>
+
+  <main class="grid">
+    <section class="panel" aria-labelledby="forecastHeading">
+      <div class="forecast-top"><h2 id="forecastHeading">ผลคาดการณ์รอบถัดไป</h2><span class="pill" id="signalStatus">รอข้อมูล</span></div>
+      <div class="main-pick"><div id="pickCircle" class="pick-circle none">—</div><div><div id="pickTitle" class="pick-title">ยังไม่มีข้อมูลเพียงพอ</div><div id="pickDetail" class="pick-detail">บันทึกผล P/B เพื่อเริ่มค้นหารูปแบบย้อนหลัง</div></div></div>
+      <div class="prob-row"><b>Player · P</b><div class="track"><div id="pBar" class="fill p" style="width:50%"></div></div><div class="pct" id="pPct">50.0%</div></div>
+      <div class="prob-row"><b>Banker · B</b><div class="track"><div id="bBar" class="fill b" style="width:50%"></div></div><div class="pct" id="bPct">50.0%</div></div>
+      <div class="mini-stats"><div class="stat"><b id="matchCount">0</b><span>เหตุการณ์ย้อนหลังที่ไม่ซ้ำ</span></div><div class="stat"><b id="effectiveN">0.0</b><span>น้ำหนักตัวอย่าง</span></div><div class="stat"><b id="bestWindow">—</b><span>รูปแบบเด่น</span></div></div>
+      <div class="controls"><button class="btn p" id="addP" type="button">P · Player</button><button class="btn b" id="addB" type="button">B · Banker</button></div>
+      <div class="sub-controls"><button class="btn secondary" id="undo" type="button">↶ ย้อนกลับ</button><button class="btn secondary" id="export" type="button">ดาวน์โหลดสำรอง</button><button class="btn danger" id="reset" type="button">รีเซ็ตข้อมูลทั้งหมด</button></div>
+      <div class="notice" id="forecastNote">เกณฑ์ฝั่งเด่นเริ่มที่ 50.01% แต่ต้องมีตัวอย่างย้อนหลังอย่างน้อย 3 จุด (หรือ 6 จุดเมื่อพบการพลาดซ้ำ) ค่าที่แสดงไม่ใช่การรับประกันผล</div>
+    </section>
+
+    <section class="panel" aria-labelledby="overviewHeading">
+      <h2 id="overviewHeading">สรุปสถิติและการเรียนรู้</h2>
+      <div class="metrics">
+        <div class="metric"><b id="total">0</b><span>ผลทั้งหมด</span></div><div class="metric"><b id="countP">0</b><span>Player · P</span></div><div class="metric"><b id="countB">0</b><span>Banker · B</span></div><div class="metric"><b id="accuracy">—</b><span>ความถูกต้องคำทำนาย</span></div>
+      </div>
+      <div class="analysis-grid" style="margin-top:13px">
+        <div class="info-card"><h3>ผลย้อนหลังที่ตรงกัน</h3><p id="exactSummary">ยังไม่มีตัวอย่าง</p></div>
+        <div class="info-card"><h3>รูปแบบใกล้เคียง</h3><p id="similarSummary">ยังไม่มีตัวอย่าง</p></div>
+        <div class="info-card"><h3>ประวัติคำทำนายผิด</h3><p id="errorSummary">ยังไม่มีข้อมูลการทำนาย</p></div>
+        <div class="info-card"><h3>การปรับเกณฑ์</h3><p id="adaptSummary">ระบบจะเข้มงวดขึ้นเมื่อรูปแบบเดิมเคยพลาดซ้ำ</p></div>
+      </div>
+      <div class="details"><details><summary>ดูรายละเอียดรูปแบบ 4–8 ตาและหลักฐาน</summary><div id="patternDetails" class="empty-state" style="margin-top:10px">เพิ่มผลลัพธ์อย่างน้อย 5 ตา เพื่อเริ่มแสดงรายละเอียด</div></details></div>
+    </section>
+  </main>
+
+  <section class="panel section">
+    <div class="section-head"><h2>ประวัติผล</h2><small id="historyCount">0 รายการ · 1 คอลัมน์ = 6 ผล</small></div>
+    <div class="history-wrap"><div id="historyGrid" class="history-grid"><div class="empty">ยังไม่มีประวัติ — กด P หรือ B เพื่อบันทึกผลแรก</div></div></div>
+  </section>
+  <div class="footer-note">ข้อมูลบันทึกไว้ในพื้นที่จัดเก็บของเบราว์เซอร์บนอุปกรณ์นี้โดยอัตโนมัติ การล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์อาจทำให้ข้อมูลหายได้ ควรดาวน์โหลดข้อมูลสำรองเป็นระยะ · รุ่นนี้บันทึกเฉพาะ P/B; หากเกิด Tie ให้ข้ามการบันทึก และผลวิเคราะห์จึงเป็นลำดับของผลที่ไม่เสมอเท่านั้น</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'baccarat_v10_history_v1';
+  const $ = (id) => document.getElementById(id);
+  let history = loadHistory();
+  let lastAnalysis = null;
+
+  function loadHistory(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      const data = JSON.parse(raw);
+      if(!Array.isArray(data)) return [];
+      return data.filter(x => x && (x.value === 'P' || x.value === 'B')).map(x => ({
+        value:x.value,
+        predictionBefore: x.predictionBefore && typeof x.predictionBefore === 'object' ? x.predictionBefore : null,
+        timestamp: Number(x.timestamp) || Date.now()
+      }));
+    } catch(e){ return []; }
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history)); }
+    catch(e){ $('forecastNote').textContent = 'ไม่สามารถบันทึกลงเบราว์เซอร์ได้ พื้นที่จัดเก็บอาจเต็มหรือถูกปิดใช้งาน'; }
+  }
+  function countValues(items){
+    let p=0,b=0; for(const x of items){ if(x==='P')p++; else if(x==='B')b++; }
+    return {p,b};
+  }
+  function makeContextKeys(values){
+    const keys=[];
+    for(let len=4;len<=8;len++) if(values.length>=len) keys.push(values.slice(-len).join(''));
+    return keys;
+  }
+  function getErrorHistory(contextKeys){
+    const matches=[];
+    const keySet=new Set(contextKeys);
+    history.forEach((entry,index)=>{
+      const pred=entry.predictionBefore;
+      if(!pred || !pred.side || !Array.isArray(pred.contextKeys)) return;
+      if(pred.contextKeys.some(k=>keySet.has(k))){
+        matches.push({index:index+1,predicted:pred.side,actual:entry.value,correct:pred.side===entry.value,context:pred.matchedContext || '—'});
+      }
+    });
+    const attempts=matches.length, wrong=matches.filter(x=>!x.correct).length, correct=attempts-wrong;
+    return {matches,attempts,wrong,correct,rate:attempts?wrong/attempts:0};
+  }
+  function analyze(values){
+    const n=values.length;
+    const totals=countValues(values);
+    const globalP=(totals.p+1)/(n+2); // neutral Laplace smoothing
+    const candidates=new Map();
+    const windowStats=[];
+    let exactOccurrences=0, similarOccurrences=0;
+
+    for(let len=4;len<=8;len++){
+      if(n<len) continue;
+      const suffix=values.slice(-len);
+      const currentStart=n-len;
+      let exact=0,similar=0;
+      // Only count historical pattern + its next result fully before the current suffix.
+      for(let start=0; start+len<currentStart; start++){
+        let distance=0;
+        for(let j=0;j<len;j++) if(values[start+j]!==suffix[j]) distance++;
+        if(distance>1) continue;
+        const nextIndex=start+len;
+        const kind=distance===0?'exact':'similar';
+        const quality=(kind==='exact'?1.0:0.54) + len*0.001 - distance*0.01;
+        const existing=candidates.get(nextIndex);
+        if(!existing || quality>existing.quality){
+          candidates.set(nextIndex,{nextIndex,outcome:values[nextIndex],len,distance,kind,quality,pattern:suffix.join('')});
+        }
+        if(distance===0) exact++; else similar++;
+      }
+      windowStats.push({len,exact,similar,pattern:suffix.join('')});
+    }
+
+    let weightedP=0,weightedB=0,weightTotal=0;
+    let exactUnique=0,similarUnique=0;
+    const unique=[...candidates.values()].sort((a,b)=>a.nextIndex-b.nextIndex);
+    for(const item of unique){
+      const weight=item.kind==='exact'?1:0.55;
+      if(item.outcome==='P') weightedP+=weight; else weightedB+=weight;
+      weightTotal+=weight;
+      if(item.kind==='exact') exactUnique++; else similarUnique++;
+    }
+    exactOccurrences=exactUnique; similarOccurrences=similarUnique;
+    const priorStrength=4;
+    const pProb=(weightedP+globalP*priorStrength)/(weightTotal+priorStrength || 1);
+    const bProb=1-pProb;
+    const effectiveN=weightTotal;
+    const contexts=makeContextKeys(values);
+    const errors=getErrorHistory(contexts);
+    const bestWindow=windowStats.slice().sort((a,b)=>(b.exact*1.0+b.similar*.55)-(a.exact*1.0+a.similar*.55)||b.len-a.len)[0] || null;
+    const historicalUnstable=errors.attempts>=3 && errors.rate>=0.60;
+    const minSupport=historicalUnstable?6:3;
+    const minEdge=0.0001; // show a side from 50.01% only after the minimum evidence threshold
+    const edge=Math.abs(pProb-.5);
+    let side=null;
+    if(effectiveN>=minSupport && edge>=minEdge) side=pProb>.5?'P':'B';
+    let status='ข้อมูลยังไม่พอ';
+    if(effectiveN>=minSupport && edge>=minEdge) status=historicalUnstable?'ผ่านเกณฑ์แบบเข้มงวด':'มีฝั่งเด่นจากข้อมูล';
+    else if(effectiveN>0) status='หลักฐานยังไม่ชัด';
+    const matchedContext=bestWindow?`${bestWindow.len} ตา`: '—';
+    return {n,totals,globalP,pProb,bProb,effectiveN,unique,exactUnique,similarUnique,windowStats,bestWindow,contexts,errors,historicalUnstable,minSupport,minEdge,side,status,matchedContext};
+  }
+  function predictSnapshot(a){
+    return {
+      side:a.side,pP:a.pProb, effectiveN:a.effectiveN,
+      contextKeys:a.contexts.slice(), matchedContext:a.matchedContext,
+      status:a.status, exact:a.exactUnique, similar:a.similarUnique
+    };
+  }
+  function addResult(value){
+    const before=analyze(history.map(x=>x.value));
+    history.push({value,predictionBefore:predictSnapshot(before),timestamp:Date.now()});
+    save(); render();
+  }
+  function undo(){ if(!history.length)return; history.pop(); save(); render(); }
+  function reset(){
+    if(!history.length){render();return;}
+    if(!window.confirm('ยืนยันรีเซ็ตประวัติและสถิติทั้งหมดหรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้')) return;
+    history=[]; save(); render();
+  }
+  function exportBackup(){
+    const payload={app:'Baccarat Analysis V10.0',exportedAt:new Date().toISOString(),history};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a'); link.href=url; link.download='baccarat-v10-backup.json';
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+  }
+  function renderHistory(){
+    const grid=$('historyGrid'); grid.innerHTML='';
+    if(!history.length){ const empty=document.createElement('div'); empty.className='empty'; empty.textContent='ยังไม่มีประวัติ — กด P หรือ B เพื่อบันทึกผลแรก'; grid.appendChild(empty); }
+    for(let start=0;start<history.length;start+=6){
+      const col=document.createElement('div'); col.className='history-col';
+      const label=document.createElement('div'); label.className='col-label'; label.textContent=`คอลัมน์ ${Math.floor(start/6)+1}`; col.appendChild(label);
+      history.slice(start,start+6).forEach((entry,j)=>{
+        const row=document.createElement('div'); row.className='result';
+        const token=document.createElement('span'); token.className=`token ${entry.value.toLowerCase()}`; token.textContent=entry.value;
+        const num=document.createElement('span'); num.className='num'; num.textContent=`#${start+j+1}`;
+        row.append(token,num); col.appendChild(row);
+      });
+      grid.appendChild(col);
+    }
+    $('historyCount').textContent=`${history.length} รายการ · 1 คอลัมน์ = 6 ผล`;
+  }
+  function renderDetails(a){
+    const root=$('patternDetails');
+    if(!a.windowStats.length){ root.textContent='เพิ่มผลลัพธ์อย่างน้อย 5 ตา เพื่อเริ่มแสดงรายละเอียด'; return; }
+    let html='<table class="detail-table"><thead><tr><th>หน้าต่าง</th><th>รูปแบบปัจจุบัน</th><th>ตรงกัน</th><th>ใกล้เคียง</th></tr></thead><tbody>';
+    for(const w of a.windowStats){ html+=`<tr><td>${w.len} ตา</td><td><code>${w.pattern}</code></td><td>${w.exact}</td><td>${w.similar}</td></tr>`; }
+    html+='</tbody></table>';
+    html+=`<p style="margin-top:10px">การนับเหตุการณ์รวมจะนับจุดเกิดผลถัดไปซ้ำเพียงครั้งเดียว แม้จะตรงกับหลายหน้าต่าง เพื่อไม่ให้นับหลักฐานซ้ำ</p>`;
+    if(a.unique.length){
+      html+='<table class="detail-table"><thead><tr><th>ผลถัดไปในอดีต</th><th>ผล</th><th>ชนิด</th><th>ความยาวที่ตรง</th></tr></thead><tbody>';
+      for(const item of a.unique.slice(-20).reverse()) html+=`<tr><td>#${item.nextIndex+1}</td><td><strong>${item.outcome}</strong></td><td>${item.kind==='exact'?'ตรงกัน':'ใกล้เคียง'}</td><td>${item.len} ตา</td></tr>`;
+      html+='</tbody></table>';
+    }
+    root.innerHTML=html;
+  }
+  function render(){
+    const values=history.map(x=>x.value); const a=analyze(values); lastAnalysis=a;
+    const pick=$('pickCircle'); pick.className='pick-circle '+(a.side?a.side.toLowerCase():'none'); pick.textContent=a.side||'—';
+    $('pickTitle').textContent=a.side?(a.side==='P'?'Player · P':'Banker · B'):'ยังไม่มีฝั่งเด่น';
+    $('pickDetail').textContent=a.side?`แนวโน้มจากเหตุการณ์ย้อนหลัง ${a.unique.length} จุด · รูปแบบอ้างอิง ${a.matchedContext}`:'ระบบจะแสดงฝั่งเด่นเมื่อหลักฐานและความต่างของสัดส่วนผ่านเกณฑ์';
+    $('signalStatus').textContent=a.status;
+    $('pBar').style.width=(a.pProb*100).toFixed(1)+'%'; $('bBar').style.width=(a.bProb*100).toFixed(1)+'%';
+    $('pPct').textContent=(a.pProb*100).toFixed(1)+'%'; $('bPct').textContent=(a.bProb*100).toFixed(1)+'%';
+    $('matchCount').textContent=a.unique.length; $('effectiveN').textContent=a.effectiveN.toFixed(1); $('bestWindow').textContent=a.bestWindow?`${a.bestWindow.len} ตา`:'—';
+    $('total').textContent=history.length; $('countP').textContent=a.totals.p; $('countB').textContent=a.totals.b;
+    const evaluated=history.filter(x=>x.predictionBefore&&x.predictionBefore.side);
+    const correct=evaluated.filter(x=>x.predictionBefore.side===x.value).length;
+    $('accuracy').textContent=evaluated.length?`${(correct/evaluated.length*100).toFixed(1)}%`:'—';
+    $('exactSummary').innerHTML=`<strong>${a.exactUnique}</strong> เหตุการณ์ที่ตรงกันทุกตำแหน่ง`;
+    $('similarSummary').innerHTML=`<strong>${a.similarUnique}</strong> เหตุการณ์ที่ต่างไม่เกิน 1 ตำแหน่ง (ลดน้ำหนักลง)`;
+    $('errorSummary').innerHTML=a.errors.attempts?`ทำนายถูก <strong>${a.errors.correct}</strong> / ผิด <strong>${a.errors.wrong}</strong> จาก ${a.errors.attempts} การทำนายในบริบทที่เกี่ยวข้อง`:'ยังไม่มีคำทำนายเดิมในรูปแบบเดียวกันให้ตรวจสอบ';
+    $('adaptSummary').innerHTML=a.historicalUnstable?'<span class="badge warn">เพิ่มเกณฑ์ความเข้มงวด</span><br>รูปแบบที่เกี่ยวข้องเคยผิดอย่างน้อย 60% จาก 3 ครั้งขึ้นไป จึงต้องมีตัวอย่างและส่วนต่างมากขึ้น':'<span class="badge good">เกณฑ์ปกติ</span><br>ยังไม่พบประวัติผิดซ้ำที่มากพอให้เพิ่มเกณฑ์';
+    $('forecastNote').textContent=a.effectiveN===0?'ยังไม่พบเหตุการณ์ย้อนหลังที่ตรงหรือใกล้เคียงพอ ระบบจะแสดงสัดส่วนพื้นฐานจากประวัติและรอข้อมูลเพิ่ม':'ใช้เหตุการณ์ย้อนหลังที่เกิดก่อนชุดปัจจุบันเท่านั้น; เริ่มแสดงฝั่งเด่นเมื่อถึง 50.01% พร้อมตัวอย่างขั้นต่ำ ตัวอย่างใกล้เคียงมีน้ำหนัก 0.55';
+    $('undo').disabled=!history.length;
+    renderDetails(a); renderHistory();
+  }
+  $('addP').addEventListener('click',()=>addResult('P'));
+  $('addB').addEventListener('click',()=>addResult('B'));
+  $('undo').addEventListener('click',undo);
+  $('export').addEventListener('click',exportBackup);
+  $('reset').addEventListener('click',reset);
+  render();
+})();
+</script>
+</body>
+</html>
